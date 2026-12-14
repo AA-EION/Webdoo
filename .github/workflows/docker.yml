@@ -1,0 +1,216 @@
+# Imágenes públicas de Webdoo en GitHub Container Registry (ghcr.io).
+#
+#   ghcr.io/<owner>/webdoo:<serie>                (Webdoo)
+#   ghcr.io/<owner>/webdoo-orchestrator:<serie>   (Webdoo Orchestrator)
+#   ghcr.io/<owner>/webdoo-upgrade:<serie>        (Webdoo + OpenUpgrade de la serie)
+#
+# Pull request: construye (amd64) y prueba el despliegue completo con docker compose.
+# Rama de la serie o etiqueta vX.Y.Z: además publica para amd64 y arm64, con
+# procedencia firmada, y en las etiquetas adjunta el kit de despliegue al release.
+name: Docker images
+
+on:
+  push:
+    branches: ['20.0']
+    tags: ['v*']
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - requirements.txt
+      - deploy/docker/**
+      - orchestrator/**
+      - odoo/**
+      - addons/**
+      - .github/workflows/docker.yml
+  workflow_dispatch:
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Build and smoke test (amd64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build Webdoo
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: webdoo:ci
+          cache-from: type=gha,scope=webdoo
+          cache-to: type=gha,scope=webdoo,mode=max
+
+      - name: Build Webdoo Orchestrator
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: orchestrator/Dockerfile
+          load: true
+          tags: webdoo-orchestrator:ci
+          cache-from: type=gha,scope=webdoo-orchestrator
+          cache-to: type=gha,scope=webdoo-orchestrator,mode=max
+
+      - name: Deploy with docker compose
+        working-directory: deploy/docker
+        run: |
+          cp .env.example .env
+          sed -i -e 's|^WEBDOO_IMAGE=.*|WEBDOO_IMAGE=webdoo:ci|' \
+                 -e 's|^WEBDOO_ORCHESTRATOR_IMAGE=.*|WEBDOO_ORCHESTRATOR_IMAGE=webdoo-orchestrator:ci|' .env
+          ./secrets.sh
+          docker compose up -d --wait --wait-timeout 900
+
+      - name: Check the site
+        run: |
+          set -e
+          curl -fsS http://127.0.0.1:8069/web/health
+          curl -fsS -o /dev/null -w 'home %{http_code}\n' http://127.0.0.1:8069/
+          curl -fsS -o /dev/null -w 'login %{http_code}\n' http://127.0.0.1:8069/web/login
+          for c in webdoo-acme-web webdoo-acme-orchestrator webdoo-acme-db; do
+            echo "$c $(docker inspect -f '{{.State.Health.Status}}' "$c")"
+            [ "$(docker inspect -f '{{.State.Health.Status}}' "$c")" = healthy ]
+          done
+          docker image ls --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep ':ci'
+
+      - name: Logs
+        if: always()
+        working-directory: deploy/docker
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --tail 300
+
+  publish:
+    name: Publish ${{ matrix.image }}
+    needs: smoke
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: webdoo
+            file: Dockerfile
+            openupgrade: false
+          - image: webdoo-orchestrator
+            file: orchestrator/Dockerfile
+            openupgrade: false
+          - image: webdoo-upgrade
+            file: Dockerfile
+            openupgrade: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Series and image name
+        id: meta0
+        run: |
+          series=$(python3 -c "import runpy; print(runpy.run_path('odoo/release.py')['series'])")
+          owner=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')
+          echo "series=$series" >> "$GITHUB_OUTPUT"
+          echo "name=ghcr.io/$owner/${{ matrix.image }}" >> "$GITHUB_OUTPUT"
+          if [ '${{ matrix.openupgrade }}' = 'true' ]; then
+            if git ls-remote --exit-code --heads https://github.com/OCA/OpenUpgrade.git "$series" >/dev/null; then
+              echo "openupgrade=$series" >> "$GITHUB_OUTPUT"
+            else
+              echo "OpenUpgrade has no $series branch yet: skipping ${{ matrix.image }}"
+              echo "skip=1" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - uses: docker/setup-qemu-action@v4
+        if: steps.meta0.outputs.skip != '1'
+
+      - uses: docker/setup-buildx-action@v4
+        if: steps.meta0.outputs.skip != '1'
+
+      - uses: docker/login-action@v4
+        if: steps.meta0.outputs.skip != '1'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tags
+        id: meta
+        if: steps.meta0.outputs.skip != '1'
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ steps.meta0.outputs.name }}
+          tags: |
+            type=raw,value=${{ steps.meta0.outputs.series }},enable=${{ github.ref == format('refs/heads/{0}', steps.meta0.outputs.series) || startsWith(github.ref, 'refs/tags/v') }}
+            type=semver,pattern={{version}}
+            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
+            type=sha,format=short
+          labels: |
+            org.opencontainers.image.title=Webdoo
+            org.opencontainers.image.vendor=Issen Software Group
+            org.opencontainers.image.licenses=LGPL-3.0-only
+
+      - name: Build and push
+        id: push
+        if: steps.meta0.outputs.skip != '1'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ${{ matrix.file }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          build-args: |
+            OPENUPGRADE_BRANCH=${{ steps.meta0.outputs.openupgrade }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: mode=max
+          sbom: true
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,scope=${{ matrix.image }},mode=max
+
+      - name: Attest
+        if: steps.meta0.outputs.skip != '1'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ${{ steps.meta0.outputs.name }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+  deploy-kit:
+    name: Attach the deploy kit to the release
+    needs: publish
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pack deploy/docker with the images of this release
+        run: |
+          owner=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')
+          version="${GITHUB_REF_NAME#v}"
+          kit=$(mktemp -d)/webdoo-docker
+          cp -r deploy/docker "$kit"
+          rm -rf "$kit/secrets" "$kit/.env"
+          sed -i -e "s|^WEBDOO_IMAGE=.*|WEBDOO_IMAGE=ghcr.io/$owner/webdoo:$version|" \
+                 -e "s|^WEBDOO_ORCHESTRATOR_IMAGE=.*|WEBDOO_ORCHESTRATOR_IMAGE=ghcr.io/$owner/webdoo-orchestrator:$version|" \
+                 "$kit/.env.example"
+          cp LICENSE COPYRIGHT "$kit/"
+          tar -C "$(dirname "$kit")" -czf webdoo-docker.tar.gz webdoo-docker
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" webdoo-docker.tar.gz --clobber

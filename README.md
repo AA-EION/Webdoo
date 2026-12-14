@@ -35,6 +35,18 @@ Webdoo modifies the original Odoo source code. The main changes are:
 
 The full list of changes is in the version control history of this repository.
 
+## Quick start with Docker
+
+Public images for amd64 and arm64 are on GitHub Container Registry
+(`ghcr.io/aa-eion/webdoo`, `ghcr.io/aa-eion/webdoo-orchestrator`):
+
+```
+curl -fsSL https://github.com/AA-EION/Webdoo/releases/latest/download/webdoo-docker.tar.gz | tar xz
+cd webdoo-docker && cp .env.example .env && ./secrets.sh && docker compose up -d
+```
+
+See [Deploying Webdoo](doc/webdoo/deploy.md) before going to production.
+
 ## Documentation
 
 - [Deploying Webdoo](doc/webdoo/deploy.md): Docker, direct install, orchestrator, backups and upgrades.

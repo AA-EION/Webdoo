@@ -15,8 +15,25 @@ every start, including container and systemd limits.
 
 ## Docker
 
+The images are public on GitHub Container Registry, for `linux/amd64` and
+`linux/arm64`; anyone can pull them without an account:
+
+| Image | Contents |
+| --- | --- |
+| `ghcr.io/aa-eion/webdoo:20.0` | Webdoo |
+| `ghcr.io/aa-eion/webdoo-orchestrator:20.0` | Webdoo Orchestrator |
+| `ghcr.io/aa-eion/webdoo-upgrade:20.0` | Webdoo with OpenUpgrade, used by the orchestrator to migrate to this series |
+
+Tags: the series (`20.0`, follows the series branch), each release (`20.0.1`),
+`latest` (the last release) and the commit (`sha-…`). Every image carries a
+signed build provenance and an SBOM:
+`gh attestation verify oci://ghcr.io/aa-eion/webdoo:20.0 --owner aa-eion`.
+
+Quick start, with the deploy kit of the last release:
+
 ```
-cd deploy/docker
+curl -fsSL https://github.com/AA-EION/Webdoo/releases/latest/download/webdoo-docker.tar.gz | tar xz
+cd webdoo-docker
 cp .env.example .env               # instance name, images, resources
 ./secrets.sh                       # database, master and orchestrator secrets
 $EDITOR orchestrator.toml          # instance name, images per series
@@ -48,7 +65,12 @@ External PostgreSQL: set `COMPOSE_FILE=compose.yaml`, `DB_HOST`, `DB_PORT`,
 `WEBDOO_EXTERNAL_DB=1` in `.env` and `[postgres] mode = "external"` in
 `orchestrator.toml`.
 
-Build the images from this repository:
+The kit is the `deploy/docker` folder of the repository, with the images of
+that release in `.env.example`. From a clone, use `deploy/docker` the same way.
+
+The images are built and published by `.github/workflows/docker.yml`: every
+pull request builds them and deploys the whole stack with `docker compose` as a
+smoke test; the series branch and `v*` tags publish them. To build them yourself:
 
 ```
 docker build -t webdoo:20.0 .

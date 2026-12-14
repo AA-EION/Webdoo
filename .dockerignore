@@ -17,3 +17,4 @@ setup
 skills
 tools
 orchestrator/tests
+odoo/addons/test_*
