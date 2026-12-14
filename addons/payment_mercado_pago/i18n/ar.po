@@ -58,8 +58,8 @@ msgstr "حدث خطأ ما"
 
 #. module: payment_mercado_pago
 #: model_terms:ir.ui.view,arch_db:payment_mercado_pago.authorization_error
-msgid "An error occurred while linking your Mercado Pago account with Odoo."
-msgstr "حدث خطأ أثناء ربط حساب Mercado Pago الخاص بك بـ Odoo."
+msgid "An error occurred while linking your Mercado Pago account with Webdoo."
+msgstr "حدث خطأ أثناء ربط حساب Mercado Pago الخاص بك بـ Webdoo."
 
 #. module: payment_mercado_pago
 #: model_terms:ir.ui.view,arch_db:payment_mercado_pago.payment_provider_form

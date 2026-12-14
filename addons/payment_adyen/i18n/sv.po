@@ -520,11 +520,11 @@ msgstr "Inhämtningen av transaktionen %s misslyckades."
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "Det kan ta några minuter innan registreringen eller annulleringen av "
 "transaktionen\n"
-"                    har behandlats av Adyen och blir synlig i Odoo."
+"                    har behandlats av Adyen och blir synlig i Webdoo."
 
 #. module: payment_adyen
 #. odoo-python

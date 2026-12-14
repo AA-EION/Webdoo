@@ -6,7 +6,7 @@
     'countries': ['ke'],
     'category': 'Accounting/Localizations/Account Charts',
     'description': """
-This provides a base chart of accounts and taxes template for use in Odoo.
+This provides a base chart of accounts and taxes template for use in Webdoo.
     """,
     'depends': [
         'account',

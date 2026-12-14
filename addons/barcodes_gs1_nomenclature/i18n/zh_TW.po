@@ -207,13 +207,13 @@ msgstr "FNC1 替代分隔符不是有效的 Regex 正規表達式：%(error)s"
 #: model:ir.model.fields,help:barcodes_gs1_nomenclature.field_barcode_rule__gs1_content_type
 msgid ""
 "The GS1 content type defines what kind of data the rule will process the "
-"barcode as:        * Date: the barcode will be converted into a Odoo "
+"barcode as:        * Date: the barcode will be converted into a Webdoo "
 "datetime;        * Measure: the barcode's value is related to a specific "
 "unit;        * Numeric Identifier: fixed length barcode following a specific "
 "encoding;        * Alpha-Numeric Name: variable length barcode."
 msgstr ""
 "GS1 內容類型定義了規則會把條碼處理成哪種數據。        * 日期：條碼會被轉換為 "
-"Odoo 日期時間格式；        * 量度：條碼值與特定單位相關；        * 數字標識"
+"Webdoo 日期時間格式；        * 量度：條碼值與特定單位相關；        * 數字標識"
 "符：遵循特定編碼的固定長度條碼；        * 英數名稱：可變長度條碼。"
 
 #. module: barcodes_gs1_nomenclature

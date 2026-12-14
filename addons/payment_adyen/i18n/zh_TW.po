@@ -514,10 +514,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "交易捕捉或作廢可能需要幾分鐘時間，\n"
-"                    以由 Adyen 處理並反映在 Odoo 中。"
+"                    以由 Adyen 處理並反映在 Webdoo 中。"
 
 #. module: payment_adyen
 #. odoo-python

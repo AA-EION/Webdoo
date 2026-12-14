@@ -56,7 +56,7 @@
                             <div class="alert alert-warning" role="alert">
                                 <i class="oi" data-icon="warning"/> These properties are set to
                                 match the behavior of providers and that of their integration with
-                                Odoo regarding this payment method. Any change may result in errors
+                                Webdoo regarding this payment method. Any change may result in errors
                                 and should be tested on a test database first.
                             </div>
                             <group>

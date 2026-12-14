@@ -203,7 +203,7 @@ msgid ""
 "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 "style=\"background-color: {{user.company_id.email_secondary_color or "
-"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+"'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 "font-size:13px;\">\n"
 "                <t t-if=\"object.survey_id.certification\">\n"
@@ -2965,13 +2965,13 @@ msgstr "出現"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.certification_report_view_general
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
-msgid "Odoo Certification"
+msgid "Webdoo Certification"
 msgstr "odoo認證"
 
 #. module: survey
@@ -4903,10 +4903,10 @@ msgstr "我們已經註冊了您的答案！請等待主持人進入下一個問
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
 msgid ""
-"Welcome to this Odoo certification. You will receive 2 random questions out "
+"Welcome to this Webdoo certification. You will receive 2 random questions out "
 "of a pool of 3."
 msgstr ""
-"歡迎參加本次 Odoo 認證測驗。我們會由 3 道題目的題庫中，隨機抽取 2 道問題給"
+"歡迎參加本次 Webdoo 認證測驗。我們會由 3 道題目的題庫中，隨機抽取 2 道問題給"
 "你。"
 
 #. module: survey
@@ -4942,8 +4942,8 @@ msgstr "\"ODOO\"代表什麼？"
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
-msgid "What does one need to get to pass an Odoo Survey?"
-msgstr "要在 Odoo 調查合格，需要達至甚麼要求？"
+msgid "What does one need to get to pass an Webdoo Survey?"
+msgstr "要在 Webdoo 調查合格，需要達至甚麼要求？"
 
 #. module: survey
 #. odoo-python
@@ -4980,8 +4980,8 @@ msgstr "你的出生日期是？"
 #. module: survey
 #. odoo-javascript
 #: code:addons/survey/static/src/js/tours/survey_tour.js:0
-msgid "Whenever you pick an answer, Odoo saves it for you."
-msgstr "你每次選擇答案時，Odoo 都會儲存你的選擇。"
+msgid "Whenever you pick an answer, Webdoo saves it for you."
+msgstr "你每次選擇答案時，Webdoo 都會儲存你的選擇。"
 
 #. module: survey
 #: model:survey.question,title:survey.survey_feedback_p1_q1
@@ -5402,7 +5402,7 @@ msgstr "⚠️ 此問題放置在它部份或全部觸發問題之前，故此�
 #~ "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 #~ "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 #~ "style=\"background-color: {{user.company_id.email_secondary_color or "
-#~ "'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+#~ "'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 #~ "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 #~ "font-size:13px;\">\n"
 #~ "                <t t-if=\"object.survey_id.certification\">\n"
@@ -5440,7 +5440,7 @@ msgstr "⚠️ 此問題放置在它部份或全部觸發問題之前，故此�
 #~ "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 #~ "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 #~ "style=\"background-color: {{user.company_id.email_secondary_color or "
-#~ "'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+#~ "'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 #~ "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 #~ "font-size:13px;\">\n"
 #~ "                <t t-if=\"object.survey_id.certification\">\n"

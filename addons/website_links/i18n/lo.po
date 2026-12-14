@@ -26,13 +26,13 @@ msgid ""
 "Generate short links with analytics trackers (UTM) to share your pages "
 "through marketing campaigns.\n"
 "Those trackers can be used in Google Analytics to track clicks and visitors, "
-"or in Odoo reports to analyze the efficiency of those campaigns in terms of "
+"or in Webdoo reports to analyze the efficiency of those campaigns in terms of "
 "lead generation, related revenues (sales orders), recruitment, etc.\n"
 msgstr ""
 "\n"
 "ສ້າງລິ້ງສັ້ນພ້ອມກັບຕົວຕິດຕາມການວິເຄາະ (UTM) ເພື່ອແບ່ງປັນໜ້າເວັບຂອງທ່ານຜ່ານແຄມເປນການຕະຫຼາດ.\n"
 "ຕົວຕິດຕາມເຫຼົ່ານີ້ສາມາດນຳໃຊ້ໃນ Google Analytics ເພື່ອຕິດຕາມການກົດ ແລະ ຜູ້ເຂົ້າຊົມ, ຫຼື ໃນລາຍງານ "
-"Odoo ເພື່ອວິເຄາະປະສິດທິຜົນຂອງແຄມເປນເຫຼົ່ານັ້ນໃນດ້ານການສ້າງລູກຄ້າທີ່ມຸ່ງຫວັງ, ລາຍຮັບທີ່ກ່ຽວຂ້ອງ (ໃບສັ່ງຂາ"
+"Webdoo ເພື່ອວິເຄາະປະສິດທິຜົນຂອງແຄມເປນເຫຼົ່ານັ້ນໃນດ້ານການສ້າງລູກຄ້າທີ່ມຸ່ງຫວັງ, ລາຍຮັບທີ່ກ່ຽວຂ້ອງ (ໃບສັ່ງຂາ"
 "ຍ), ການຮັບສະໝັກພະນັກງານ, ແລະ ອື່ນໆ.\n"
 
 #. module: website_links
@@ -329,10 +329,10 @@ msgstr "ລະຫັດນີ້ມີຜູ້ໃຊ້ອື່ນໃຊ້ແ
 #: model_terms:ir.ui.view,arch_db:website_links.create_shorten_url
 msgid ""
 "Those trackers can be used in Google Analytics to track clicks and visitors, "
-"or in Odoo reports to track opportunities and related revenues."
+"or in Webdoo reports to track opportunities and related revenues."
 msgstr ""
 "ຕົວຕິດຕາມເຫຼົ່ານີ້ສາມາດນຳໃຊ້ໃນ Google Analytics ເພື່ອຕິດຕາມການກົດ ແລະ ຜູ້ເຂົ້າຊົມ, ຫຼື ໃນລາຍງານ "
-"Odoo ເພື່ອຕິດຕາມໂອກາດ ແລະ ລາຍຮັບທີ່ກ່ຽວຂ້ອງ."
+"Webdoo ເພື່ອຕິດຕາມໂອກາດ ແລະ ລາຍຮັບທີ່ກ່ຽວຂ້ອງ."
 
 #. module: website_links
 #: model_terms:ir.ui.view,arch_db:website_links.create_shorten_url

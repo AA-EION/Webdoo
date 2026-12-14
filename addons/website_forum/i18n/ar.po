@@ -3565,7 +3565,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_forum.faq_karma
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
 "الهدف من هذا الموقع الإلكتروني هو إنشاء قاعدة معرفية للإجابة عن الأسئلة "
 "المتعلقة بأودو."
@@ -4250,7 +4250,7 @@ msgstr "هنا"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr "كيفية تهيئة أو تخصيص أودو لاحتياجات أعمال معينة،"
 
 #. module: website_forum
@@ -4262,7 +4262,7 @@ msgstr "كيفية تطوير تطبيقات لتلائم احتياجاتك،"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to install Odoo on a specific infrastructure,"
+msgid "how to install Webdoo on a specific infrastructure,"
 msgstr "كيفية تثبيت أودو على بنية تحتية معينة،"
 
 #. module: website_forum
@@ -4362,7 +4362,7 @@ msgstr "المنشورات"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "specific questions about Odoo service offers, etc."
+msgid "specific questions about Webdoo service offers, etc."
 msgstr "أسئلة محددة عن عروض خدمة أودو، إلخ."
 
 #. module: website_forum
@@ -4411,7 +4411,7 @@ msgstr "يُطرح علينا سؤال فرضي مفتوح: \"ماذا لو حد
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "what's the best way to use Odoo for a specific business need,"
+msgid "what's the best way to use Webdoo for a specific business need,"
 msgstr "ما أفضل طريقة لاستخدام أودو لاحتياجات أعمال معينة،"
 
 #. module: website_forum

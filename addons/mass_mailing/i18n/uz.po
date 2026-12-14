@@ -3728,8 +3728,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/snippets/mass_mailing_text_snippets.xml:0
 #, fuzzy
-msgid "Interactive Odoo demo"
-msgstr "Interaktiv Odoo namoyishi"
+msgid "Interactive Webdoo demo"
+msgstr "Interaktiv Webdoo namoyishi"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_invalid
@@ -4962,9 +4962,9 @@ msgstr ""
 #, fuzzy
 msgid ""
 "No need to import mailing lists, you can send mailings to contacts saved in "
-"other Odoo apps."
+"other Webdoo apps."
 msgstr ""
-"Xat jo‘natish ro‘yxatlarini kiritish shart emas, xatlarni boshqa Odoo "
+"Xat jo‘natish ro‘yxatlarini kiritish shart emas, xatlarni boshqa Webdoo "
 "ilovalarida saqlangan kontaktlarga yuborishingiz mumkin."
 
 #. module: mass_mailing
@@ -7441,11 +7441,11 @@ msgstr "Istisno ro‘yxatidan foydalanish"
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 #, fuzzy
 msgid ""
-"Use a specific mail server in priority. Otherwise Odoo relies on the first "
+"Use a specific mail server in priority. Otherwise Webdoo relies on the first "
 "outgoing mail server available (based on their sequencing) as it does for "
 "normal mails."
 msgstr ""
-"Birinchi navbatda ma'lum bir pochta serveridan foydalaning. Aks holda, Odoo "
+"Birinchi navbatda ma'lum bir pochta serveridan foydalaning. Aks holda, Webdoo "
 "oddiy xatlar uchun bo‘lgani kabi mavjud bo‘lgan birinchi chiquvchi pochta "
 "serveriga (ularning ketma-ketligiga asoslangan holda) tayanadi."
 
@@ -7899,9 +7899,9 @@ msgstr ""
 #, fuzzy
 msgid ""
 "You don't need to import your mailing lists, you can easily\n"
-"                send emails<br> to any contact saved in other Odoo apps."
+"                send emails<br> to any contact saved in other Webdoo apps."
 msgstr ""
-"Tarqatma ro‘yxatlaringizni import qilishingiz shart emas, boshqa Odoo "
+"Tarqatma ro‘yxatlaringizni import qilishingiz shart emas, boshqa Webdoo "
 "ilovalarida saqlangan har qanday kontaktga osongina xat yuborishingiz "
 "mumkin<br>."
 

@@ -204,7 +204,7 @@ msgid ""
 "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 "style=\"background-color: {{user.company_id.email_secondary_color or "
-"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+"'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 "font-size:13px;\">\n"
 "                <t t-if=\"object.survey_id.certification\">\n"
@@ -2995,14 +2995,14 @@ msgstr "발생"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.certification_report_view_general
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
-msgid "Odoo Certification"
-msgstr "Odoo 인증서"
+msgid "Webdoo Certification"
+msgstr "Webdoo 인증서"
 
 #. module: survey
 #: model:survey.question.answer,value:survey.vendor_certification_page_2_question_2_choice_5
@@ -4951,10 +4951,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
 msgid ""
-"Welcome to this Odoo certification. You will receive 2 random questions out "
+"Welcome to this Webdoo certification. You will receive 2 random questions out "
 "of a pool of 3."
 msgstr ""
-"Odoo 인증에 오신 것을 환영합니다. 총 3개의 질문 중에서 무작위로 선택된 2개의 "
+"Webdoo 인증에 오신 것을 환영합니다. 총 3개의 질문 중에서 무작위로 선택된 2개의 "
 "질문을 받게 됩니다."
 
 #. module: survey
@@ -4992,7 +4992,7 @@ msgstr "\"ODOO\"는 무엇의 약자입니까?"
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
-msgid "What does one need to get to pass an Odoo Survey?"
+msgid "What does one need to get to pass an Webdoo Survey?"
 msgstr "Odoo의 설문조사에 통과하려면 무엇이 필요합니까?"
 
 #. module: survey
@@ -5030,7 +5030,7 @@ msgstr "당신의 생일은 언제입니까?"
 #. module: survey
 #. odoo-javascript
 #: code:addons/survey/static/src/js/tours/survey_tour.js:0
-msgid "Whenever you pick an answer, Odoo saves it for you."
+msgid "Whenever you pick an answer, Webdoo saves it for you."
 msgstr "답을 고르면 Odoo가 자동으로 저장해줍니다."
 
 #. module: survey
@@ -5466,7 +5466,7 @@ msgstr ""
 #~ "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 #~ "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 #~ "style=\"background-color: {{user.company_id.email_secondary_color or "
-#~ "'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+#~ "'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 #~ "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 #~ "font-size:13px;\">\n"
 #~ "                <t t-if=\"object.survey_id.certification\">\n"
@@ -5505,7 +5505,7 @@ msgstr ""
 #~ "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 #~ "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 #~ "style=\"background-color: {{user.company_id.email_secondary_color or "
-#~ "'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+#~ "'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 #~ "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 #~ "font-size:13px;\">\n"
 #~ "                <t t-if=\"object.survey_id.certification\">\n"

@@ -3405,8 +3405,8 @@ msgstr ""
 #. module: mass_mailing
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/snippets/mass_mailing_text_snippets.xml:0
-msgid "Interactive Odoo demo"
-msgstr "Interaktiivne Odoo demo"
+msgid "Interactive Webdoo demo"
+msgstr "Interaktiivne Webdoo demo"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_invalid
@@ -4520,10 +4520,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailing_lists
 msgid ""
 "No need to import mailing lists, you can send mailings to contacts saved in "
-"other Odoo apps."
+"other Webdoo apps."
 msgstr ""
 "Postitusnimekirju ei ole vajadust importida, saate saata postitusi teistes "
-"Odoo rakendustes salvestatud kontaktidele."
+"Webdoo rakendustes salvestatud kontaktidele."
 
 #. module: mass_mailing
 #. odoo-javascript
@@ -6760,12 +6760,12 @@ msgstr ""
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__mass_mailing_outgoing_mail_server
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 msgid ""
-"Use a specific mail server in priority. Otherwise Odoo relies on the first "
+"Use a specific mail server in priority. Otherwise Webdoo relies on the first "
 "outgoing mail server available (based on their sequencing) as it does for "
 "normal mails."
 msgstr ""
 "Kasutage konkreetset meiliserverit esmajärjekorras. Vastasel juhul kasutab "
-"Odoo esimest kättesaadavat väljaminevat meiliserverit (nende järjestuse "
+"Webdoo esimest kättesaadavat väljaminevat meiliserverit (nende järjestuse "
 "alusel), nagu ta teeb seda tavaliste kirjade puhul."
 
 #. module: mass_mailing
@@ -7180,10 +7180,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailings_from_campaign
 msgid ""
 "You don't need to import your mailing lists, you can easily\n"
-"                send emails<br> to any contact saved in other Odoo apps."
+"                send emails<br> to any contact saved in other Webdoo apps."
 msgstr ""
 "Teil ei ole tarvis oma meililisti importida, te saate hõlpsasti\n"
-"saata e-kirju <br> ükskõik millisele Odoo äppi salvestatud kontaktile"
+"saata e-kirju <br> ükskõik millisele Webdoo äppi salvestatud kontaktile"
 
 #. module: mass_mailing
 #. odoo-python

@@ -67,7 +67,7 @@ msgid ""
 "<i class=\"oi\" data-icon=\"warning\"/> These properties are set to\n"
 "                                match the behavior of providers and that of "
 "their integration with\n"
-"                                Odoo regarding this payment method. Any "
+"                                Webdoo regarding this payment method. Any "
 "change may result in errors\n"
 "                                and should be tested on a test database "
 "first."
@@ -75,7 +75,7 @@ msgstr ""
 "<i class=\"oi\" data-icon=\"warning\"/> 設定這些屬性是為了\n"
 "                                配對服務提供者的行為，以及他們就此付款方式"
 "與\n"
-"                                Odoo 的整合功能的行為。任何變更都可能引致錯"
+"                                Webdoo 的整合功能的行為。任何變更都可能引致錯"
 "誤，\n"
 "                                應首先在測試資料庫上進行測試。"
 
@@ -418,7 +418,7 @@ msgstr "獲取交易"
 #: model:ir.model.fields,help:payment.field_payment_provider__capture_manually
 #: model:ir.model.fields,help:payment.field_payment_transaction__capture_manually
 msgid ""
-"Capture the amount from Odoo, when the delivery is completed. Use this if "
+"Capture the amount from Webdoo, when the delivery is completed. Use this if "
 "you want to charge your customers cards only when you are sure you can ship "
 "the goods to them."
 msgstr ""
@@ -1562,8 +1562,8 @@ msgstr "退款"
 #: model:ir.model.fields,help:payment.field_payment_provider__support_refund
 msgid ""
 "Refund is a feature allowing to refund customers directly from the payment "
-"in Odoo."
-msgstr "「退款」功能讓你可直接從 Odoo 內的付款資料，向客戶執行退款。"
+"in Webdoo."
+msgstr "「退款」功能讓你可直接從 Webdoo 內的付款資料，向客戶執行退款。"
 
 #. module: payment
 #: model_terms:ir.ui.view,arch_db:payment.payment_transaction_form

@@ -3636,10 +3636,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_forum.faq_karma
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
 "Das Ziel dieser Seite ist es, eine Wissensdatenbank zu schaffen, die Fragen "
-"zu Odoo beantwortet."
+"zu Webdoo beantwortet."
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.post_description_full
@@ -4329,9 +4329,9 @@ msgstr "hier"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr ""
-"wie kann man Odoo konfigurieren oder an spezifische Geschäftsanforderungen "
+"wie kann man Webdoo konfigurieren oder an spezifische Geschäftsanforderungen "
 "anpassen kann,"
 
 #. module: website_forum
@@ -4343,8 +4343,8 @@ msgstr "wie man Module für die eigenen Anforderungen entwickelt,"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to install Odoo on a specific infrastructure,"
-msgstr "wie man Odoo in bestimmten Umgebungen installiert,"
+msgid "how to install Webdoo on a specific infrastructure,"
+msgstr "wie man Webdoo in bestimmten Umgebungen installiert,"
 
 #. module: website_forum
 #. odoo-javascript
@@ -4447,8 +4447,8 @@ msgstr "Beiträge"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "specific questions about Odoo service offers, etc."
-msgstr "spezifische Fragen zu Odoo-Dienstleistungsangeboten etc."
+msgid "specific questions about Webdoo service offers, etc."
+msgstr "spezifische Fragen zu Webdoo-Dienstleistungsangeboten etc."
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.no_results_message
@@ -4499,9 +4499,9 @@ msgstr ""
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "what's the best way to use Odoo for a specific business need,"
+msgid "what's the best way to use Webdoo for a specific business need,"
 msgstr ""
-"wie man Odoo am besten für eine spezifische Geschäftsanforderung nutzt,"
+"wie man Webdoo am besten für eine spezifische Geschäftsanforderung nutzt,"
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.author_box

@@ -3620,7 +3620,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_forum.faq_karma
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
 "Tämän sivuston tavoitteena on luoda relevantti tietopohja, joka vastaisi "
 "Odooseen liittyviin kysymyksiin."
@@ -4311,9 +4311,9 @@ msgstr "tähän"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr ""
-"kuinka määrittää tai räätälöidä Odoo vastaamaan tiettyä liiketoiminnan "
+"kuinka määrittää tai räätälöidä Webdoo vastaamaan tiettyä liiketoiminnan "
 "tarvetta,"
 
 #. module: website_forum
@@ -4325,8 +4325,8 @@ msgstr "kuinka kehittää moduuleita omaan tarpeeseen,"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to install Odoo on a specific infrastructure,"
-msgstr "kuinka asentaa Odoo tiettyyn infrastruktuuriin,"
+msgid "how to install Webdoo on a specific infrastructure,"
+msgstr "kuinka asentaa Webdoo tiettyyn infrastruktuuriin,"
 
 #. module: website_forum
 #. odoo-javascript
@@ -4428,7 +4428,7 @@ msgstr "julkaisut"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "specific questions about Odoo service offers, etc."
+msgid "specific questions about Webdoo service offers, etc."
 msgstr "kysymykset Odoon palveluista tms."
 
 #. module: website_forum
@@ -4480,7 +4480,7 @@ msgstr ""
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "what's the best way to use Odoo for a specific business need,"
+msgid "what's the best way to use Webdoo for a specific business need,"
 msgstr "mikä on paras tapa käyttää Odoota tiettyyn liiketoimintatarpeeseen,"
 
 #. module: website_forum

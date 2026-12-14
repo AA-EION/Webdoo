@@ -56,8 +56,8 @@ msgstr "Terjadi eror"
 
 #. module: payment_mercado_pago
 #: model_terms:ir.ui.view,arch_db:payment_mercado_pago.authorization_error
-msgid "An error occurred while linking your Mercado Pago account with Odoo."
-msgstr "Terjadi eror saat menghubungkan akun Mercado Pago dengan Odoo."
+msgid "An error occurred while linking your Mercado Pago account with Webdoo."
+msgstr "Terjadi eror saat menghubungkan akun Mercado Pago dengan Webdoo."
 
 #. module: payment_mercado_pago
 #: model_terms:ir.ui.view,arch_db:payment_mercado_pago.payment_provider_form

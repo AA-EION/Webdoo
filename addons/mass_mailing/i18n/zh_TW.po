@@ -3383,8 +3383,8 @@ msgstr ""
 #. module: mass_mailing
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/snippets/mass_mailing_text_snippets.xml:0
-msgid "Interactive Odoo demo"
-msgstr "Odoo 互動功能示範"
+msgid "Interactive Webdoo demo"
+msgstr "Webdoo 互動功能示範"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_invalid
@@ -4492,8 +4492,8 @@ msgstr "尚未發送此 A/B 測試活動的郵件！請先發送一個，稍後�
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailing_lists
 msgid ""
 "No need to import mailing lists, you can send mailings to contacts saved in "
-"other Odoo apps."
-msgstr "無需匯入郵寄清單，你可以將郵件發送給儲存在其他 Odoo 應用程式的聯絡人。"
+"other Webdoo apps."
+msgstr "無需匯入郵寄清單，你可以將郵件發送給儲存在其他 Webdoo 應用程式的聯絡人。"
 
 #. module: mass_mailing
 #. odoo-javascript
@@ -6712,7 +6712,7 @@ msgstr ""
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__mass_mailing_outgoing_mail_server
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 msgid ""
-"Use a specific mail server in priority. Otherwise Odoo relies on the first "
+"Use a specific mail server in priority. Otherwise Webdoo relies on the first "
 "outgoing mail server available (based on their sequencing) as it does for "
 "normal mails."
 msgstr ""
@@ -7126,10 +7126,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailings_from_campaign
 msgid ""
 "You don't need to import your mailing lists, you can easily\n"
-"                send emails<br> to any contact saved in other Odoo apps."
+"                send emails<br> to any contact saved in other Webdoo apps."
 msgstr ""
 "你無需匯入郵寄清單，\n"
-"                即可輕鬆向儲存在其他 <br>Odoo 應用程式的任何聯絡人發送電子郵"
+"                即可輕鬆向儲存在其他 <br>Webdoo 應用程式的任何聯絡人發送電子郵"
 "件。"
 
 #. module: mass_mailing

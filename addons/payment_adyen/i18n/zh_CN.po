@@ -515,10 +515,10 @@ msgstr "交易%s 捕获失败。"
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "交易生效或作废可能需要几分钟时间\n"
-"才能由 Adyen 处理并反馈在 Odoo 中。"
+"才能由 Adyen 处理并反馈在 Webdoo 中。"
 
 #. module: payment_adyen
 #. odoo-python

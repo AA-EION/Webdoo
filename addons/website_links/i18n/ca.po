@@ -37,7 +37,7 @@ msgid ""
 "Generate short links with analytics trackers (UTM) to share your pages "
 "through marketing campaigns.\n"
 "Those trackers can be used in Google Analytics to track clicks and visitors, "
-"or in Odoo reports to analyze the efficiency of those campaigns in terms of "
+"or in Webdoo reports to analyze the efficiency of those campaigns in terms of "
 "lead generation, related revenues (sales orders), recruitment, etc.\n"
 msgstr ""
 
@@ -315,10 +315,10 @@ msgstr "Aquest codi ja està agafat"
 #: model_terms:ir.ui.view,arch_db:website_links.create_shorten_url
 msgid ""
 "Those trackers can be used in Google Analytics to track clicks and visitors, "
-"or in Odoo reports to track opportunities and related revenues."
+"or in Webdoo reports to track opportunities and related revenues."
 msgstr ""
 "Aquests rastrejadors poden ser utilitzats per Google Analytics per seguir "
-"clics i visitants, o a informes d'Odoo per seguir oportunitats i ingressos "
+"clics i visitants, o a informes d'Webdoo per seguir oportunitats i ingressos "
 "relacionats"
 
 #. module: website_links

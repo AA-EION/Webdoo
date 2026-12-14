@@ -853,8 +853,8 @@ msgstr ""
 #: model:digest.tip,name:sale_management.digest_tip_sale1_management_0
 #: model_terms:digest.tip,tip_description:sale_management.digest_tip_sale1_management_0
 #, fuzzy
-msgid "Tip: Odoo supports configurable products"
-msgstr "Maslahat: Odoo sozlanadigan mahsulotlarni qo‘llab-quvvatlaydi"
+msgid "Tip: Webdoo supports configurable products"
+msgstr "Maslahat: Webdoo sozlanadigan mahsulotlarni qo‘llab-quvvatlaydi"
 
 #. module: sale_management
 #: model:digest.tip,name:sale_management.digest_tip_sale_management_1

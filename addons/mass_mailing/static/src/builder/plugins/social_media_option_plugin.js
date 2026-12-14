@@ -77,10 +77,10 @@ export class MassMailingSocialMediaOptionPlugin extends Plugin {
 
     get baseMediaValues() {
         return {
-            facebook: "https://www.facebook.com/Odoo",
-            instagram: "https://www.instagram.com/explore/tags/odoo/",
-            twitter: "https://x.com/Odoo",
-            linkedin: "https://www.linkedin.com/company/odoo",
+            facebook: "https://www.facebook.com/YourCompany",
+            instagram: "https://www.instagram.com/yourcompany/",
+            twitter: "https://x.com/Webdoo",
+            linkedin: "https://www.linkedin.com/company/yourcompany",
             tiktok: "https://www.tiktok.com/@odoo",
         };
     }

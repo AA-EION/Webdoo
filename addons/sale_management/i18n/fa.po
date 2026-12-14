@@ -788,7 +788,7 @@ msgstr ""
 #. module: sale_management
 #: model:digest.tip,name:sale_management.digest_tip_sale1_management_0
 #: model_terms:digest.tip,tip_description:sale_management.digest_tip_sale1_management_0
-msgid "Tip: Odoo supports configurable products"
+msgid "Tip: Webdoo supports configurable products"
 msgstr "نکته: اودو از محصولات قابل تنظیم پشتیبانی می کند"
 
 #. module: sale_management

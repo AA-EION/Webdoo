@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Rebrand de Webdoo: cambia "Odoo" por "Webdoo" en los textos visibles.
+
+Uso:
+    python3 tools/webdoo/rebrand.py          # desde la raíz del repo
+
+Se corre después de cada sincronización con Odoo (sync_upstream.sh). Es
+idempotente: lo que ya dice Webdoo no cambia.
+
+Qué toca, en los módulos que hay en disco (addons/* y odoo/addons/*):
+- XML y JS: toda línea con la palabra "Odoo", salvo comentarios.
+- Python: solo cadenas visibles (_(), _lt(), help=, títulos) y las
+  descripciones de los __manifest__.py.
+- .po y .pot: las entradas cuyo msgid cambia, en msgid y msgstr, para que
+  ningún idioma pierda su traducción.
+
+Qué conserva a propósito (ver EXCL): 'author': 'Odoo S.A.', los avisos de
+copyright, los nombres de licencias, los identificadores técnicos (paquete
+odoo, rutas /odoo, cabeceras X-Odoo) y las menciones a productos y servicios
+reales de Odoo S.A. (Enterprise, Studio, Odoo.sh, IAP, versiones de Odoo).
+"""
+import re, sys, os
+ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
+MODS = sorted(
+    os.path.join(base, m)
+    for base in ('addons', 'odoo/addons')
+    for m in os.listdir(os.path.join(ROOT, base))
+    if os.path.isfile(os.path.join(ROOT, base, m, '__manifest__.py'))
+)
+EXCL = re.compile(r"Odoo S\.A|Odoo Studio|Odoo Enterprise|Odoo\.sh|Odoo Mobile|Odoo SaaS|Odoo Social|Odoo \d|Odoo v\d|Odoo Account|Odoo Community|Odoo-Link|Odoo Unicode|Odoo Proprietary|Odoo Menu|odoo_menu|Odoo support\b|Odoo platform|publisher warranty|X-Odoo|facebook\.com/Odoo|twitter\.com/Odoo|@Odoo|XML loader|importing modules in Odoo|Odoo Web Client|Odoo public|In-App Purchase|Odoo Users|Odoo Version|instance of Odoo|Odoo Information|Odoo Apps|run Odoo|trust Odoo|Odoo apps|Odoo Anniversary|since Odoo|in Odoo 1|Odoo framework|Odoo's publisher")
+WORD = re.compile(r"\bOdoo\b")
+PY_TRIG = re.compile(r"_\(|_lt\(|help=|return \"Odoo\"|\"Odoo Server Error\"|rp_name=|In Odoo|'Odoo'|\"Odoo\"")
+def ok(text):
+    return WORD.search(text) and not EXCL.search(text)
+changed = []
+for m in MODS:
+    for dp, dn, fn in os.walk(os.path.join(ROOT, m)):
+        if '/tests' in dp or '/lib' in dp or '/i18n' in dp or '/tooling' in dp or '/scripts' in dp:
+            continue
+        for f in fn:
+            p = os.path.join(dp, f); ext = f.rsplit('.', 1)[-1]
+            if ext not in ('xml', 'js', 'py'): continue
+            lines = open(p, encoding='utf-8').read().split('\n'); mod = False
+            for i, l in enumerate(lines):
+                s = l.strip()
+                if not ok(l) or s.startswith(('#', '//', '*', '<!--')): continue
+                if ext == 'py' and s.startswith(('import ', 'from ')): continue
+                if 'Part of Odoo' in l or "'author'" in l or '"author"' in l or '<field name="author">' in l: continue
+                if ext == 'py' and f != '__manifest__.py' and not PY_TRIG.search(l): continue
+                if ext == 'js' and ('_logger' in l or 'console.' in l): continue
+                lines[i] = WORD.sub('Webdoo', l); mod = True
+                changed.append(f"{p}:{i+1}")
+            if mod: open(p, 'w', encoding='utf-8').write('\n'.join(lines))
+print('líneas cambiadas:', len(changed))
+# .po/.pot: rewrite entries whose msgid qualifies
+pon = 0
+for m in MODS:
+    d = os.path.join(ROOT, m, 'i18n')
+    if not os.path.isdir(d): continue
+    for f in os.listdir(d):
+        if not f.endswith(('.po', '.pot')): continue
+        p = os.path.join(d, f); txt = open(p, encoding='utf-8').read()
+        blocks = txt.split('\n\n'); out = []; mod = False
+        for b in blocks:
+            ls = b.split('\n'); msgid = []; cur = None
+            for l in ls:
+                if l.startswith('msgid '): cur = 'id'; msgid.append(l[6:])
+                elif l.startswith('msgstr') or l.startswith('msgid_plural') or l.startswith('msgctxt'): cur = 'other' if not l.startswith('msgid_plural') else 'id'
+                elif l.startswith('"') and cur == 'id': msgid.append(l)
+            mid = ''.join(x.strip().strip('"') for x in msgid)
+            if ok(mid):
+                ls = [WORD.sub('Webdoo', l) if (l.startswith(('msgid', 'msgstr', '"'))) and 'S.A' not in l else l for l in ls]
+                mod = True; pon += 1
+            out.append('\n'.join(ls))
+        if mod: open(p, 'w', encoding='utf-8').write('\n\n'.join(out))
+print('entradas .po/.pot cambiadas:', pon)

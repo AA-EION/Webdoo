@@ -3466,7 +3466,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_forum.faq_karma
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
 
 #. module: website_forum
@@ -4135,9 +4135,9 @@ msgstr "tu"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr ""
-"ako konfigurovať alebo prispôsobiť Odoo špecifickým obchodným potrebám,"
+"ako konfigurovať alebo prispôsobiť Webdoo špecifickým obchodným potrebám,"
 
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
@@ -4148,8 +4148,8 @@ msgstr "ako vyvinúťmodly pre vlastnú potrebu,"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to install Odoo on a specific infrastructure,"
-msgstr "ako nainštalovať Odoo na špecifickej infraštruktúre,"
+msgid "how to install Webdoo on a specific infrastructure,"
+msgstr "ako nainštalovať Webdoo na špecifickej infraštruktúre,"
 
 #. module: website_forum
 #. odoo-javascript
@@ -4244,8 +4244,8 @@ msgstr ""
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "specific questions about Odoo service offers, etc."
-msgstr "konkrétne otázky týkajúce sa ponuky služieb Odoo atď."
+msgid "specific questions about Webdoo service offers, etc."
+msgstr "konkrétne otázky týkajúce sa ponuky služieb Webdoo atď."
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.no_results_message
@@ -4296,8 +4296,8 @@ msgstr ""
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "what's the best way to use Odoo for a specific business need,"
-msgstr "čo je najlepší spôsob, ako využiť Odoo pre konkrétne obchodné potreby,"
+msgid "what's the best way to use Webdoo for a specific business need,"
+msgstr "čo je najlepší spôsob, ako využiť Webdoo pre konkrétne obchodné potreby,"
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.author_box

@@ -548,10 +548,10 @@ msgstr "%s tranzaksiyasini qabul qilish amalga oshmadi."
 #, fuzzy
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "Tranzaksiyani qabul qilish yoki bekor qilish Adyen tomonidan qayta "
-"ishlanishi va Odoo‘da aks ettirilishi uchun bir necha daqiqa vaqt ketishi "
+"ishlanishi va Webdoo‘da aks ettirilishi uchun bir necha daqiqa vaqt ketishi "
 "mumkin."
 
 #. module: payment_adyen

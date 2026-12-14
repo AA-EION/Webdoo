@@ -3469,8 +3469,8 @@ msgstr "ເຊື່ອມຕໍ່ເຂົ້າກັບແອັບທີ່
 #. module: mass_mailing
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/snippets/mass_mailing_text_snippets.xml:0
-msgid "Interactive Odoo demo"
-msgstr "ຕົວຢ່າງການສາທິດ Odoo ແບບໂຕ້ຕອບ"
+msgid "Interactive Webdoo demo"
+msgstr "ຕົວຢ່າງການສາທິດ Webdoo ແບບໂຕ້ຕອບ"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_invalid
@@ -4584,8 +4584,8 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailing_lists
 msgid ""
 "No need to import mailing lists, you can send mailings to contacts saved in "
-"other Odoo apps."
-msgstr "ບໍ່ຈຳເປັນຕ້ອງນຳເຂົ້າລາຍຊື່ຜູ້ຮັບ, ທ່ານສາມາດສົ່ງອີເມວຫາຜູ້ຕິດຕໍ່ທີ່ບັນທຶກໄວ້ໃນແອັບ Odoo ອື່ນໆໄດ້ເລີຍ."
+"other Webdoo apps."
+msgstr "ບໍ່ຈຳເປັນຕ້ອງນຳເຂົ້າລາຍຊື່ຜູ້ຮັບ, ທ່ານສາມາດສົ່ງອີເມວຫາຜູ້ຕິດຕໍ່ທີ່ບັນທຶກໄວ້ໃນແອັບ Webdoo ອື່ນໆໄດ້ເລີຍ."
 
 #. module: mass_mailing
 #. odoo-javascript
@@ -6930,11 +6930,11 @@ msgstr "ໃຊ້ລາຍຊື່ຍົກເວັ້ນ"
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__mass_mailing_outgoing_mail_server
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 msgid ""
-"Use a specific mail server in priority. Otherwise Odoo relies on the first "
+"Use a specific mail server in priority. Otherwise Webdoo relies on the first "
 "outgoing mail server available (based on their sequencing) as it does for "
 "normal mails."
 msgstr ""
-"ເລືອກໃຊ້ເຊີບເວີອີເມວສະເພາະເປັນອັນດັບທຳອິດ. ຖ້າບໍ່ດັ່ງນັ້ນ Odoo "
+"ເລືອກໃຊ້ເຊີບເວີອີເມວສະເພາະເປັນອັນດັບທຳອິດ. ຖ້າບໍ່ດັ່ງນັ້ນ Webdoo "
 "ຈະໃຊ້ເຊີບເວີອີເມວຂາອອກຕົວທຳອິດທີ່ພ້ອມໃຊ້ງານ (ຕາມລຳດັບ) ຄືກັນກັບອີເມວທົ່ວໄປ."
 
 #. module: mass_mailing
@@ -7360,10 +7360,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailings_from_campaign
 msgid ""
 "You don't need to import your mailing lists, you can easily\n"
-"                send emails<br> to any contact saved in other Odoo apps."
+"                send emails<br> to any contact saved in other Webdoo apps."
 msgstr ""
 "ທ່ານບໍ່ຈຳເປັນຕ້ອງນຳເຂົ້າລາຍຊື່ຜູ້ຮັບ, ທ່ານສາມາດ\n"
-"                ສົ່ງອີເມວ<br> ຫາຜູ້ຕິດຕໍ່ທີ່ບັນທຶກໄວ້ໃນແອັບ Odoo ອື່ນໆໄດ້ຢ່າງງ່າຍດາຍ."
+"                ສົ່ງອີເມວ<br> ຫາຜູ້ຕິດຕໍ່ທີ່ບັນທຶກໄວ້ໃນແອັບ Webdoo ອື່ນໆໄດ້ຢ່າງງ່າຍດາຍ."
 
 #. module: mass_mailing
 #. odoo-python

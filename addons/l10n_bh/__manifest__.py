@@ -4,7 +4,7 @@
     'countries': ['bh'],
     'category': 'Accounting/Localizations/Account Charts',
     'description': """
-This is the base module to manage the accounting chart for Bahrain in Odoo.
+This is the base module to manage the accounting chart for Bahrain in Webdoo.
 ===========================================================================
 Bahrain accounting basic charts and localization.
 

@@ -24,7 +24,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_l10n_jo
 msgid ""
 "\n"
-"This is the base module to manage the accounting chart for Jordan in Odoo.\n"
+"This is the base module to manage the accounting chart for Jordan in Webdoo.\n"
 "==============================================================================\n"
 "\n"
 "Jordan accounting basic charts and localization.\n"

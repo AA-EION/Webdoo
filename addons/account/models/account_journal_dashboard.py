@@ -486,7 +486,7 @@ class AccountJournal(models.Model):
             currency = journal.currency_id or self.env['res.currency'].browse(journal.company_id.sudo().currency_id.id)
             journal_result = query_result[journal.id]
 
-            color = '#875A7B' if 'e' in version else '#7c7bad'
+            color = '#000000' if 'e' in version else '#7c7bad'
             is_sample_data = not journal_result and not journal.has_statement_lines
 
             data = []

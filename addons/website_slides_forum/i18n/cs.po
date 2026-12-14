@@ -409,10 +409,10 @@ msgstr ""
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
 "Cílem tohoto webu je vytvořit relevantní znalostní základnu, která by "
-"odpovídala na otázky týkající se Odoo."
+"odpovídala na otázky týkající se Webdoo."
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -504,9 +504,9 @@ msgstr "každá odpověď je stejně platná: “Jaké je vaše oblíbené _____
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr ""
-"jak konfigurovat nebo přizpůsobit Odoo specifickým podnikovým potřebám,"
+"jak konfigurovat nebo přizpůsobit Webdoo specifickým podnikovým potřebám,"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -517,8 +517,8 @@ msgstr "jak vyvíjet moduly pro vlastní potřebu,"
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to install Odoo on a specific infrastructure,"
-msgstr "jak nainstalovat Odoo na konkrétní infrastrukturu,"
+msgid "how to install Webdoo on a specific infrastructure,"
+msgstr "jak nainstalovat Webdoo na konkrétní infrastrukturu,"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -530,8 +530,8 @@ msgstr ""
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "specific questions about Odoo service offers, etc."
-msgstr "konkrétní otázky týkající se nabídky služeb Odoo atd."
+msgid "specific questions about Webdoo service offers, etc."
+msgstr "konkrétní otázky týkající se nabídky služeb Webdoo atd."
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -554,8 +554,8 @@ msgstr "dostáváme otevřenou hypotetickou otázku: „Co kdyby se ______ stalo
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "what's the best way to use Odoo for a specific business need,"
-msgstr "jaký je nejlepší způsob použití Odoo pro konkrétní obchodní potřeby,"
+msgid "what's the best way to use Webdoo for a specific business need,"
+msgstr "jaký je nejlepší způsob použití Webdoo pro konkrétní obchodní potřeby,"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0

@@ -218,11 +218,11 @@ msgstr "ID"
 #, fuzzy
 msgid ""
 "If a webhook is enabled on your Stripe account, this signing secret must be "
-"set to authenticate the messages sent from Stripe to Odoo."
+"set to authenticate the messages sent from Stripe to Webdoo."
 msgstr ""
 "Hvis der er aktiveret en webhook på din Stripe-konto, skal denne "
 "signeringshemmelighed angives for at autentificere de meddelelser, som "
-"Stripe sender til Odoo."
+"Stripe sender til Webdoo."
 
 #. module: payment_stripe
 #. odoo-javascript

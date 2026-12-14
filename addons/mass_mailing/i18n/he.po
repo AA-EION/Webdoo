@@ -3365,7 +3365,7 @@ msgstr ""
 #. module: mass_mailing
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/snippets/mass_mailing_text_snippets.xml:0
-msgid "Interactive Odoo demo"
+msgid "Interactive Webdoo demo"
 msgstr ""
 
 #. module: mass_mailing
@@ -4472,10 +4472,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailing_lists
 msgid ""
 "No need to import mailing lists, you can send mailings to contacts saved in "
-"other Odoo apps."
+"other Webdoo apps."
 msgstr ""
 "אין צורך לייבא רשימות דיוור, אתה יכול לשלוח דיוור לאנשי קשר השמורים "
-"באפליקציות אחרות של Odoo."
+"באפליקציות אחרות של Webdoo."
 
 #. module: mass_mailing
 #. odoo-javascript
@@ -6695,11 +6695,11 @@ msgstr ""
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__mass_mailing_outgoing_mail_server
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 msgid ""
-"Use a specific mail server in priority. Otherwise Odoo relies on the first "
+"Use a specific mail server in priority. Otherwise Webdoo relies on the first "
 "outgoing mail server available (based on their sequencing) as it does for "
 "normal mails."
 msgstr ""
-"השתמש בשרת דואר ספציפי בעדיפות. אחרת Odoo מסתמך על שרת הדואר היוצא הראשון "
+"השתמש בשרת דואר ספציפי בעדיפות. אחרת Webdoo מסתמך על שרת הדואר היוצא הראשון "
 "הזמין (בהתבסס על הרצף שלהם) כפי שהוא מסתמך על דואר רגיל."
 
 #. module: mass_mailing
@@ -7102,10 +7102,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailings_from_campaign
 msgid ""
 "You don't need to import your mailing lists, you can easily\n"
-"                send emails<br> to any contact saved in other Odoo apps."
+"                send emails<br> to any contact saved in other Webdoo apps."
 msgstr ""
 "אינך צריך לייבא את רשימות הדיוור שלך, אתה יכול בקלות\n"
-"                לשלוח דוא\"ל<br> לכל איש קשר שנשמר ביישומי Odoo האחרים."
+"                לשלוח דוא\"ל<br> לכל איש קשר שנשמר ביישומי Webdoo האחרים."
 
 #. module: mass_mailing
 #. odoo-python

@@ -515,10 +515,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "การยึดหรือทำให้ธุรกรรมเป็นโมฆะอาจใช้เวลาสักครู่\n"
-"                    ในการประมวลผลโดย Adyen และแสดงใน Odoo"
+"                    ในการประมวลผลโดย Adyen และแสดงใน Webdoo"
 
 #. module: payment_adyen
 #. odoo-python

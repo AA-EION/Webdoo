@@ -427,9 +427,9 @@ msgstr "Kursu Göster:"
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
-"Bu sitenin amacı, Odoo ile ilgili soruları cevaplayacak ilgili bir bilgi "
+"Bu sitenin amacı, Webdoo ile ilgili soruları cevaplayacak ilgili bir bilgi "
 "tabanı oluşturmaktır."
 
 #. module: website_slides_forum
@@ -522,7 +522,7 @@ msgstr "her cevap neredeyse geçerlidir: \" Senin favori ____ nedir?\""
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr ""
 "odoo'nun belirli iş ihtiyaçlarına göre nasıl yapılandırılacağı veya "
 "özelleştirileceği,"
@@ -536,7 +536,7 @@ msgstr "kendi ihtiyaçlarınız için modüller nasıl geliştirilir,"
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to install Odoo on a specific infrastructure,"
+msgid "how to install Webdoo on a specific infrastructure,"
 msgstr "odoo'nun belirli bir altyapıya nasıl kurulacağı,"
 
 #. module: website_slides_forum
@@ -549,7 +549,7 @@ msgstr ""
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "specific questions about Odoo service offers, etc."
+msgid "specific questions about Webdoo service offers, etc."
 msgstr "odoo hizmet teklifleri hakkında belirli sorular."
 
 #. module: website_slides_forum
@@ -573,7 +573,7 @@ msgstr "açık uçlu, varsayımsal bir soru soruluyor: “______ ne oldu?”"
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "what's the best way to use Odoo for a specific business need,"
+msgid "what's the best way to use Webdoo for a specific business need,"
 msgstr "odoo'yu belirli bir iş ihtiyacı için kullanmanın en iyi yolu nedir,"
 
 #. module: website_slides_forum

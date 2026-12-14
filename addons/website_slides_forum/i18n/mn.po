@@ -378,7 +378,7 @@ msgstr ""
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
 
 #. module: website_slides_forum
@@ -456,8 +456,8 @@ msgstr "асуулт болгон зөв: \"Таны дуртай ______ юу в
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to configure or customize Odoo to specific business needs,"
-msgstr "Odoo - г хэрхэн өөрчилж тодорхой бизнес хэрэгцээнд тааруулах,"
+msgid "how to configure or customize Webdoo to specific business needs,"
+msgstr "Webdoo - г хэрхэн өөрчилж тодорхой бизнес хэрэгцээнд тааруулах,"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -468,8 +468,8 @@ msgstr "хэрхэн өөрийн хэрэгцээнд зориулж модул
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to install Odoo on a specific infrastructure,"
-msgstr "хэрхэн Odoo - г тодорхой дэд бүтэц дээр суулгах,"
+msgid "how to install Webdoo on a specific infrastructure,"
+msgstr "хэрхэн Webdoo - г тодорхой дэд бүтэц дээр суулгах,"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -481,8 +481,8 @@ msgstr ""
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "specific questions about Odoo service offers, etc."
-msgstr "Odoo үйлчилгээний саналуудын тухай тодорхой асуултууд, г.м."
+msgid "specific questions about Webdoo service offers, etc."
+msgstr "Webdoo үйлчилгээний саналуудын тухай тодорхой асуултууд, г.м."
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -504,8 +504,8 @@ msgstr "бидэнд нээлттэй, таамагласан асуулт та�
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "what's the best way to use Odoo for a specific business need,"
-msgstr "Odoo - г тодорхой бизнес хэрэгцээнд ашиглах хамгийн сайн арга юу вэ,"
+msgid "what's the best way to use Webdoo for a specific business need,"
+msgstr "Webdoo - г тодорхой бизнес хэрэгцээнд ашиглах хамгийн сайн арга юу вэ,"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0

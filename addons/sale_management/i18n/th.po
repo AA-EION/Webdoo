@@ -784,8 +784,8 @@ msgstr "เทมเพลตอีเมลนี้จะถูกส่งไ
 #. module: sale_management
 #: model:digest.tip,name:sale_management.digest_tip_sale1_management_0
 #: model_terms:digest.tip,tip_description:sale_management.digest_tip_sale1_management_0
-msgid "Tip: Odoo supports configurable products"
-msgstr "เคล็ดลับ: Odoo รองรับสินค้าที่กำหนดค่าได้"
+msgid "Tip: Webdoo supports configurable products"
+msgstr "เคล็ดลับ: Webdoo รองรับสินค้าที่กำหนดค่าได้"
 
 #. module: sale_management
 #: model:digest.tip,name:sale_management.digest_tip_sale_management_1

@@ -3572,8 +3572,8 @@ msgstr "Integrați cu aplicațiile preferate."
 #. module: mass_mailing
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/snippets/mass_mailing_text_snippets.xml:0
-msgid "Interactive Odoo demo"
-msgstr "Demo interactiv Odoo"
+msgid "Interactive Webdoo demo"
+msgstr "Demo interactiv Webdoo"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_invalid
@@ -4701,10 +4701,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailing_lists
 msgid ""
 "No need to import mailing lists, you can send mailings to contacts saved in "
-"other Odoo apps."
+"other Webdoo apps."
 msgstr ""
 "Nu este necesar să importați liste de corespondență, puteți trimite mesaje "
-"corespondenței către contacte salvate în alte aplicații Odoo."
+"corespondenței către contacte salvate în alte aplicații Webdoo."
 
 #. module: mass_mailing
 #. odoo-javascript
@@ -7129,11 +7129,11 @@ msgstr "Folosește lista de excludere"
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__mass_mailing_outgoing_mail_server
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 msgid ""
-"Use a specific mail server in priority. Otherwise Odoo relies on the first "
+"Use a specific mail server in priority. Otherwise Webdoo relies on the first "
 "outgoing mail server available (based on their sequencing) as it does for "
 "normal mails."
 msgstr ""
-"Utilizați un server de e-mail specific cu prioritate. În caz contrar, Odoo "
+"Utilizați un server de e-mail specific cu prioritate. În caz contrar, Webdoo "
 "se bazează pe primul server de poștă de ieșire disponibil (bazat pe "
 "secvențierea lor), așa cum se întâmplă pentru e-mailurile normale."
 
@@ -7578,10 +7578,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailings_from_campaign
 msgid ""
 "You don't need to import your mailing lists, you can easily\n"
-"                send emails<br> to any contact saved in other Odoo apps."
+"                send emails<br> to any contact saved in other Webdoo apps."
 msgstr ""
 "Nu este nevoie să importați listele dvs. de e-mail, puteți cu ușurință să\n"
-"trimiteți e-mailuri <br> către orice contact salvat în alte aplicații Odoo."
+"trimiteți e-mailuri <br> către orice contact salvat în alte aplicații Webdoo."
 
 #. module: mass_mailing
 #. odoo-python

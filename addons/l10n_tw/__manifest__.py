@@ -7,7 +7,7 @@
     'author': 'Odoo S.A.',
     'category': 'Accounting/Localizations/Account Charts',
     'description': """
-This is the base module to manage the accounting chart for Taiwan in Odoo.
+This is the base module to manage the accounting chart for Taiwan in Webdoo.
 ==============================================================================
     """,
     'depends': ['account'],

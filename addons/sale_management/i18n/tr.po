@@ -848,8 +848,8 @@ msgstr ""
 #. module: sale_management
 #: model:digest.tip,name:sale_management.digest_tip_sale1_management_0
 #: model_terms:digest.tip,tip_description:sale_management.digest_tip_sale1_management_0
-msgid "Tip: Odoo supports configurable products"
-msgstr "İpucu: Odoo, yapılandırılabilir ürünleri destekler"
+msgid "Tip: Webdoo supports configurable products"
+msgstr "İpucu: Webdoo, yapılandırılabilir ürünleri destekler"
 
 #. module: sale_management
 #: model:digest.tip,name:sale_management.digest_tip_sale_management_1

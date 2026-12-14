@@ -55,7 +55,7 @@ class PaymentTransaction(models.Model):
             "amount": {"value": converted_amount, "currency": self.currency_id.name},
             "applicationInfo": {
                 "externalPlatform": {
-                    "name": "Odoo",
+                    "name": "Webdoo",
                     "version": release.version,
                     "integrator": "Odoo SA",
                 }

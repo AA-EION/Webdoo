@@ -423,10 +423,10 @@ msgstr "Mostrar curso a"
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
 "El objetivo de este sitio es crear una base de conocimiento relevante que "
-"responda a preguntas de Odoo."
+"responda a preguntas de Webdoo."
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -521,9 +521,9 @@ msgstr ""
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr ""
-"cómo configurar o personalizar Odoo según las necesidades específicas del "
+"cómo configurar o personalizar Webdoo según las necesidades específicas del "
 "negocio,"
 
 #. module: website_slides_forum
@@ -535,8 +535,8 @@ msgstr "cómo desarrollar módulos para sus propias necesidades,"
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to install Odoo on a specific infrastructure,"
-msgstr "cómo instalar Odoo en una infraestructura específica,"
+msgid "how to install Webdoo on a specific infrastructure,"
+msgstr "cómo instalar Webdoo en una infraestructura específica,"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -547,8 +547,8 @@ msgstr "sea una queja disfrazada de pregunta: “______ apesta, ¿no?”"
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "specific questions about Odoo service offers, etc."
-msgstr "preguntas específicas sobre las ofertas de servicio de Odoo, etc."
+msgid "specific questions about Webdoo service offers, etc."
+msgstr "preguntas específicas sobre las ofertas de servicio de Webdoo, etc."
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -573,9 +573,9 @@ msgstr ""
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "what's the best way to use Odoo for a specific business need,"
+msgid "what's the best way to use Webdoo for a specific business need,"
 msgstr ""
-"cuál es la mejor manera de usar Odoo para una necesidad de negocio "
+"cuál es la mejor manera de usar Webdoo para una necesidad de negocio "
 "determinada,"
 
 #. module: website_slides_forum

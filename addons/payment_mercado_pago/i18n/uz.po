@@ -65,8 +65,8 @@ msgstr "Xato yuz berdi"
 #. module: payment_mercado_pago
 #: model_terms:ir.ui.view,arch_db:payment_mercado_pago.authorization_error
 #, fuzzy
-msgid "An error occurred while linking your Mercado Pago account with Odoo."
-msgstr "Mercado Pago hisobingizni Odoo bilan bog‘lashda xato yuz berdi."
+msgid "An error occurred while linking your Mercado Pago account with Webdoo."
+msgstr "Mercado Pago hisobingizni Webdoo bilan bog‘lashda xato yuz berdi."
 
 #. module: payment_mercado_pago
 #: model_terms:ir.ui.view,arch_db:payment_mercado_pago.payment_provider_form

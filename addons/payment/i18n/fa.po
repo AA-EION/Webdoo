@@ -65,7 +65,7 @@ msgid ""
 "<i class=\"oi\" data-icon=\"warning\"/> These properties are set to\n"
 "                                match the behavior of providers and that of "
 "their integration with\n"
-"                                Odoo regarding this payment method. Any "
+"                                Webdoo regarding this payment method. Any "
 "change may result in errors\n"
 "                                and should be tested on a test database "
 "first."
@@ -395,7 +395,7 @@ msgstr "ضبط تراکنش"
 #: model:ir.model.fields,help:payment.field_payment_provider__capture_manually
 #: model:ir.model.fields,help:payment.field_payment_transaction__capture_manually
 msgid ""
-"Capture the amount from Odoo, when the delivery is completed. Use this if "
+"Capture the amount from Webdoo, when the delivery is completed. Use this if "
 "you want to charge your customers cards only when you are sure you can ship "
 "the goods to them."
 msgstr ""
@@ -1537,7 +1537,7 @@ msgstr "بازپرداخت"
 #: model:ir.model.fields,help:payment.field_payment_provider__support_refund
 msgid ""
 "Refund is a feature allowing to refund customers directly from the payment "
-"in Odoo."
+"in Webdoo."
 msgstr ""
 
 #. module: payment

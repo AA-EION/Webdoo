@@ -517,7 +517,7 @@ msgstr "取引 %s の売上確定処理に失敗しました。"
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "取引の確定またはボイドがAdyenで処理され、Odooに反映されるまでに\n"
 "数分かかる場合があります。"

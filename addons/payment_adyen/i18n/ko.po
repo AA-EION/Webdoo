@@ -516,7 +516,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "거래의 매입 또는 무효화는 Adyen에서 처리되며, Odoo에 반영되기 까지\n"
 "                    몇 분 이상 소요될 수 있습니다."

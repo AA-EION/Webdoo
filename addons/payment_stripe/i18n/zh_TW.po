@@ -208,10 +208,10 @@ msgstr "識別號"
 #: model:ir.model.fields,help:payment_stripe.field_payment_provider__stripe_webhook_secret
 msgid ""
 "If a webhook is enabled on your Stripe account, this signing secret must be "
-"set to authenticate the messages sent from Stripe to Odoo."
+"set to authenticate the messages sent from Stripe to Webdoo."
 msgstr ""
 "若你的 Stripe 帳戶啟用了網絡鈎子（webhook），便必須設定此簽章密鑰，以驗證從 "
-"Stripe 傳送到 Odoo 的訊息。"
+"Stripe 傳送到 Webdoo 的訊息。"
 
 #. module: payment_stripe
 #. odoo-javascript

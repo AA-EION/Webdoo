@@ -279,7 +279,7 @@ msgid ""
 "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 "style=\"background-color: {{user.company_id.email_secondary_color or "
-"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+"'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 "font-size:13px;\">\n"
 "                <t t-if=\"object.survey_id.certification\">\n"
@@ -317,7 +317,7 @@ msgstr ""
 "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 "style=\"background-color: {{user.company_id.email_secondary_color or "
-"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {"
+"'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {"
 "{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 "font-size:13px;\">\n"
 "                <t t-if=\"object.survey_id.certification\">\n"
@@ -3173,14 +3173,14 @@ msgstr "Występowanie"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.certification_report_view_general
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
-msgid "Odoo Certification"
-msgstr "Certyfikacja Odoo"
+msgid "Webdoo Certification"
+msgstr "Certyfikacja Webdoo"
 
 #. module: survey
 #: model:survey.question.answer,value:survey.vendor_certification_page_2_question_2_choice_5
@@ -5153,9 +5153,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
 msgid ""
-"Welcome to this Odoo certification. You will receive 2 random questions out "
+"Welcome to this Webdoo certification. You will receive 2 random questions out "
 "of a pool of 3."
-msgstr "Witamy w certyfikacji Odoo. Otrzymasz 2 losowe pytania z puli 3."
+msgstr "Witamy w certyfikacji Webdoo. Otrzymasz 2 losowe pytania z puli 3."
 
 #. module: survey
 #: model:survey.question,title:survey.vendor_certification_page_3_question_5
@@ -5194,8 +5194,8 @@ msgstr "Co oznacza skrót \"ODOO\"?"
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
-msgid "What does one need to get to pass an Odoo Survey?"
-msgstr "Co trzeba mieć, aby przejść ankietę Odoo?"
+msgid "What does one need to get to pass an Webdoo Survey?"
+msgstr "Co trzeba mieć, aby przejść ankietę Webdoo?"
 
 #. module: survey
 #. odoo-python
@@ -5232,8 +5232,8 @@ msgstr "Kiedy jest Twoja data urodzenia?"
 #. module: survey
 #. odoo-javascript
 #: code:addons/survey/static/src/js/tours/survey_tour.js:0
-msgid "Whenever you pick an answer, Odoo saves it for you."
-msgstr "Za każdym razem, gdy wybierzesz odpowiedź, Odoo zapisze ją dla Ciebie."
+msgid "Whenever you pick an answer, Webdoo saves it for you."
+msgstr "Za każdym razem, gdy wybierzesz odpowiedź, Webdoo zapisze ją dla Ciebie."
 
 #. module: survey
 #: model:survey.question,title:survey.survey_feedback_p1_q1

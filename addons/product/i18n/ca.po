@@ -46,7 +46,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_product
 msgid ""
 "\n"
-"This is the base module for managing products and pricelists in Odoo.\n"
+"This is the base module for managing products and pricelists in Webdoo.\n"
 "========================================================================\n"
 "\n"
 "Products support variants, different pricing methods, vendors information,\n"

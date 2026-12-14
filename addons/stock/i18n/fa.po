@@ -3086,7 +3086,7 @@ msgstr "مسیرهای پیش فرض را از طریق انبار تعیین م
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_orderpoint
 msgid ""
-"Define a minimum stock rule so that Odoo automatically creates requests for "
+"Define a minimum stock rule so that Webdoo automatically creates requests for "
 "quotations or confirmed manufacturing orders to resupply your stock."
 msgstr ""
 "<p>یک قانون حداقلی موجودی تعریف کنید تا اودو به طور خودکار درخواست‌های "
@@ -3101,14 +3101,14 @@ msgstr "تعریف یک انبار جدید"
 #: model_terms:ir.actions.act_window,help:stock.action_location_form
 msgid ""
 "Define your locations to reflect your warehouse structure and\n"
-"            organization. Odoo is able to manage physical locations\n"
+"            organization. Webdoo is able to manage physical locations\n"
 "            (warehouses, shelves, bin, etc), partner locations (customers,\n"
 "            vendors) and virtual locations which are the counterpart of\n"
 "            the stock operations like the manufacturing orders\n"
 "            consumptions, inventories, etc."
 msgstr ""
 "مکان های خود را طوری تعریف کنید که ساختار و سازمان انبار شما را منعکس کند.\n"
-"            Odoo قادر به مدیریت مکان‌های فیزیکی (انبارها، قفسه‌ها، سطلو "
+"            Webdoo قادر به مدیریت مکان‌های فیزیکی (انبارها، قفسه‌ها، سطلو "
 "غیره)، \n"
 "            مکان‌های شریک (مشتریان، فروشندگان) و مکان‌های مجازی است که همتای\n"
 "            عملیات انبار هستند مانند مصرف سفارشات تولید، موجودی‌ها و غیره."
@@ -3751,12 +3751,12 @@ msgstr ""
 #. module: stock
 #: model_terms:digest.tip,tip_description:stock.digest_tip_stock_0
 msgid ""
-"Enjoy a quick-paced experience with the Odoo barcode app. It is blazing fast "
+"Enjoy a quick-paced experience with the Webdoo barcode app. It is blazing fast "
 "and works even without a stable internet connection. It supports all flows: "
 "inventory adjustments, batch picking, moving lots or pallets, low inventory "
 "checks, etc. Go to the \"Apps\" menu to activate the barcode interface."
 msgstr ""
-"با برنامه بارکد Odoo از تجربه ای سریع لذت ببرید. سریع است و حتی بدون اتصال "
+"با برنامه بارکد Webdoo از تجربه ای سریع لذت ببرید. سریع است و حتی بدون اتصال "
 "به اینترنت پایدار کار می کند. از همه جریان‌ها پشتیبانی می‌کند: تنظیمات موجودی، "
 "جمع‌آوری دسته‌ای، جابجایی قطعات یا پالت‌ها، بررسی موجودی کم، و غیره. برای فعال "
 "کردن رابط بارکد، به منوی «برنامه‌ها» بروید."
@@ -3784,14 +3784,14 @@ msgstr ""
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_location_form
 msgid ""
-"Every stock operation in Odoo moves the products from one\n"
+"Every stock operation in Webdoo moves the products from one\n"
 "            location to another one.  For instance, if you receive products\n"
-"            from a vendor, Odoo will move products from the Vendor\n"
+"            from a vendor, Webdoo will move products from the Vendor\n"
 "            location to the Stock location. Each report can be performed on\n"
 "            physical, partner or virtual locations."
 msgstr ""
-"هر عملیات انبار در Odoo محصولات را از یک مکان به مکان دیگر منتقل می کند.\n"
-"          به عنوان مثال، اگر محصولاتی را از یک فروشنده دریافت کنید، Odoo \n"
+"هر عملیات انبار در Webdoo محصولات را از یک مکان به مکان دیگر منتقل می کند.\n"
+"          به عنوان مثال، اگر محصولاتی را از یک فروشنده دریافت کنید، Webdoo \n"
 "          محصولات را از مکان فروشنده به مکان انبار منتقل می کند. هر گزارش \n"
 "          می تواند در مکان های فیزیکی، مجازی یا شریک انجام شود."
 
@@ -4508,7 +4508,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_delivery_slip
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the delivery slip "
+"If this checkbox is ticked, Webdoo will automatically print the delivery slip "
 "of a picking when it is validated."
 msgstr ""
 "اگر این چک‌باکس علامت زده شده باشد، اودوو به‌صورت خودکار برگه تحویل یک انتخاب "
@@ -4517,7 +4517,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_lot_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the lot/SN labels "
+"If this checkbox is ticked, Webdoo will automatically print the lot/SN labels "
 "of a picking when it is validated."
 msgstr ""
 "اگر این کادر انتخاب شده باشد، اودو به‌طور خودکار برچسب‌های دسته/شماره سریال یک "
@@ -4526,7 +4526,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_package_label
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the package label "
+"If this checkbox is ticked, Webdoo will automatically print the package label "
 "when \"Put in Pack\" button is used."
 msgstr ""
 "اگر این کادر انتخاب علامت زده شود، اودو به‌طور خودکار برچسب بسته‌بندی را زمانی "
@@ -4535,7 +4535,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_packages
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the packages and "
+"If this checkbox is ticked, Webdoo will automatically print the packages and "
 "their contents of a picking when it is validated."
 msgstr ""
 "اگر این چک‌باکس انتخاب شود، اودوو به‌صورت خودکار بسته‌ها و محتوای آنها را "
@@ -4544,7 +4544,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_product_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the product labels "
+"If this checkbox is ticked, Webdoo will automatically print the product labels "
 "of a picking when it is validated."
 msgstr ""
 "اگر این چک‌باکس انتخاب شود، اودو به‌طور خودکار برچسب‌های محصول یک جمع‌آوری را "
@@ -4553,7 +4553,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_reception_report_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the reception "
+"If this checkbox is ticked, Webdoo will automatically print the reception "
 "report labels of a picking when it is validated."
 msgstr ""
 "اگر این کادر انتخابی علامت زده شود، اودوو به‌طور خودکار برچسب‌های گزارش پذیرش "
@@ -4562,7 +4562,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_reception_report
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the reception "
+"If this checkbox is ticked, Webdoo will automatically print the reception "
 "report of a picking when it is validated and has assigned moves."
 msgstr ""
 "اگر این کادر انتخاب شود، اودو به‌طور خودکار گزارش دریافت یک ارسال را زمانی که "
@@ -4571,7 +4571,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_return_slip
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the return slip of "
+"If this checkbox is ticked, Webdoo will automatically print the return slip of "
 "a picking when it is validated."
 msgstr ""
 "اگر این کادر انتخابی تیک خورده باشد، اودو به‌صورت خودکار رسید بازگشت یک "
@@ -4580,7 +4580,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_show_allocation_report
 msgid ""
-"If this checkbox is ticked, Odoo will automatically show the allocation "
+"If this checkbox is ticked, Webdoo will automatically show the allocation "
 "report (if there are moves to allocate to) when validating."
 msgstr ""
 
@@ -6537,7 +6537,7 @@ msgstr "اکتبر"
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
 #, fuzzy
 msgid ""
-"Odoo opens a PDF preview by default. If you (Enterprise users only) want to "
+"Webdoo opens a PDF preview by default. If you (Enterprise users only) want to "
 "print instantly,\n"
 "                                        install the IoT App on a computer "
 "that is on the same local network as the\n"

@@ -41,8 +41,8 @@ msgstr "ເກີດມີຂໍ້ຜິດພາດ"
 
 #. module: payment_razorpay
 #: model_terms:ir.ui.view,arch_db:payment_razorpay.authorization_error
-msgid "An error occurred while linking your Razorpay account with Odoo."
-msgstr "ເກີດມີຂໍ້ຜິດພາດໃນຂະນະທີ່ກຳລັງເຊື່ອມໂຍງບັນຊີ Razorpay ຂອງທ່ານກັບ Odoo."
+msgid "An error occurred while linking your Razorpay account with Webdoo."
+msgstr "ເກີດມີຂໍ້ຜິດພາດໃນຂະນະທີ່ກຳລັງເຊື່ອມໂຍງບັນຊີ Razorpay ຂອງທ່ານກັບ Webdoo."
 
 #. module: payment_razorpay
 #: model_terms:ir.ui.view,arch_db:payment_razorpay.payment_provider_form_razorpay
@@ -327,8 +327,8 @@ msgstr "ຜູ້ໃຫ້ບໍລິການນີ້ໄດ້ເຊື່ອ
 #. module: payment_razorpay
 #. odoo-python
 #: code:addons/payment_razorpay/models/payment_transaction.py:0
-msgid "Transactions processed by Razorpay can't be manually voided from Odoo."
-msgstr "ທຸລະກຳທີ່ປະມວນຜົນໂດຍ Razorpay ບໍ່ສາມາດຍົກເລີກດ້ວຍຕົນເອງຜ່ານ Odoo ໄດ້."
+msgid "Transactions processed by Razorpay can't be manually voided from Webdoo."
+msgstr "ທຸລະກຳທີ່ປະມວນຜົນໂດຍ Razorpay ບໍ່ສາມາດຍົກເລີກດ້ວຍຕົນເອງຜ່ານ Webdoo ໄດ້."
 
 #. module: payment_razorpay
 #: model:payment.method,name:payment_razorpay.payment_method_upi

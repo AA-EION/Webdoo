@@ -14,3 +14,34 @@ cualquier cambio nuevo a un archivo de Odoo se anota aquí.
 
 - `iap`: `html_editor` y `website` lo importan en Python sin declararlo en su
   manifest. Hasta cortar esa dependencia (fase 2), `iap` se queda en disco.
+
+## Rebrand de Odoo a Webdoo
+
+El rebrand toca muchos archivos de Odoo. Para no revisarlos uno por uno en cada
+fusión, se divide en dos partes:
+
+1. **Automático**: `python3 tools/webdoo/rebrand.py` cambia "Odoo" por "Webdoo"
+   en los textos visibles y en las traducciones (.po/.pot). Ante un conflicto en
+   esos textos, se toma la versión de Odoo y se vuelve a correr el script.
+   También hay que pasar los colores morados de Odoo (`#714B67`, `#71639e`,
+   `#875A7B`) a `#000000` en XML, Python, SCSS, JS y .po/.pot.
+2. **A mano**: los cambios de esta tabla se revisan en cada fusión.
+
+| Archivo | Cambio |
+| --- | --- |
+| `addons/web/static/src/scss/primary_variables.scss` | Color de marca monocromo (`$o-webdoo-color: #000000`) |
+| `addons/html_editor/static/src/scss/html_editor.variables.scss` | Acento, éxito y primario del editor en blanco (UI oscura) |
+| `addons/website/static/src/img/snippets_thumbs/*.svg` | Verde `#00FDA3` a blanco |
+| `addons/web/static/img/` | Logos e íconos `webdoo*`, `logo*.png` y `favicon.ico` nuevos; íconos y logos de Odoo borrados |
+| `addons/web/controllers/webmanifest.py`, `addons/web/views/webclient_templates.xml`, `addons/mail/models/mail_thread.py`, `odoo/http/not_found_nodb.html` | Íconos `webdoo-icon-*`, nombre de app Webdoo, sin `twitter:site @Odoo` |
+| `addons/web/views/webclient_templates.xml`, `addons/portal/views/portal_templates.xml`, `addons/website/views/website_templates.xml`, `addons/mail/data/mail_templates_email_layouts.xml`, `addons/auth_signup/data/mail_template_data.xml`, `addons/digest/data/digest_data.xml` | "Powered by" y enlaces de marca apuntan a la repo de Webdoo |
+| `addons/website/views/website_templates.xml`, `addons/website/views/snippets/s_*.xml`, `addons/mass_mailing/static/src/snippets/mass_mailing_marketing_snippets.xml` | Textos de ejemplo sin cifras de clientes de Odoo |
+| `addons/website/static/src/builder/plugins/options/countdown.edit.xml`, `addons/website/views/snippets/s_form_aside.xml` | Textos de ejemplo sin Odoo |
+| `addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml` | "Based on Odoo." antes del copyright de Odoo S.A. |
+| `addons/web/static/src/core/install_scoped_app/install_scoped_app.xml` | El editor de la app instalable es Webdoo |
+| `addons/mail/models/res_company.py` | Color del botón de correo por defecto negro |
+| `addons/mail/static/src/core/common/message.js` | Colores de enlace monocromos |
+| `odoo/http/dispatcher.py` | "Webdoo Server Error" |
+| Marcadores de ejemplo (`https://www.odoo.com`, redes sociales de Odoo) en `base`, `html_editor`, `website`, `mass_mailing`, `mass_mailing_themes` | Pasan a `example.com` o `YourCompany` |
+| `addons/mass_mailing_themes/views/mass_mailing_themes_templates.xml` | Enlaces a odoo.com pasan a `#` |
+| `addons/account/views/report_*.xml`, `addons/payment_paypal/controllers/onboarding.py` | Logo del QR y de PayPal pasan al de Webdoo |

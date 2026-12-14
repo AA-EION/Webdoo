@@ -214,7 +214,7 @@ msgid ""
 "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 "style=\"background-color: {{user.company_id.email_secondary_color or "
-"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+"'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 "font-size:13px;\">\n"
 "                <t t-if=\"object.survey_id.certification\">\n"
@@ -3033,14 +3033,14 @@ msgstr "Поява"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.certification_report_view_general
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
-msgid "Odoo Certification"
-msgstr "Сертификат на Odoo"
+msgid "Webdoo Certification"
+msgstr "Сертификат на Webdoo"
 
 #. module: survey
 #: model:survey.question.answer,value:survey.vendor_certification_page_2_question_2_choice_5
@@ -5011,10 +5011,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
 msgid ""
-"Welcome to this Odoo certification. You will receive 2 random questions out "
+"Welcome to this Webdoo certification. You will receive 2 random questions out "
 "of a pool of 3."
 msgstr ""
-"Добре дошли в това сертифициране на Odoo. Ще получите 2 произволни въпроса "
+"Добре дошли в това сертифициране на Webdoo. Ще получите 2 произволни въпроса "
 "от набор от 3."
 
 #. module: survey
@@ -5054,8 +5054,8 @@ msgstr "Какво означава \"ODOO\"?"
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
-msgid "What does one need to get to pass an Odoo Survey?"
-msgstr "Какво е необходимо, за да преминете успешно анкета на Odoo?"
+msgid "What does one need to get to pass an Webdoo Survey?"
+msgstr "Какво е необходимо, за да преминете успешно анкета на Webdoo?"
 
 #. module: survey
 #. odoo-python
@@ -5092,8 +5092,8 @@ msgstr "Каква е вашата дата на раждане?"
 #. module: survey
 #. odoo-javascript
 #: code:addons/survey/static/src/js/tours/survey_tour.js:0
-msgid "Whenever you pick an answer, Odoo saves it for you."
-msgstr "Винаги когато изберете отговор, Odoo го запазва вместо вас."
+msgid "Whenever you pick an answer, Webdoo saves it for you."
+msgstr "Винаги когато изберете отговор, Webdoo го запазва вместо вас."
 
 #. module: survey
 #: model:survey.question,title:survey.survey_feedback_p1_q1

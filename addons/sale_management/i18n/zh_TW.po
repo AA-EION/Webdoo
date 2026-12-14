@@ -781,8 +781,8 @@ msgstr "此電郵範本會在確認時傳送。留空表示不會發送任何內
 #. module: sale_management
 #: model:digest.tip,name:sale_management.digest_tip_sale1_management_0
 #: model_terms:digest.tip,tip_description:sale_management.digest_tip_sale1_management_0
-msgid "Tip: Odoo supports configurable products"
-msgstr "提示：Odoo 支持可配置產品"
+msgid "Tip: Webdoo supports configurable products"
+msgstr "提示：Webdoo 支持可配置產品"
 
 #. module: sale_management
 #: model:digest.tip,name:sale_management.digest_tip_sale_management_1

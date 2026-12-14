@@ -3536,9 +3536,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_forum.faq_karma
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
-"Veebilehe eesmärk on luua asjakohane teadmistebaas, kus leiab vastuseid Odoo-"
+"Veebilehe eesmärk on luua asjakohane teadmistebaas, kus leiab vastuseid Webdoo-"
 "ga seotud küsimustele."
 
 #. module: website_forum
@@ -4214,7 +4214,7 @@ msgstr "siin"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr ""
 "kuidas konfigureerida või kohandada Odoot konkreetsetele ärivajadustele,"
 
@@ -4227,8 +4227,8 @@ msgstr "kuidas arendada mooduleid vastavalt oma vajadustele,"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to install Odoo on a specific infrastructure,"
-msgstr "kuidas installida Odoo konkreetsele infrastruktuurile,"
+msgid "how to install Webdoo on a specific infrastructure,"
+msgstr "kuidas installida Webdoo konkreetsele infrastruktuurile,"
 
 #. module: website_forum
 #. odoo-javascript
@@ -4323,8 +4323,8 @@ msgstr "postitused"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "specific questions about Odoo service offers, etc."
-msgstr "küsimused Odoo teenuse jms kohta."
+msgid "specific questions about Webdoo service offers, etc."
+msgstr "küsimused Webdoo teenuse jms kohta."
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.no_results_message
@@ -4375,8 +4375,8 @@ msgstr ""
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "what's the best way to use Odoo for a specific business need,"
-msgstr "milline on parim viis Odoo kasutamiseks konkreetse ärivajaduse jaoks,"
+msgid "what's the best way to use Webdoo for a specific business need,"
+msgstr "milline on parim viis Webdoo kasutamiseks konkreetse ärivajaduse jaoks,"
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.author_box

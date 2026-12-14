@@ -198,9 +198,9 @@ msgid ""
 "style=\"text-decoration:none; font-family:arial, 'helvetica neue', "
 "helvetica, sans-serif; font-size:18px; color: "
 "{{object.company_id.email_primary_color or '#FFFFFF'}}; border: 1px solid "
-"{{object.company_id.email_secondary_color or '#875A7B'}}; padding:12px 18px; "
+"{{object.company_id.email_secondary_color or '#000000'}}; padding:12px 18px; "
 "display:inline-block; background-color: "
-"{{object.company_id.email_secondary_color or '#875A7B'}}; border-radius:5px; "
+"{{object.company_id.email_secondary_color or '#000000'}}; border-radius:5px; "
 "font-style:normal; line-height:26px; width:auto; text-align:center\">Redeem "
 "Now!</a>\n"
 "                                        </td>\n"
@@ -349,7 +349,7 @@ msgid ""
 "        <t t-foreach=\"object.program_id.reward_ids\" t-as=\"reward\">\n"
 "            <t t-if=\"reward.required_points &lt;= object.points\">\n"
 "                <span t-attf-style=\"font-size: 50px; color: "
-"{{object.program_id.company_id.email_secondary_color or '#875A7B'}}; font-"
+"{{object.program_id.company_id.email_secondary_color or '#000000'}}; font-"
 "weight: bold;\" t-out=\"reward.description\">Reward Description</span>\n"
 "                <br>\n"
 "            </t>\n"
@@ -1571,8 +1571,8 @@ msgstr "Antall meldinger med leveringsfeil"
 
 #. module: loyalty
 #: model_terms:ir.ui.view,arch_db:loyalty.loyalty_report
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: loyalty
 #: model:ir.model.fields,field_description:loyalty.field_loyalty_program__once_per_user

@@ -142,9 +142,9 @@ msgstr "بومی‌سازی"
 
 #. module: contacts
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr ""
-"Odoo به شما کمک می کند تمام فعالیت های مربوط به مخاطبین خود را ردیابی کنید."
+"Webdoo به شما کمک می کند تمام فعالیت های مربوط به مخاطبین خود را ردیابی کنید."
 
 #. module: contacts
 #: model:ir.model,name:contacts.model_res_users

@@ -401,7 +401,7 @@ msgstr "강좌 보기 대상"
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
 "이 사이트의 목표는 Odoo와 관련된 질문에 답변 할 수 있는 관련 기술 자료를 만드"
 "는 것입니다."
@@ -495,7 +495,7 @@ msgstr "모든 대답은 똑같이 유효합니다 : “가장 좋아하는 ____
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr "특정 비즈니스 요구에 맞게 Odoo를 구성하거나 사용자 정의하는 방법"
 
 #. module: website_slides_forum
@@ -507,7 +507,7 @@ msgstr "자신의 필요에 맞는 모듈을 개발하는 방법"
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to install Odoo on a specific infrastructure,"
+msgid "how to install Webdoo on a specific infrastructure,"
 msgstr "특정 인프라에 Odoo를 설치하는 방법"
 
 #. module: website_slides_forum
@@ -519,8 +519,8 @@ msgstr "그것은 질문으로 위장한 소리입니다 : “______ 정말 형�
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "specific questions about Odoo service offers, etc."
-msgstr "Odoo 서비스 제공 등에 대한 특정 질문 등."
+msgid "specific questions about Webdoo service offers, etc."
+msgstr "Webdoo 서비스 제공 등에 대한 특정 질문 등."
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -544,7 +544,7 @@ msgstr ""
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "what's the best way to use Odoo for a specific business need,"
+msgid "what's the best way to use Webdoo for a specific business need,"
 msgstr "특정 비즈니스 요구에 Odoo를 사용하는 가장 좋은 방법은 무엇입니까?"
 
 #. module: website_slides_forum

@@ -146,7 +146,7 @@ msgstr "ローカリゼーション"
 
 #. module: contacts
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr "Odooで連絡先に関係するあらゆる活動を追跡することができます。"
 
 #. module: contacts

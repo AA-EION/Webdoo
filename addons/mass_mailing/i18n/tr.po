@@ -3570,8 +3570,8 @@ msgstr "Favori uygulamalarınızla entegre edin."
 #. module: mass_mailing
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/snippets/mass_mailing_text_snippets.xml:0
-msgid "Interactive Odoo demo"
-msgstr "Etkileşimli Odoo Demoları"
+msgid "Interactive Webdoo demo"
+msgstr "Etkileşimli Webdoo Demoları"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_invalid
@@ -4694,9 +4694,9 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailing_lists
 msgid ""
 "No need to import mailing lists, you can send mailings to contacts saved in "
-"other Odoo apps."
+"other Webdoo apps."
 msgstr ""
-"Posta listelerini içe aktarmanıza gerek yok, diğer Odoo uygulamalarında "
+"Posta listelerini içe aktarmanıza gerek yok, diğer Webdoo uygulamalarında "
 "kayıtlı kişilere posta gönderebilirsiniz."
 
 #. module: mass_mailing
@@ -7101,11 +7101,11 @@ msgstr "Hariç Tutma Listesini Kullanın"
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__mass_mailing_outgoing_mail_server
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 msgid ""
-"Use a specific mail server in priority. Otherwise Odoo relies on the first "
+"Use a specific mail server in priority. Otherwise Webdoo relies on the first "
 "outgoing mail server available (based on their sequencing) as it does for "
 "normal mails."
 msgstr ""
-"Öncelikli olarak belirli bir posta sunucusu kullanın. Aksi takdirde Odoo, "
+"Öncelikli olarak belirli bir posta sunucusu kullanın. Aksi takdirde Webdoo, "
 "normal postalarda olduğu gibi kullanılabilir ilk giden posta sunucusuna "
 "(sıralarına bağlı olarak) güvenir."
 
@@ -7548,9 +7548,9 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailings_from_campaign
 msgid ""
 "You don't need to import your mailing lists, you can easily\n"
-"                send emails<br> to any contact saved in other Odoo apps."
+"                send emails<br> to any contact saved in other Webdoo apps."
 msgstr ""
-"Posta listelerinizi içe aktarmanıza gerek yoktur, diğer Odoo \n"
+"Posta listelerinizi içe aktarmanıza gerek yoktur, diğer Webdoo \n"
 "                uygulamalarında <br>kayıtlı herhangi bir kişiye kolayca e-"
 "posta gönderebilirsiniz."
 
