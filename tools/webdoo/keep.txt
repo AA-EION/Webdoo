@@ -45,3 +45,6 @@ website_event_sale
 # Pruebas que usa la prueba de humo
 test_website
 test_html_field_history
+
+# Webdoo
+webdoo_modules

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="webdoo_module_upload_view_form" model="ir.ui.view">
+        <field name="name">webdoo.module.upload.form</field>
+        <field name="model">webdoo.module.upload</field>
+        <field name="arch" type="xml">
+            <form string="Upload a module">
+                <p class="text-muted">
+                    The zip must contain one folder named after the module, with its __manifest__.py.
+                    Its version must start with the Webdoo series, for example 20.0.1.0.0.
+                    Nothing in the zip is executed while it is checked.
+                </p>
+                <group>
+                    <field name="file" filename="filename"/>
+                    <field name="filename" invisible="1"/>
+                    <field name="series"/>
+                    <field name="apply_now"/>
+                </group>
+                <footer>
+                    <button name="action_upload" type="object" string="Upload" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_webdoo_module_upload" model="ir.actions.act_window">
+        <field name="name">Upload a module</field>
+        <field name="res_model">webdoo.module.upload</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

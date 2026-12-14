@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="webdoo_module_source_view_list" model="ir.ui.view">
+        <field name="name">webdoo.module.source.list</field>
+        <field name="model">webdoo.module.source</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="module"/>
+                <field name="kind"/>
+                <field name="location"/>
+                <field name="token" password="True"/>
+                <field name="installed_version"/>
+                <field name="latest_version"/>
+                <field name="next_series_version"/>
+                <field name="update_available" column_invisible="1"/>
+                <field name="last_check"/>
+                <field name="last_error" decoration-danger="last_error"/>
+                <button name="action_check" type="object" string="Check" icon="fa-refresh"/>
+                <button name="action_download" type="object" string="Download" icon="fa-download"
+                        invisible="not update_available"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_webdoo_module_source" model="ir.actions.act_window">
+        <field name="name">Module sources</field>
+        <field name="res_model">webdoo.module.source</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="webdoo_module_package_view_list" model="ir.ui.view">
+        <field name="name">webdoo.module.package.list</field>
+        <field name="model">webdoo.module.package</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <header>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button name="action_discard" type="object" string="Discard"/>
+                    <button name="%(action_webdoo_module_upload)d" type="action" string="Upload a module"
+                            display="always"/>
+                </header>
+                <field name="module"/>
+                <field name="version"/>
+                <field name="series"/>
+                <field name="installed_version"/>
+                <field name="kind"/>
+                <field name="origin"/>
+                <field name="needs_rebuild"/>
+                <field name="state" widget="badge" decoration-success="state == 'applied'"
+                       decoration-info="state in ('staged', 'scheduled')" decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="webdoo_module_package_view_form" model="ir.ui.view">
+        <field name="name">webdoo.module.package.form</field>
+        <field name="model">webdoo.module.package</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"
+                            invisible="state != 'staged'"/>
+                    <button name="action_discard" type="object" string="Discard" invisible="state not in ('staged', 'failed')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="module"/>
+                            <field name="version"/>
+                            <field name="series"/>
+                            <field name="installed_version"/>
+                            <field name="kind"/>
+                        </group>
+                        <group>
+                            <field name="origin"/>
+                            <field name="source_id"/>
+                            <field name="sha256"/>
+                            <field name="size"/>
+                            <field name="depends"/>
+                            <field name="python_requirements"/>
+                            <field name="needs_rebuild"/>
+                        </group>
+                    </group>
+                    <field name="note"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_webdoo_module_package" model="ir.actions.act_window">
+        <field name="name">Module packages</field>
+        <field name="res_model">webdoo.module.package</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '!=', 'discarded')]</field>
+    </record>
+
+    <menuitem id="menu_webdoo_root" name="Webdoo" parent="base.menu_administration" sequence="0"
+              groups="base.group_system"/>
+    <menuitem id="menu_webdoo_module_package" name="Modules" parent="menu_webdoo_root"
+              action="action_webdoo_module_package" sequence="10"/>
+    <menuitem id="menu_webdoo_module_source" name="Module sources" parent="menu_webdoo_root"
+              action="action_webdoo_module_source" sequence="20"/>
+    <menuitem id="menu_webdoo_module_upload" name="Upload a module" parent="menu_webdoo_root"
+              action="action_webdoo_module_upload" sequence="30"/>
+</odoo>

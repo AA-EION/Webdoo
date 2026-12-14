@@ -5,6 +5,7 @@
     'name': 'Website',
     'category': 'Website/Website',
     'sequence': 20,
+    'version': '1.1',  # Webdoo: migrations/1.1 mueve digest a website_digest
     'summary': 'Enterprise website builder',
     'website': 'https://www.odoo.com/app/website',
     'depends': [
