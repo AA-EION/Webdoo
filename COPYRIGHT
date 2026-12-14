@@ -1,7 +1,19 @@
+Webdoo is a modified version of Odoo Community Edition.
 
 Most of the files are
 
   Copyright (c) 2004-2015 Odoo S.A.
+
+and are licensed under the GNU LGPL v3 (see the LICENSE file).
+
+Modifications made for Webdoo, and files created for Webdoo, are
+
+  Copyright (c) 2026 Issen Software Group
+
+and are licensed under the GNU LGPL v3 as well, unless a file states
+otherwise. A file that comes from Odoo keeps its original copyright notice;
+Webdoo modifications to it are recorded in the version control history and
+summarized in the "Modifications" section of README.md.
 
 Many files also contain contributions from third
 parties. In this case the original copyright of
@@ -13,3 +25,8 @@ notice stating the original copyright and applicable
 license, or come with their own dedicated COPYRIGHT
 and/or LICENSE file.
 
+Trademarks: "Odoo" and the Odoo logo are trademarks of Odoo S.A. Webdoo is
+an independent project of Issen Software Group. It is not affiliated with,
+sponsored by or endorsed by Odoo S.A. The name "Odoo" is used in this
+repository only to describe where the code comes from and in technical
+identifiers inherited from the original source code.

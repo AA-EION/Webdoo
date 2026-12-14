@@ -1,37 +1,35 @@
-# Odoo
+# Webdoo
 
-[![Build Status](https://runbot.odoo.com/runbot/badge/flat/1/master.svg)](https://runbot.odoo.com/runbot)
-[![Tech Doc](https://img.shields.io/badge/master-docs-875A7B.svg?style=flat&colorA=8F8F8F)](https://www.odoo.com/documentation/master)
-[![Help](https://img.shields.io/badge/master-help-875A7B.svg?style=flat&colorA=8F8F8F)](https://www.odoo.com/forum/help-1)
-[![Nightly Builds](https://img.shields.io/badge/master-nightly-875A7B.svg?style=flat&colorA=8F8F8F)](https://nightly.odoo.com/)
+Webdoo is a lightweight, self-hostable website builder for developers. It is
+a reduced fork of [Odoo Community Edition](https://github.com/odoo/odoo) that
+keeps only the website engine and what it needs, so it can be dropped into web
+projects and extended with modules.
 
-Odoo is a suite of web based open source business apps.
+Webdoo is developed by Issen Software Group.
 
-The main Odoo Apps include an [Open Source CRM](https://www.odoo.com/page/crm),
-[Website Builder](https://www.odoo.com/app/website),
-[eCommerce](https://www.odoo.com/app/ecommerce),
-[Warehouse Management](https://www.odoo.com/app/inventory),
-[Project Management](https://www.odoo.com/app/project),
-[Billing &amp; Accounting](https://www.odoo.com/app/accounting),
-[Point of Sale](https://www.odoo.com/app/point-of-sale-shop),
-[Human Resources](https://www.odoo.com/app/employees),
-[Marketing](https://www.odoo.com/app/social-marketing),
-[Manufacturing](https://www.odoo.com/app/manufacturing),
-[...](https://www.odoo.com/)
+## License
 
-Odoo Apps can be used as stand-alone applications, but they also integrate seamlessly so you get
-a full-featured [Open Source ERP](https://www.odoo.com) when you install several Apps.
+Webdoo is free software, published under the GNU Lesser General Public License
+v3 (LGPL-3.0). See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
 
-## Getting started with Odoo
+Webdoo is based on Odoo Community Edition, copyright (c) 2004-2015 Odoo S.A.,
+also published under the LGPL-3.0. The original copyright notices are kept in
+the files that come from Odoo.
 
-For a standard installation please follow the [Setup instructions](https://www.odoo.com/documentation/master/administration/install/install.html)
-from the documentation.
+## Modifications
 
-To learn the software, we recommend the [Odoo eLearning](https://www.odoo.com/slides),
-or [Scale-up, the business game](https://www.odoo.com/page/scale-up-business-game).
-Developers can start with [the developer tutorials](https://www.odoo.com/documentation/master/developer/howtos.html).
+Webdoo modifies the original Odoo source code. The main changes are:
 
-## Security
+- Rebranding: the Odoo name, logos and purple color scheme are replaced by the
+  Webdoo name, logos and a monochrome color scheme (2026).
+- Reduction: business applications that the website builder does not need are
+  removed (in progress, 2026).
 
-If you believe you have found a security issue, check our [Responsible Disclosure page](https://www.odoo.com/security-report)
-for details and get in touch with us via email.
+The full list of changes is in the version control history of this repository.
+
+## Trademarks
+
+"Odoo" and the Odoo logo are trademarks of Odoo S.A. Webdoo is not affiliated
+with, sponsored by or endorsed by Odoo S.A. Technical identifiers inherited
+from Odoo (such as the `odoo` Python package) are kept so that Webdoo can
+follow new Odoo versions; they do not indicate any affiliation.

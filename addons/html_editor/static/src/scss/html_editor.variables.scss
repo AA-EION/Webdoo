@@ -20,11 +20,13 @@ $o-we-fg-lighter: #FFFFFF !default;
 
 $o-we-color-danger: #e6586c !default;
 $o-we-color-warning: #f0ad4e !default;
-$o-we-color-success: #00ff9e !default;
+$o-we-color-success: #FFFFFF !default;
 $o-we-color-info: #6999a8 !default;
-$o-we-color-accent: #01bad2 !default;
+// Webdoo: monochrome. The builder UI is dark, so its accent is the inverse
+// of the brand color (white) instead of Odoo's teal.
+$o-we-color-accent: #FFFFFF !default;
 $o-we-color-global: #dbfe5c !default;
-$o-we-color-primary: $o-brand-primary !default;
+$o-we-color-primary: #FFFFFF !default;
 
 $o-we-bg: $o-we-bg-light !default;
 $o-we-color: $o-we-fg-light !default;

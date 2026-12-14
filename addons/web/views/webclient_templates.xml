@@ -19,7 +19,7 @@
     <head>
         <meta charset="utf-8"/>
         <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-        <title t-out="title or 'Odoo'"/>
+        <title t-out="title or 'Webdoo'"/>
         <link type="image/x-icon" rel="shortcut icon" t-att-href="x_icon or '/web/static/img/favicon.ico'"/>
         <script id="web.layout.odooscript" type="text/javascript">
             var odoo = {
@@ -89,9 +89,8 @@
     <template id="brand_promotion_message" name="Brand Promotion Message">
         <t t-set="odoo_logo">
             <strong>
-                <a target="_blank"
-                    t-attf-href="http://www.odoo.com?utm_source=db&amp;utm_medium=#{_utm_medium}">
-                    Odoo
+                <a target="_blank" href="https://github.com/AA-EION/Webdoo">
+                    Webdoo
                 </a>
             </strong>
         </t>
@@ -126,7 +125,7 @@
                             <t t-if="not disable_database_manager">
                                 <a class="border-end pe-2 me-1" href="/web/database/manager">Manage Databases</a>
                             </t>
-                            <a href="https://www.odoo.com?utm_source=db&amp;utm_medium=auth" target="_blank">Powered by <span>Odoo</span></a>
+                            <a href="https://github.com/AA-EION/Webdoo" target="_blank">Powered by <span>Webdoo</span></a>
                         </div>
                     </div>
                 </div>
@@ -279,7 +278,7 @@
             <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
             <meta name="theme-color" content="#71639e"/>
             <link rel="manifest" href="/web/manifest.webmanifest" crossorigin="use-credentials"/>
-            <link rel="apple-touch-icon" href="/web/static/img/odoo-icon-ios.png"/>
+            <link rel="apple-touch-icon" href="/web/static/img/webdoo-icon-ios.png"/>
             <script type="text/javascript">
                 // Block to avoid leaking variables in the script scope
                 {

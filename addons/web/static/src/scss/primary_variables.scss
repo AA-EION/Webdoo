@@ -101,12 +101,16 @@ $o-colors-ui: () !default;
 }
 
 
-$o-community-color: #71639e !default;
-$o-enterprise-color: #714B67 !default;
-$o-enterprise-action-color: #017e84 !default;
+// Webdoo: monochrome brand. Odoo's purple (#71639e / #714B67) and teal
+// action color become black in light mode. Dark mode inverts them to white
+// (see primary_variables.dark.scss).
+$o-webdoo-color: #000000 !default;
+$o-community-color: $o-webdoo-color !default;
+$o-enterprise-color: $o-webdoo-color !default;
+$o-enterprise-action-color: $o-webdoo-color !default;
 
-$o-brand-odoo: $o-community-color !default;
-$o-brand-primary: $o-community-color !default;
+$o-brand-odoo: $o-webdoo-color !default;
+$o-brand-primary: $o-webdoo-color !default;
 
 $o-brand-secondary: #8f8f8f !default;
 $o-brand-lightsecondary: $o-gray-100 !default;
