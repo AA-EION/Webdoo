@@ -13679,15 +13679,8 @@ msgstr "Google検索結果データを監視します"
 #. module: website
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_0
 msgid ""
-"Monitor your visitors while they are browsing your website with the Odoo "
-"Social app. Engage with them in just a click using a live chat request or a "
-"push notification. If they have completed one of your forms, you can send "
-"them an SMS, or call them right away while they are browsing your website."
+"Monitor your visitors while they are browsing your website. If they have completed one of your forms, you can call them right away while they are browsing your website."
 msgstr ""
-"Odooソーシャルアプリをお使いする訪問者はサイトを閲覧する際モニターします。ラ"
-"イブチャットやプッシュ通知で、ワンクリックで訪問者と繋がれます。サイトの"
-"フォームが記入された場合、まだサイトにいるうちにSMSを送信する、又は直接呼び出"
-"しましょう。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -14396,8 +14389,8 @@ msgstr "Odoo情報"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/mega_menu_option.xml:0
-msgid "Odoo Menu"
-msgstr "Odooメニュー"
+msgid "Store Menu"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info

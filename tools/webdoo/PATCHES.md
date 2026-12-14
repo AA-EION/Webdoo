@@ -30,6 +30,8 @@ fusión, se divide en dos partes:
    esos textos, se toma la versión de Odoo y se vuelve a correr el script.
    También hay que pasar los colores morados de Odoo (`#714B67`, `#71639e`,
    `#875A7B`) a `#000000` en XML, Python, SCSS, JS y .po/.pot.
+   `python3 tools/webdoo/monochrome.py` (requiere Pillow) pasa a gris los íconos
+   de apps y el morado de los SVG.
 2. **A mano**: los cambios de esta tabla se revisan en cada fusión.
 
 | Archivo | Cambio |
@@ -50,3 +52,14 @@ fusión, se divide en dos partes:
 | Marcadores de ejemplo (`https://www.odoo.com`, redes sociales de Odoo) en `base`, `html_editor`, `website`, `mass_mailing`, `mass_mailing_themes` | Pasan a `example.com` o `YourCompany` |
 | `addons/mass_mailing_themes/views/mass_mailing_themes_templates.xml` | Enlaces a odoo.com pasan a `#` |
 | `addons/account/views/report_*.xml`, `addons/payment_paypal/controllers/onboarding.py` | Logo del QR y de PayPal pasan al de Webdoo |
+| `addons/base_setup/models/res_config_settings.py` | `_get_view` quita de Ajustes las opciones de módulos Enterprise (`widget="upgrade_boolean"`) |
+| `addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.*` | Sin anuncio de Odoo Enterprise: solo dice que la función no está disponible |
+| `addons/stock/views/res_config_settings_views.xml` | Sin "Buy Odoo Enterprise" en proveedores de envío |
+| `addons/digest/data/digest_data.xml` | Sin el banner de Odoo Mobile |
+| `addons/website_digest/data/digest_data.xml` | Consejo sin la app Odoo Social |
+| `addons/mass_mailing/static/src/snippets/mass_mailing_website_snippets.xml` | Imagen de Odoo Mobile cambiada por una genérica |
+| `addons/website/views/snippets/s_mega_menu_odoo_menu.xml`, `addons/website/static/src/builder/plugins/options/mega_menu_option.xml` | El estilo de menú "Odoo Menu" se llama "Store Menu" (los ids técnicos no cambian) |
+| `addons/web/static/src/scss/primary_variables.dark.scss` (nuevo), `addons/web/__manifest__.py` (`web.assets_web_dark`) | Modo oscuro de Webdoo: paleta invertida, marca en blanco |
+| `addons/web/models/ir_http.py` | `color_scheme()` lee la cookie `color_scheme` |
+| `addons/web/static/src/webclient/user_menu/color_scheme_item.js` (nuevo) | Interruptor "Dark mode" en el menú de usuario |
+| `SECURITY.md`, `CONTRIBUTING.md` | Reescritos para Webdoo |

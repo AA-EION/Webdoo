@@ -18406,11 +18406,9 @@ msgstr "회사마다 고유한 이름을 사용해야 합니다!"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
 msgid ""
-"The configuration wizards are used to help you configure a new instance of "
-"Odoo. They are launched during the installation of new modules, but you can "
-"choose to restart some wizards manually from this menu."
+"The configuration wizards are used to help you configure a new instance of Webdoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu."
 msgstr ""
-"구성 마법사는 새로운 Odoo 인스턴스를 설정하는 데 도움이 됩니다. 새 모듈이 설"
+"구성 마법사는 새로운 Webdoo 인스턴스를 설정하는 데 도움이 됩니다. 새 모듈이 설"
 "치되면 마법사가 시작되지만 이 메뉴에서 수동으로 일부 마법사를 다시 시작할 수"
 "도 있습니다."
 

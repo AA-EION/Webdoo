@@ -18412,9 +18412,7 @@ msgstr "公司名称必须独一无二！"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
 msgid ""
-"The configuration wizards are used to help you configure a new instance of "
-"Odoo. They are launched during the installation of new modules, but you can "
-"choose to restart some wizards manually from this menu."
+"The configuration wizards are used to help you configure a new instance of Webdoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu."
 msgstr ""
 "配置向导将帮助您配置一个 企通云 的新实例。向导将在安装新模块的时候启动，但是"
 "您也可以从此菜单手工重新启动一些向导。"

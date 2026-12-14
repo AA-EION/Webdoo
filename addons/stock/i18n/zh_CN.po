@@ -2073,8 +2073,8 @@ msgstr "散货重量"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.ir_module_module_action_delivery_provider_modules
-msgid "Buy Odoo Enterprise now to get more providers."
-msgstr "立即购买 Odoo 企业版以获取更多服务商。"
+msgid "Install a delivery module to get more providers."
+msgstr ""
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__product_template__store_by__lot

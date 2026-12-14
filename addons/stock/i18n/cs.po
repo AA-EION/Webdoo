@@ -2117,7 +2117,7 @@ msgstr "Objemová hmotnost"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.ir_module_module_action_delivery_provider_modules
-msgid "Buy Odoo Enterprise now to get more providers."
+msgid "Install a delivery module to get more providers."
 msgstr ""
 
 #. module: stock

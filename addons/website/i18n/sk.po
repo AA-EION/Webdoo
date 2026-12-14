@@ -12821,16 +12821,8 @@ msgstr "Monitorujte výsledky vyhľadávania Google"
 #. module: website
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_0
 msgid ""
-"Monitor your visitors while they are browsing your website with the Odoo "
-"Social app. Engage with them in just a click using a live chat request or a "
-"push notification. If they have completed one of your forms, you can send "
-"them an SMS, or call them right away while they are browsing your website."
+"Monitor your visitors while they are browsing your website. If they have completed one of your forms, you can call them right away while they are browsing your website."
 msgstr ""
-"Monitorujte svojich návštevníkov pri prehliadaní vášho webu pomocou "
-"aplikácie Odoo Social. Zapojte sa do nich jediným kliknutím pomocou žiadosti "
-"o živý chat alebo upozornenia push. Ak vyplnili jeden z vašich formulárov, "
-"môžete im poslať SMS alebo im okamžite zavolať, keď prezerajú vaše webové "
-"stránky."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -13521,7 +13513,7 @@ msgstr ""
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/mega_menu_option.xml:0
-msgid "Odoo Menu"
+msgid "Store Menu"
 msgstr ""
 
 #. module: website

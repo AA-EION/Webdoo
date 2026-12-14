@@ -334,6 +334,9 @@ This module provides the core of the Odoo Web Client.
         "web.assets_web_dark": [
             ('include', 'web.assets_web'),
             'web/static/src/**/*.dark.scss',
+            # Webdoo: the dark palette goes before the variables it overrides
+            ('remove', 'web/static/src/scss/primary_variables.dark.scss'),
+            ('before', 'web/static/src/scss/primary_variables.scss', 'web/static/src/scss/primary_variables.dark.scss'),
         ],
 
         # ---------------------------------------------------------------------

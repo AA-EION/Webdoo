@@ -18287,11 +18287,9 @@ msgstr "公司名稱必須唯一"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
 msgid ""
-"The configuration wizards are used to help you configure a new instance of "
-"Odoo. They are launched during the installation of new modules, but you can "
-"choose to restart some wizards manually from this menu."
+"The configuration wizards are used to help you configure a new instance of Webdoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu."
 msgstr ""
-"配置精靈用於協助你配置新的 Odoo 安裝個體。它們會在安裝新模組期間啟動，但你亦"
+"配置精靈用於協助你配置新的 Webdoo 安裝個體。它們會在安裝新模組期間啟動，但你亦"
 "可使用此選單，手動重新啟動部份精靈。"
 
 #. module: base
