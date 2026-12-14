@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="webdoo_usage_view_list" model="ir.ui.view">
+        <field name="name">webdoo.usage.list</field>
+        <field name="model">webdoo.usage</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <header>
+                    <button name="action_measure_now" type="object" string="Measure now" display="always"/>
+                </header>
+                <field name="date"/>
+                <field name="db_mb"/>
+                <field name="filestore_mb"/>
+                <field name="pages"/>
+                <field name="internal_users"/>
+                <field name="portal_users"/>
+                <field name="visitors_30d"/>
+                <field name="pageviews_30d"/>
+                <field name="modules"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="webdoo_usage_view_graph" model="ir.ui.view">
+        <field name="name">webdoo.usage.graph</field>
+        <field name="model">webdoo.usage</field>
+        <field name="arch" type="xml">
+            <graph type="line">
+                <field name="date" interval="day"/>
+                <field name="db_mb" type="measure"/>
+                <field name="filestore_mb" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_webdoo_usage" model="ir.actions.act_window">
+        <field name="name">Usage</field>
+        <field name="res_model">webdoo.usage</field>
+        <field name="view_mode">list,graph</field>
+    </record>
+
+    <record id="webdoo_usage_limit_view_list" model="ir.ui.view">
+        <field name="name">webdoo.usage.limit.list</field>
+        <field name="model">webdoo.usage.limit</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-warning="ratio &gt;= 80" decoration-danger="ratio &gt;= 100">
+                <field name="metric"/>
+                <field name="value"/>
+                <field name="hard"/>
+                <field name="current"/>
+                <field name="ratio" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_webdoo_usage_limit" model="ir.actions.act_window">
+        <field name="name">Usage limits</field>
+        <field name="res_model">webdoo.usage.limit</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_webdoo_usage" name="Usage" parent="webdoo_modules.menu_webdoo_root"
+              action="action_webdoo_usage" sequence="50"/>
+    <menuitem id="menu_webdoo_usage_limit" name="Usage limits" parent="webdoo_modules.menu_webdoo_root"
+              action="action_webdoo_usage_limit" sequence="51"/>
+</odoo>
