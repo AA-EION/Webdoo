@@ -1,0 +1,23 @@
+# Módulos auto_install que Webdoo no conserva aunque sus dependencias estén presentes.
+# Se aceptan comodines al final (prefijo*).
+spreadsheet*
+account_peppol*
+account_edi*
+sale_edi_ubl
+purchase_edi_ubl*
+certificate
+account_qr_code_*
+sms
+*_sms
+iap_*
+*_iap*
+partner_autocomplete
+mail_bot*
+google_gmail
+microsoft_outlook
+privacy_lookup
+mysubscription
+api_doc
+snailmail*
+mail_plugin*
+sale_pdf_quote_builder

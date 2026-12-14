@@ -1,0 +1,49 @@
+# Módulos de primer nivel que Webdoo conserva. prune.py añade sus dependencias,
+# las pasarelas de pago, las localizaciones contables y los puentes auto_install
+# cuyas dependencias estén todas presentes (salvo los de exclude.txt).
+
+# Núcleo del constructor
+website
+html_builder
+web_unsplash
+theme_default
+base_setup
+base_import
+rpc
+# html_editor y website lo importan sin declararlo (texto con IA, configurador)
+iap
+base_report_wkhtmltox
+
+# Seguridad de cuentas
+auth_totp
+auth_totp_mail
+auth_totp_portal
+auth_passkey
+auth_passkey_portal
+auth_password_policy
+auth_password_policy_portal
+auth_password_policy_signup
+
+# Módulos opcionales de website
+website_blog
+website_event
+website_forum
+website_slides
+website_slides_forum
+website_slides_survey
+website_mass_mailing
+website_links
+website_google_map
+website_partner
+website_cf_turnstile
+
+# Tienda (opcional; contabilidad en modo facturación, inventario solo con website_sale_stock)
+website_sale
+website_sale_stock
+website_sale_loyalty
+website_sale_slides
+website_event_sale
+
+# Pruebas que usa la prueba de humo
+test_website
+test_html_field_history

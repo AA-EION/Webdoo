@@ -4,6 +4,11 @@ Webdoo es un fork de Odoo reducido a constructor de websites. Reglas del reposit
 - Nunca abrir PRs ni empujar a odoo/odoo (upstream); solo a AA-EION/Webdoo.
 - Commits, pushes y PRs a nombre de AA-EION.
 
+## Reducción
+
+La poda de módulos se hace con `tools/webdoo/` (ver su README). Todo cambio a un
+archivo que viene de Odoo se anota en `tools/webdoo/PATCHES.md`.
+
 ## Instalar graphify
 
 ```
@@ -11,8 +16,7 @@ pip install graphifyy   # el CLI se llama `graphify`
 graphify update .       # solo AST, sin LLM, ~30 s; escribe graphify-out/ (no se versiona)
 ```
 
-`.graphifyignore` limita el grafo al núcleo (`odoo/`, `odoo/addons/base`) y al cierre de
-dependencias de `website` (con sus auto_install). Al eliminar o añadir módulos, actualízalo.
+`.graphifyignore` deja fuera traducciones, pruebas, localizaciones y librerías de terceros.
 
 ## graphify
 
