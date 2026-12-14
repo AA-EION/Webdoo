@@ -935,8 +935,8 @@ msgstr "Nota"
 
 #. module: portal
 #: model_terms:ir.ui.view,arch_db:portal.portal_record_sidebar
-msgid "Odoo Logo"
-msgstr "Logo da Odoo"
+msgid "Webdoo Logo"
+msgstr "Logo da Webdoo"
 
 #. module: portal
 #. odoo-python
@@ -1512,8 +1512,8 @@ msgstr "Código postal"
 #. module: portal
 #. odoo-javascript
 #: code:addons/portal/static/src/xml/portal_security.xml:0
-msgid "e.g. \"Odoo MCP\""
-msgstr "ex: \"Odoo MCP\""
+msgid "e.g. \"Webdoo MCP\""
+msgstr "ex: \"Webdoo MCP\""
 
 #. module: portal
 #: model_terms:ir.ui.view,arch_db:portal.portal_share_template

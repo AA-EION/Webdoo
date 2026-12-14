@@ -43,7 +43,7 @@ export async function startWebClient(Webclient) {
     if (!window.isSecureContext) {
         console.error(
             _t(
-                "You are currently using a non-secure context. As a result, some Odoo features may be unavailable or function improperly. For more information, please visit: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts"
+                "You are currently using a non-secure context. As a result, some Webdoo features may be unavailable or function improperly. For more information, please visit: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts"
             )
         );
     }

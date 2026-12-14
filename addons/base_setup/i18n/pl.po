@@ -167,10 +167,10 @@ msgstr "Klucze API"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"API Keys allow your users to access Odoo with external tools when multi-"
+"API Keys allow your users to access Webdoo with external tools when multi-"
 "factor authentication is enabled."
 msgstr ""
-"Klucze API umożliwiają użytkownikom dostęp do Odoo za pomocą zewnętrznych "
+"Klucze API umożliwiają użytkownikom dostęp do Webdoo za pomocą zewnętrznych "
 "narzędzi, gdy aktywowane jest uwierzytelnianie wieloskładnikowe."
 
 #. module: base_setup
@@ -504,8 +504,8 @@ msgstr "Uwierzytelnianie OAuth"
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_partner_autocomplete
@@ -600,10 +600,10 @@ msgstr ""
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"This name will be used for the application when Odoo is installed through "
+"This name will be used for the application when Webdoo is installed through "
 "the browser."
 msgstr ""
-"Ta nazwa będzie używana dla aplikacji, kiedy Odoo jest instalowane przez "
+"Ta nazwa będzie używana dla aplikacji, kiedy Webdoo jest instalowane przez "
 "przeglądarkę."
 
 #. module: base_setup
@@ -650,11 +650,11 @@ msgstr "NIP"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"When populating your address book, Odoo provides a list of matching "
+"When populating your address book, Webdoo provides a list of matching "
 "companies. When selecting one item, the company data and logo are auto-"
 "filled."
 msgstr ""
-"Podczas wypełniania książki adresowej, Odoo oferuje listę sugerowanych firm. "
+"Podczas wypełniania książki adresowej, Webdoo oferuje listę sugerowanych firm. "
 "Przy wyborze odpowiedniego pola informacje o firmie oraz logo będą "
 "automatycznie uzupełnione."
 

@@ -53,7 +53,7 @@ export class FacebookOptionPlugin extends Plugin {
             ["social_facebook"]
         );
         if (res) {
-            this.facebookUrl = res[0].social_facebook || "https://www.facebook.com/Odoo";
+            this.facebookUrl = res[0].social_facebook || "https://www.facebook.com/facebook";
 
             // WARNING: the call to ignore is very dangerous,
             // and should be avoided in most cases (if you think you need those, ask html_editor team)

@@ -32,7 +32,7 @@ class ResUsers(models.Model):
         channel = self.env['discuss.channel']._get_or_create_chat([odoobot_id, self.partner_id.id])
         message = Markup("%s<br/>%s<br/><b>%s</b>") % (
             self.env._("Hello 👋"),
-            self.env._("Odoo's Discuss application helps employees collaborate efficiently. I'm here to help you explore its features."),
+            self.env._("Webdoo's Discuss application helps employees collaborate efficiently. I'm here to help you explore its features."),
             self.env._("Go ahead - Try sending me an emoji 😊")
         )
         channel.sudo().message_post(

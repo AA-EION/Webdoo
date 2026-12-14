@@ -915,8 +915,8 @@ msgstr "Megjegyzés"
 
 #. module: portal
 #: model_terms:ir.ui.view,arch_db:portal.portal_record_sidebar
-msgid "Odoo Logo"
-msgstr "Odoo logó"
+msgid "Webdoo Logo"
+msgstr "Webdoo logó"
 
 #. module: portal
 #. odoo-python
@@ -1487,7 +1487,7 @@ msgstr "Irányítószám"
 #. module: portal
 #. odoo-javascript
 #: code:addons/portal/static/src/xml/portal_security.xml:0
-msgid "e.g. \"Odoo MCP\""
+msgid "e.g. \"Webdoo MCP\""
 msgstr ""
 
 #. module: portal

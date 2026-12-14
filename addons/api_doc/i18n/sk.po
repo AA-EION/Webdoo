@@ -130,7 +130,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/api_doc/static/src/doc_client.xml:0
 #: model_terms:ir.ui.view,arch_db:api_doc.docclient
-msgid "Odoo Runtime Doc"
+msgid "Webdoo Runtime Doc"
 msgstr ""
 
 #. module: api_doc

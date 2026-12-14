@@ -2457,7 +2457,7 @@ msgstr "これは現行バージョンのため、比較対象はありません
 #: code:addons/html_editor/static/src/main/media/image_crop.js:0
 msgid ""
 "This type of image is not supported for cropping.<br/>If you want to crop "
-"it, please first download it from the original source and upload it in Odoo."
+"it, please first download it from the original source and upload it in Webdoo."
 msgstr ""
 "この画像タイプは切抜に対応してません。<br/>切抜したい場合は元のソースから画像"
 "をダウンロードしてOdooにアップロードしてください。"
@@ -2898,7 +2898,7 @@ msgstr "動的"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "例: https://www.odoo.com"
 
 #. module: html_editor

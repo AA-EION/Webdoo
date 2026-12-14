@@ -23,7 +23,7 @@ msgstr ""
 #. module: rpc
 #: model:ir.module.module,description:base.module_rpc
 msgid ""
-"Standard Odoo RPC endpoints to models\n"
+"Standard Webdoo RPC endpoints to models\n"
 "=====================================\n"
 "\n"
 "This module provides the /xmlrpc and /jsonrpc endpoints used to\n"

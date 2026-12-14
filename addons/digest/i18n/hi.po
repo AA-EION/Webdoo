@@ -34,7 +34,7 @@ msgstr "<span class=\"button\" id=\"button_open_report\">➔ रिपोर्�
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
-msgid "<span class=\"odoo_link_text\">Odoo</span>"
+msgid "<span class=\"odoo_link_text\">Webdoo</span>"
 msgstr ""
 
 #. module: digest
@@ -490,8 +490,8 @@ msgstr "सलाह का विवरण"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
-msgstr "सलाह: Odoo में एक कैलकुलेटर"
+msgid "Tip: A calculator in Webdoo"
+msgstr "सलाह: Webdoo में एक कैलकुलेटर"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_1
@@ -527,8 +527,8 @@ msgstr "सलाह: शॉर्टकट के साथ अपना वर
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
-msgstr "सलाह: Odoo में एक कैलकुलेटर"
+msgid "Tip: A calculator in Webdoo"
+msgstr "सलाह: Webdoo में एक कैलकुलेटर"
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_1
@@ -633,8 +633,8 @@ msgstr "आपने सदस्यता सफलतापूर्वक छ
 
 #. module: digest
 #: model:digest.digest,name:digest.digest_digest_default
-msgid "Your Odoo Periodic Digest"
-msgstr "आपका Odoo पीरियोडिक डाइजेस्ट"
+msgid "Your Webdoo Periodic Digest"
+msgstr "आपका Webdoo पीरियोडिक डाइजेस्ट"
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_digest_view_form

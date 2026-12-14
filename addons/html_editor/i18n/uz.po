@@ -2717,10 +2717,10 @@ msgstr "Bu joriy versiya, taqqoslashga hech narsa yo‘q."
 #, fuzzy
 msgid ""
 "This type of image is not supported for cropping.<br/>If you want to crop "
-"it, please first download it from the original source and upload it in Odoo."
+"it, please first download it from the original source and upload it in Webdoo."
 msgstr ""
 "Bu turdagi rasmni kesib bo‘lmaydi.<br/>Agar uni kesmoqchi bo‘lsangiz, avval "
-"asl manbadan yuklab olib, Odoo tizimiga yuklang."
+"asl manbadan yuklab olib, Webdoo tizimiga yuklang."
 
 #. module: html_editor
 #. odoo-javascript
@@ -3206,7 +3206,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
 #, fuzzy
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "masalan, https://www.odoo.com"
 
 #. module: html_editor

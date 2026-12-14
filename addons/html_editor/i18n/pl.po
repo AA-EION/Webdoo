@@ -2471,10 +2471,10 @@ msgstr "To jest aktualna wersja, nie ma nic do porównania."
 #: code:addons/html_editor/static/src/main/media/image_crop.js:0
 msgid ""
 "This type of image is not supported for cropping.<br/>If you want to crop "
-"it, please first download it from the original source and upload it in Odoo."
+"it, please first download it from the original source and upload it in Webdoo."
 msgstr ""
 "Ten typ obrazu nie jest dostępny do przycinania. <br/>Jeśli chcesz go "
-"przyciąć, najpierw pobierz go z oryginalnego źródła i prześlij do Odoo."
+"przyciąć, najpierw pobierz go z oryginalnego źródła i prześlij do Webdoo."
 
 #. module: html_editor
 #. odoo-javascript
@@ -2915,7 +2915,7 @@ msgstr "dynamiczny"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "np. https://www.odoo.com"
 
 #. module: html_editor

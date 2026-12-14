@@ -131,8 +131,8 @@ msgstr "Geen gegevens"
 #. odoo-javascript
 #: code:addons/api_doc/static/src/doc_client.xml:0
 #: model_terms:ir.ui.view,arch_db:api_doc.docclient
-msgid "Odoo Runtime Doc"
-msgstr "Odoo Runtime Documentatie"
+msgid "Webdoo Runtime Doc"
+msgstr "Webdoo Runtime Documentatie"
 
 #. module: api_doc
 #. odoo-javascript

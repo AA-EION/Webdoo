@@ -164,10 +164,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail_bot/models/res_users.py:0
 msgid ""
-"Odoo's Discuss application helps employees collaborate efficiently. I'm here "
+"Webdoo's Discuss application helps employees collaborate efficiently. I'm here "
 "to help you explore its features."
 msgstr ""
-"L’application Discussion d’Odoo permet aux employés de collaborer "
+"L’application Discussion d’Webdoo permet aux employés de collaborer "
 "efficacement. Je suis là pour vous aider à découvrir ses fonctionnalités."
 
 #. module: mail_bot
@@ -260,11 +260,11 @@ msgstr ""
 msgid ""
 "That's the end of this overview. You can %(bold_start)sclose this "
 "conversation%(bold_end)s or type %(command_start)sstart the tour%"
-"(command_end)s to see it again. Enjoy exploring Odoo!"
+"(command_end)s to see it again. Enjoy exploring Webdoo!"
 msgstr ""
 "Cet aperçu est terminé. Vous pouvez %(bold_start)sfermer cette conversation%"
 "(bold_end)s ou saisir %(command_start)slancer la visite%(command_end)s pour "
-"le revoir. Bonne découverte d’Odoo !"
+"le revoir. Bonne découverte d’Webdoo !"
 
 #. module: mail_bot
 #. odoo-python

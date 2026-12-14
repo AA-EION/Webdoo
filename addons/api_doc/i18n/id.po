@@ -129,8 +129,8 @@ msgstr "Tidak Ada Data"
 #. odoo-javascript
 #: code:addons/api_doc/static/src/doc_client.xml:0
 #: model_terms:ir.ui.view,arch_db:api_doc.docclient
-msgid "Odoo Runtime Doc"
-msgstr "Odoo Runtime Doc"
+msgid "Webdoo Runtime Doc"
+msgstr "Webdoo Runtime Doc"
 
 #. module: api_doc
 #. odoo-javascript

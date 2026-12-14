@@ -144,10 +144,10 @@ msgstr "کلیدهای API"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"API Keys allow your users to access Odoo with external tools when multi-"
+"API Keys allow your users to access Webdoo with external tools when multi-"
 "factor authentication is enabled."
 msgstr ""
-"کلیدهای API به کاربران شما این امکان را می‌دهند که با ابزارهای خارجی به Odoo "
+"کلیدهای API به کاربران شما این امکان را می‌دهند که با ابزارهای خارجی به Webdoo "
 "دسترسی پیدا کنند، زمانی که احراز هویت چندمرحله‌ای فعال باشد."
 
 #. module: base_setup
@@ -477,7 +477,7 @@ msgstr "احراز هویت OAuth"
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
-msgid "Odoo"
+msgid "Webdoo"
 msgstr "اودو"
 
 #. module: base_setup
@@ -573,10 +573,10 @@ msgstr ""
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"This name will be used for the application when Odoo is installed through "
+"This name will be used for the application when Webdoo is installed through "
 "the browser."
 msgstr ""
-"این نام برای برنامه زمانی که Odoo از طریق مرورگر نصب می‌شود، استفاده خواهد شد."
+"این نام برای برنامه زمانی که Webdoo از طریق مرورگر نصب می‌شود، استفاده خواهد شد."
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_web_unsplash
@@ -622,11 +622,11 @@ msgstr "ارزش افزوده"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"When populating your address book, Odoo provides a list of matching "
+"When populating your address book, Webdoo provides a list of matching "
 "companies. When selecting one item, the company data and logo are auto-"
 "filled."
 msgstr ""
-"هنگامی که دفترچه آدرس خود را پر می کنید، Odoo لیستی از شرکت های منطبق را "
+"هنگامی که دفترچه آدرس خود را پر می کنید، Webdoo لیستی از شرکت های منطبق را "
 "ارائه می دهد. هنگام انتخاب یک مورد، داده های شرکت و لوگو به طور خودکار پر می "
 "شوند."
 

@@ -678,26 +678,26 @@ msgstr "50 m"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_card
 msgid ""
-"50,000+ companies run Odoo <br class=\"d-none d-lg-inline\"/>to grow their "
-"businesses."
+"Join the companies that <br class=\"d-none d-lg-inline\"/>grow their "
+"business with us."
 msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_call_to_action
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
-msgid "50,000+ companies run Odoo to grow their businesses."
-msgstr "50,000+ podjetij uporablja Odoo za rast svojega poslovanja."
+msgid "Join the companies that grow their business with us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_box
 #: model_terms:ir.ui.view,arch_db:website.s_cta_centered
-msgid "50,000+ companies run Odoo<br/>to grow their businesses."
+msgid "Join the companies that<br/>grow their business with us."
 msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mobile
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mockups
-msgid "50,000+ companies trust Odoo."
+msgid "Companies trust us."
 msgstr ""
 
 #. module: website
@@ -5309,7 +5309,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_form_aside
 msgid ""
 "Chat with us through or fill in this form to get information about anything "
-"related to Odoo apps, services, our company."
+"related to our products, services, our company."
 msgstr ""
 
 #. module: website
@@ -6932,7 +6932,7 @@ msgstr "Načrtovanje"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_table_of_content
 msgid ""
-"Design Odoo templates easily with clean HTML and Bootstrap CSS. These "
+"Design Webdoo templates easily with clean HTML and Bootstrap CSS. These "
 "templates offer a responsive, mobile-first design, making them simple to "
 "customize and perfect for any web project, from corporate sites to personal "
 "blogs."
@@ -9426,8 +9426,8 @@ msgstr "Pojdi na spletno stran"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.layout
-msgid "Go to your Odoo Apps"
-msgstr "Pojdite v Odoo aplikacije"
+msgid "Go to your Webdoo Apps"
+msgstr "Pojdite v Webdoo aplikacije"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -9646,8 +9646,8 @@ msgstr ""
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
-msgid "Happy Odoo Anniversary!"
-msgstr "Srečno obletnico Odoo!"
+msgid "Happy Anniversary!"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_avatars
@@ -13578,8 +13578,8 @@ msgstr ""
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/website_info_option.xml:0
-msgid "Odoo Information"
-msgstr "Informacije o Odoo"
+msgid "Webdoo Information"
+msgstr "Informacije o Webdoo"
 
 #. module: website
 #. odoo-javascript
@@ -13589,8 +13589,8 @@ msgstr "Meni Odoo"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
-msgid "Odoo Version"
-msgstr "Odoo različica"
+msgid "Webdoo Version"
+msgstr "Webdoo različica"
 
 #. module: website
 #: model:ir.module.module,description:base.module_website
@@ -16452,7 +16452,7 @@ msgstr "Iskanje obiskovalca"
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_1
 msgid ""
 "Search in the media dialogue when you need photos to illustrate your "
-"website. Odoo's integration with Unsplash, featuring millions of royalty "
+"website. Webdoo's integration with Unsplash, featuring millions of royalty "
 "free and high quality photos, makes it possible for you to get the perfect "
 "picture, in just a few clicks."
 msgstr ""
@@ -19117,12 +19117,12 @@ msgstr ""
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_2
 msgid ""
 "To get more visitors, you should target keywords that are often searched in "
-"Google. With the built-in SEO tool, once you define a few keywords, Odoo "
+"Google. With the built-in SEO tool, once you define a few keywords, Webdoo "
 "will recommend you the best keywords to target. Then adapt your title and "
 "description accordingly to boost your traffic."
 msgstr ""
 "Če želite pridobiti več obiskovalcev, se osredotočite na ključne besede, ki "
-"se pogosto iščejo v Googlu. Z vgrajenim orodjem SEO vam bo Odoo, ko določite "
+"se pogosto iščejo v Googlu. Z vgrajenim orodjem SEO vam bo Webdoo, ko določite "
 "nekaj ključnih besed, priporočil najboljše ključne besede, na katere se "
 "lahko osredotočite. Nato ustrezno prilagodite naslov in opis ter tako "
 "povečajte obisk."
@@ -21504,7 +21504,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/instagram_option.xml:0
 msgid ""
-"Your Instagram page must be public to be integrated into an Odoo website."
+"Your Instagram page must be public to be integrated into a Webdoo website."
 msgstr ""
 
 #. module: website
@@ -22224,8 +22224,8 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"frontend_lang (Odoo)<br/>\n"
-"                                            tz (Odoo)"
+"frontend_lang (Webdoo)<br/>\n"
+"                                            tz (Webdoo)"
 msgstr ""
 
 #. module: website
@@ -22521,10 +22521,10 @@ msgstr "iPhone"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"im_livechat_previous_operator (Odoo)<br/>\n"
-"                                            utm_campaign (Odoo)<br/>\n"
-"                                            utm_source (Odoo)<br/>\n"
-"                                            utm_medium (Odoo)"
+"im_livechat_previous_operator (Webdoo)<br/>\n"
+"                                            utm_campaign (Webdoo)<br/>\n"
+"                                            utm_source (Webdoo)<br/>\n"
+"                                            utm_medium (Webdoo)"
 msgstr ""
 
 #. module: website
@@ -22559,8 +22559,8 @@ msgstr "info@vašepodjetje.example.com"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 msgid ""
-"instance of Odoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://www.odoo.com\">Open Source ERP</a>."
+"instance of Webdoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
+"href=\"https://github.com/AA-EION/Webdoo\">open source website builder</a>."
 msgstr ""
 
 #. module: website
@@ -22908,8 +22908,8 @@ msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
-msgid "session_id (Odoo)<br/>"
-msgstr "session_id (Odoo)<br/>"
+msgid "session_id (Webdoo)<br/>"
+msgstr "session_id (Webdoo)<br/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets

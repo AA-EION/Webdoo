@@ -43,7 +43,7 @@ msgid ""
 "Chat, mail gateway and private channel.\n"
 "=======================================\n"
 "\n"
-"Communicate with your colleagues/customers/guest within Odoo.\n"
+"Communicate with your colleagues/customers/guest within Webdoo.\n"
 "\n"
 "Discuss/Chat\n"
 "------------\n"
@@ -55,7 +55,7 @@ msgid ""
 "Mail gateway\n"
 "------------\n"
 "Sending information and documents made simplified. You can send emails\n"
-"from Odoo itself, and that too with great possibilities. For example,\n"
+"from Webdoo itself, and that too with great possibilities. For example,\n"
 "design a beautiful email template for the invoices, and use the same\n"
 "for all your customers, no need to do the same exercise every time.\n"
 "\n"
@@ -72,11 +72,11 @@ msgid ""
 "============================================\n"
 "Enter the parameters of your POP/IMAP account(s), and any incoming emails "
 "on\n"
-"these accounts will be automatically downloaded into your Odoo system. All\n"
+"these accounts will be automatically downloaded into your Webdoo system. All\n"
 "POP3/IMAP-compatible servers are supported, included those that require an\n"
 "encrypted SSL/TLS connection.\n"
 "This can be used to easily create email-based workflows for many email-"
-"enabled Odoo documents, such as:\n"
+"enabled Webdoo documents, such as:\n"
 "\n"
 "* CRM Leads/Opportunities\n"
 "* CRM Claims\n"
@@ -90,9 +90,9 @@ msgid ""
 "will\n"
 "automatically spawn new documents of the chosen type, so it's a snap to "
 "create a\n"
-"mailbox-to-Odoo integration. Even better: these documents directly act as "
+"mailbox-to-Webdoo integration. Even better: these documents directly act as "
 "mini\n"
-"conversations synchronized by email. You can reply from within Odoo, and "
+"conversations synchronized by email. You can reply from within Webdoo, and "
 "the\n"
 "answers will automatically be collected when they come back, and attached to "
 "the\n"
@@ -105,7 +105,7 @@ msgstr ""
 "Chat, gateway de e-mail e canal privado.\n"
 "=======================================\n"
 "\n"
-"Comunique-se com seus colegas/clientes/convidados dentro do Odoo.\n"
+"Comunique-se com seus colegas/clientes/convidados dentro do Webdoo.\n"
 "\n"
 "Mensagem/Chat\n"
 "------------\n"
@@ -118,7 +118,7 @@ msgstr ""
 "Gateway de e-mail\n"
 "------------\n"
 "Envio de informações e documentos simplificado. Você pode enviar e-mails\n"
-"a partir do próprio Odoo, e isso também com grandes possibilidades. Por "
+"a partir do próprio Webdoo, e isso também com grandes possibilidades. Por "
 "exemplo,\n"
 "crie um belo modelo de e-mail para as faturas e use o mesmo\n"
 "para todos os seus clientes, sem necessidade de fazer o mesmo exercício "
@@ -140,12 +140,12 @@ msgstr ""
 "============================================\n"
 "Insira os parâmetros de sua(s) conta(s) POP/IMAP e todos os e-mails "
 "recebidos nessas\n"
-"contas serão baixados automaticamente para o seu sistema Odoo. Todos os\n"
+"contas serão baixados automaticamente para o seu sistema Webdoo. Todos os\n"
 "servidores compatíveis com POP3/IMAP são suportados, incluindo aqueles que "
 "exigem uma\n"
 "conexão SSL/TLS criptografada.\n"
 "Isso pode ser usado para criar facilmente fluxos de trabalho baseados em e-"
-"mail para muitos documentos Odoo habilitados para e-mail, tais como:\n"
+"mail para muitos documentos Webdoo habilitados para e-mail, tais como:\n"
 "\n"
 "* Leads/Oportunidades de CRM\n"
 "* Reclamações de CRM\n"
@@ -159,9 +159,9 @@ msgstr ""
 "mails irão\n"
 "gerar automaticamente novos documentos do tipo escolhido, por isso é muito "
 "fácil criar uma\n"
-"integração entre a caixa de correio e o Odoo. Melhor ainda: esses documentos "
+"integração entre a caixa de correio e o Webdoo. Melhor ainda: esses documentos "
 "funcionam diretamente como mini\n"
-"conversas sincronizadas por e-mail. Você pode responder dentro do Odoo, e "
+"conversas sincronizadas por e-mail. Você pode responder dentro do Webdoo, e "
 "as\n"
 "respostas serão coletadas automaticamente quando chegarem e anexadas ao\n"
 "mesmo documento de *conversa*.\n"
@@ -196,13 +196,13 @@ msgid ""
 "            <p class=\"o_view_nocontent_smiling_face\">\n"
 "                Add addresses to the Allowed List\n"
 "            </p><p>\n"
-"                To protect you from spam and reply loops, Odoo automatically "
+"                To protect you from spam and reply loops, Webdoo automatically "
 "blocks emails\n"
 "                coming to your gateway past a threshold of <b>%(threshold)i</"
 "b> emails every <b>%(minutes)i</b>\n"
 "                minutes. If there are some addresses from which you need to "
 "receive very frequent\n"
-"                updates, you can however add them below and Odoo will let "
+"                updates, you can however add them below and Webdoo will let "
 "them go through.\n"
 "            </p>"
 msgstr ""
@@ -210,13 +210,13 @@ msgstr ""
 "            <p class=\"o_view_nocontent_smiling_face\">\n"
 "                Adicione endereços de e-mail à lista de permitidos\n"
 "            </p><p>\n"
-"                Para te proteger de spam e loops de respostas, o Odoo "
+"                Para te proteger de spam e loops de respostas, o Webdoo "
 "automaticamente bloqueia e-mails\n"
 "                que chegam ao seu gateway acima do limite de <b>%"
 "(threshold)i</b> e-mails a cada <b>%(minutes)i</b>\n"
 "                minutos. Caso hajam e-mails dos quais você precise receber "
 "atualizações\n"
-"                frequentes, você pode adicioná-los abaixo e o Odoo não "
+"                frequentes, você pode adicioná-los abaixo e o Webdoo não "
 "filtrará os e-mails.\n"
 "            </p>"
 
@@ -6845,12 +6845,12 @@ msgstr "Passe o mouse sobre sua mensagem para revelar suas ações"
 msgid ""
 "How notifications for document messages and system updates are delivered:\n"
 "- By email: Notifications are sent to your email address.\n"
-"- In Odoo: Notifications appear in your Odoo inbox."
+"- In Webdoo: Notifications appear in your Webdoo inbox."
 msgstr ""
 "Como as notificações de mensagens de documentos e atualizações do sistema "
 "são entregues:\n"
 "- Por e-mail: As notificações são enviadas para seu endereço de e-mail.\n"
-"- No Odoo: As notificações aparecem na sua caixa de entrada do Odoo."
+"- No Webdoo: As notificações aparecem na sua caixa de entrada do Webdoo."
 
 #. module: mail
 #: model:ir.model,name:mail.model_mail_ice_server
@@ -7187,11 +7187,11 @@ msgstr ""
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_config_settings__alias_domain_id
 msgid ""
-"If you have setup a catch-all email domain redirected to the Odoo server, "
+"If you have setup a catch-all email domain redirected to the Webdoo server, "
 "enter the domain name here."
 msgstr ""
 "Se você tiver uma configuração de e-mail 'catch-all' redirecionado para o "
-"servidor Odoo, digite o nome do domínio aqui."
+"servidor Webdoo, digite o nome do domínio aqui."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_config_settings__use_sfu_server
@@ -7300,8 +7300,8 @@ msgstr "Em %(country)s"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__res_users__notification_type__inbox
-msgid "In Odoo"
-msgstr "No Odoo"
+msgid "In Webdoo"
+msgstr "No Webdoo"
 
 #. module: mail
 #. odoo-javascript
@@ -7859,14 +7859,14 @@ msgid ""
 "browser will \n"
 "          keep the private key secret and use it for decrypting the payload\n"
 "- auth: The auth value should be treated as a secret and not shared outside "
-"of Odoo"
+"of Webdoo"
 msgstr ""
 "Refere-se às chaves do navegador usadas pela notificação: \n"
 "- p256dh: é a chave pública de assinatura gerada pelo navegador. O navegador "
 "manterá a chave privada em segredo e a usará para descriptografar a carga "
 "útil\n"
 "- auth: o valor de auth deve ser tratado como um segredo e não deve ser "
-"compartilhado fora do Odoo"
+"compartilhado fora do Webdoo"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_tracking_duration_mixin__duration_tracking
@@ -10108,20 +10108,20 @@ msgstr "SO"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_notification_layout
 #: model_terms:ir.ui.view,arch_db:mail.mail_notification_light
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/notification_permission_service.js:0
-msgid "Odoo will not send notifications on this device."
-msgstr "O Odoo não enviará notificações para este dispositivo."
+msgid "Webdoo will not send notifications on this device."
+msgstr "O Webdoo não enviará notificações para este dispositivo."
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/notification_permission_service.js:0
-msgid "Odoo will send notifications on this device!"
-msgstr "O Odoo enviará notificações neste dispositivo."
+msgid "Webdoo will send notifications on this device!"
+msgstr "O Webdoo enviará notificações neste dispositivo."
 
 #. module: mail
 #. odoo-javascript
@@ -10259,8 +10259,8 @@ msgstr "Apenas os arquivos serão baixados."
 
 #. module: mail
 #: model:ir.model.constraint,message:mail.constraint_res_users_notification_type
-msgid "Only internal user can receive notifications in Odoo"
-msgstr "Somente usuários internos podem receber notificações no Odoo"
+msgid "Only internal user can receive notifications in Webdoo"
+msgstr "Somente usuários internos podem receber notificações no Webdoo"
 
 #. module: mail
 #. odoo-python
@@ -11567,8 +11567,8 @@ msgstr "Motivo"
 
 #. module: mail
 #: model:res.groups,name:mail.group_mail_notification_type_inbox
-msgid "Receive notifications in Odoo"
-msgstr "Receber notificações no Odoo"
+msgid "Receive notifications in Webdoo"
+msgstr "Receber notificações no Webdoo"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_mail__state__received
@@ -14013,11 +14013,11 @@ msgstr "A mensagem a partir da qual o canal foi criado."
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_alias__alias_model_id
 msgid ""
-"The model (Odoo Document Kind) to which this alias corresponds. Any incoming "
+"The model (Webdoo Document Kind) to which this alias corresponds. Any incoming "
 "email that does not reply to an existing record will cause the creation of a "
 "new record of this model (e.g. a Project Task)"
 msgstr ""
-"O modelo (tipo de documento do Odoo) ao qual esse alias corresponde. "
+"O modelo (tipo de documento do Webdoo) ao qual esse alias corresponde. "
 "Qualquer e-mail recebido que não responda a um registro existente causará a "
 "criação de um novo registro desse modelo (ex.: uma tarefa de projeto)"
 
@@ -14356,11 +14356,11 @@ msgstr "Esta mensagem foi removida"
 msgid ""
 "This option permanently removes any track of email after it's been sent, "
 "including from the Technical menu in the Settings, in order to preserve "
-"storage space of your Odoo database."
+"storage space of your Webdoo database."
 msgstr ""
 "Esta opção remove permanentemente qualquer rastro de e-mail após o seu "
 "envio, inclusive do menu técnico nas Definições, a fim de preservar o espaço "
-"de armazenamento da sua base de dados Odoo."
+"de armazenamento da sua base de dados Webdoo."
 
 #. module: mail
 #. odoo-javascript
@@ -16613,8 +16613,8 @@ msgstr ""
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_call_artifact.py:0
-msgid "Your meeting recording is available in Odoo."
-msgstr "A gravação da sua reunião está disponível no Odoo."
+msgid "Your meeting recording is available in Webdoo."
+msgstr "A gravação da sua reunião está disponível no Webdoo."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_users_form_mail

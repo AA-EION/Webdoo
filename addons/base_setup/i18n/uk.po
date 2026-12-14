@@ -145,10 +145,10 @@ msgstr "API ключі"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"API Keys allow your users to access Odoo with external tools when multi-"
+"API Keys allow your users to access Webdoo with external tools when multi-"
 "factor authentication is enabled."
 msgstr ""
-"Ключі API дозволяють вашим користувачам отримувати доступ до Odoo за "
+"Ключі API дозволяють вашим користувачам отримувати доступ до Webdoo за "
 "допомогою зовнішніх інструментів, коли ввімкнено багатофакторну "
 "автентифікацію."
 
@@ -484,8 +484,8 @@ msgstr "Аутентифікація OAuth"
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_partner_autocomplete
@@ -580,10 +580,10 @@ msgstr ""
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"This name will be used for the application when Odoo is installed through "
+"This name will be used for the application when Webdoo is installed through "
 "the browser."
 msgstr ""
-"Ця назва використовуватиметься для додатка, коли Odoo буде встановлено через "
+"Ця назва використовуватиметься для додатка, коли Webdoo буде встановлено через "
 "браузер."
 
 #. module: base_setup
@@ -631,11 +631,11 @@ msgstr "ПДВ"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"When populating your address book, Odoo provides a list of matching "
+"When populating your address book, Webdoo provides a list of matching "
 "companies. When selecting one item, the company data and logo are auto-"
 "filled."
 msgstr ""
-"Після заповнення адресної книги Odoo надає список відповідних компаній. При "
+"Після заповнення адресної книги Webdoo надає список відповідних компаній. При "
 "виборі одного елемента дані та логотип компанії заповнюються автоматично."
 
 #. module: base_setup

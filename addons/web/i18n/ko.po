@@ -1910,7 +1910,7 @@ msgstr "브라우저 권한 확인"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
 msgid ""
-"Check your network connection and come back here. Odoo will load as soon as "
+"Check your network connection and come back here. Webdoo will load as soon as "
 "you're back online."
 msgstr ""
 "네트워크 연결을 확인한 후 이 페이지로 돌아와 주세요. 온라인 연결 상태가 되면 "
@@ -5855,14 +5855,14 @@ msgstr "객체"
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml:0
 #: model_terms:ir.ui.view,arch_db:web.brand_promotion_message
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Client Error"
-msgstr "Odoo 클라이언트 오류"
+msgid "Webdoo Client Error"
+msgstr "Webdoo 클라이언트 오류"
 
 #. module: web
 #. odoo-javascript
@@ -5873,14 +5873,14 @@ msgstr "Odoo 유료버전"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Error"
-msgstr "Odoo 오류"
+msgid "Webdoo Error"
+msgstr "Webdoo 오류"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Network Error"
-msgstr "Odoo 네트워크 에러"
+msgid "Webdoo Network Error"
+msgstr "Webdoo 네트워크 에러"
 
 #. module: web
 #. odoo-javascript
@@ -5892,31 +5892,31 @@ msgstr "Odoo S.A."
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Server Error"
-msgstr "Odoo 서버 에러"
+msgid "Webdoo Server Error"
+msgstr "Webdoo 서버 에러"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Odoo Session Expired"
-msgstr "Odoo 세션 만료"
+msgid "Webdoo Session Expired"
+msgstr "Webdoo 세션 만료"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Warning"
-msgstr "Odoo 주의 안내"
+msgid "Webdoo Warning"
+msgstr "Webdoo 주의 안내"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
-msgid "Odoo logo"
-msgstr "Odoo 로고"
+msgid "Webdoo logo"
+msgstr "Webdoo 로고"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_video_scanner.js:0
-msgid "Odoo needs your authorization first."
+msgid "Webdoo needs your authorization first."
 msgstr "Odoo는 먼저 사용자의 승인을 받아야 합니다."
 
 #. module: web
@@ -6356,8 +6356,8 @@ msgstr "Powered by %s%s"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.login_layout
-msgid "Powered by <span>Odoo</span>"
-msgstr "Powered by <span>Odoo</span>"
+msgid "Powered by <span>Webdoo</span>"
+msgstr "Powered by <span>Webdoo</span>"
 
 #. module: web
 #. odoo-javascript
@@ -9141,7 +9141,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/start.js:0
 msgid ""
-"You are currently using a non-secure context. As a result, some Odoo "
+"You are currently using a non-secure context. As a result, some Webdoo "
 "features may be unavailable or function improperly. For more information, "
 "please visit: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/"
 "Secure_Contexts"
@@ -9224,7 +9224,7 @@ msgstr "동적 자리 표시자 선택기를 열기 전에 모델을 먼저 선�
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
-"You need to start Odoo with at least two workers to print a pdf version of "
+"You need to start Webdoo with at least two workers to print a pdf version of "
 "the reports."
 msgstr ""
 "pdf 버전의 보고서를 인쇄하려면 두 명 이상의 직원으로 Odoo를 시작해야 합니다."
@@ -9241,8 +9241,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Your Odoo session expired. The current page is about to be refreshed."
-msgstr "Odoo 세션이 만료되었습니다. 현재 페이지를 새로고침 합니다."
+msgid "Your Webdoo session expired. The current page is about to be refreshed."
+msgstr "Webdoo 세션이 만료되었습니다. 현재 페이지를 새로고침 합니다."
 
 #. module: web
 #. odoo-javascript

@@ -145,10 +145,10 @@ msgstr "Ключи API"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"API Keys allow your users to access Odoo with external tools when multi-"
+"API Keys allow your users to access Webdoo with external tools when multi-"
 "factor authentication is enabled."
 msgstr ""
-"Ключи API позволяют вашим пользователям получать доступ к Odoo с помощью "
+"Ключи API позволяют вашим пользователям получать доступ к Webdoo с помощью "
 "внешних инструментов, если включена многофакторная аутентификация."
 
 #. module: base_setup
@@ -486,8 +486,8 @@ msgstr "Аутентификация OAuth"
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_partner_autocomplete
@@ -582,10 +582,10 @@ msgstr ""
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"This name will be used for the application when Odoo is installed through "
+"This name will be used for the application when Webdoo is installed through "
 "the browser."
 msgstr ""
-"Это имя будет использоваться для приложения при установке Odoo через браузер."
+"Это имя будет использоваться для приложения при установке Webdoo через браузер."
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_web_unsplash
@@ -632,11 +632,11 @@ msgstr "НДС"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"When populating your address book, Odoo provides a list of matching "
+"When populating your address book, Webdoo provides a list of matching "
 "companies. When selecting one item, the company data and logo are auto-"
 "filled."
 msgstr ""
-"При заполнении адресной книги Odoo предоставляет список подходящих компаний. "
+"При заполнении адресной книги Webdoo предоставляет список подходящих компаний. "
 "При выборе одного элемента данные компании и логотип заполняются "
 "автоматически."
 

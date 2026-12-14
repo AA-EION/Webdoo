@@ -910,8 +910,8 @@ msgstr "노트"
 
 #. module: portal
 #: model_terms:ir.ui.view,arch_db:portal.portal_record_sidebar
-msgid "Odoo Logo"
-msgstr "Odoo 로고"
+msgid "Webdoo Logo"
+msgstr "Webdoo 로고"
 
 #. module: portal
 #. odoo-python
@@ -1472,7 +1472,7 @@ msgstr "우편번호"
 #. module: portal
 #. odoo-javascript
 #: code:addons/portal/static/src/xml/portal_security.xml:0
-msgid "e.g. \"Odoo MCP\""
+msgid "e.g. \"Webdoo MCP\""
 msgstr ""
 
 #. module: portal

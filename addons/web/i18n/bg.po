@@ -1930,10 +1930,10 @@ msgstr "Проверете разрешенията на браузъра си"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
 msgid ""
-"Check your network connection and come back here. Odoo will load as soon as "
+"Check your network connection and come back here. Webdoo will load as soon as "
 "you're back online."
 msgstr ""
-"Проверете мрежовата си връзка и се върнете тук. Odoo ще се зареди веднага "
+"Проверете мрежовата си връзка и се върнете тук. Webdoo ще се зареди веднага "
 "щом сте отново онлайн."
 
 #. module: web
@@ -5899,14 +5899,14 @@ msgstr "Обекти"
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml:0
 #: model_terms:ir.ui.view,arch_db:web.brand_promotion_message
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Client Error"
-msgstr "Клиентска грешка на Odoo"
+msgid "Webdoo Client Error"
+msgstr "Клиентска грешка на Webdoo"
 
 #. module: web
 #. odoo-javascript
@@ -5917,14 +5917,14 @@ msgstr "Odoo Enterprise"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Error"
-msgstr "Грешка с Odoo"
+msgid "Webdoo Error"
+msgstr "Грешка с Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Network Error"
-msgstr "Мрежова грешка на Odoo"
+msgid "Webdoo Network Error"
+msgstr "Мрежова грешка на Webdoo"
 
 #. module: web
 #. odoo-javascript
@@ -5936,32 +5936,32 @@ msgstr "Odoo S.A."
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Server Error"
-msgstr "Сървърна грешка на Odoo"
+msgid "Webdoo Server Error"
+msgstr "Сървърна грешка на Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Odoo Session Expired"
-msgstr "Сесията в Odoo е изтекла"
+msgid "Webdoo Session Expired"
+msgstr "Сесията в Webdoo е изтекла"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Warning"
-msgstr "Предупреждение на Odoo"
+msgid "Webdoo Warning"
+msgstr "Предупреждение на Webdoo"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
-msgid "Odoo logo"
-msgstr "Лого на Odoo"
+msgid "Webdoo logo"
+msgstr "Лого на Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_video_scanner.js:0
-msgid "Odoo needs your authorization first."
-msgstr "Odoo първо се нуждае от вашето разрешение."
+msgid "Webdoo needs your authorization first."
+msgstr "Webdoo първо се нуждае от вашето разрешение."
 
 #. module: web
 #. odoo-javascript
@@ -6401,8 +6401,8 @@ msgstr "Реализирано от %s%s"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.login_layout
-msgid "Powered by <span>Odoo</span>"
-msgstr "Осъществено от <span>Odoo</span>"
+msgid "Powered by <span>Webdoo</span>"
+msgstr "Осъществено от <span>Webdoo</span>"
 
 #. module: web
 #. odoo-javascript
@@ -9201,7 +9201,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/start.js:0
 msgid ""
-"You are currently using a non-secure context. As a result, some Odoo "
+"You are currently using a non-secure context. As a result, some Webdoo "
 "features may be unavailable or function improperly. For more information, "
 "please visit: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/"
 "Secure_Contexts"
@@ -9287,10 +9287,10 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
-"You need to start Odoo with at least two workers to print a pdf version of "
+"You need to start Webdoo with at least two workers to print a pdf version of "
 "the reports."
 msgstr ""
-"Трябва да стартирате Odoo с поне два работни процеса, за да отпечатате pdf "
+"Трябва да стартирате Webdoo с поне два работни процеса, за да отпечатате pdf "
 "версия на отчетите."
 
 #. module: web
@@ -9305,8 +9305,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Your Odoo session expired. The current page is about to be refreshed."
-msgstr "Вашата Odoo сесия изтече. Текущата страница ще бъде презаредена."
+msgid "Your Webdoo session expired. The current page is about to be refreshed."
+msgstr "Вашата Webdoo сесия изтече. Текущата страница ще бъде презаредена."
 
 #. module: web
 #. odoo-javascript

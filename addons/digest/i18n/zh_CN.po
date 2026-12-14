@@ -44,8 +44,8 @@ msgstr "<span class=\"button\" id=\"button_open_report\">➔ 开启报告</span>
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
-msgid "<span class=\"odoo_link_text\">Odoo</span>"
-msgstr "<span class=\"odoo_link_text\">Odoo</span>"
+msgid "<span class=\"odoo_link_text\">Webdoo</span>"
+msgstr "<span class=\"odoo_link_text\">Webdoo</span>"
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
@@ -493,7 +493,7 @@ msgstr "提示详情"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
+msgid "Tip: A calculator in Webdoo"
 msgstr "提示：Odoo中的一个计算器"
 
 #. module: digest
@@ -530,7 +530,7 @@ msgstr "提示：使用快捷键来加快您的工作流"
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
+msgid "Tip: A calculator in Webdoo"
 msgstr "提示：Odoo中的一个计算器"
 
 #. module: digest
@@ -634,7 +634,7 @@ msgstr "您已成功退订<br/>"
 
 #. module: digest
 #: model:digest.digest,name:digest.digest_digest_default
-msgid "Your Odoo Periodic Digest"
+msgid "Your Webdoo Periodic Digest"
 msgstr "系统各功能状态日报"
 
 #. module: digest

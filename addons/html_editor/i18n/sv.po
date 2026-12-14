@@ -2443,10 +2443,10 @@ msgstr ""
 #: code:addons/html_editor/static/src/main/media/image_crop.js:0
 msgid ""
 "This type of image is not supported for cropping.<br/>If you want to crop "
-"it, please first download it from the original source and upload it in Odoo."
+"it, please first download it from the original source and upload it in Webdoo."
 msgstr ""
 "Denna typ av bild stöds inte för beskärning.<br/>Om du vill beskära den, "
-"ladda först ner den från originalkällan och ladda upp den i Odoo."
+"ladda först ner den från originalkällan och ladda upp den i Webdoo."
 
 #. module: html_editor
 #. odoo-javascript
@@ -2884,7 +2884,7 @@ msgstr ""
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "t.ex. https://www.odoo.com"
 
 #. module: html_editor

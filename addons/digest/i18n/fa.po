@@ -45,7 +45,7 @@ msgstr ""
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
-msgid "<span class=\"odoo_link_text\">Odoo</span>"
+msgid "<span class=\"odoo_link_text\">Webdoo</span>"
 msgstr "<span class=\"odoo_link_text\">اودو</span>"
 
 #. module: digest
@@ -499,7 +499,7 @@ msgstr "شرح نکته"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
+msgid "Tip: A calculator in Webdoo"
 msgstr "نکته: یک ماشین حساب در اودو"
 
 #. module: digest
@@ -536,7 +536,7 @@ msgstr "نکته: با استفاده از میانبرها، جریان کار 
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
+msgid "Tip: A calculator in Webdoo"
 msgstr "نکته: یک ماشین حساب در اودو"
 
 #. module: digest
@@ -643,7 +643,7 @@ msgstr "شما با موفقیت از اشتراک خارج شده‌اید از
 
 #. module: digest
 #: model:digest.digest,name:digest.digest_digest_default
-msgid "Your Odoo Periodic Digest"
+msgid "Your Webdoo Periodic Digest"
 msgstr "خلاصه‌ی دوره‌ای اودووی شما"
 
 #. module: digest

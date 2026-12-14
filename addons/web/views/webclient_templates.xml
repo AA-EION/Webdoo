@@ -137,7 +137,7 @@
         <t t-set="head">
             <t t-if="disable_opengraph">
                 <!-- Open Graph / Facebook -->
-                <meta property="og:site_name" content="Odoo"/>
+                <meta property="og:site_name" content="Webdoo"/>
                 <meta property="og:type" content="website"/>
                 <meta property="og:url" t-att-content="og_url"/>
                 <meta property="og:title" t-att-content="og_title"/>
@@ -148,7 +148,6 @@
                 <meta property="og:image:height" content="420"/>
                 <!-- Twitter -->
                 <meta name="twitter:card" content="summary_large_image"/>
-                <meta name="twitter:site" content="@Odoo"/>
                 <meta name="twitter:url" t-att-content="og_url"/>
                 <meta name="twitter:domain" t-att-content="og_domain"/>
                 <meta name="twitter:title" t-att-content="og_title"/>
@@ -276,7 +275,7 @@
     <template id="web.webclient_bootstrap">
         <t t-set="head">
             <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
-            <meta name="theme-color" content="#71639e"/>
+            <meta name="theme-color" content="#000000"/>
             <link rel="manifest" href="/web/manifest.webmanifest" crossorigin="use-credentials"/>
             <link rel="apple-touch-icon" href="/web/static/img/webdoo-icon-ios.png"/>
             <script type="text/javascript">
@@ -348,9 +347,9 @@
                 filter: grayscale(.6);
                 }
                 .card button {
-                background-color: #714B67;
+                background-color: #000000;
                 color: #FFFFFF;
-                border: 1px solid #714B67;
+                border: 1px solid #000000;
                 border-radius: .25rem;
                 padding: .5rem 1rem;
                 cursor: pointer;
@@ -365,9 +364,9 @@
             title.translate="Offline"
             head="head">
             <div class="card">
-                <img t-attf-src="data:image/png;base64,{{odoo_icon.to_base64()}}" alt="Odoo logo"/>
+                <img t-attf-src="data:image/png;base64,{{odoo_icon.to_base64()}}" alt="Webdoo logo"/>
                 <h1>You are offline</h1>
-                <p>Check your network connection and come back here. Odoo will load as soon as you're back online.</p>
+                <p>Check your network connection and come back here. Webdoo will load as soon as you're back online.</p>
                 <button onclick="location.reload()">Check again</button>
             </div>
         </t>

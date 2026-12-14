@@ -736,28 +736,27 @@ msgstr "50 米"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_card
 msgid ""
-"50,000+ companies run Odoo <br class=\"d-none d-lg-inline\"/>to grow their "
-"businesses."
+"Join the companies that <br class=\"d-none d-lg-inline\"/>grow their "
+"business with us."
 msgstr ""
-"超过 50,000 家公司使用 Odoo<br class=\"d-none d-lg-inline\"/>来发展业务。"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_call_to_action
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
-msgid "50,000+ companies run Odoo to grow their businesses."
-msgstr "超过50,000家公司使用Odoo来发展业务。"
+msgid "Join the companies that grow their business with us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_box
 #: model_terms:ir.ui.view,arch_db:website.s_cta_centered
-msgid "50,000+ companies run Odoo<br/>to grow their businesses."
-msgstr "超过 50,000 家公司使用 Odoo 来发展业务。"
+msgid "Join the companies that<br/>grow their business with us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mobile
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mockups
-msgid "50,000+ companies trust Odoo."
-msgstr "超过 50,000 家公司信任 Odoo。"
+msgid "Companies trust us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -5830,10 +5829,8 @@ msgstr "图表数据"
 #: model_terms:ir.ui.view,arch_db:website.s_form_aside
 msgid ""
 "Chat with us through or fill in this form to get information about anything "
-"related to Odoo apps, services, our company."
+"related to our products, services, our company."
 msgstr ""
-"欢迎与我们聊天，或填写此表格，获取有关 Odoo 应用程序、服务及我们公司的更多信"
-"息。"
 
 #. module: website
 #: model:website.configurator.feature,description:website.feature_module_live_chat
@@ -7462,12 +7459,12 @@ msgstr "设计"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_table_of_content
 msgid ""
-"Design Odoo templates easily with clean HTML and Bootstrap CSS. These "
+"Design Webdoo templates easily with clean HTML and Bootstrap CSS. These "
 "templates offer a responsive, mobile-first design, making them simple to "
 "customize and perfect for any web project, from corporate sites to personal "
 "blogs."
 msgstr ""
-"使用简洁的 HTML 和 Bootstrap CSS 轻松设计 Odoo 模板。这些模板采用响应式、移动"
+"使用简洁的 HTML 和 Bootstrap CSS 轻松设计 Webdoo 模板。这些模板采用响应式、移动"
 "优先设计，易于定制，非常适合从企业网站到个人博客的任何网站项目。"
 
 #. module: website
@@ -9995,7 +9992,7 @@ msgstr "转至网站"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.layout
-msgid "Go to your Odoo Apps"
+msgid "Go to your Webdoo Apps"
 msgstr "转到您的Odoo应用程序"
 
 #. module: website
@@ -10219,8 +10216,8 @@ msgstr "手工制作：全部自制，只为您而做。"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
-msgid "Happy Odoo Anniversary!"
-msgstr "Odoo 周年快乐！"
+msgid "Happy Anniversary!"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_avatars
@@ -14155,8 +14152,8 @@ msgstr "我们的故事"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/website_info_option.xml:0
-msgid "Odoo Information"
-msgstr "Odoo 信息"
+msgid "Webdoo Information"
+msgstr "Webdoo 信息"
 
 #. module: website
 #. odoo-javascript
@@ -14166,7 +14163,7 @@ msgstr "Odoo 菜单"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
-msgid "Odoo Version"
+msgid "Webdoo Version"
 msgstr "Odoo版本"
 
 #. module: website
@@ -17179,11 +17176,11 @@ msgstr "搜索访客"
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_1
 msgid ""
 "Search in the media dialogue when you need photos to illustrate your "
-"website. Odoo's integration with Unsplash, featuring millions of royalty "
+"website. Webdoo's integration with Unsplash, featuring millions of royalty "
 "free and high quality photos, makes it possible for you to get the perfect "
 "picture, in just a few clicks."
 msgstr ""
-"当您需要照片来说明您的网站时，请在媒体对话中搜索。 Odoo 与 Unsplash 集成，拥"
+"当您需要照片来说明您的网站时，请在媒体对话中搜索。 Webdoo 与 Unsplash 集成，拥"
 "有数百万张免版税和高质量的照片，让您只需点击几下即可获得完美的照片。"
 
 #. module: website
@@ -19869,12 +19866,12 @@ msgstr "为确保您不会丢失更改："
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_2
 msgid ""
 "To get more visitors, you should target keywords that are often searched in "
-"Google. With the built-in SEO tool, once you define a few keywords, Odoo "
+"Google. With the built-in SEO tool, once you define a few keywords, Webdoo "
 "will recommend you the best keywords to target. Then adapt your title and "
 "description accordingly to boost your traffic."
 msgstr ""
 "为了获得更多访问者，您应该定位在 谷歌 中经常搜索的关键字。借助内置的 SEO 工"
-"具，一旦您定义了几个关键字，Odoo 就会向您推荐最佳的目标关键字。然后相应地调整"
+"具，一旦您定义了几个关键字，Webdoo 就会向您推荐最佳的目标关键字。然后相应地调整"
 "您的标题和描述以增加您的流量。"
 
 #. module: website
@@ -22281,7 +22278,7 @@ msgstr "您的 Instagram 账号"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/instagram_option.xml:0
 msgid ""
-"Your Instagram page must be public to be integrated into an Odoo website."
+"Your Instagram page must be public to be integrated into a Webdoo website."
 msgstr "您的 Instagram 页面必须是公共的，才能整合到 ERP 网站中。"
 
 #. module: website
@@ -23081,8 +23078,8 @@ msgstr "在您的 Google Cloud 控制台中。"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"frontend_lang (Odoo)<br/>\n"
-"                                            tz (Odoo)"
+"frontend_lang (Webdoo)<br/>\n"
+"                                            tz (Webdoo)"
 msgstr ""
 
 #. module: website
@@ -23435,16 +23432,16 @@ msgstr "iPhone"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"im_livechat_previous_operator (Odoo)<br/>\n"
-"                                            utm_campaign (Odoo)<br/>\n"
-"                                            utm_source (Odoo)<br/>\n"
-"                                            utm_medium (Odoo)"
+"im_livechat_previous_operator (Webdoo)<br/>\n"
+"                                            utm_campaign (Webdoo)<br/>\n"
+"                                            utm_source (Webdoo)<br/>\n"
+"                                            utm_medium (Webdoo)"
 msgstr ""
-"im_livechat_previous_operator（由 Odoo 使用）<br/>\n"
-"                                            utm_campaign（由 Odoo 使用）<br/"
+"im_livechat_previous_operator（由 Webdoo 使用）<br/>\n"
+"                                            utm_campaign（由 Webdoo 使用）<br/"
 ">\n"
-"                                            utm_source（由 Odoo 使用）<br/>\n"
-"                                            utm_medium（由 Odoo 使用）"
+"                                            utm_source（由 Webdoo 使用）<br/>\n"
+"                                            utm_medium（由 Webdoo 使用）"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -23479,11 +23476,9 @@ msgstr "info@yourcompany.example.com"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 msgid ""
-"instance of Odoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://www.odoo.com\">Open Source ERP</a>."
+"instance of Webdoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
+"href=\"https://github.com/AA-EION/Webdoo\">open source website builder</a>."
 msgstr ""
-"Odoo 安装个体。Odoo 是<a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://www.odoo.com\">开放源码 ERP</a> 软件。"
 
 #. module: website
 #. odoo-python
@@ -23874,8 +23869,8 @@ msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
-msgid "session_id (Odoo)<br/>"
-msgstr "session_id (Odoo)<br/>"
+msgid "session_id (Webdoo)<br/>"
+msgstr "session_id (Webdoo)<br/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets

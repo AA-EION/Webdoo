@@ -23,10 +23,10 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base_import
 msgid ""
 "\n"
-"New extensible file import for Odoo\n"
+"New extensible file import for Webdoo\n"
 "======================================\n"
 "\n"
-"Re-implement Odoo's file import system:\n"
+"Re-implement Webdoo's file import system:\n"
 "\n"
 "* Server side, the previous system forces most of the logic into the\n"
 "  client which duplicates the effort (between clients), makes the\n"
@@ -40,7 +40,7 @@ msgid ""
 "  files) which may be simpler to handle in their work flow or from\n"
 "  their data production sources.\n"
 "\n"
-"* In a module, so that administrators and users of Odoo who do not\n"
+"* In a module, so that administrators and users of Webdoo who do not\n"
 "  need or want an online import can avoid it being available to users.\n"
 msgstr ""
 
@@ -444,12 +444,12 @@ msgstr ""
 #, fuzzy
 msgid ""
 "If the file contains\n"
-"                    the column names, Odoo can try auto-detecting the\n"
+"                    the column names, Webdoo can try auto-detecting the\n"
 "                    field corresponding to the column. This makes imports\n"
 "                    simpler especially when the file has many columns."
 msgstr ""
 "अगर फ़ाइल में\n"
-"                    कॉलम के नाम शामिल हैं, तो Odoo अपने-आप कॉलम\n"
+"                    कॉलम के नाम शामिल हैं, तो Webdoo अपने-आप कॉलम\n"
 "                    से संबंधित फ़ील्ड का पता लगाने की कोशिश कर सकता है. यह इंपोर्ट को "
 "आसान बनाता है\n"
 "                    खासकर जब फ़ाइल में बहुत से कॉलम हों।"
@@ -597,8 +597,8 @@ msgstr "दिए गए नाम से कोई रिकॉर्ड नह
 #. module: base_import
 #. odoo-javascript
 #: code:addons/base_import/static/src/import_data_content/import_data_content.xml:0
-msgid "Odoo Field"
-msgstr "Odoo फ़ील्ड"
+msgid "Webdoo Field"
+msgstr "Webdoo फ़ील्ड"
 
 #. module: base_import
 #. odoo-javascript
@@ -873,11 +873,11 @@ msgstr ""
 msgid ""
 "Use HH for hours in a 24h system, use II in conjonction with 'p' for a 12h "
 "system. You can use a custom format in addition to the suggestions provided. "
-"Leave empty to let Odoo guess the format (recommended)"
+"Leave empty to let Webdoo guess the format (recommended)"
 msgstr ""
 "24 घंटे वाली प्रणाली में घंटों के लिए HH का इस्तेमाल करें, 12 घंटे वाली प्रणाली में 'p' के साथ "
 "II का इस्तेमाल करें. दिए गए सुझावों के अलावा, आप अपनी पसंद का फ़ॉर्मैट भी इस्तेमाल कर सकते "
-"हैं. फ़ॉर्मैट खाली छोड़ने पर, Odoo अपने-आप इसका पता लगा लेगा (सुझाव दिया गया है)"
+"हैं. फ़ॉर्मैट खाली छोड़ने पर, Webdoo अपने-आप इसका पता लगा लेगा (सुझाव दिया गया है)"
 
 #. module: base_import
 #. odoo-javascript
@@ -885,12 +885,12 @@ msgstr ""
 msgid ""
 "Use YYYY to represent the year, MM for the month and DD for the day. Include "
 "separators such as a dot, forward slash or dash. You can use a custom format "
-"in addition to the suggestions provided. Leave empty to let Odoo guess the "
+"in addition to the suggestions provided. Leave empty to let Webdoo guess the "
 "format (recommended)"
 msgstr ""
 "साल दिखाने के लिए YYYY का इस्तेमाल करें, महीने के लिए MM और दिन के लिए DD का इस्तेमाल "
 "करें. विभाजक (सेपरेटर), जैसे डॉट, फ़ॉरवर्ड स्लैश या डैश को शामिल करें. दिए गए सुझावों के "
-"अलावा, आप अपनी पसंद का फ़ॉर्मैट भी इस्तेमाल कर सकते हैं. फ़ॉर्मैट खाली छोड़ने पर, Odoo अपने-"
+"अलावा, आप अपनी पसंद का फ़ॉर्मैट भी इस्तेमाल कर सकते हैं. फ़ॉर्मैट खाली छोड़ने पर, Webdoo अपने-"
 "आप इसका पता लगा लेगा (सुझाव दिया गया है)"
 
 #. module: base_import

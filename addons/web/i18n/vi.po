@@ -1915,10 +1915,10 @@ msgstr "Kiểm tra quyền của trình duyệt của bạn"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
 msgid ""
-"Check your network connection and come back here. Odoo will load as soon as "
+"Check your network connection and come back here. Webdoo will load as soon as "
 "you're back online."
 msgstr ""
-"Hãy kiểm tra kết nối mạng của bạn và quay lại. Odoo sẽ tải ngay khi bạn "
+"Hãy kiểm tra kết nối mạng của bạn và quay lại. Webdoo sẽ tải ngay khi bạn "
 "online trở lại."
 
 #. module: web
@@ -5867,13 +5867,13 @@ msgstr "Vật thể"
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml:0
 #: model_terms:ir.ui.view,arch_db:web.brand_promotion_message
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Client Error"
+msgid "Webdoo Client Error"
 msgstr "Lỗi phía máy khách"
 
 #. module: web
@@ -5885,14 +5885,14 @@ msgstr "Hệ thống cho Doanh nghiệp"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Error"
+msgid "Webdoo Error"
 msgstr "Lỗi hệ thống"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Network Error"
-msgstr "Lỗi mạng Odoo"
+msgid "Webdoo Network Error"
+msgstr "Lỗi mạng Webdoo"
 
 #. module: web
 #. odoo-javascript
@@ -5904,32 +5904,32 @@ msgstr "Odoo S.A."
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Server Error"
-msgstr "Lỗi máy chủ Odoo"
+msgid "Webdoo Server Error"
+msgstr "Lỗi máy chủ Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Odoo Session Expired"
+msgid "Webdoo Session Expired"
 msgstr "Phiên làm việc đã hết hạn"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Warning"
+msgid "Webdoo Warning"
 msgstr "Cảnh báo hệ thống"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
-msgid "Odoo logo"
-msgstr "Logo Odoo"
+msgid "Webdoo logo"
+msgstr "Logo Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_video_scanner.js:0
-msgid "Odoo needs your authorization first."
-msgstr "Odoo cần sự cho phép của bạn trước."
+msgid "Webdoo needs your authorization first."
+msgstr "Webdoo cần sự cho phép của bạn trước."
 
 #. module: web
 #. odoo-javascript
@@ -6367,8 +6367,8 @@ msgstr "Được hỗ trợ bởi %s%s"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.login_layout
-msgid "Powered by <span>Odoo</span>"
-msgstr "Được hỗ trợ bởi <span>Odoo</span>"
+msgid "Powered by <span>Webdoo</span>"
+msgstr "Được hỗ trợ bởi <span>Webdoo</span>"
 
 #. module: web
 #. odoo-javascript
@@ -9172,7 +9172,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/start.js:0
 msgid ""
-"You are currently using a non-secure context. As a result, some Odoo "
+"You are currently using a non-secure context. As a result, some Webdoo "
 "features may be unavailable or function improperly. For more information, "
 "please visit: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/"
 "Secure_Contexts"
@@ -9255,9 +9255,9 @@ msgstr "Bạn cần chọn một mô hình trước khi mở bộ chọn phần 
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
-"You need to start Odoo with at least two workers to print a pdf version of "
+"You need to start Webdoo with at least two workers to print a pdf version of "
 "the reports."
-msgstr "Bạn cần chạy Odoo với ít nhất 2 worker để in báo cáo định dạng pdf."
+msgstr "Bạn cần chạy Webdoo với ít nhất 2 worker để in báo cáo định dạng pdf."
 
 #. module: web
 #. odoo-javascript
@@ -9271,7 +9271,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Your Odoo session expired. The current page is about to be refreshed."
+msgid "Your Webdoo session expired. The current page is about to be refreshed."
 msgstr "Phiên làm việc của bạn đã hết hạn. Xin hãy tải lại trang hiện tại."
 
 #. module: web

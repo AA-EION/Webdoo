@@ -39,7 +39,7 @@ msgid ""
 "Chat, mail gateway and private channel.\n"
 "=======================================\n"
 "\n"
-"Communicate with your colleagues/customers/guest within Odoo.\n"
+"Communicate with your colleagues/customers/guest within Webdoo.\n"
 "\n"
 "Discuss/Chat\n"
 "------------\n"
@@ -51,7 +51,7 @@ msgid ""
 "Mail gateway\n"
 "------------\n"
 "Sending information and documents made simplified. You can send emails\n"
-"from Odoo itself, and that too with great possibilities. For example,\n"
+"from Webdoo itself, and that too with great possibilities. For example,\n"
 "design a beautiful email template for the invoices, and use the same\n"
 "for all your customers, no need to do the same exercise every time.\n"
 "\n"
@@ -68,11 +68,11 @@ msgid ""
 "============================================\n"
 "Enter the parameters of your POP/IMAP account(s), and any incoming emails "
 "on\n"
-"these accounts will be automatically downloaded into your Odoo system. All\n"
+"these accounts will be automatically downloaded into your Webdoo system. All\n"
 "POP3/IMAP-compatible servers are supported, included those that require an\n"
 "encrypted SSL/TLS connection.\n"
 "This can be used to easily create email-based workflows for many email-"
-"enabled Odoo documents, such as:\n"
+"enabled Webdoo documents, such as:\n"
 "\n"
 "* CRM Leads/Opportunities\n"
 "* CRM Claims\n"
@@ -86,9 +86,9 @@ msgid ""
 "will\n"
 "automatically spawn new documents of the chosen type, so it's a snap to "
 "create a\n"
-"mailbox-to-Odoo integration. Even better: these documents directly act as "
+"mailbox-to-Webdoo integration. Even better: these documents directly act as "
 "mini\n"
-"conversations synchronized by email. You can reply from within Odoo, and "
+"conversations synchronized by email. You can reply from within Webdoo, and "
 "the\n"
 "answers will automatically be collected when they come back, and attached to "
 "the\n"
@@ -123,13 +123,13 @@ msgid ""
 "            <p class=\"o_view_nocontent_smiling_face\">\n"
 "                Add addresses to the Allowed List\n"
 "            </p><p>\n"
-"                To protect you from spam and reply loops, Odoo automatically "
+"                To protect you from spam and reply loops, Webdoo automatically "
 "blocks emails\n"
 "                coming to your gateway past a threshold of <b>%(threshold)i</"
 "b> emails every <b>%(minutes)i</b>\n"
 "                minutes. If there are some addresses from which you need to "
 "receive very frequent\n"
-"                updates, you can however add them below and Odoo will let "
+"                updates, you can however add them below and Webdoo will let "
 "them go through.\n"
 "            </p>"
 msgstr ""
@@ -137,13 +137,13 @@ msgstr ""
 "            <p class=\"o_view_nocontent_smiling_face\">\n"
 "                Thêm địa chỉ vào Danh sách được phép\n"
 "            </p><p>\n"
-"                Để bảo vệ bạn khỏi thư rác và nhóm trả lời, Odoo tự động "
+"                Để bảo vệ bạn khỏi thư rác và nhóm trả lời, Webdoo tự động "
 "chặn các email\n"
 "                đến cổng email của bạn vượt quá ngưỡng <b>%(threshold)i</b> "
 "email sau mỗi <b>%(minutes)i</b>\n"
 "                phút. Tuy nhiên, nếu có một số địa chỉ mà bạn cần nhận cập "
 "nhật thường xuyên,\n"
-"                thì bạn có thể thêm chúng dưới đây và Odoo sẽ cho phép chúng "
+"                thì bạn có thể thêm chúng dưới đây và Webdoo sẽ cho phép chúng "
 "đi tới hộp thư của bạn.\n"
 "            </p>"
 
@@ -6674,7 +6674,7 @@ msgstr ""
 msgid ""
 "How notifications for document messages and system updates are delivered:\n"
 "- By email: Notifications are sent to your email address.\n"
-"- In Odoo: Notifications appear in your Odoo inbox."
+"- In Webdoo: Notifications appear in your Webdoo inbox."
 msgstr ""
 
 #. module: mail
@@ -7009,7 +7009,7 @@ msgstr "Nếu không nhận ra, bạn nên đổi mật khẩu ngay qua link nà
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_config_settings__alias_domain_id
 msgid ""
-"If you have setup a catch-all email domain redirected to the Odoo server, "
+"If you have setup a catch-all email domain redirected to the Webdoo server, "
 "enter the domain name here."
 msgstr ""
 "Nếu bạn đã thiết lập một miền email catch-all chuyển hướng đến Hệ thống, hãy "
@@ -7116,8 +7116,8 @@ msgstr "In %(country)s"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__res_users__notification_type__inbox
-msgid "In Odoo"
-msgstr "Trong Odoo"
+msgid "In Webdoo"
+msgstr "Trong Webdoo"
 
 #. module: mail
 #. odoo-javascript
@@ -7677,14 +7677,14 @@ msgid ""
 "browser will \n"
 "          keep the private key secret and use it for decrypting the payload\n"
 "- auth: The auth value should be treated as a secret and not shared outside "
-"of Odoo"
+"of Webdoo"
 msgstr ""
 "Nó đề cập đến các mã khóa trình duyệt được thông báo sử dụng:\n"
 "- p256dh: Là mã khóa đăng ký công khai do trình duyệt tạo ra. Trình duyệt "
 "sẽ\n"
 "          giữ lại bí mật mã khóa riêng tư và sử dụng nó để giải mã payload\n"
 "- auth: Giá trị xác thực phải được coi là bí mật và không được chia sẻ ra "
-"ngoài Odoo"
+"ngoài Webdoo"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_tracking_duration_mixin__duration_tracking
@@ -9920,20 +9920,20 @@ msgstr "OS"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_notification_layout
 #: model_terms:ir.ui.view,arch_db:mail.mail_notification_light
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/notification_permission_service.js:0
-msgid "Odoo will not send notifications on this device."
-msgstr "Odoo sẽ không gửi thông báo trên thiết bị này."
+msgid "Webdoo will not send notifications on this device."
+msgstr "Webdoo sẽ không gửi thông báo trên thiết bị này."
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/notification_permission_service.js:0
-msgid "Odoo will send notifications on this device!"
-msgstr "Odoo sẽ gửi thông báo trên thiết bị này!"
+msgid "Webdoo will send notifications on this device!"
+msgstr "Webdoo sẽ gửi thông báo trên thiết bị này!"
 
 #. module: mail
 #. odoo-javascript
@@ -10065,8 +10065,8 @@ msgstr ""
 
 #. module: mail
 #: model:ir.model.constraint,message:mail.constraint_res_users_notification_type
-msgid "Only internal user can receive notifications in Odoo"
-msgstr "Chỉ người dùng nội bộ mới có thể nhận được thông báo trong Odoo"
+msgid "Only internal user can receive notifications in Webdoo"
+msgstr "Chỉ người dùng nội bộ mới có thể nhận được thông báo trong Webdoo"
 
 #. module: mail
 #. odoo-python
@@ -11352,8 +11352,8 @@ msgstr "Lý do"
 
 #. module: mail
 #: model:res.groups,name:mail.group_mail_notification_type_inbox
-msgid "Receive notifications in Odoo"
-msgstr "Nhận thông báo trong Odoo"
+msgid "Receive notifications in Webdoo"
+msgstr "Nhận thông báo trong Webdoo"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_mail__state__received
@@ -13782,11 +13782,11 @@ msgstr "Tin nhắn mà từ đó kênh được tạo ra."
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_alias__alias_model_id
 msgid ""
-"The model (Odoo Document Kind) to which this alias corresponds. Any incoming "
+"The model (Webdoo Document Kind) to which this alias corresponds. Any incoming "
 "email that does not reply to an existing record will cause the creation of a "
 "new record of this model (e.g. a Project Task)"
 msgstr ""
-"Mô hình (Loại tài liệu Odoo) mà bí danh này tương tác. Mọi email đến mà "
+"Mô hình (Loại tài liệu Webdoo) mà bí danh này tương tác. Mọi email đến mà "
 "không phải là email trả lời một bản ghi hiện có sẽ tạo ra một bản ghi mới "
 "trong mô hình này. (ví dụ: Nhiệm vụ dự án)"
 
@@ -14121,7 +14121,7 @@ msgstr "Tin nhắn này đã bị xóa"
 msgid ""
 "This option permanently removes any track of email after it's been sent, "
 "including from the Technical menu in the Settings, in order to preserve "
-"storage space of your Odoo database."
+"storage space of your Webdoo database."
 msgstr ""
 "Tùy chọn này sẽ xóa vĩnh viễn mọi dấu vết của email sau khi nó được gửi đi, "
 "bao gồm cả từ menu Kỹ thuật trong Cài đặt, để duy trì không gian lưu trữ "
@@ -16345,7 +16345,7 @@ msgstr ""
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_call_artifact.py:0
-msgid "Your meeting recording is available in Odoo."
+msgid "Your meeting recording is available in Webdoo."
 msgstr ""
 
 #. module: mail

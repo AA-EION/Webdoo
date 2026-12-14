@@ -39,8 +39,8 @@ msgstr "<span class=\"button\" id=\"button_open_report\">➔ 보고서 열기</s
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
-msgid "<span class=\"odoo_link_text\">Odoo</span>"
-msgstr "<span class=\"odoo_link_text\">Odoo</span>"
+msgid "<span class=\"odoo_link_text\">Webdoo</span>"
+msgstr "<span class=\"odoo_link_text\">Webdoo</span>"
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
@@ -492,8 +492,8 @@ msgstr "팁 설명"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
-msgstr "팁: Odoo 계산기"
+msgid "Tip: A calculator in Webdoo"
+msgstr "팁: Webdoo 계산기"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_1
@@ -529,8 +529,8 @@ msgstr "팁: 단축키로 업무 흐름이 빨라집니다."
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
-msgstr "팁:  Odoo 계산기"
+msgid "Tip: A calculator in Webdoo"
+msgstr "팁:  Webdoo 계산기"
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_1
@@ -635,8 +635,8 @@ msgstr "구독 취소가 완료되었습니다:<br/>"
 
 #. module: digest
 #: model:digest.digest,name:digest.digest_digest_default
-msgid "Your Odoo Periodic Digest"
-msgstr "Odoo 정기 요약"
+msgid "Your Webdoo Periodic Digest"
+msgstr "Webdoo 정기 요약"
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_digest_view_form

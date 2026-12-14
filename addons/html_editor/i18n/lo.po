@@ -2450,10 +2450,10 @@ msgstr "ນີ້ແມ່ນເວີຊັນປະຈຸບັນ, ບໍ່�
 #: code:addons/html_editor/static/src/main/media/image_crop.js:0
 msgid ""
 "This type of image is not supported for cropping.<br/>If you want to crop "
-"it, please first download it from the original source and upload it in Odoo."
+"it, please first download it from the original source and upload it in Webdoo."
 msgstr ""
 "ຮູບແບບພາບປະເພດນີ້ບໍ່ຮອງຮັບການຕັດ.<br/>ຫາກທ່ານຕ້ອງການຕັດຮູບ, ກະລຸນາດາວໂຫຼດຈາກແຫຼ່ງຕົ້ນສະບັບກ່ອນ "
-"ແລ້ວຈຶ່ງອັບໂຫຼດລົງໃນ Odoo."
+"ແລ້ວຈຶ່ງອັບໂຫຼດລົງໃນ Webdoo."
 
 #. module: html_editor
 #. odoo-javascript
@@ -2889,7 +2889,7 @@ msgstr "ໄດນາມິກ"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "ຕົວຢ່າງ: https://www.odoo.com"
 
 #. module: html_editor

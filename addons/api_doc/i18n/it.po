@@ -129,8 +129,8 @@ msgstr "Nessun dato"
 #. odoo-javascript
 #: code:addons/api_doc/static/src/doc_client.xml:0
 #: model_terms:ir.ui.view,arch_db:api_doc.docclient
-msgid "Odoo Runtime Doc"
-msgstr "Doc tempo di esecuzione Odoo"
+msgid "Webdoo Runtime Doc"
+msgstr "Doc tempo di esecuzione Webdoo"
 
 #. module: api_doc
 #. odoo-javascript

@@ -131,8 +131,8 @@ msgstr "Veri Yok"
 #. odoo-javascript
 #: code:addons/api_doc/static/src/doc_client.xml:0
 #: model_terms:ir.ui.view,arch_db:api_doc.docclient
-msgid "Odoo Runtime Doc"
-msgstr "Odoo Çalışma Zamanı Dokümanı"
+msgid "Webdoo Runtime Doc"
+msgstr "Webdoo Çalışma Zamanı Dokümanı"
 
 #. module: api_doc
 #. odoo-javascript

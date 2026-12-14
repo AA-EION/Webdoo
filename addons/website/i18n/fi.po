@@ -761,30 +761,27 @@ msgstr "50 m"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_card
 msgid ""
-"50,000+ companies run Odoo <br class=\"d-none d-lg-inline\"/>to grow their "
-"businesses."
+"Join the companies that <br class=\"d-none d-lg-inline\"/>grow their "
+"business with us."
 msgstr ""
-"Yli 50 000 yritystä Odoota <br class=\"d-none d-lg-inline\"/"
-">liiketoimintansa kasvattamiseen."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_call_to_action
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
-msgid "50,000+ companies run Odoo to grow their businesses."
-msgstr "Yli 50 000 yritystä käyttää Odoota liiketoiminnan kasvattamiseksi."
+msgid "Join the companies that grow their business with us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_box
 #: model_terms:ir.ui.view,arch_db:website.s_cta_centered
-msgid "50,000+ companies run Odoo<br/>to grow their businesses."
+msgid "Join the companies that<br/>grow their business with us."
 msgstr ""
-"Yli 50 000 yritystä käyttää Odoota<br/>liiketoimintansa kasvattamiseksi."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mobile
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mockups
-msgid "50,000+ companies trust Odoo."
-msgstr "50,000+ yritystä luottavat Odoon palveluihin."
+msgid "Companies trust us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -5741,10 +5738,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_form_aside
 msgid ""
 "Chat with us through or fill in this form to get information about anything "
-"related to Odoo apps, services, our company."
+"related to our products, services, our company."
 msgstr ""
-"Keskustele kanssamme tai täytä tämä lomake saadaksesi tietoa Odoo-"
-"sovelluksista, palveluistamme tai yrityksestämme."
 
 #. module: website
 #: model:website.configurator.feature,description:website.feature_module_live_chat
@@ -7392,12 +7387,12 @@ msgstr "Suunnittelu"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_table_of_content
 msgid ""
-"Design Odoo templates easily with clean HTML and Bootstrap CSS. These "
+"Design Webdoo templates easily with clean HTML and Bootstrap CSS. These "
 "templates offer a responsive, mobile-first design, making them simple to "
 "customize and perfect for any web project, from corporate sites to personal "
 "blogs."
 msgstr ""
-"Suunnittele Odoo-mallipohjia helposti selkeän HTML:n ja Bootstrap CSS:n "
+"Suunnittele Webdoo-mallipohjia helposti selkeän HTML:n ja Bootstrap CSS:n "
 "avulla. Nämä mallit tarjoavat responsiivisen, mobiiliystävällisen "
 "suunnittelun, joka tekee niistä helposti mukautettavia ja täydellisiä mihin "
 "tahansa verkkoprojektiin, yrityssivustoista henkilökohtaisiin blogeihin."
@@ -9966,8 +9961,8 @@ msgstr "Siirry verkkosivustolle"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.layout
-msgid "Go to your Odoo Apps"
-msgstr "Siirry Odoo-sovelluksiisi"
+msgid "Go to your Webdoo Apps"
+msgstr "Siirry Webdoo-sovelluksiisi"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -10192,8 +10187,8 @@ msgstr "Käsintehtyjä herkkuja: Kaikki kotitekoista, juuri sinulle."
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
-msgid "Happy Odoo Anniversary!"
-msgstr "Hyvää Odoon vuosipäivää!"
+msgid "Happy Anniversary!"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_avatars
@@ -14166,8 +14161,8 @@ msgstr ""
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/website_info_option.xml:0
-msgid "Odoo Information"
-msgstr "Odoo tiedot"
+msgid "Webdoo Information"
+msgstr "Webdoo tiedot"
 
 #. module: website
 #. odoo-javascript
@@ -14177,7 +14172,7 @@ msgstr "Odoo valikko"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
-msgid "Odoo Version"
+msgid "Webdoo Version"
 msgstr "Odoon versio"
 
 #. module: website
@@ -17239,7 +17234,7 @@ msgstr "Hae vierailijoita"
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_1
 msgid ""
 "Search in the media dialogue when you need photos to illustrate your "
-"website. Odoo's integration with Unsplash, featuring millions of royalty "
+"website. Webdoo's integration with Unsplash, featuring millions of royalty "
 "free and high quality photos, makes it possible for you to get the perfect "
 "picture, in just a few clicks."
 msgstr ""
@@ -19973,12 +19968,12 @@ msgstr ""
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_2
 msgid ""
 "To get more visitors, you should target keywords that are often searched in "
-"Google. With the built-in SEO tool, once you define a few keywords, Odoo "
+"Google. With the built-in SEO tool, once you define a few keywords, Webdoo "
 "will recommend you the best keywords to target. Then adapt your title and "
 "description accordingly to boost your traffic."
 msgstr ""
 "Saadaksesi enemmän kävijöitä sinun tulisi kohdistaa hakusanat, joita "
-"etsitään usein Googlessa. Sisäänrakennetun SEO-työkalun avulla Odoo "
+"etsitään usein Googlessa. Sisäänrakennetun SEO-työkalun avulla Webdoo "
 "suosittelee sinulle parhaita kohdennettavia avainsanoja, kun määrittelet "
 "muutaman avainsanan. Mukauta sitten otsikkoasi ja kuvaustasi sen mukaisesti "
 "lisätäksesi liikennettäsi."
@@ -22454,9 +22449,9 @@ msgstr "Instagram-tilisi"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/instagram_option.xml:0
 msgid ""
-"Your Instagram page must be public to be integrated into an Odoo website."
+"Your Instagram page must be public to be integrated into a Webdoo website."
 msgstr ""
-"Instagram-sivusi on oltava julkinen, jotta se voidaan integroida Odoo-"
+"Instagram-sivusi on oltava julkinen, jotta se voidaan integroida Webdoo-"
 "verkkosivulle."
 
 #. module: website
@@ -23189,8 +23184,8 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"frontend_lang (Odoo)<br/>\n"
-"                                            tz (Odoo)"
+"frontend_lang (Webdoo)<br/>\n"
+"                                            tz (Webdoo)"
 msgstr ""
 
 #. module: website
@@ -23486,15 +23481,15 @@ msgstr "iPhone"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"im_livechat_previous_operator (Odoo)<br/>\n"
-"                                            utm_campaign (Odoo)<br/>\n"
-"                                            utm_source (Odoo)<br/>\n"
-"                                            utm_medium (Odoo)"
+"im_livechat_previous_operator (Webdoo)<br/>\n"
+"                                            utm_campaign (Webdoo)<br/>\n"
+"                                            utm_source (Webdoo)<br/>\n"
+"                                            utm_medium (Webdoo)"
 msgstr ""
-"im_livechat_previous_operator (Odoo)<br/>\n"
-"                                            utm_campaign (Odoo)<br/>\n"
-"                                            utm_source (Odoo)<br/>\n"
-"                                            utm_medium (Odoo)"
+"im_livechat_previous_operator (Webdoo)<br/>\n"
+"                                            utm_campaign (Webdoo)<br/>\n"
+"                                            utm_source (Webdoo)<br/>\n"
+"                                            utm_medium (Webdoo)"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -23530,11 +23525,9 @@ msgstr "info@yrityksesi.esimerkki.fi"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 msgid ""
-"instance of Odoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://www.odoo.com\">Open Source ERP</a>."
+"instance of Webdoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
+"href=\"https://github.com/AA-EION/Webdoo\">open source website builder</a>."
 msgstr ""
-"Odoon instanssi; eli <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://www.odoo.com\">Avoimen lähdekoodin</a>."
 
 #. module: website
 #. odoo-python
@@ -23881,8 +23874,8 @@ msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
-msgid "session_id (Odoo)<br/>"
-msgstr "session_id (Odoo)<br/>"
+msgid "session_id (Webdoo)<br/>"
+msgstr "session_id (Webdoo)<br/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets

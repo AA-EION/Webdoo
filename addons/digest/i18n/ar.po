@@ -40,7 +40,7 @@ msgstr "<span class=\"button\" id=\"button_open_report\">➔ فتح التقري
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
-msgid "<span class=\"odoo_link_text\">Odoo</span>"
+msgid "<span class=\"odoo_link_text\">Webdoo</span>"
 msgstr "<span class=\"odoo_link_text\">أودو</span>"
 
 #. module: digest
@@ -498,7 +498,7 @@ msgstr "وصف النصيحة"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
+msgid "Tip: A calculator in Webdoo"
 msgstr "نصيحة: الآلة الحاسبة في أودو"
 
 #. module: digest
@@ -535,7 +535,7 @@ msgstr "نصيحة: قم بتسريع سير عملك عن طريق الاختص
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
+msgid "Tip: A calculator in Webdoo"
 msgstr "نصيحة: الآلة الحاسبة في أودو"
 
 #. module: digest
@@ -641,7 +641,7 @@ msgstr "ألغيت اشتراكك بنجاح من: <br/>"
 
 #. module: digest
 #: model:digest.digest,name:digest.digest_digest_default
-msgid "Your Odoo Periodic Digest"
+msgid "Your Webdoo Periodic Digest"
 msgstr "موجزك الدوري من أودو"
 
 #. module: digest

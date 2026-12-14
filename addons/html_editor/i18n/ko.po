@@ -2449,7 +2449,7 @@ msgstr ""
 #: code:addons/html_editor/static/src/main/media/image_crop.js:0
 msgid ""
 "This type of image is not supported for cropping.<br/>If you want to crop "
-"it, please first download it from the original source and upload it in Odoo."
+"it, please first download it from the original source and upload it in Webdoo."
 msgstr ""
 "이 유형의 이미지는 자르기를 할 수 없습니다.<br/>이미지 자르기를 하려면 먼저 "
 "원본 소스를 다운로드한 후 Odoo에 업로드하십시오."
@@ -2890,7 +2890,7 @@ msgstr ""
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "예 : https://www.odoo.com"
 
 #. module: html_editor

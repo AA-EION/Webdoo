@@ -892,8 +892,8 @@ msgstr "Тэмдэглэл"
 
 #. module: portal
 #: model_terms:ir.ui.view,arch_db:portal.portal_record_sidebar
-msgid "Odoo Logo"
-msgstr "Odoo лого"
+msgid "Webdoo Logo"
+msgstr "Webdoo лого"
 
 #. module: portal
 #. odoo-python
@@ -1454,7 +1454,7 @@ msgstr "Бүсийн Код"
 #. module: portal
 #. odoo-javascript
 #: code:addons/portal/static/src/xml/portal_security.xml:0
-msgid "e.g. \"Odoo MCP\""
+msgid "e.g. \"Webdoo MCP\""
 msgstr ""
 
 #. module: portal

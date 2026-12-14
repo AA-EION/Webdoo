@@ -32,10 +32,10 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base_import
 msgid ""
 "\n"
-"New extensible file import for Odoo\n"
+"New extensible file import for Webdoo\n"
 "======================================\n"
 "\n"
-"Re-implement Odoo's file import system:\n"
+"Re-implement Webdoo's file import system:\n"
 "\n"
 "* Server side, the previous system forces most of the logic into the\n"
 "  client which duplicates the effort (between clients), makes the\n"
@@ -49,7 +49,7 @@ msgid ""
 "  files) which may be simpler to handle in their work flow or from\n"
 "  their data production sources.\n"
 "\n"
-"* In a module, so that administrators and users of Odoo who do not\n"
+"* In a module, so that administrators and users of Webdoo who do not\n"
 "  need or want an online import can avoid it being available to users.\n"
 msgstr ""
 
@@ -464,12 +464,12 @@ msgstr ""
 #, fuzzy
 msgid ""
 "If the file contains\n"
-"                    the column names, Odoo can try auto-detecting the\n"
+"                    the column names, Webdoo can try auto-detecting the\n"
 "                    field corresponding to the column. This makes imports\n"
 "                    simpler especially when the file has many columns."
 msgstr ""
 "Ако файлът съдържа\n"
-"имената на колоните, Odoo може да се опита автоматично да открие\n"
+"имената на колоните, Webdoo може да се опита автоматично да открие\n"
 "полето, съответстващо на колоната. Това прави импортирането\n"
 "по-лесно, особено когато файлът има много колони."
 
@@ -617,8 +617,8 @@ msgstr "Не са намерени съвпадащи записи за след
 #. module: base_import
 #. odoo-javascript
 #: code:addons/base_import/static/src/import_data_content/import_data_content.xml:0
-msgid "Odoo Field"
-msgstr "Odoo поле"
+msgid "Webdoo Field"
+msgstr "Webdoo поле"
 
 #. module: base_import
 #. odoo-javascript
@@ -897,12 +897,12 @@ msgstr ""
 msgid ""
 "Use HH for hours in a 24h system, use II in conjonction with 'p' for a 12h "
 "system. You can use a custom format in addition to the suggestions provided. "
-"Leave empty to let Odoo guess the format (recommended)"
+"Leave empty to let Webdoo guess the format (recommended)"
 msgstr ""
 "Използвайте HH за часове в 24-часова система, използвайте II в комбинация с "
 "'p' за 12-часова система. Можете да използвате персонализиран формат в "
 "допълнение към предоставените предложения. Оставете празно, за да позволите "
-"на Odoo да познае формата (препоръчително)"
+"на Webdoo да познае формата (препоръчително)"
 
 #. module: base_import
 #. odoo-javascript
@@ -910,13 +910,13 @@ msgstr ""
 msgid ""
 "Use YYYY to represent the year, MM for the month and DD for the day. Include "
 "separators such as a dot, forward slash or dash. You can use a custom format "
-"in addition to the suggestions provided. Leave empty to let Odoo guess the "
+"in addition to the suggestions provided. Leave empty to let Webdoo guess the "
 "format (recommended)"
 msgstr ""
 "Използвайте YYYY, за да представите годината, MM за месеца и DD за деня. "
 "Включете разделители като точка, наклонена черта или тире. Можете да "
 "използвате персонализиран формат в допълнение към предложените. Оставете "
-"празно, за да позволите на Odoo да отгатне формата (препоръчително)"
+"празно, за да позволите на Webdoo да отгатне формата (препоръчително)"
 
 #. module: base_import
 #. odoo-javascript

@@ -31,10 +31,10 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base_import
 msgid ""
 "\n"
-"New extensible file import for Odoo\n"
+"New extensible file import for Webdoo\n"
 "======================================\n"
 "\n"
-"Re-implement Odoo's file import system:\n"
+"Re-implement Webdoo's file import system:\n"
 "\n"
 "* Server side, the previous system forces most of the logic into the\n"
 "  client which duplicates the effort (between clients), makes the\n"
@@ -48,7 +48,7 @@ msgid ""
 "  files) which may be simpler to handle in their work flow or from\n"
 "  their data production sources.\n"
 "\n"
-"* In a module, so that administrators and users of Odoo who do not\n"
+"* In a module, so that administrators and users of Webdoo who do not\n"
 "  need or want an online import can avoid it being available to users.\n"
 msgstr ""
 
@@ -450,12 +450,12 @@ msgstr ""
 #, fuzzy
 msgid ""
 "If the file contains\n"
-"                    the column names, Odoo can try auto-detecting the\n"
+"                    the column names, Webdoo can try auto-detecting the\n"
 "                    field corresponding to the column. This makes imports\n"
 "                    simpler especially when the file has many columns."
 msgstr ""
 "หากไฟล์มี\n"
-"                   ชื่อคอลัมน์ Odoo สามารถลองตรวจหา\n"
+"                   ชื่อคอลัมน์ Webdoo สามารถลองตรวจหา\n"
 "                   ฟิลด์ที่สอดคล้องกับคอลัมน์ได้โดยอัตโนมัติ ทำให้การนำเข้า\n"
 "                   ง่ายขึ้นโดยเฉพาะเมื่อไฟล์มีหลายคอลัมน์"
 
@@ -602,8 +602,8 @@ msgstr "ไม่พบบันทึกที่ตรงกันสำหร
 #. module: base_import
 #. odoo-javascript
 #: code:addons/base_import/static/src/import_data_content/import_data_content.xml:0
-msgid "Odoo Field"
-msgstr "ฟิลด์ Odoo"
+msgid "Webdoo Field"
+msgstr "ฟิลด์ Webdoo"
 
 #. module: base_import
 #. odoo-javascript
@@ -876,10 +876,10 @@ msgstr ""
 msgid ""
 "Use HH for hours in a 24h system, use II in conjonction with 'p' for a 12h "
 "system. You can use a custom format in addition to the suggestions provided. "
-"Leave empty to let Odoo guess the format (recommended)"
+"Leave empty to let Webdoo guess the format (recommended)"
 msgstr ""
 "ใช้ HH เป็นเวลาหลายชั่วโมงในระบบ 24 ชั่วโมง ใช้ II ร่วมกับ 'p' สำหรับระบบ 12 ชั่วโมง "
-"คุณสามารถใช้รูปแบบที่กำหนดเองนอกเหนือจากคำแนะนำที่ให้ไว้ เว้นว่างไว้เพื่อให้ Odoo เดารูปแบบ "
+"คุณสามารถใช้รูปแบบที่กำหนดเองนอกเหนือจากคำแนะนำที่ให้ไว้ เว้นว่างไว้เพื่อให้ Webdoo เดารูปแบบ "
 "(แนะนำ)"
 
 #. module: base_import
@@ -888,11 +888,11 @@ msgstr ""
 msgid ""
 "Use YYYY to represent the year, MM for the month and DD for the day. Include "
 "separators such as a dot, forward slash or dash. You can use a custom format "
-"in addition to the suggestions provided. Leave empty to let Odoo guess the "
+"in addition to the suggestions provided. Leave empty to let Webdoo guess the "
 "format (recommended)"
 msgstr ""
 "ใช้ YYYY เพื่อแสดงปี MM สำหรับเดือน และ DD สำหรับวัน รวมตัวคั่น เช่น จุด เครื่องหมายทับ "
-"หรือขีดกลาง คุณสามารถใช้รูปแบบที่กำหนดเองนอกเหนือจากคำแนะนำที่ให้ไว้ เว้นว่างไว้เพื่อให้ Odoo "
+"หรือขีดกลาง คุณสามารถใช้รูปแบบที่กำหนดเองนอกเหนือจากคำแนะนำที่ให้ไว้ เว้นว่างไว้เพื่อให้ Webdoo "
 "เดารูปแบบ (แนะนำ)"
 
 #. module: base_import

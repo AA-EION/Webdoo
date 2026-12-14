@@ -1965,10 +1965,10 @@ msgstr "Verifica i permessi del browser"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
 msgid ""
-"Check your network connection and come back here. Odoo will load as soon as "
+"Check your network connection and come back here. Webdoo will load as soon as "
 "you're back online."
 msgstr ""
-"Verifica la connessione internet e torna qui. Odoo sarà pronto non appena "
+"Verifica la connessione internet e torna qui. Webdoo sarà pronto non appena "
 "tornerai online."
 
 #. module: web
@@ -5956,14 +5956,14 @@ msgstr "Oggetti"
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml:0
 #: model_terms:ir.ui.view,arch_db:web.brand_promotion_message
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Client Error"
-msgstr "Errore client Odoo"
+msgid "Webdoo Client Error"
+msgstr "Errore client Webdoo"
 
 #. module: web
 #. odoo-javascript
@@ -5974,14 +5974,14 @@ msgstr "Odoo Enterprise"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Error"
-msgstr "Errore Odoo"
+msgid "Webdoo Error"
+msgstr "Errore Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Network Error"
-msgstr "Errore Odoo Network"
+msgid "Webdoo Network Error"
+msgstr "Errore Webdoo Network"
 
 #. module: web
 #. odoo-javascript
@@ -5993,32 +5993,32 @@ msgstr "Odoo S.A."
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Server Error"
-msgstr "Errore Odoo Server"
+msgid "Webdoo Server Error"
+msgstr "Errore Webdoo Server"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Odoo Session Expired"
-msgstr "Sessione Odoo scaduta"
+msgid "Webdoo Session Expired"
+msgstr "Sessione Webdoo scaduta"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Warning"
-msgstr "Avviso Odoo"
+msgid "Webdoo Warning"
+msgstr "Avviso Webdoo"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
-msgid "Odoo logo"
-msgstr "Logo Odoo"
+msgid "Webdoo logo"
+msgstr "Logo Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_video_scanner.js:0
-msgid "Odoo needs your authorization first."
-msgstr "Odoo ha bisogno della tua autorizzazione prima."
+msgid "Webdoo needs your authorization first."
+msgstr "Webdoo ha bisogno della tua autorizzazione prima."
 
 #. module: web
 #. odoo-javascript
@@ -6461,8 +6461,8 @@ msgstr "Fornito da %s%s"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.login_layout
-msgid "Powered by <span>Odoo</span>"
-msgstr "Fornito da <span>Odoo</span>"
+msgid "Powered by <span>Webdoo</span>"
+msgstr "Fornito da <span>Webdoo</span>"
 
 #. module: web
 #. odoo-javascript
@@ -9289,13 +9289,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/start.js:0
 msgid ""
-"You are currently using a non-secure context. As a result, some Odoo "
+"You are currently using a non-secure context. As a result, some Webdoo "
 "features may be unavailable or function improperly. For more information, "
 "please visit: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/"
 "Secure_Contexts"
 msgstr ""
 "Attualmente stai utilizzando un contesto non sicuro. Di conseguenza, alcune "
-"funzionalità di Odoo potrebbero non essere disponibili o funzionare in modo "
+"funzionalità di Webdoo potrebbero non essere disponibili o funzionare in modo "
 "improprio. Per ulteriori informazioni, visita: https://developer.mozilla.org/"
 "en-US/docs/Web/Security/Defenses/Secure_Contexts"
 
@@ -9385,10 +9385,10 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
-"You need to start Odoo with at least two workers to print a pdf version of "
+"You need to start Webdoo with at least two workers to print a pdf version of "
 "the reports."
 msgstr ""
-"Per stampare una versione PDF dei report è necessario avviare Odoo con "
+"Per stampare una versione PDF dei report è necessario avviare Webdoo con "
 "almeno due worker."
 
 #. module: web
@@ -9405,9 +9405,9 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Your Odoo session expired. The current page is about to be refreshed."
+msgid "Your Webdoo session expired. The current page is about to be refreshed."
 msgstr ""
-"La sessione Odoo è scaduta. La pagina corrente sta per essere aggiornata."
+"La sessione Webdoo è scaduta. La pagina corrente sta per essere aggiornata."
 
 #. module: web
 #. odoo-javascript

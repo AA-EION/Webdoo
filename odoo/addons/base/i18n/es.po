@@ -69,11 +69,11 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base
 msgid ""
 "\n"
-"The kernel of Odoo, needed for all installation.\n"
+"The kernel of Webdoo, needed for all installation.\n"
 "===================================================\n"
 msgstr ""
 "\n"
-"El núcleo de Odoo, necesario para todas las instalaciones.\n"
+"El núcleo de Webdoo, necesario para todas las instalaciones.\n"
 "===================================================\n"
 
 #. module: base
@@ -6461,10 +6461,10 @@ msgstr "Crear un industria"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_res_company_form
 msgid ""
-"Create and manage the companies that will be managed by Odoo from here. "
+"Create and manage the companies that will be managed by Webdoo from here. "
 "Shops or subsidiaries can be created and maintained from here."
 msgstr ""
-"Cree y administre las compañías que serán gestionadas por Odoo aquí. Las "
+"Cree y administre las compañías que serán gestionadas por Webdoo aquí. Las "
 "tiendas o subsidiarias también pueden ser creadas y mantenidas desde aquí."
 
 #. module: base
@@ -9621,8 +9621,8 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 msgid ""
-"For more details about translating Odoo in your language, please refer to the"
-msgstr "Para más detalles acerca de traducir Odoo a su idioma, vaya a"
+"For more details about translating Webdoo in your language, please refer to the"
+msgstr "Para más detalles acerca de traducir Webdoo a su idioma, vaya a"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_model_fields__relation_field
@@ -10890,11 +10890,11 @@ msgstr ""
 #: model:ir.model.fields,help:base.field_ir_ui_menu__group_ids
 msgid ""
 "If you have groups, the visibility of this menu will be based on these "
-"groups. If this field is empty, Odoo will compute visibility based on the "
+"groups. If this field is empty, Webdoo will compute visibility based on the "
 "related object's read access."
 msgstr ""
 "Si tiene grupos definidos, la visibilidad de este menú se basará en estos "
-"grupos. Si el campo está vacío, Odoo calculará la visibilidad basada en los "
+"grupos. Si el campo está vacío, Webdoo calculará la visibilidad basada en los "
 "permisos de lectura del objeto relacionado."
 
 #. module: base
@@ -12875,14 +12875,14 @@ msgstr ""
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.grant_menu_access
 msgid ""
-"Manage and customize the items available and displayed in your Odoo system "
+"Manage and customize the items available and displayed in your Webdoo system "
 "menu. You can delete an item by clicking on the box at the beginning of each "
 "line and then delete it through the button that appeared. Items can be "
 "assigned to specific groups in order to make them accessible to some users "
 "within the system."
 msgstr ""
 "Gestione y personalice los elementos disponibles que aparecen en su menú de "
-"Odoo. Para eliminar un elemento, haga clic en la caja que se encuentra al "
+"Webdoo. Para eliminar un elemento, haga clic en la caja que se encuentra al "
 "inicio de cada línea y haga clic en el botón de eliminar. Los elementos se "
 "pueden asignar a grupos específicos para que solo algunos usuarios del "
 "sistema puedan acceder a ellos."
@@ -13780,11 +13780,11 @@ msgstr "Nicaragua"
 #: model_terms:res.partner,website_description:base.res_partner_address_16
 msgid ""
 "Nicole is <b>author of several books</b>, including Amazon best seller\n"
-"                \"How Azure and Odoo will change the business world!\"."
+"                \"How Azure and Webdoo will change the business world!\"."
 msgstr ""
 "Nicole es <b>la autora de varios libros</b>, entre ellos se encuentra el "
 "best seller de Amazon\n"
-"\"¡Cómo Azure y Odoo cambiarán el mundo del negocio!\""
+"\"¡Cómo Azure y Webdoo cambiarán el mundo del negocio!\""
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_16
@@ -13794,7 +13794,7 @@ msgid ""
 "                first company at 30 years old and manage to grow Azure "
 "Interior\n"
 "                from 1 to 55 employees mostly by reselling services on\n"
-"                Odoo."
+"                Webdoo."
 msgstr ""
 "Nicole trabaja en el sector de IT <b>desde hace 20 años</b>. Es\n"
 "                una desarrolladora de software que ayuda a desarrollar "
@@ -13803,7 +13803,7 @@ msgstr ""
 "Interior\n"
 "                de 1 a 55 emplados, esto lo logró principalmente revendiendo "
 "servicios en\n"
-"                Odoo."
+"                Webdoo."
 
 #. module: base
 #: model:res.country,name:base.ne
@@ -14057,7 +14057,7 @@ msgstr ""
 #: code:addons/base/models/ir_access.py:0
 msgid ""
 "Note: this might be a multi-company issue. Switching company may help - in "
-"Odoo, not in real life!"
+"Webdoo, not in real life!"
 msgstr ""
 
 #. module: base
@@ -14168,34 +14168,34 @@ msgstr "Licencia Propietario Odoo v1.0"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"Odoo le ayuda a rastrear fácilmente todas las actividades relacionadas con "
+"Webdoo le ayuda a rastrear fácilmente todas las actividades relacionadas con "
 "un cliente."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
-msgid "Odoo helps you easily track all activities related to a vendor."
+msgid "Webdoo helps you easily track all activities related to a vendor."
 msgstr ""
-"Odoo le ayuda a rastrear fácilmente todas las actividades relacionadas con "
+"Webdoo le ayuda a rastrear fácilmente todas las actividades relacionadas con "
 "un proveedor."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_form
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr ""
-"Odoo le ayuda a llevar fácilmente un seguimiento de todas las actividades "
+"Webdoo le ayuda a llevar fácilmente un seguimiento de todas las actividades "
 "relacionadas con sus contactos."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing a scheduled action.\n"
+"Webdoo is currently processing a scheduled action.\n"
 "Module operations are not possible at this time, please try again later or "
 "contact your system administrator."
 msgstr ""
-"Odoo está procesando una acción programada\n"
+"Webdoo está procesando una acción programada\n"
 "En este momento no se pueden realizar operaciones del módulo. Vuelva a "
 "intentarlo más tarde o contacte al administrador del sistema."
 
@@ -14203,35 +14203,35 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing another module operation.\n"
+"Webdoo is currently processing another module operation.\n"
 "Please try again later or contact your system administrator."
 msgstr ""
-"Odoo está procesando una operación de otro módulo.\n"
+"Webdoo está procesando una operación de otro módulo.\n"
 "Inténtalo de nuevo más tarde o contacta con el administrador del sistema."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
 msgid ""
-"Odoo is unable to merge the generated PDFs because of %(num_errors)s "
+"Webdoo is unable to merge the generated PDFs because of %(num_errors)s "
 "corrupted file(s)"
 msgstr ""
-"Odoo no puede fusionar los PDF generados porque hay %(num_errors)s archivos "
+"Webdoo no puede fusionar los PDF generados porque hay %(num_errors)s archivos "
 "dañados."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
-msgid "Odoo is unable to merge the generated PDFs."
-msgstr "Odoo no puede fusionar los PDF generados."
+msgid "Webdoo is unable to merge the generated PDFs."
+msgstr "Webdoo no puede fusionar los PDF generados."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_sequence__padding
 msgid ""
-"Odoo will automatically adds some '0' on the left of the 'Next Number' to "
+"Webdoo will automatically adds some '0' on the left of the 'Next Number' to "
 "get the required padding size."
 msgstr ""
-"Odoo añadirá automáticamente algunos '0' a la izquierda del 'Próximo número' "
+"Webdoo añadirá automáticamente algunos '0' a la izquierda del 'Próximo número' "
 "para obtener el tamaño de relleno requerido."
 
 #. module: base
@@ -15422,11 +15422,11 @@ msgstr "Usuarios del portal"
 msgid ""
 "Portal members have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups."
+"                They usually do not belong to the usual Webdoo groups."
 msgstr ""
 "Los miembros del portal tienen permisos de acceso específicos (como reglas "
 "de registro y menús restringidos).\n"
-"Normalmente no pertenecen a los grupos habituales de Odoo."
+"Normalmente no pertenecen a los grupos habituales de Webdoo."
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__report_paperformat__orientation__portrait
@@ -15738,7 +15738,7 @@ msgstr ""
 msgid ""
 "Public users have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups.\n"
+"                They usually do not belong to the usual Webdoo groups.\n"
 "                This makes group restrictions more convenient."
 msgstr ""
 
@@ -17184,7 +17184,7 @@ msgid ""
 "Select the list of fields used to search for\n"
 "                            duplicated records. If you select several "
 "fields,\n"
-"                            Odoo will propose you to merge only those "
+"                            Webdoo will propose you to merge only those "
 "having\n"
 "                            all these fields in common. (not one of the "
 "fields)."
@@ -17192,7 +17192,7 @@ msgstr ""
 "Seleccione la lista de campos usada para buscar\n"
 "                            registros duplicados. Si selecciona varios "
 "campos,\n"
-"                            Odoo le propondrá fusionar solo aquellos\n"
+"                            Webdoo le propondrá fusionar solo aquellos\n"
 "                            que tengan todos esos campos en común (no uno de "
 "los campos)."
 
@@ -21056,10 +21056,10 @@ msgstr "Vistas"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_ui_view
 msgid ""
-"Views allows you to personalize each view of Odoo. You can add new fields, "
+"Views allows you to personalize each view of Webdoo. You can add new fields, "
 "move fields, rename them or delete the ones that you do not need."
 msgstr ""
-"La entrada 'Vistas' le permite personalizar cada vista de Odoo. Puede añadir "
+"La entrada 'Vistas' le permite personalizar cada vista de Webdoo. Puede añadir "
 "nuevos campos, moverlos, renombrarlos o borrar los que no necesite."
 
 #. module: base
@@ -21609,10 +21609,10 @@ msgstr ""
 #: code:addons/base/models/res_users.py:0
 msgid ""
 "You can not remove the admin user as it is used internally for resources "
-"created by Odoo (updates, module installation, ...)"
+"created by Webdoo (updates, module installation, ...)"
 msgstr ""
 "No puede eliminar al usuario administrador ya que es utilizado internamente "
-"por recursos creados por Odoo (actualizaciones, módulo de instalación, ...)"
+"por recursos creados por Webdoo (actualizaciones, módulo de instalación, ...)"
 
 #. module: base
 #. odoo-python
@@ -21676,10 +21676,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_lang.py:0
 msgid ""
-"You cannot archive the language in which Odoo was setup as it is used by "
+"You cannot archive the language in which Webdoo was setup as it is used by "
 "automated processes."
 msgstr ""
-"No puede archivar el idioma en el que Odoo fue configurado ya que es "
+"No puede archivar el idioma en el que Webdoo fue configurado ya que es "
 "utilizado por procesos automatizados."
 
 #. module: base
@@ -22267,7 +22267,7 @@ msgstr "p. ej., https://maker.ifttt.com/use/..."
 #: model_terms:ir.ui.view,arch_db:base.view_company_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_address_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "p. ej. https://www.odoo.com"
 
 #. module: base

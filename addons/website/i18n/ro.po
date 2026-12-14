@@ -757,30 +757,27 @@ msgstr "50 m"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_card
 msgid ""
-"50,000+ companies run Odoo <br class=\"d-none d-lg-inline\"/>to grow their "
-"businesses."
+"Join the companies that <br class=\"d-none d-lg-inline\"/>grow their "
+"business with us."
 msgstr ""
-"Peste 50.000 de companii folosesc Odoo <br class=\"d-none d-lg-inline\"/"
-">pentru a-și dezvolta afacerile."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_call_to_action
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
-msgid "50,000+ companies run Odoo to grow their businesses."
-msgstr "Peste 50.000 de companii folosesc Odoo pentru a-și dezvolta afacerile."
+msgid "Join the companies that grow their business with us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_box
 #: model_terms:ir.ui.view,arch_db:website.s_cta_centered
-msgid "50,000+ companies run Odoo<br/>to grow their businesses."
+msgid "Join the companies that<br/>grow their business with us."
 msgstr ""
-"Peste 50.000 de companii folosesc Odoo<br/>pentru a-și dezvolta afacerile."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mobile
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mockups
-msgid "50,000+ companies trust Odoo."
-msgstr "Peste 50.000 de companii au încredere în Odoo."
+msgid "Companies trust us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -5998,10 +5995,8 @@ msgstr "Datele graficului"
 #: model_terms:ir.ui.view,arch_db:website.s_form_aside
 msgid ""
 "Chat with us through or fill in this form to get information about anything "
-"related to Odoo apps, services, our company."
+"related to our products, services, our company."
 msgstr ""
-"Chattați cu noi sau completați acest formular pentru a obține informații "
-"despre orice legat de aplicațiile Odoo, servicii, compania noastră."
 
 #. module: website
 #: model:website.configurator.feature,description:website.feature_module_live_chat
@@ -7668,12 +7663,12 @@ msgstr "Proiectare"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_table_of_content
 msgid ""
-"Design Odoo templates easily with clean HTML and Bootstrap CSS. These "
+"Design Webdoo templates easily with clean HTML and Bootstrap CSS. These "
 "templates offer a responsive, mobile-first design, making them simple to "
 "customize and perfect for any web project, from corporate sites to personal "
 "blogs."
 msgstr ""
-"Proiectați șabloane Odoo cu ușurință folosind HTML curat și Bootstrap CSS. "
+"Proiectați șabloane Webdoo cu ușurință folosind HTML curat și Bootstrap CSS. "
 "Aceste șabloane oferă un design responsiv, orientat pe mobil, fiind ușor de "
 "personalizat și perfecte pentru orice proiect web, de la site-uri corporate "
 "la bloguri personale."
@@ -10278,8 +10273,8 @@ msgstr "Mergi la Website"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.layout
-msgid "Go to your Odoo Apps"
-msgstr "Mergi la aplicațiile Odoo"
+msgid "Go to your Webdoo Apps"
+msgstr "Mergi la aplicațiile Webdoo"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -10510,8 +10505,8 @@ msgstr "Delicii artizanale: Totul făcut în casă, doar pentru tine."
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
-msgid "Happy Odoo Anniversary!"
-msgstr "Aniversare fericită Odoo!"
+msgid "Happy Anniversary!"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_avatars
@@ -14521,8 +14516,8 @@ msgstr "POVESTEA NOASTRĂ"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/website_info_option.xml:0
-msgid "Odoo Information"
-msgstr "Informații Odoo"
+msgid "Webdoo Information"
+msgstr "Informații Webdoo"
 
 #. module: website
 #. odoo-javascript
@@ -14532,8 +14527,8 @@ msgstr "Meniu Odoo"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
-msgid "Odoo Version"
-msgstr "Versiune Odoo"
+msgid "Webdoo Version"
+msgstr "Versiune Webdoo"
 
 #. module: website
 #: model:ir.module.module,description:base.module_website
@@ -17634,12 +17629,12 @@ msgstr "Căutare vizitator"
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_1
 msgid ""
 "Search in the media dialogue when you need photos to illustrate your "
-"website. Odoo's integration with Unsplash, featuring millions of royalty "
+"website. Webdoo's integration with Unsplash, featuring millions of royalty "
 "free and high quality photos, makes it possible for you to get the perfect "
 "picture, in just a few clicks."
 msgstr ""
 "Căutați în dialogul media atunci când aveți nevoie de fotografii pentru a "
-"ilustra site-ul dvs. Integrarea Odoo cu Unsplash, care oferă milioane de "
+"ilustra site-ul dvs. Integrarea Webdoo cu Unsplash, care oferă milioane de "
 "fotografii gratuite și de înaltă calitate, vă permite să obțineți imaginea "
 "perfectă, în doar câteva clicuri."
 
@@ -20415,13 +20410,13 @@ msgstr "Pentru a te asigura că nu-ți pierzi modificările:"
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_2
 msgid ""
 "To get more visitors, you should target keywords that are often searched in "
-"Google. With the built-in SEO tool, once you define a few keywords, Odoo "
+"Google. With the built-in SEO tool, once you define a few keywords, Webdoo "
 "will recommend you the best keywords to target. Then adapt your title and "
 "description accordingly to boost your traffic."
 msgstr ""
 "Pentru a obține mai mulți vizitatori, ar trebui să vizați cuvintele cheie "
 "care sunt adesea căutate în Google. Cu instrumentul SEO încorporat, după ce "
-"definiți câteva cuvinte cheie, Odoo vă va recomanda cele mai bune cuvinte "
+"definiți câteva cuvinte cheie, Webdoo vă va recomanda cele mai bune cuvinte "
 "cheie pe care să le vizați. Apoi, adaptați-vă titlul și descrierea în "
 "consecință pentru a vă spori traficul."
 
@@ -22957,10 +22952,10 @@ msgstr "Contul tău Instagram"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/instagram_option.xml:0
 msgid ""
-"Your Instagram page must be public to be integrated into an Odoo website."
+"Your Instagram page must be public to be integrated into a Webdoo website."
 msgstr ""
 "Pagina dvs. de instagram trebuie să fie publică pentru a fi integrată într-"
-"un site Odoo."
+"un site Webdoo."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cards_soft
@@ -23802,11 +23797,11 @@ msgstr "din consola ta Google Cloud."
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"frontend_lang (Odoo)<br/>\n"
-"                                            tz (Odoo)"
+"frontend_lang (Webdoo)<br/>\n"
+"                                            tz (Webdoo)"
 msgstr ""
-"frontend_lang (Odoo)<br/>\n"
-"                                            tz (Odoo)"
+"frontend_lang (Webdoo)<br/>\n"
+"                                            tz (Webdoo)"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -24196,15 +24191,15 @@ msgstr "iPhone"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"im_livechat_previous_operator (Odoo)<br/>\n"
-"                                            utm_campaign (Odoo)<br/>\n"
-"                                            utm_source (Odoo)<br/>\n"
-"                                            utm_medium (Odoo)"
+"im_livechat_previous_operator (Webdoo)<br/>\n"
+"                                            utm_campaign (Webdoo)<br/>\n"
+"                                            utm_source (Webdoo)<br/>\n"
+"                                            utm_medium (Webdoo)"
 msgstr ""
-"im_livechat_previous_operator (Odoo)<br/>\n"
-"                                            utm_campaign (Odoo)<br/>\n"
-"                                            utm_source (Odoo)<br/>\n"
-"                                            utm_medium (Odoo)"
+"im_livechat_previous_operator (Webdoo)<br/>\n"
+"                                            utm_campaign (Webdoo)<br/>\n"
+"                                            utm_source (Webdoo)<br/>\n"
+"                                            utm_medium (Webdoo)"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -24240,11 +24235,9 @@ msgstr "info@yourcompany.example.com"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 msgid ""
-"instance of Odoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://www.odoo.com\">Open Source ERP</a>."
+"instance of Webdoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
+"href=\"https://github.com/AA-EION/Webdoo\">open source website builder</a>."
 msgstr ""
-"instanță a Odoo, ERP-ul open source „ <a class=\"o_translate_inline\" "
-"target=\"_blank\" href=\"https://www.odoo.com\">”</a>."
 
 #. module: website
 #. odoo-python
@@ -24662,8 +24655,8 @@ msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
-msgid "session_id (Odoo)<br/>"
-msgstr "session_id (Odoo)<br/>"
+msgid "session_id (Webdoo)<br/>"
+msgstr "session_id (Webdoo)<br/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets

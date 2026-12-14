@@ -2443,7 +2443,7 @@ msgstr ""
 #: code:addons/html_editor/static/src/main/media/image_crop.js:0
 msgid ""
 "This type of image is not supported for cropping.<br/>If you want to crop "
-"it, please first download it from the original source and upload it in Odoo."
+"it, please first download it from the original source and upload it in Webdoo."
 msgstr ""
 "این نوع تصویر برای برش پشتیبانی نمی‌شود.<br/>اگر می‌خواهید آن را برش دهید، "
 "لطفاً ابتدا آن را از منبع اصلی دانلود کرده و در اودوو آپلود کنید."
@@ -2883,7 +2883,7 @@ msgstr ""
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "مثلا https://www.odoo.com"
 
 #. module: html_editor

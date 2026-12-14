@@ -59,11 +59,11 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base
 msgid ""
 "\n"
-"The kernel of Odoo, needed for all installation.\n"
+"The kernel of Webdoo, needed for all installation.\n"
 "===================================================\n"
 msgstr ""
 "\n"
-"De kernel van Odoo, nodig voor iedere installatie.\n"
+"De kernel van Webdoo, nodig voor iedere installatie.\n"
 "===================================================\n"
 
 #. module: base
@@ -6503,10 +6503,10 @@ msgstr "Maak een sector"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_res_company_form
 msgid ""
-"Create and manage the companies that will be managed by Odoo from here. "
+"Create and manage the companies that will be managed by Webdoo from here. "
 "Shops or subsidiaries can be created and maintained from here."
 msgstr ""
-"Maak en beheer de bedrijven welke worden beheerd door Odoo, hier aan. "
+"Maak en beheer de bedrijven welke worden beheerd door Webdoo, hier aan. "
 "Winkels en dochterondernemingen kunnen vanaf hier worden aangemaakt en "
 "beheert."
 
@@ -9673,9 +9673,9 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 msgid ""
-"For more details about translating Odoo in your language, please refer to the"
+"For more details about translating Webdoo in your language, please refer to the"
 msgstr ""
-"Voor meer informatie over het vertalen van Odoo in je eigen taal, verwijzen "
+"Voor meer informatie over het vertalen van Webdoo in je eigen taal, verwijzen "
 "wij je naar de"
 
 #. module: base
@@ -10948,11 +10948,11 @@ msgstr ""
 #: model:ir.model.fields,help:base.field_ir_ui_menu__group_ids
 msgid ""
 "If you have groups, the visibility of this menu will be based on these "
-"groups. If this field is empty, Odoo will compute visibility based on the "
+"groups. If this field is empty, Webdoo will compute visibility based on the "
 "related object's read access."
 msgstr ""
 "Als je groepen heeft zal de zichtbaarheid van dit menu gebaseerd zijn op "
-"deze groepen. Als dit veld leeg is zal Odoo de zichtbaarheid bepalen aan de "
+"deze groepen. Als dit veld leeg is zal Webdoo de zichtbaarheid bepalen aan de "
 "hand van de gerelateerde objecten hun rechten."
 
 #. module: base
@@ -12942,14 +12942,14 @@ msgstr ""
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.grant_menu_access
 msgid ""
-"Manage and customize the items available and displayed in your Odoo system "
+"Manage and customize the items available and displayed in your Webdoo system "
 "menu. You can delete an item by clicking on the box at the beginning of each "
 "line and then delete it through the button that appeared. Items can be "
 "assigned to specific groups in order to make them accessible to some users "
 "within the system."
 msgstr ""
 "Beheer en personaliseer de items beschikbaar en die weergegeven worden in je "
-"Odoo systeem menu. Je kunt een item verwijderen door te klikken op het vakje "
+"Webdoo systeem menu. Je kunt een item verwijderen door te klikken op het vakje "
 "aan het begin van elke regel en verwijder het item dan door de knop die "
 "verschijnt. Items kunnen toegewezen worden aan specifieke groepen om ze zo "
 "beschikbaar te maken aan bepaalde gebruikers in het systeem."
@@ -13847,11 +13847,11 @@ msgstr "Nicaragua"
 #: model_terms:res.partner,website_description:base.res_partner_address_16
 msgid ""
 "Nicole is <b>author of several books</b>, including Amazon best seller\n"
-"                \"How Azure and Odoo will change the business world!\"."
+"                \"How Azure and Webdoo will change the business world!\"."
 msgstr ""
 "Nicole is <b>auteur van verschillende boeken</b>, waaronder de bestseller "
 "van Amazon\n"
-"\"Hoe Azure en Odoo de zakenwereld zullen veranderen!\"."
+"\"Hoe Azure en Webdoo de zakenwereld zullen veranderen!\"."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_16
@@ -13861,7 +13861,7 @@ msgid ""
 "                first company at 30 years old and manage to grow Azure "
 "Interior\n"
 "                from 1 to 55 employees mostly by reselling services on\n"
-"                Odoo."
+"                Webdoo."
 msgstr ""
 "Nicole werkt <b>sinds 20 jaar</b> in de IT-sector. Ze\n"
 "ontwikkelt software om websites te helpen ontwikkelen. Ze heeft haar "
@@ -13869,7 +13869,7 @@ msgstr ""
 "eerste bedrijf op 30-jarige leeftijd en erin slagen om Azure Interior te "
 "laten groeien\n"
 "van 1 tot 55 werknemers meestal door diensten door te verkopen\n"
-"Odoo."
+"Webdoo."
 
 #. module: base
 #: model:res.country,name:base.ne
@@ -14124,7 +14124,7 @@ msgstr ""
 #: code:addons/base/models/ir_access.py:0
 msgid ""
 "Note: this might be a multi-company issue. Switching company may help - in "
-"Odoo, not in real life!"
+"Webdoo, not in real life!"
 msgstr ""
 
 #. module: base
@@ -14235,34 +14235,34 @@ msgstr "Odoo Proprietary Licentie v1.0"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"Odoo helpt je bij het gemakkelijk opvolgen van alle activiteiten gerelateerd "
+"Webdoo helpt je bij het gemakkelijk opvolgen van alle activiteiten gerelateerd "
 "aan een klant."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
-msgid "Odoo helps you easily track all activities related to a vendor."
+msgid "Webdoo helps you easily track all activities related to a vendor."
 msgstr ""
-"Odoo helpt je bij het gemakkelijk opvolgen van alle activiteiten gerelateerd "
+"Webdoo helpt je bij het gemakkelijk opvolgen van alle activiteiten gerelateerd "
 "aan een leverancier."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_form
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr ""
-"Odoo helpt je bij het volgen van alle activiteiten met betrekking tot je "
+"Webdoo helpt je bij het volgen van alle activiteiten met betrekking tot je "
 "contacten."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing a scheduled action.\n"
+"Webdoo is currently processing a scheduled action.\n"
 "Module operations are not possible at this time, please try again later or "
 "contact your system administrator."
 msgstr ""
-"Odoo verwerkt momenteel een geplande actie.\n"
+"Webdoo verwerkt momenteel een geplande actie.\n"
 "Modulebewerkingen zijn momenteel niet mogelijk. Probeer het later opnieuw of "
 "neem contact op met je systeembeheerder."
 
@@ -14270,35 +14270,35 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing another module operation.\n"
+"Webdoo is currently processing another module operation.\n"
 "Please try again later or contact your system administrator."
 msgstr ""
-"Odoo is momenteel een andere modulebewerking aan het verwerken.\n"
+"Webdoo is momenteel een andere modulebewerking aan het verwerken.\n"
 "Probeer het later opnieuw of neem contact op met je systeembeheerder."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
 msgid ""
-"Odoo is unable to merge the generated PDFs because of %(num_errors)s "
+"Webdoo is unable to merge the generated PDFs because of %(num_errors)s "
 "corrupted file(s)"
 msgstr ""
-"Odoo kan de gegenereerde PDF's niet samenvoegen vanwege %(num_errors)s "
+"Webdoo kan de gegenereerde PDF's niet samenvoegen vanwege %(num_errors)s "
 "beschadigde bestand(en)"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
-msgid "Odoo is unable to merge the generated PDFs."
-msgstr "Odoo kan de gegenereerde PDF's niet samenvoegen."
+msgid "Webdoo is unable to merge the generated PDFs."
+msgstr "Webdoo kan de gegenereerde PDF's niet samenvoegen."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_sequence__padding
 msgid ""
-"Odoo will automatically adds some '0' on the left of the 'Next Number' to "
+"Webdoo will automatically adds some '0' on the left of the 'Next Number' to "
 "get the required padding size."
 msgstr ""
-"Odoo voegt automatisch een aantal '0'-en toe aan het 'volgende nummer' om de "
+"Webdoo voegt automatisch een aantal '0'-en toe aan het 'volgende nummer' om de "
 "juiste uitlijning te krijgen."
 
 #. module: base
@@ -15484,11 +15484,11 @@ msgstr "Portaalgebruikers"
 msgid ""
 "Portal members have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups."
+"                They usually do not belong to the usual Webdoo groups."
 msgstr ""
 "Portaal gebruikers hebben specifieke toegangsrechten (zoals record-regels en "
 "specifieke menu's).\n"
-"                Normaliter behoren deze niet tot een normale Odoo "
+"                Normaliter behoren deze niet tot een normale Webdoo "
 "gebruikersgroep.."
 
 #. module: base
@@ -15800,12 +15800,12 @@ msgstr ""
 msgid ""
 "Public users have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups.\n"
+"                They usually do not belong to the usual Webdoo groups.\n"
 "                This makes group restrictions more convenient."
 msgstr ""
 "Openbare gebruikers hebben specifieke toegangsrechten (zoals recordregels en "
 "beperkte menu's).\n"
-"                Ze behoren meestal niet tot de gebruikelijke Odoo-groepen.\n"
+"                Ze behoren meestal niet tot de gebruikelijke Webdoo-groepen.\n"
 "                Dit maakt groepsbeperkingen handiger."
 
 #. module: base
@@ -17244,7 +17244,7 @@ msgid ""
 "Select the list of fields used to search for\n"
 "                            duplicated records. If you select several "
 "fields,\n"
-"                            Odoo will propose you to merge only those "
+"                            Webdoo will propose you to merge only those "
 "having\n"
 "                            all these fields in common. (not one of the "
 "fields)."
@@ -17252,7 +17252,7 @@ msgstr ""
 "Selecteer de lijst van velden welke worden gebruikt voor het zoeken naar\n"
 "                            dubbele regels. Als je meerdere velden "
 "selecteert,\n"
-"                            zal Odoo voorstellen om alleen de regels samen "
+"                            zal Webdoo voorstellen om alleen de regels samen "
 "te voegen\n"
 "                            waarvan ieder veld gelijk is (en niet 1 van de "
 "velden)."
@@ -21168,10 +21168,10 @@ msgstr "Weergaven"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_ui_view
 msgid ""
-"Views allows you to personalize each view of Odoo. You can add new fields, "
+"Views allows you to personalize each view of Webdoo. You can add new fields, "
 "move fields, rename them or delete the ones that you do not need."
 msgstr ""
-"Weergaven staan je toe om elke weergave te personaliseren in Odoo. Je kunt "
+"Weergaven staan je toe om elke weergave te personaliseren in Webdoo. Je kunt "
 "nieuwe velden toevoegen, verplaatsen, hernoemen of verwijderen als je deze "
 "niet nodig heeft."
 
@@ -21732,10 +21732,10 @@ msgstr ""
 #: code:addons/base/models/res_users.py:0
 msgid ""
 "You can not remove the admin user as it is used internally for resources "
-"created by Odoo (updates, module installation, ...)"
+"created by Webdoo (updates, module installation, ...)"
 msgstr ""
 "Je kunt niet de administrator gebruiker verwijderen, het is gebruikt voor "
-"interne bronnen door Odoo (updates, module installatie, ...)"
+"interne bronnen door Webdoo (updates, module installatie, ...)"
 
 #. module: base
 #. odoo-python
@@ -21801,10 +21801,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_lang.py:0
 msgid ""
-"You cannot archive the language in which Odoo was setup as it is used by "
+"You cannot archive the language in which Webdoo was setup as it is used by "
 "automated processes."
 msgstr ""
-"Je kunt de taal waarin Odoo is ingesteld niet archiveren, omdat deze "
+"Je kunt de taal waarin Webdoo is ingesteld niet archiveren, omdat deze "
 "gebruikt wordt door geautomatiseerde processen."
 
 #. module: base
@@ -22404,7 +22404,7 @@ msgstr "bijv. https://maker.ifttt.com/use/..."
 #: model_terms:ir.ui.view,arch_db:base.view_company_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_address_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "bijvoorbeeld https://www.odoo.com"
 
 #. module: base

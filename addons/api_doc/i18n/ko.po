@@ -129,8 +129,8 @@ msgstr "데이터 없음"
 #. odoo-javascript
 #: code:addons/api_doc/static/src/doc_client.xml:0
 #: model_terms:ir.ui.view,arch_db:api_doc.docclient
-msgid "Odoo Runtime Doc"
-msgstr "Odoo 런타임 문서"
+msgid "Webdoo Runtime Doc"
+msgstr "Webdoo 런타임 문서"
 
 #. module: api_doc
 #. odoo-javascript

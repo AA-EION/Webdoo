@@ -144,11 +144,11 @@ msgstr "API kalitlari"
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 #, fuzzy
 msgid ""
-"API Keys allow your users to access Odoo with external tools when multi-"
+"API Keys allow your users to access Webdoo with external tools when multi-"
 "factor authentication is enabled."
 msgstr ""
 "API kalitlari ko‘p omilli autentifikatsiya yoqilganda foydalanuvchilarga "
-"tashqi vositalar orqali Odoo xizmatiga kirishga imkon beradi."
+"tashqi vositalar orqali Webdoo xizmatiga kirishga imkon beradi."
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
@@ -549,8 +549,8 @@ msgstr "OAuth autentifikatsiyasi"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 #, fuzzy
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_partner_autocomplete
@@ -662,9 +662,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 #, fuzzy
 msgid ""
-"This name will be used for the application when Odoo is installed through "
+"This name will be used for the application when Webdoo is installed through "
 "the browser."
-msgstr "Brauzer orqali Odoo o‘rnatilganda ilova uchun ushbu nom ishlatiladi."
+msgstr "Brauzer orqali Webdoo o‘rnatilganda ilova uchun ushbu nom ishlatiladi."
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_web_unsplash
@@ -721,11 +721,11 @@ msgstr "QQS"
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 #, fuzzy
 msgid ""
-"When populating your address book, Odoo provides a list of matching "
+"When populating your address book, Webdoo provides a list of matching "
 "companies. When selecting one item, the company data and logo are auto-"
 "filled."
 msgstr ""
-"Manzillar kitobingizni to‘ldirishda, Odoo mos keladigan kompaniyalar "
+"Manzillar kitobingizni to‘ldirishda, Webdoo mos keladigan kompaniyalar "
 "ro‘yxatini taqdim etadi. Bitta elementni tanlashda kompaniya ma'lumotlari va "
 "logotipi avtomatik ravishda to‘ldiriladi."
 

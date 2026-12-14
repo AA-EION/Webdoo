@@ -45,7 +45,7 @@ msgid ""
 "Chat, mail gateway and private channel.\n"
 "=======================================\n"
 "\n"
-"Communicate with your colleagues/customers/guest within Odoo.\n"
+"Communicate with your colleagues/customers/guest within Webdoo.\n"
 "\n"
 "Discuss/Chat\n"
 "------------\n"
@@ -57,7 +57,7 @@ msgid ""
 "Mail gateway\n"
 "------------\n"
 "Sending information and documents made simplified. You can send emails\n"
-"from Odoo itself, and that too with great possibilities. For example,\n"
+"from Webdoo itself, and that too with great possibilities. For example,\n"
 "design a beautiful email template for the invoices, and use the same\n"
 "for all your customers, no need to do the same exercise every time.\n"
 "\n"
@@ -74,11 +74,11 @@ msgid ""
 "============================================\n"
 "Enter the parameters of your POP/IMAP account(s), and any incoming emails "
 "on\n"
-"these accounts will be automatically downloaded into your Odoo system. All\n"
+"these accounts will be automatically downloaded into your Webdoo system. All\n"
 "POP3/IMAP-compatible servers are supported, included those that require an\n"
 "encrypted SSL/TLS connection.\n"
 "This can be used to easily create email-based workflows for many email-"
-"enabled Odoo documents, such as:\n"
+"enabled Webdoo documents, such as:\n"
 "\n"
 "* CRM Leads/Opportunities\n"
 "* CRM Claims\n"
@@ -92,9 +92,9 @@ msgid ""
 "will\n"
 "automatically spawn new documents of the chosen type, so it's a snap to "
 "create a\n"
-"mailbox-to-Odoo integration. Even better: these documents directly act as "
+"mailbox-to-Webdoo integration. Even better: these documents directly act as "
 "mini\n"
-"conversations synchronized by email. You can reply from within Odoo, and "
+"conversations synchronized by email. You can reply from within Webdoo, and "
 "the\n"
 "answers will automatically be collected when they come back, and attached to "
 "the\n"
@@ -107,7 +107,7 @@ msgstr ""
 "聊天、邮件网关和私人频道。\n"
 "=======================================\n"
 "\n"
-"在 Odoo 内与您的同事/客户/访客交流。\n"
+"在 Webdoo 内与您的同事/客户/访客交流。\n"
 "\n"
 "讨论/聊天\n"
 "------------\n"
@@ -117,7 +117,7 @@ msgstr ""
 "\n"
 "邮件网关\n"
 "------------\n"
-"让信息和文档的发送变得简单。您可以直接从 Odoo\n"
+"让信息和文档的发送变得简单。您可以直接从 Webdoo\n"
 "发送电子邮件，而且功能非常强大。例如，\n"
 "为发票设计一封漂亮的邮件模板，并对\n"
 "所有客户使用同一模板，无需每次都重复同样的工作。\n"
@@ -134,10 +134,10 @@ msgstr ""
 "在 POP/IMAP 服务器上接收收到的电子邮件。\n"
 "============================================\n"
 "输入您的 POP/IMAP 账户参数，这些账户上收到的所有电子邮件\n"
-"将自动下载到您的 Odoo 系统中。所有\n"
+"将自动下载到您的 Webdoo 系统中。所有\n"
 "兼容 POP3/IMAP 的服务器都受支持，包括那些需要\n"
 "加密 SSL/TLS 连接的服务器。\n"
-"这可用于轻松地为许多支持电子邮件的 Odoo 文档创建基于电子邮件的\n"
+"这可用于轻松地为许多支持电子邮件的 Webdoo 文档创建基于电子邮件的\n"
 "工作流，例如：\n"
 "\n"
 "* CRM 线索/商机\n"
@@ -149,8 +149,8 @@ msgstr ""
 "只需安装相关应用，您就可以将这些文档\n"
 "类型（线索、项目问题）中的任意一种分配给您的收件电子邮件账户。新电子邮件将\n"
 "自动生成所选类型的新文档，因此创建\n"
-"邮箱到 Odoo 的集成轻而易举。更棒的是：这些文档直接充当由电子邮件同步的迷你\n"
-"对话。您可以在 Odoo 内回复，\n"
+"邮箱到 Webdoo 的集成轻而易举。更棒的是：这些文档直接充当由电子邮件同步的迷你\n"
+"对话。您可以在 Webdoo 内回复，\n"
 "回复将在返回时自动收集，并附加到\n"
 "同一个*对话*文档上。\n"
 "对于更具体的需求，您还可以分配自定义操作\n"
@@ -180,13 +180,13 @@ msgid ""
 "            <p class=\"o_view_nocontent_smiling_face\">\n"
 "                Add addresses to the Allowed List\n"
 "            </p><p>\n"
-"                To protect you from spam and reply loops, Odoo automatically "
+"                To protect you from spam and reply loops, Webdoo automatically "
 "blocks emails\n"
 "                coming to your gateway past a threshold of <b>%(threshold)i</"
 "b> emails every <b>%(minutes)i</b>\n"
 "                minutes. If there are some addresses from which you need to "
 "receive very frequent\n"
-"                updates, you can however add them below and Odoo will let "
+"                updates, you can however add them below and Webdoo will let "
 "them go through.\n"
 "            </p>"
 msgstr ""
@@ -195,10 +195,10 @@ msgstr ""
 "                将地址添加到新人列表\n"
 "            </p><p>\n"
 "                为防止垃圾邮件和回复循环，\n"
-"                Odoo 会每隔<b>%(minutes)i</b>自动阻止超过<b>%(threshold)i</b>"
+"                Webdoo 会每隔<b>%(minutes)i</b>自动阻止超过<b>%(threshold)i</b>"
 "的电子邮件进入您的网关。 \n"
 "                如您需要频繁从一些地址接收更新信息，\n"
-"                您可以在下方添加它们，Odoo 会对其放行。\n"
+"                您可以在下方添加它们，Webdoo 会对其放行。\n"
 "            </p>"
 
 #. module: mail
@@ -6688,11 +6688,11 @@ msgstr "将鼠标悬停在您的消息上以显示其操作"
 msgid ""
 "How notifications for document messages and system updates are delivered:\n"
 "- By email: Notifications are sent to your email address.\n"
-"- In Odoo: Notifications appear in your Odoo inbox."
+"- In Webdoo: Notifications appear in your Webdoo inbox."
 msgstr ""
 "文档消息和系统更新的通知如何送达：\n"
 "- 通过电子邮件：通知将发送到您的电子邮件地址。\n"
-"- 在 Odoo 中：通知将显示在您的 Odoo 收件箱中。"
+"- 在 Webdoo 中：通知将显示在您的 Webdoo 收件箱中。"
 
 #. module: mail
 #: model:ir.model,name:mail.model_mail_ice_server
@@ -7010,7 +7010,7 @@ msgstr "如果无法识别，请立即通过此链接更改密码：<br/>"
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_config_settings__alias_domain_id
 msgid ""
-"If you have setup a catch-all email domain redirected to the Odoo server, "
+"If you have setup a catch-all email domain redirected to the Webdoo server, "
 "enter the domain name here."
 msgstr "如果您设置了电子邮件域名重定向到这个Odoo服务器，请在这里输入域名。"
 
@@ -7112,7 +7112,7 @@ msgstr "在%(country)s"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__res_users__notification_type__inbox
-msgid "In Odoo"
+msgid "In Webdoo"
 msgstr "在Odoo上"
 
 #. module: mail
@@ -7655,12 +7655,12 @@ msgid ""
 "browser will \n"
 "          keep the private key secret and use it for decrypting the payload\n"
 "- auth: The auth value should be treated as a secret and not shared outside "
-"of Odoo"
+"of Webdoo"
 msgstr ""
 "它指的是通知使用的浏览器密钥：\n"
 "- p256dh：这是浏览器生成的订阅公开密钥。浏览器将\n"
 "          私钥保密，并用于解密有效载荷\n"
-"- auth： 验证值应视为机密，不得在 Odoo 以外共享。"
+"- auth： 验证值应视为机密，不得在 Webdoo 以外共享。"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_tracking_duration_mixin__duration_tracking
@@ -9866,20 +9866,20 @@ msgstr "操作系统"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_notification_layout
 #: model_terms:ir.ui.view,arch_db:mail.mail_notification_light
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/notification_permission_service.js:0
-msgid "Odoo will not send notifications on this device."
-msgstr "Odoo 不会在此设备上发送通知。"
+msgid "Webdoo will not send notifications on this device."
+msgstr "Webdoo 不会在此设备上发送通知。"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/notification_permission_service.js:0
-msgid "Odoo will send notifications on this device!"
-msgstr "Odoo 将在此设备上发送通知！"
+msgid "Webdoo will send notifications on this device!"
+msgstr "Webdoo 将在此设备上发送通知！"
 
 #. module: mail
 #. odoo-javascript
@@ -10005,7 +10005,7 @@ msgstr "仅会下载文件。"
 
 #. module: mail
 #: model:ir.model.constraint,message:mail.constraint_res_users_notification_type
-msgid "Only internal user can receive notifications in Odoo"
+msgid "Only internal user can receive notifications in Webdoo"
 msgstr "只有内部用户才能在Odoo中接收通知"
 
 #. module: mail
@@ -11273,8 +11273,8 @@ msgstr "原因"
 
 #. module: mail
 #: model:res.groups,name:mail.group_mail_notification_type_inbox
-msgid "Receive notifications in Odoo"
-msgstr "在 Odoo 系统中接收通知"
+msgid "Receive notifications in Webdoo"
+msgstr "在 Webdoo 系统中接收通知"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_mail__state__received
@@ -13668,7 +13668,7 @@ msgstr "创建消息的来源频道"
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_alias__alias_model_id
 msgid ""
-"The model (Odoo Document Kind) to which this alias corresponds. Any incoming "
+"The model (Webdoo Document Kind) to which this alias corresponds. Any incoming "
 "email that does not reply to an existing record will cause the creation of a "
 "new record of this model (e.g. a Project Task)"
 msgstr ""
@@ -13993,7 +13993,7 @@ msgstr "此信息已被删除"
 msgid ""
 "This option permanently removes any track of email after it's been sent, "
 "including from the Technical menu in the Settings, in order to preserve "
-"storage space of your Odoo database."
+"storage space of your Webdoo database."
 msgstr ""
 "该选项在电子邮件发送后永久删除任何邮件追踪，包括从设置中的技术菜单删除，以保"
 "留Odoo数据库的存储空间。"
@@ -16159,8 +16159,8 @@ msgstr "您的电子邮件地址已被某个别名域使用，因此您无法为
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_call_artifact.py:0
-msgid "Your meeting recording is available in Odoo."
-msgstr "您的会议录制可在 Odoo 中查看。"
+msgid "Your meeting recording is available in Webdoo."
+msgstr "您的会议录制可在 Webdoo 中查看。"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_users_form_mail

@@ -64,7 +64,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base
 msgid ""
 "\n"
-"The kernel of Odoo, needed for all installation.\n"
+"The kernel of Webdoo, needed for all installation.\n"
 "===================================================\n"
 msgstr ""
 "\n"
@@ -6389,7 +6389,7 @@ msgstr "创建行业"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_res_company_form
 msgid ""
-"Create and manage the companies that will be managed by Odoo from here. "
+"Create and manage the companies that will be managed by Webdoo from here. "
 "Shops or subsidiaries can be created and maintained from here."
 msgstr ""
 "在此处创建与管理系统中的公司机构信息. 门市与下属机构也可以在这里进行创建与维"
@@ -9489,7 +9489,7 @@ msgstr "对于多对一引用字段，用于存储目标模型技术名称的字
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 msgid ""
-"For more details about translating Odoo in your language, please refer to the"
+"For more details about translating Webdoo in your language, please refer to the"
 msgstr "更多关于翻译ERP的详细信息，请参见"
 
 #. module: base
@@ -10731,7 +10731,7 @@ msgstr ""
 #: model:ir.model.fields,help:base.field_ir_ui_menu__group_ids
 msgid ""
 "If you have groups, the visibility of this menu will be based on these "
-"groups. If this field is empty, Odoo will compute visibility based on the "
+"groups. If this field is empty, Webdoo will compute visibility based on the "
 "related object's read access."
 msgstr ""
 "如果您在这个组中，此菜单的可见性将基于这些组。如果此字段为空，企通云将基于关"
@@ -12687,7 +12687,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.grant_menu_access
 msgid ""
-"Manage and customize the items available and displayed in your Odoo system "
+"Manage and customize the items available and displayed in your Webdoo system "
 "menu. You can delete an item by clicking on the box at the beginning of each "
 "line and then delete it through the button that appeared. Items can be "
 "assigned to specific groups in order to make them accessible to some users "
@@ -13591,10 +13591,10 @@ msgstr "尼加拉瓜"
 #: model_terms:res.partner,website_description:base.res_partner_address_16
 msgid ""
 "Nicole is <b>author of several books</b>, including Amazon best seller\n"
-"                \"How Azure and Odoo will change the business world!\"."
+"                \"How Azure and Webdoo will change the business world!\"."
 msgstr ""
 "Nicole 是<b>多部著作的作者</b>，其中包括亚马逊畅销书\n"
-" 《Azure 和 Odoo 将如何改变商业世界!》."
+" 《Azure 和 Webdoo 将如何改变商业世界!》."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_16
@@ -13604,7 +13604,7 @@ msgid ""
 "                first company at 30 years old and manage to grow Azure "
 "Interior\n"
 "                from 1 to 55 employees mostly by reselling services on\n"
-"                Odoo."
+"                Webdoo."
 msgstr ""
 "妮可从事IT行业已有20年<b></b> 。她\n"
 "                致力于开发辅助构建网站的软件。  她在 30 岁时出售了\n"
@@ -13855,7 +13855,7 @@ msgstr ""
 #: code:addons/base/models/ir_access.py:0
 msgid ""
 "Note: this might be a multi-company issue. Switching company may help - in "
-"Odoo, not in real life!"
+"Webdoo, not in real life!"
 msgstr ""
 
 #. module: base
@@ -13966,58 +13966,58 @@ msgstr "Proprietary License v1.0"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr "ERP  帮助您轻松跟进与客户相关的所有活动。"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
-msgid "Odoo helps you easily track all activities related to a vendor."
+msgid "Webdoo helps you easily track all activities related to a vendor."
 msgstr "ERP帮助您轻松跟踪与供应商相关的所有活动。"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_form
-msgid "Odoo helps you track all activities related to your contacts."
-msgstr "Odoo 可帮助您跟踪与联系人相关的所有活动。"
+msgid "Webdoo helps you track all activities related to your contacts."
+msgstr "Webdoo 可帮助您跟踪与联系人相关的所有活动。"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing a scheduled action.\n"
+"Webdoo is currently processing a scheduled action.\n"
 "Module operations are not possible at this time, please try again later or "
 "contact your system administrator."
 msgstr ""
-"Odoo 当前正在处理一项预定操作。\n"
+"Webdoo 当前正在处理一项预定操作。\n"
 "目前无法进行模块操作，请稍后再试或联系系统管理员。"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing another module operation.\n"
+"Webdoo is currently processing another module operation.\n"
 "Please try again later or contact your system administrator."
 msgstr ""
-"Odoo 当前正在处理另一个模块操作。\n"
+"Webdoo 当前正在处理另一个模块操作。\n"
 "请稍后再试，或联系系统管理员。"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
 msgid ""
-"Odoo is unable to merge the generated PDFs because of %(num_errors)s "
+"Webdoo is unable to merge the generated PDFs because of %(num_errors)s "
 "corrupted file(s)"
-msgstr "由于有%(num_errors)s个文件损坏，Odoo 不能合并生成 PDF"
+msgstr "由于有%(num_errors)s个文件损坏，Webdoo 不能合并生成 PDF"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
-msgid "Odoo is unable to merge the generated PDFs."
-msgstr "Odoo 无法合并生成的 PDF。"
+msgid "Webdoo is unable to merge the generated PDFs."
+msgstr "Webdoo 无法合并生成的 PDF。"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_sequence__padding
 msgid ""
-"Odoo will automatically adds some '0' on the left of the 'Next Number' to "
+"Webdoo will automatically adds some '0' on the left of the 'Next Number' to "
 "get the required padding size."
 msgstr "系统会自动在“下一个编号”的左侧添加一些‘0’以达到所需的填充大小。"
 
@@ -15182,7 +15182,7 @@ msgstr "门户网站用户"
 msgid ""
 "Portal members have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups."
+"                They usually do not belong to the usual Webdoo groups."
 msgstr ""
 "门户成员有特定的访问权(如记录规则和限制菜单)。\n"
 "他们通常不属于普通的ERP群组。"
@@ -15489,11 +15489,11 @@ msgstr ""
 msgid ""
 "Public users have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups.\n"
+"                They usually do not belong to the usual Webdoo groups.\n"
 "                This makes group restrictions more convenient."
 msgstr ""
 "公共用户拥有特定的访问权限（例如记录规则和受限菜单）。\n"
-"                他们通常不属于常规的 Odoo 组。\n"
+"                他们通常不属于常规的 Webdoo 组。\n"
 "                这使得组限制更加便捷。"
 
 #. module: base
@@ -16924,7 +16924,7 @@ msgid ""
 "Select the list of fields used to search for\n"
 "                            duplicated records. If you select several "
 "fields,\n"
-"                            Odoo will propose you to merge only those "
+"                            Webdoo will propose you to merge only those "
 "having\n"
 "                            all these fields in common. (not one of the "
 "fields)."
@@ -20679,7 +20679,7 @@ msgstr "视图"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_ui_view
 msgid ""
-"Views allows you to personalize each view of Odoo. You can add new fields, "
+"Views allows you to personalize each view of Webdoo. You can add new fields, "
 "move fields, rename them or delete the ones that you do not need."
 msgstr ""
 "允许您个性化企通云的每个视图。您可以添加、移动、重命名和删除您不需要的字段。"
@@ -21208,7 +21208,7 @@ msgstr "您不能删除 API 密钥，除非它们是您自己的或您是系统�
 #: code:addons/base/models/res_users.py:0
 msgid ""
 "You can not remove the admin user as it is used internally for resources "
-"created by Odoo (updates, module installation, ...)"
+"created by Webdoo (updates, module installation, ...)"
 msgstr "您不能删除“系统管理员”用户，它负责管理系统的所有工作事项。"
 
 #. module: base
@@ -21271,9 +21271,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_lang.py:0
 msgid ""
-"You cannot archive the language in which Odoo was setup as it is used by "
+"You cannot archive the language in which Webdoo was setup as it is used by "
 "automated processes."
-msgstr "您不能将设置 Odoo 时使用的语言存档，因为自动程序会使用该语言。"
+msgstr "您不能将设置 Webdoo 时使用的语言存档，因为自动程序会使用该语言。"
 
 #. module: base
 #. odoo-python
@@ -21851,7 +21851,7 @@ msgstr "例如 https://maker.ifttt.com/use/..."
 #: model_terms:ir.ui.view,arch_db:base.view_company_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_address_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "例如：https://www.zhimanwu.com"
 
 #. module: base
