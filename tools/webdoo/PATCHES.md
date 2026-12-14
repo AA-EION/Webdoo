@@ -72,3 +72,5 @@ fusión, se divide en dos partes:
 | `addons/website/migrations/1.1/pre-migrate.py` (nuevo) | En bases existentes, pasa los registros de digest a `website_digest` y lo marca para instalar |
 | `odoo/tools/webdoo_package.py`, `odoo/tools/webdoo_records.py`, `odoo/tools/webdoo_runtime.py`, `odoo/cli/webdoo.py` (nuevos) | Contrato de releases, instantáneas por versión, modo de despliegue y CLI `odoo-bin webdoo` |
 | `addons/account/tests/__init__.py` | Sin `test_account_journal` ni `test_account_incoming_supplier_invoice` (importan `test_mail`, podado). `prune.py --check` avisa de estos imports |
+| `base_import_module`, `base_install_request` (en `exclude.txt`) | Podados: eran una segunda vía para instalar módulos por zip, fuera de `webdoo_modules` y del orquestador. `odoo-bin deploy` queda sin servidor que lo reciba |
+| `tools/webdoo/prune.py` | También borra carpetas de `addons/` sin `__manifest__.py` que upstream deja (p. ej. `mrp_subcontracting_repair`, solo traducciones) |

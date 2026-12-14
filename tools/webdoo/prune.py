@@ -89,6 +89,13 @@ def main():
     manifests = load_manifests()
     keep = compute_keep(manifests, read_list(HERE / 'keep.txt'), read_list(HERE / 'exclude.txt'))
     remove = sorted(str(root.relative_to(ROOT) / m) for m, (root, _) in manifests.items() if m not in keep)
+    # Carpetas que upstream deja sin manifiesto (p. ej. solo traducciones de un módulo borrado).
+    remove += sorted(
+        str(d.relative_to(ROOT)) for root in (CORE, ADDONS) for d in root.iterdir()
+        if d.is_dir() and not (d / '__manifest__.py').exists() and not d.name.startswith(('_', '.'))
+        and subprocess.run(['git', 'ls-files', '--error-unmatch', '--', str(d)], cwd=ROOT,
+                           capture_output=True).returncode == 0
+    )
     # Las dependencias de lo conservado deben seguir existiendo tras la poda.
     broken = sorted(f'{m} -> {d}' for m in keep for d in manifests[m][1].get('depends', []) if d not in keep)
 

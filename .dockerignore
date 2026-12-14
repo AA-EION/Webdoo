@@ -5,3 +5,15 @@ graphify-out
 **/*.pyc
 deploy/docker/.env
 deploy/docker/secrets
+# Solo lo que Webdoo necesita en ejecución
+.claude
+CLAUDE.md
+.graphifyignore
+addons/*/tests
+odoo/addons/*/tests
+debian
+doc
+setup
+skills
+tools
+orchestrator/tests

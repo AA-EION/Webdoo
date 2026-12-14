@@ -21,3 +21,6 @@ api_doc
 snailmail*
 mail_plugin*
 sale_pdf_quote_builder
+# Los módulos solo se instalan por webdoo_modules y el orquestador; sin segunda vía.
+base_import_module
+base_install_request
