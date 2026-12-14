@@ -64,7 +64,7 @@ services:
 
   # Único acceso a Docker: solo contenedores, sin exec, imágenes, volúmenes ni red.
   socket-proxy:
-    image: ghcr.io/tecnativa/docker-socket-proxy:v0.3.0
+    image: ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
     container_name: webdoo-${WEBDOO_INSTANCE}-socket-proxy
     read_only: true
     security_opt: ["no-new-privileges:true"]
