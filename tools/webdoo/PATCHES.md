@@ -63,3 +63,12 @@ fusión, se divide en dos partes:
 | `addons/web/models/ir_http.py` | `color_scheme()` lee la cookie `color_scheme` |
 | `addons/web/static/src/webclient/user_menu/color_scheme_item.js` (nuevo) | Interruptor "Dark mode" en el menú de usuario |
 | `SECURITY.md`, `CONTRIBUTING.md` | Reescritos para Webdoo |
+
+## Módulos y actualizaciones
+
+| Archivo | Cambio |
+| --- | --- |
+| `addons/website/__manifest__.py` | `'version': '1.1'` para que corra `migrations/1.1` |
+| `addons/website/migrations/1.1/pre-migrate.py` (nuevo) | En bases existentes, pasa los registros de digest a `website_digest` y lo marca para instalar |
+| `odoo/tools/webdoo_package.py`, `odoo/tools/webdoo_records.py`, `odoo/tools/webdoo_runtime.py`, `odoo/cli/webdoo.py` (nuevos) | Contrato de releases, instantáneas por versión, modo de despliegue y CLI `odoo-bin webdoo` |
+| `addons/account/tests/__init__.py` | Sin `test_account_journal` ni `test_account_incoming_supplier_invoice` (importan `test_mail`, podado). `prune.py --check` avisa de estos imports |

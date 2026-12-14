@@ -14,6 +14,7 @@ En odoo/addons, base siempre se conserva y las pruebas del núcleo solo si sus
 dependencias siguen existiendo.
 """
 import argparse
+import re
 import ast
 import fnmatch
 import subprocess
@@ -91,9 +92,20 @@ def main():
     # Las dependencias de lo conservado deben seguir existiendo tras la poda.
     broken = sorted(f'{m} -> {d}' for m in keep for d in manifests[m][1].get('depends', []) if d not in keep)
 
+    # Código conservado que importa módulos podados (aviso: algunos imports son condicionales).
+    import_re = re.compile(r'^\s*(?:from|import)\s+odoo\.addons\.([a-z0-9_]+)', re.M)
+    dangling = sorted(
+        f'{path.relative_to(ROOT)} -> {name}'
+        for m in keep for path in (manifests[m][0] / m).rglob('*.py')
+        for name in set(import_re.findall(path.read_text('utf-8', errors='ignore')))
+        if name not in keep
+    )
+
     if args.list:
         print('\n'.join(sorted(keep)))
     print(f'Conservados: {len(keep)} módulos. Por podar: {len(remove)}.', file=sys.stderr)
+    if dangling:
+        print('Aviso, importan módulos podados:\n  ' + '\n  '.join(dangling), file=sys.stderr)
     if broken:
         print('Dependencias rotas:\n  ' + '\n  '.join(broken), file=sys.stderr)
         return 2
