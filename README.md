@@ -26,8 +26,21 @@ Webdoo modifies the original Odoo source code. The main changes are:
   removed (in progress, 2026).
 - Removal of Odoo Enterprise and Odoo services advertisements (2026).
 - Dark mode with an inverted monochrome palette (2026).
+- Additions (2026): module packages and installer (`webdoo_modules`), MCP
+  server with OAuth 2.1 and per-group permissions (`webdoo_mcp`), the Webdoo
+  Orchestrator for Docker and direct installs (`orchestrator/`,
+  `webdoo_orchestrator`), backups and series upgrades with OpenUpgrade
+  (`webdoo_upgrade`), usage metrics and limits (`webdoo_usage`) and the Wompi
+  payment provider (`payment_wompi`).
 
 The full list of changes is in the version control history of this repository.
+
+## Documentation
+
+- [Deploying Webdoo](doc/webdoo/deploy.md): Docker, direct install, orchestrator, backups and upgrades.
+- [Webdoo modules](doc/webdoo/modules.md): release contract, sources, database changes across versions.
+- [MCP server](doc/webdoo/mcp.md): connecting agents, permissions, declaring tools.
+- [Reduction tools](tools/webdoo/README.md): pruning, upstream sync and the list of patches to Odoo files.
 
 ## Trademarks
 
