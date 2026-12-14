@@ -52,3 +52,4 @@ webdoo_mcp
 webdoo_orchestrator
 webdoo_upgrade
 webdoo_usage
+payment_wompi
