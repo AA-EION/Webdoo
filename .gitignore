@@ -56,3 +56,9 @@ package.json
 !.graphifyignore
 !.claude
 graphify-out/
+
+# Webdoo: secretos locales del despliegue
+deploy/docker/.env
+deploy/docker/secrets/
+!.dockerignore
+!deploy/docker/.env.example

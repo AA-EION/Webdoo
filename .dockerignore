@@ -1,0 +1,7 @@
+.git
+.github
+graphify-out
+**/__pycache__
+**/*.pyc
+deploy/docker/.env
+deploy/docker/secrets
