@@ -9,7 +9,7 @@ certificate
 account_qr_code_*
 sms
 *_sms
-iap_*
+iap*
 *_iap*
 partner_autocomplete
 mail_bot*

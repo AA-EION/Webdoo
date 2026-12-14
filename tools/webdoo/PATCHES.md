@@ -9,11 +9,16 @@ cualquier cambio nuevo a un archivo de Odoo se anota aquí.
 | `odoo/addons/base/__manifest__.py` | Quita `data/ir_module_module.xml` | Son anuncios de módulos Enterprise que además apuntan a categorías de módulos podados |
 | `addons/payment/data/payment_provider_data.xml` | Quita `payment_provider_sepa_direct_debit` | Anuncio de un módulo Enterprise que ya no está registrado |
 | `addons/website/data/website_data.xml` | Quita `feature_module_career` y `feature_module_live_chat` del configurador | Apuntan a `website_hr_recruitment` y `website_livechat`, podados |
+| `addons/html_editor/controllers/main.py`, `addons/website/models/website.py` | Importan `odoo.tools.webdoo_rpc` en lugar de `odoo.addons.iap.tools.iap_tools` | Quita la dependencia no declarada de `iap`, que se poda; `webdoo_rpc` es un archivo nuevo de Webdoo con la misma interfaz |
+| `addons/website/tests/test_configurator.py` | Parchea `odoo.tools.webdoo_rpc.iap_jsonrpc` | Sigue al cambio anterior |
+| `addons/website/__manifest__.py`, `addons/website/models/__init__.py`, `addons/website/tests/__init__.py` | Quita `digest` de las dependencias y los archivos de digest | La integración con digest se movió al módulo nuevo `website_digest` (auto_install), así un sitio no instala `digest` ni `resource`. Si Odoo cambia `website/models/digest.py`, `website/data/digest_data.xml`, `website/views/digest_digest_views.xml` o `website/tests/test_digest.py`, el cambio se aplica a su copia en `website_digest` |
 
-## Módulos conservados por imports no declarados
+## Dependencias que se conservan a propósito
 
-- `iap`: `html_editor` y `website` lo importan en Python sin declararlo en su
-  manifest. Hasta cortar esa dependencia (fase 2), `iap` se queda en disco.
+- `utm`: `website` lo usa en 9 archivos (seguimiento de visitas, opciones de
+  visibilidad por campaña en el editor, plantillas). Cortarlo obligaría a
+  parchear todos esos archivos en cada fusión, y `utm` es pequeño (unas 500
+  líneas), así que se conserva.
 
 ## Rebrand de Odoo a Webdoo
 

@@ -10,8 +10,6 @@ theme_default
 base_setup
 base_import
 rpc
-# html_editor y website lo importan sin declararlo (texto con IA, configurador)
-iap
 base_report_wkhtmltox
 
 # Seguridad de cuentas
