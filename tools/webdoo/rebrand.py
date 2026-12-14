@@ -17,7 +17,8 @@ Qué toca, en los módulos que hay en disco (addons/* y odoo/addons/*):
 Qué conserva a propósito (ver EXCL): 'author': 'Odoo S.A.', los avisos de
 copyright, los nombres de licencias, los identificadores técnicos (paquete
 odoo, rutas /odoo, cabeceras X-Odoo) y las menciones a productos y servicios
-reales de Odoo S.A. (Enterprise, Studio, Odoo.sh, IAP, versiones de Odoo).
+reales de Odoo S.A. (Enterprise, Studio, Odoo.sh, IAP, versiones de Odoo) y
+los textos que ya dicen Webdoo y nombran a Odoo para compararlos.
 """
 import re, sys, os
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -31,7 +32,9 @@ EXCL = re.compile(r"Odoo S\.A|Odoo Studio|Odoo Enterprise|Odoo\.sh|Odoo Mobile|O
 WORD = re.compile(r"\bOdoo\b")
 PY_TRIG = re.compile(r"_\(|_lt\(|help=|return \"Odoo\"|\"Odoo Server Error\"|rp_name=|In Odoo|'Odoo'|\"Odoo\"")
 def ok(text):
-    return WORD.search(text) and not EXCL.search(text)
+    # A text that already says Webdoo and still names Odoo is comparing the two
+    # (e.g. "Odoo backups are not accepted"): leave it as written.
+    return WORD.search(text) and not EXCL.search(text) and 'Webdoo' not in text
 changed = []
 for m in MODS:
     for dp, dn, fn in os.walk(os.path.join(ROOT, m)):
