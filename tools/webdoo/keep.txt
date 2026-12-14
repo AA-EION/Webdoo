@@ -50,3 +50,4 @@ test_html_field_history
 webdoo_modules
 webdoo_mcp
 webdoo_orchestrator
+webdoo_upgrade

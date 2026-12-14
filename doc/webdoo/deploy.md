@@ -89,3 +89,25 @@ Webdoo > Deployment and Deployment jobs.
 Format `webdoo-backup` v1: `db.dump` (pg_dump custom format),
 `filestore.tar.gz` and `manifest.json` (instance, series, installed modules
 and versions, sha256 of each file). Only Webdoo backups are accepted.
+
+## Moving to a new series
+
+Settings > Webdoo > Upgrade Webdoo lists the modules that do not come with
+Webdoo. Each one needs a package for the new series: Webdoo downloads it from
+the module's source (prepared in advance by the daily check) or asks for its
+zip. The list also shows whether each module declares its database changes
+(`upgrade/records/`, see [modules.md](modules.md)). When everything is ready,
+the orchestrator backs up, runs OpenUpgrade one series at a time with the
+upgrade image (or release) of each series, switches the code and checks the
+site; on any failure it puts the previous code and the backup back.
+
+The server must already have the new series: the images in
+`[docker.images]` and `[docker.upgrade_images]` of `orchestrator.toml`, or
+`releases/<series>` and `upgrade/<series>` for the direct install.
+
+## Restoring and moving sites
+
+Settings > Webdoo > Restore a backup takes a Webdoo backup (`.tar` with
+`manifest.json`, `db.dump` and `filestore.tar.gz`) from this or another
+instance. Backups from older series are migrated on the way in. Odoo backups
+are refused.
