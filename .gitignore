@@ -51,3 +51,8 @@ package.json
 /man/
 /share/
 /src/
+
+# Webdoo: graphify (el grafo se regenera con `graphify update .`, ~35 MB)
+!.graphifyignore
+!.claude
+graphify-out/

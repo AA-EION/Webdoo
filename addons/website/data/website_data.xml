@@ -509,14 +509,6 @@
         <field name="menu_sequence">40</field>
         <field name="feature_url">/blog</field>
     </record>
-    <record id="feature_module_career" model="website.configurator.feature">
-        <field name="name">Career</field>
-        <field name="description">Publish job opportunities</field>
-        <field name="sequence">8</field>
-        <field name="module_id" ref="base.module_website_hr_recruitment"/>
-        <field name="icon">contact_mail</field>
-        <field name="icon_class">oi-filled</field>
-    </record>
     <record id="feature_module_shop" model="website.configurator.feature">
         <field name="name">Shop</field>
         <field name="description">Sell more with an eCommerce</field>
@@ -538,14 +530,6 @@
         <field name="icon_class"></field>
         <field name="menu_sequence">20</field>
         <field name="feature_url">/event</field>
-    </record>
-    <record id="feature_module_live_chat" model="website.configurator.feature">
-        <field name="name">Live Chat</field>
-        <field name="description">Chat with visitors to improve traction</field>
-        <field name="sequence">12</field>
-        <field name="module_id" ref="base.module_website_livechat"/>
-        <field name="icon">forum</field>
-        <field name="icon_class">oi-filled</field>
     </record>
     <record id="feature_module_elearning" model="website.configurator.feature">
         <field name="name">eLearning</field>
