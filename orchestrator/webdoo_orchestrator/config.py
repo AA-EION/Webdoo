@@ -1,0 +1,100 @@
+# Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+"""Configuración del orquestador (TOML). Ver ``deploy/orchestrator.example.toml``."""
+import os
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from . import guards
+
+DEFAULT_PATH = '/etc/webdoo/orchestrator.toml'
+
+
+@dataclass
+class Postgres:
+    mode: str = 'bundled'          # bundled (uno propio por instancia) | external (dedicado)
+    host: str = 'db'
+    port: int = 5432
+    user: str = 'webdoo'
+    password_file: str = ''
+    database: str = 'webdoo'
+    allowed_hosts: tuple = ('db',)  # nombres del Postgres propio de la instancia
+
+    def password(self):
+        if self.password_file and os.path.exists(self.password_file):
+            return Path(self.password_file).read_text().strip()
+        return ''
+
+
+@dataclass
+class Docker:
+    host: str = 'tcp://socket-proxy:2375'
+    web_container: str = ''
+    images: dict = field(default_factory=dict)          # serie -> imagen de Webdoo
+    upgrade_images: dict = field(default_factory=dict)  # serie -> imagen con OpenUpgrade
+    pip_image: str = ''                                  # imagen para instalar dependencias de Python
+
+
+@dataclass
+class Systemd:
+    unit: str = ''
+    user: str = ''
+    root: str = ''           # /opt/webdoo/<instancia>: releases/<serie>, current -> releases/<serie>
+    odoo_config: str = ''
+    upgrade_roots: dict = field(default_factory=dict)  # serie -> carpeta con OpenUpgrade
+
+
+@dataclass
+class Config:
+    instance: str
+    mode: str = 'docker'                 # docker | systemd
+    series: str = '20.0'
+    listen: str = '0.0.0.0:8070'
+    secret_file: str = '/run/secrets/webdoo_orchestrator_secret'
+    state_dir: str = '/var/lib/webdoo-orchestrator'
+    modules_dir: str = '/var/lib/webdoo/modules'     # generaciones de módulos (solo lectura para Webdoo)
+    pydeps_dir: str = '/var/lib/webdoo/pydeps'       # dependencias Python de los módulos
+    outbox_dir: str = '/var/lib/webdoo/outbox'       # lo que Webdoo deja para el orquestador
+    filestore_dir: str = '/var/lib/webdoo/data/filestore'
+    backups_dir: str = '/var/lib/webdoo-orchestrator/backups'
+    keep_backups: int = 10
+    health_url: str = 'http://web:8069/web/health'
+    reserve_mb: int = 512                # memoria que se deja a otras aplicaciones
+    pip_only_binary: bool = True
+    postgres: Postgres = field(default_factory=Postgres)
+    docker: Docker = field(default_factory=Docker)
+    systemd: Systemd = field(default_factory=Systemd)
+
+    def secret(self):
+        value = os.environ.get('WEBDOO_ORCHESTRATOR_SECRET') or Path(self.secret_file).read_text().strip()
+        if len(value) < 32:
+            raise ValueError('the orchestrator secret must have at least 32 characters')
+        return value
+
+    def validate(self):
+        guards.check_instance(self.instance)
+        guards.check_series(self.series)
+        if self.mode not in ('docker', 'systemd'):
+            raise ValueError(f'unknown mode {self.mode!r}')
+        if self.postgres.mode not in ('bundled', 'external'):
+            raise ValueError(f'unknown postgres mode {self.postgres.mode!r}')
+        if self.postgres.mode == 'external':
+            guards.check_external_postgres(self.postgres.host, self.postgres.port)
+        elif self.mode == 'docker' and self.postgres.host not in self.postgres.allowed_hosts:
+            raise ValueError('the bundled PostgreSQL must be one of postgres.allowed_hosts')
+        return self
+
+
+def load(path=None):
+    path = path or os.environ.get('WEBDOO_ORCHESTRATOR_CONFIG', DEFAULT_PATH)
+    with open(path, 'rb') as f:
+        data = tomllib.load(f)
+    pg = data.pop('postgres', {})
+    if 'allowed_hosts' in pg:
+        pg['allowed_hosts'] = tuple(pg['allowed_hosts'])
+    return Config(
+        postgres=Postgres(**pg),
+        docker=Docker(**data.pop('docker', {})),
+        systemd=Systemd(**data.pop('systemd', {})),
+        **data,
+    ).validate()

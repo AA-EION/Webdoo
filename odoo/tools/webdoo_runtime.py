@@ -11,6 +11,10 @@ Variables de entorno (las fija el orquestador al arrancar la instancia):
     Nombre de la instancia en el orquestador.
 ``WEBDOO_ORCHESTRATOR_URL`` / ``WEBDOO_ORCHESTRATOR_TOKEN``
     Dirección del orquestador y secreto compartido para firmar las peticiones.
+``WEBDOO_OUTBOX``
+    Carpeta donde Webdoo deja los paquetes y respaldos para el orquestador
+    (por defecto ``/var/lib/webdoo/outbox``). Es la única carpeta compartida
+    en la que Webdoo escribe y el orquestador lee.
 
 En ``docker`` y ``local`` Webdoo nunca escribe sobre su propio código ni sobre
 sus módulos: todo cambio de código lo aplica el orquestador.
@@ -44,3 +48,7 @@ def orchestrator_url():
 
 def orchestrator_token():
     return os.environ.get('WEBDOO_ORCHESTRATOR_TOKEN', '')
+
+
+def outbox_path():
+    return os.environ.get('WEBDOO_OUTBOX', '/var/lib/webdoo/outbox')

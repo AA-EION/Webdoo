@@ -1,0 +1,32 @@
+# Postgres propio de la instancia %i: su propio clúster, solo por socket Unix,
+# sin puerto TCP. Nunca se usa el Postgres del servidor.
+[Unit]
+Description=Webdoo %i PostgreSQL
+After=network.target
+
+[Service]
+Type=notify
+User=webdoo-%i
+Group=webdoo-%i
+RuntimeDirectory=webdoo-%i
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
+Environment=PGDATA=/var/lib/webdoo/%i/pg
+ExecStartPre=/opt/webdoo/%i/current/venv/bin/python -m webdoo_orchestrator autotune --reserve-mb 0 --postgres-conf /var/lib/webdoo/%i/pg/webdoo-autotune.conf
+Environment=PYTHONPATH=/opt/webdoo/%i/current/orchestrator
+ExecStart=/usr/lib/postgresql/16/bin/postgres -D /var/lib/webdoo/%i/pg -k /run/webdoo-%i -c listen_addresses=''
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=mixed
+KillSignal=SIGINT
+TimeoutSec=infinity
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/var/lib/webdoo/%i/pg /run/webdoo-%i
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

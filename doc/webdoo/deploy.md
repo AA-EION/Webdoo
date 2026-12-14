@@ -1,0 +1,91 @@
+# Deploying Webdoo
+
+One deploy runs **one site** (one instance), isolated from anything else on
+the server. Each instance has its own PostgreSQL by default; a dedicated
+external PostgreSQL can be chosen at deploy time. The server's own PostgreSQL
+is never used: the orchestrator refuses local sockets, loopback addresses,
+the server's own addresses and the Docker host gateway as "external" servers.
+
+Both deploy modes behave the same way: Webdoo never changes its own code.
+The **Webdoo Orchestrator** of the instance installs and updates modules,
+moves to new series with OpenUpgrade, backs up before every change and rolls
+back automatically when the smoke test fails. Both modes tune Webdoo (workers,
+memory limits, connections) and PostgreSQL to the CPU and RAM available on
+every start, including container and systemd limits.
+
+## Docker
+
+```
+cd deploy/docker
+cp .env.example .env               # instance name, images, resources
+./secrets.sh                       # database, master and orchestrator secrets
+$EDITOR orchestrator.toml          # instance name, images per series
+docker compose up -d
+```
+
+Services: `web` (Webdoo), `db` (PostgreSQL of the instance, internal network
+only, from `compose.db.yaml`), `orchestrator` and `socket-proxy`.
+
+Security:
+
+- Every service runs with a read-only root filesystem, no Linux capabilities
+  and `no-new-privileges` (PostgreSQL keeps the minimum it needs).
+- The orchestrator never sees the Docker socket. It talks to a socket proxy
+  that only allows container operations (no exec, images, volumes, networks
+  or build). On top of that it only touches containers labelled
+  `webdoo.instance=<instance>` and only mounts volumes named
+  `webdoo_<instance>_*`; jobs run as the unprivileged Webdoo user.
+- Webdoo mounts its modules and Python dependencies read-only; it only writes
+  its data and an *outbox* folder, from which the orchestrator reads packages
+  and backups after checking their sha256 and contents.
+- Requests from Webdoo to the orchestrator are signed (HMAC-SHA256 with a
+  timestamp and a one-time nonce).
+- Residual risk: the socket proxy cannot filter by label, so a compromised
+  orchestrator could act on other containers of the same Docker host. Run
+  Webdoo on a dedicated host, or with rootless Docker, if that matters.
+
+External PostgreSQL: set `COMPOSE_FILE=compose.yaml`, `DB_HOST`, `DB_PORT`,
+`WEBDOO_EXTERNAL_DB=1` in `.env` and `[postgres] mode = "external"` in
+`orchestrator.toml`.
+
+Build the images from this repository:
+
+```
+docker build -t webdoo:20.0 .
+docker build -f orchestrator/Dockerfile -t webdoo-orchestrator:20.0 .
+docker build -t webdoo-upgrade:21.0 --build-arg OPENUPGRADE_BRANCH=21.0 .   # on the 21.0 code
+```
+
+## Direct install (systemd)
+
+```
+sudo deploy/install.sh --instance acme --port 8069
+```
+
+It creates the user `webdoo-acme`, the code in `/opt/webdoo/acme`, the data in
+`/var/lib/webdoo/acme`, the configuration and secrets in `/etc/webdoo/acme`,
+and three services:
+
+- `webdoo-db@acme`: a PostgreSQL cluster for the instance, listening only on
+  a Unix socket.
+- `webdoo@acme`: Webdoo, sandboxed (read-only system, read-only code and
+  modules).
+- `webdoo-orchestrator@acme`: the orchestrator, listening on 127.0.0.1.
+
+Use `--external-db HOST:PORT:USER:DBNAME` for a dedicated PostgreSQL. New
+series are installed side by side in `/opt/webdoo/<instance>/releases/<series>`
+(and OpenUpgrade in `upgrade/<series>`); the orchestrator switches to them.
+
+## Orchestrator API
+
+`python -m webdoo_orchestrator` (`serve`, `status`, `backup`, `rollback`,
+`plan`, `apply`, `upgrade`, `autotune`). The HTTP API is a closed set of signed
+actions: `status`, `jobs/<id>`, `plan`, `apply`, `upgrade`, `backup`,
+`rollback`, `import` and `autotune`. In Webdoo, administrators use Settings >
+Webdoo > Deployment and Deployment jobs.
+
+## Backups
+
+Format `webdoo-backup` v1: `db.dump` (pg_dump custom format),
+`filestore.tar.gz` and `manifest.json` (instance, series, installed modules
+and versions, sha256 of each file). Only Webdoo backups are accepted.

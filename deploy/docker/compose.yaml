@@ -1,0 +1,111 @@
+# Webdoo: una instancia (un sitio) por despliegue.
+#   cp .env.example .env && ./secrets.sh && docker compose up -d
+# Con Postgres externo dedicado: COMPOSE_FILE=compose.yaml (sin compose.db.yaml).
+name: webdoo-${WEBDOO_INSTANCE}
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *hardening
+    image: ${WEBDOO_IMAGE}
+    container_name: webdoo-${WEBDOO_INSTANCE}-web
+    labels:
+      webdoo.instance: ${WEBDOO_INSTANCE}
+      webdoo.role: web
+    environment:
+      WEBDOO_INSTANCE: ${WEBDOO_INSTANCE}
+      WEBDOO_ORCHESTRATOR_URL: http://orchestrator:8070
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:-webdoo}
+      DB_USER: ${DB_USER:-webdoo}
+      WEBDOO_EXTERNAL_DB: ${WEBDOO_EXTERNAL_DB:-}
+      WEBDOO_RESERVE_MB: ${WEBDOO_RESERVE_MB:-256}
+    secrets: [db_password, admin_password, orchestrator_secret]
+    tmpfs: ["/tmp:size=512m"]
+    volumes:
+      - data:/var/lib/webdoo/data
+      - modules:/var/lib/webdoo/modules:ro
+      - pydeps:/var/lib/webdoo/pydeps:ro
+      - outbox:/var/lib/webdoo/outbox
+    ports:
+      - "${WEBDOO_BIND:-127.0.0.1}:${WEBDOO_PORT:-8069}:8069"
+    mem_limit: ${WEBDOO_MEMORY:-2g}
+    cpus: ${WEBDOO_CPUS:-2}
+    networks: [internal, egress]
+    depends_on:
+      orchestrator: {condition: service_healthy}
+
+  orchestrator:
+    <<: *hardening
+    image: ${WEBDOO_ORCHESTRATOR_IMAGE}
+    container_name: webdoo-${WEBDOO_INSTANCE}-orchestrator
+    labels:
+      webdoo.instance: ${WEBDOO_INSTANCE}
+      webdoo.role: orchestrator
+    environment:
+      WEBDOO_ORCHESTRATOR_CONFIG: /etc/webdoo/orchestrator.toml
+    secrets: [db_password, orchestrator_secret]
+    tmpfs: ["/tmp:size=256m"]
+    volumes:
+      - ./orchestrator.toml:/etc/webdoo/orchestrator.toml:ro
+      - state:/var/lib/webdoo-orchestrator
+      - data:/var/lib/webdoo/data
+      - modules:/var/lib/webdoo/modules
+      - pydeps:/var/lib/webdoo/pydeps
+      - outbox:/var/lib/webdoo/outbox:ro
+    networks: [internal, docker-api, egress]
+    depends_on: [socket-proxy]
+
+  # Único acceso a Docker: solo contenedores, sin exec, imágenes, volúmenes ni red.
+  socket-proxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:v0.3.0
+    container_name: webdoo-${WEBDOO_INSTANCE}-socket-proxy
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    labels:
+      webdoo.instance: ${WEBDOO_INSTANCE}
+      webdoo.role: socket-proxy
+    environment:
+      CONTAINERS: 1
+      POST: 1
+      ALLOW_START: 1
+      ALLOW_STOP: 1
+      ALLOW_RESTARTS: 0
+      EXEC: 0
+      IMAGES: 0
+      VOLUMES: 0
+      NETWORKS: 0
+      INFO: 0
+      BUILD: 0
+      SECRETS: 0
+      SYSTEM: 0
+    tmpfs: ["/run"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [docker-api]
+
+networks:
+  internal:
+    internal: true
+  docker-api:
+    internal: true
+  egress: {}
+
+volumes:
+  data: {name: "webdoo_${WEBDOO_INSTANCE_ID}_data"}
+  modules: {name: "webdoo_${WEBDOO_INSTANCE_ID}_modules"}
+  pydeps: {name: "webdoo_${WEBDOO_INSTANCE_ID}_pydeps"}
+  outbox: {name: "webdoo_${WEBDOO_INSTANCE_ID}_outbox"}
+  state: {name: "webdoo_${WEBDOO_INSTANCE_ID}_orchestrator"}
+
+secrets:
+  db_password: {file: ./secrets/db_password}
+  admin_password: {file: ./secrets/admin_password}
+  orchestrator_secret: {file: ./secrets/orchestrator_secret}

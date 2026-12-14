@@ -1,0 +1,27 @@
+# Configuración del orquestador para el despliegue con Docker.
+instance = "acme"              # igual que WEBDOO_INSTANCE
+mode = "docker"
+series = "20.0"
+listen = "0.0.0.0:8070"        # solo accesible en la red interna del compose
+secret_file = "/run/secrets/orchestrator_secret"
+health_url = "http://web:8069/web/health"
+keep_backups = 10
+
+[postgres]
+mode = "bundled"               # "external" para un Postgres dedicado (nunca el del servidor)
+host = "db"
+port = 5432
+user = "webdoo"
+database = "webdoo"
+password_file = "/run/secrets/db_password"
+
+[docker]
+host = "tcp://socket-proxy:2375"
+web_container = "webdoo-acme-web"
+
+[docker.images]
+"20.0" = "ghcr.io/aa-eion/webdoo:20.0"
+# "21.0" = "ghcr.io/aa-eion/webdoo:21.0"
+
+[docker.upgrade_images]
+# "21.0" = "ghcr.io/aa-eion/webdoo-upgrade:21.0"

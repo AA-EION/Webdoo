@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="webdoo_orchestrator_status_view_form" model="ir.ui.view">
+        <field name="name">webdoo.orchestrator.status.form</field>
+        <field name="model">webdoo.orchestrator.status</field>
+        <field name="arch" type="xml">
+            <form string="Deployment" create="0">
+                <div class="alert alert-info" invisible="managed">
+                    This Webdoo runs in development mode: modules are applied in place and there is no orchestrator.
+                </div>
+                <group>
+                    <group>
+                        <field name="runtime"/>
+                        <field name="instance" invisible="not managed"/>
+                        <field name="series" invisible="not managed"/>
+                    </group>
+                    <group invisible="not managed">
+                        <field name="postgres"/>
+                        <field name="modules_generation"/>
+                    </group>
+                </group>
+                <field name="managed" invisible="1"/>
+                <div invisible="not managed">
+                    <field name="backups_html" nolabel="1"/>
+                    <group>
+                        <field name="backup_id" placeholder="20261214T101500-before-apply"/>
+                    </group>
+                </div>
+                <footer>
+                    <button name="action_backup" type="object" string="Back up now" class="btn-primary" invisible="not managed"/>
+                    <button name="action_rollback" type="object" string="Restore backup" invisible="not managed"
+                            confirm="The site will stop, the database and files will be replaced by the backup. Continue?"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_webdoo_orchestrator_status" model="ir.actions.act_window">
+        <field name="name">Deployment</field>
+        <field name="res_model">webdoo.orchestrator.status</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_poll_orchestrator_jobs" model="ir.cron">
+        <field name="name">Webdoo: follow orchestrator jobs</field>
+        <field name="model_id" ref="model_webdoo_orchestrator_job"/>
+        <field name="code">model._cron_poll()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>
