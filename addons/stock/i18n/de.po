@@ -2204,8 +2204,8 @@ msgstr "Schüttgewicht"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.ir_module_module_action_delivery_provider_modules
-msgid "Buy Odoo Enterprise now to get more providers."
-msgstr "Erwerben Sie jetzt Odoo Enterprise, um weitere Anbieter zu erhalten."
+msgid "Install a delivery module to get more providers."
+msgstr ""
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__product_template__store_by__lot

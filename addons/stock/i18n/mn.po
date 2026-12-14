@@ -2135,10 +2135,8 @@ msgstr "Бөөний жин"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.ir_module_module_action_delivery_provider_modules
-msgid "Buy Odoo Enterprise now to get more providers."
+msgid "Install a delivery module to get more providers."
 msgstr ""
-"Илүү олон үйлчилгээ үзүүлэгч авахын тулд Odoo Enterprise-ийг одоо худалдаж "
-"аваарай."
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__product_template__store_by__lot

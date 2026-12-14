@@ -12913,16 +12913,8 @@ msgstr "Дані пошуку в Google Search"
 #. module: website
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_0
 msgid ""
-"Monitor your visitors while they are browsing your website with the Odoo "
-"Social app. Engage with them in just a click using a live chat request or a "
-"push notification. If they have completed one of your forms, you can send "
-"them an SMS, or call them right away while they are browsing your website."
+"Monitor your visitors while they are browsing your website. If they have completed one of your forms, you can call them right away while they are browsing your website."
 msgstr ""
-"Відстежуйте відвідувачів, коли вони переглядають ваш веб-сайт за допомогою "
-"програми Odoo Social. Спілкуйтеся з ними одним кліком, використовуючи запит "
-"у чаті або push-сповіщення. Якщо вони заповнили одну з ваших форм, ви можете "
-"надіслати їм SMS або зателефонувати одразу, поки вони переглядають ваш веб-"
-"сайт."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -13618,8 +13610,8 @@ msgstr "Інформація Webdoo"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/mega_menu_option.xml:0
-msgid "Odoo Menu"
-msgstr "Меню Odoo"
+msgid "Store Menu"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info

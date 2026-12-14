@@ -2078,8 +2078,8 @@ msgstr "น้ำหนักรวม"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.ir_module_module_action_delivery_provider_modules
-msgid "Buy Odoo Enterprise now to get more providers."
-msgstr "ซื้อ Odoo Enterprise วันนี้เพื่อรับผู้ให้บริการเพิ่มเติม"
+msgid "Install a delivery module to get more providers."
+msgstr ""
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__product_template__store_by__lot

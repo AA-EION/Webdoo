@@ -18894,12 +18894,10 @@ msgstr "Nama perusahaan harus unik!"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
 msgid ""
-"The configuration wizards are used to help you configure a new instance of "
-"Odoo. They are launched during the installation of new modules, but you can "
-"choose to restart some wizards manually from this menu."
+"The configuration wizards are used to help you configure a new instance of Webdoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu."
 msgstr ""
 "Wizard konfigurasi akan digunakan untuk membantu Anda mengonfigurasi "
-"instance baru Odoo. Mereka akan diluncurkan pada instalasi modul baru, tapi "
+"instance baru Webdoo. Mereka akan diluncurkan pada instalasi modul baru, tapi "
 "Anda dapat memilih untuk restart beberapa wizard secara manual dari menu ini."
 
 #. module: base

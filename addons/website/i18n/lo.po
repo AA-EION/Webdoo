@@ -13529,15 +13529,8 @@ msgstr "ຕິດຕາມຂໍ້ມູນຜົນການຄົ້ນຫາ
 #. module: website
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_0
 msgid ""
-"Monitor your visitors while they are browsing your website with the Odoo "
-"Social app. Engage with them in just a click using a live chat request or a "
-"push notification. If they have completed one of your forms, you can send "
-"them an SMS, or call them right away while they are browsing your website."
+"Monitor your visitors while they are browsing your website. If they have completed one of your forms, you can call them right away while they are browsing your website."
 msgstr ""
-"ຕິດຕາມຜູ້ເຂົ້າຊົມໃນຂະນະທີ່ພວກເຂົາກຳລັງເບິ່ງເວັບໄຊຂອງທ່ານດ້ວຍແອັບ Odoo Social. "
-"ສ້າງການມີສ່ວນຮ່ວມກັບພວກເຂົາໄດ້ງ່າຍໆພຽງຄລິກດຽວຜ່ານການຮ້ອງຂໍສົນທະນາສົດ ຫຼື ການແຈ້ງເຕືອນ. "
-"ຫາກພວກເຂົາກອກແບບຟອມຂອງທ່ານສຳເລັດ, ທ່ານສາມາດສົ່ງ SMS ຫາພວກເຂົາ ຫຼື "
-"ໂທຫາໄດ້ທັນທີໃນຂະນະທີ່ພວກເຂົາກຳລັງຊົມເວັບໄຊຢູ່."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -14236,8 +14229,8 @@ msgstr "ຂໍ້ມູນ Webdoo"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/mega_menu_option.xml:0
-msgid "Odoo Menu"
-msgstr "ເມນູ Odoo"
+msgid "Store Menu"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info

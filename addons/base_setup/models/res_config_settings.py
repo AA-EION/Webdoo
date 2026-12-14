@@ -42,6 +42,19 @@ class ResConfigSettings(models.TransientModel):
     company_country_group_codes = fields.Json(related="company_id.country_id.country_group_codes")
     profiling_enabled_until = fields.Datetime("Profiling enabled until", config_parameter='base.profiling_enabled_until')
 
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        # Webdoo: hide the settings of Odoo Enterprise modules (fields with the
+        # upgrade_boolean widget). Webdoo has no Enterprise edition to upgrade to.
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == 'form':
+            for field in arch.xpath("//field[@widget='upgrade_boolean']"):
+                setting = next(field.iterancestors('setting'), None)
+                node = setting if setting is not None else field
+                if node.getparent() is not None:
+                    node.getparent().remove(node)
+        return arch, view
+
     def open_company(self):
         return {
             'type': 'ir.actions.act_window',

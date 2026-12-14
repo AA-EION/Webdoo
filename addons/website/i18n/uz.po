@@ -14668,17 +14668,8 @@ msgstr "Google qidiruv natijalari ma'lumotlarini kuzatish"
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_0
 #, fuzzy
 msgid ""
-"Monitor your visitors while they are browsing your website with the Odoo "
-"Social app. Engage with them in just a click using a live chat request or a "
-"push notification. If they have completed one of your forms, you can send "
-"them an SMS, or call them right away while they are browsing your website."
+"Monitor your visitors while they are browsing your website. If they have completed one of your forms, you can call them right away while they are browsing your website."
 msgstr ""
-"Odoo Social ilovasi yordamida tashrif buyuruvchilarning veb-saytingizda "
-"harakatlanishini kuzating. Jonli suhbat so‘rovi yoki push-bildirishnoma "
-"orqali bir marta bosish bilan ular bilan muloqotga kirishing. Agar ular "
-"shakllaringizdan birini to‘ldirgan bo‘lsa, veb-saytingizni ko‘rib "
-"chiqayotgan paytda ularga SMS yuborishingiz yoki darhol qo‘ng‘iroq "
-"qilishingiz mumkin."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -15469,8 +15460,8 @@ msgstr "Webdoo haqida ma'lumot"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/mega_menu_option.xml:0
 #, fuzzy
-msgid "Odoo Menu"
-msgstr "Odoo menyusi"
+msgid "Store Menu"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info

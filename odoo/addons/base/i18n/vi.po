@@ -18715,11 +18715,9 @@ msgstr "Tên công ty không được trùng lặp!"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
 msgid ""
-"The configuration wizards are used to help you configure a new instance of "
-"Odoo. They are launched during the installation of new modules, but you can "
-"choose to restart some wizards manually from this menu."
+"The configuration wizards are used to help you configure a new instance of Webdoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu."
 msgstr ""
-"Trình cấu hình được sử dụng để giúp bạn cấu hình phiên bản mới của Odoo. "
+"Trình cấu hình được sử dụng để giúp bạn cấu hình phiên bản mới của Webdoo. "
 "Chúng được khởi chạy trong quá trình cài đặt các phân hệ mới, nhưng bạn có "
 "thể chọn khởi động lại một số công cụ từ menu này theo cách thủ công."
 

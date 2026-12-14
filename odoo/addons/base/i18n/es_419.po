@@ -18952,12 +18952,10 @@ msgstr "El nombre de la empresa debe ser único"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
 msgid ""
-"The configuration wizards are used to help you configure a new instance of "
-"Odoo. They are launched during the installation of new modules, but you can "
-"choose to restart some wizards manually from this menu."
+"The configuration wizards are used to help you configure a new instance of Webdoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu."
 msgstr ""
 "Los asistentes de configuración se usan para ayudarle a configurar una nueva "
-"instancia de Odoo. Estos se inician durante la instalación de nuevos "
+"instancia de Webdoo. Estos se inician durante la instalación de nuevos "
 "módulos, pero puede reiniciarlos de forma manual desde este menú."
 
 #. module: base

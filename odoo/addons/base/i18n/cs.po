@@ -18596,11 +18596,9 @@ msgstr "Název společnosti musí být jedinečný."
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
 msgid ""
-"The configuration wizards are used to help you configure a new instance of "
-"Odoo. They are launched during the installation of new modules, but you can "
-"choose to restart some wizards manually from this menu."
+"The configuration wizards are used to help you configure a new instance of Webdoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu."
 msgstr ""
-"Konfigurační průvodci se používají ke konfiguraci nové instance Odoo. "
+"Konfigurační průvodci se používají ke konfiguraci nové instance Webdoo. "
 "Spouští se během instalace nových modulů, ale můžete z tohoto menu ručně "
 "restartovat některé průvodce."
 
