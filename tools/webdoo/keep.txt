@@ -53,4 +53,5 @@ webdoo_orchestrator
 webdoo_upgrade
 webdoo_usage
 webdoo_ai
+webdoo_backend
 payment_wompi

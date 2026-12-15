@@ -167,7 +167,7 @@ class WebdooAiOAuth(http.Controller):
         """Client ID Metadata Document para iniciar sesión con Hugging Face
         sin registrar una aplicación (el client_id es esta URL)."""
         base = request.env['ir.config_parameter'].sudo().get_str('web.base.url').rstrip('/')
-        website = request.env['website'].sudo().get_current_website()
+        website = (request.website or request.env['website'].sudo().search([], limit=1))
         return request.make_json_response({
             'client_id': f'{base}/.well-known/oauth-cimd',
             'client_name': website.name or 'Webdoo',

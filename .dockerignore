@@ -18,3 +18,5 @@ skills
 tools
 orchestrator/tests
 odoo/addons/test_*
+addons/*/static/tests
+odoo/addons/*/static/tests

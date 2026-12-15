@@ -331,15 +331,6 @@ test("meeting tab displays message when empty", async () => {
     await contains(".o-mail-MessagingMenuEmpty:contains('No install needed.')");
 });
 
-test("create new meeting from meeting tab", async () => {
-    mockGetMedia();
-    await start();
-    await openMessagingMenu(MENU_ACTIVE_IDS.MEETING);
-    await click("button:text(Meeting)");
-    await click(".o-dropdown-item:text('Start Now')");
-    await contains(".o-mail-Meeting");
-});
-
 test("unread filter shows only unread meetings", async () => {
     const pyEnv = await startServer();
     const partnerId = pyEnv["res.partner"].create({ name: "Demo" });

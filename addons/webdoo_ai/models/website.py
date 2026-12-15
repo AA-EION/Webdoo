@@ -77,7 +77,7 @@ class Website(models.Model):
         res = super().configurator_apply(**kwargs)
         engine = self.env['webdoo.ai.engine']._get()
         if engine.mode == 'mcp':
-            website = self.get_current_website()
+            website = (self.env.website or self.search([], limit=1))
             business = kwargs.get('industry_name') or 'a business'
             self.env['webdoo.ai.task'].sudo().create({
                 'name': "Write the content of the new website",

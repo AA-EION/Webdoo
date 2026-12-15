@@ -1,0 +1,70 @@
+# Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+from datetime import timedelta
+
+from odoo import _, api, fields, models
+
+
+class WebdooDashboard(models.AbstractModel):
+    """Datos del tablero del sitio, la primera pantalla del backend."""
+    _name = 'webdoo.dashboard'
+    _description = "Website dashboard"
+
+    @api.model
+    def get_data(self):
+        env = self.env
+        website = (env.website or env['website'].search([], limit=1))
+        now = fields.Datetime.now()
+        week_ago = now - timedelta(days=7)
+        two_weeks_ago = now - timedelta(days=14)
+        data = {
+            'website': {
+                'id': website.id, 'name': website.name,
+                'url': website.domain or env['ir.config_parameter'].sudo().get_str('web.base.url'),
+                'configured': website.configurator_done,
+            },
+            'is_admin': env.user.has_group('base.group_system'),
+            'cards': [],
+        }
+        Page = env['website.page'].sudo()
+        pages = Page.search_count([('website_id', 'in', (website.id, False))])
+        published = Page.search_count([('website_id', 'in', (website.id, False)), ('website_published', '=', True)])
+        data['pages'] = {'total': pages, 'published': published, 'draft': pages - published}
+
+        Track = env['website.track'].sudo()
+        views = Track.search_count([('visit_datetime', '>=', week_ago)])
+        views_before = Track.search_count([('visit_datetime', '>=', two_weeks_ago), ('visit_datetime', '<', week_ago)])
+        visitors = env['website.visitor'].sudo().search_count([('last_connection_datetime', '>=', week_ago),
+                                                               ('website_id', '=', website.id)])
+        top = Track._read_group([('visit_datetime', '>=', week_ago), ('url', '!=', False)], ['url'], ['__count'],
+                                order='__count desc', limit=5)
+        data['traffic'] = {
+            'views': views, 'views_before': views_before, 'visitors': visitors,
+            'top_pages': [{'url': url, 'views': count} for url, count in top],
+        }
+
+        if 'webdoo.form.submission' in env:
+            Submission = env['webdoo.form.submission']
+            data['forms'] = {
+                'new': Submission.search_count([('state', '=', 'new')]),
+                'week': Submission.search_count([('create_date', '>=', week_ago)]),
+            }
+        if 'sale.order' in env and 'website_id' in env['sale.order']._fields:
+            Order = env['sale.order'].sudo()
+            domain = [('website_id', '=', website.id), ('state', '=', 'sale'), ('date_order', '>=', week_ago)]
+            groups = Order._read_group(domain, ['currency_id'], ['amount_total:sum', '__count'])
+            data['shop'] = {
+                'orders': sum(count for _cur, _total, count in groups),
+                'amounts': [{'currency': cur.symbol or cur.name, 'total': total} for cur, total, _count in groups],
+            }
+        engine = env['webdoo.ai.engine']._get()
+        data['ai'] = {
+            'mode': engine.mode, 'connected': engine.connected, 'status': engine.status,
+            'pending_tasks': env['webdoo.ai.task'].sudo().search_count([('state', '=', 'pending')]),
+        }
+        if 'webdoo.module.package' in env:
+            data['updates'] = env['webdoo.module.package'].sudo().search_count([('state', '=', 'staged')])
+        if 'webdoo.health' in env:
+            data['health'] = env['webdoo.health'].sudo()._summary(website)
+        if 'webdoo.backup' in env:
+            data['backup'] = env['webdoo.backup'].sudo()._summary()
+        return data

@@ -44,7 +44,6 @@ import { registry } from "@web/core/registry";
 import { MEDIAS_BREAKPOINTS, utils as uiUtils } from "@web/core/ui/ui_utils";
 import { useService } from "@web/core/utils/hooks";
 import { IndexedDB } from "@web/core/utils/indexed_db";
-import { pick } from "@web/core/utils/objects";
 import { patch } from "@web/core/utils/patch";
 import { session } from "@web/session";
 import { WebClient } from "@web/webclient/webclient";
@@ -52,8 +51,6 @@ export { SIZES } from "@web/core/ui/ui_utils";
 
 import { SoundEffectsPlugin } from "@mail/core/common/sound_effects_plugin";
 import { Store as StoreService } from "@mail/core/common/store_service";
-import { UPDATE_EVENT } from "@mail/discuss/call/common/peer_to_peer";
-import { Network, Rtc } from "@mail/discuss/call/common/rtc_service";
 import { authenticateGuest, DISCUSS_ACTION_ID } from "./mock_server/mail_mock_server";
 import { Base } from "./mock_server/mock_models/base";
 import { DiscussCallHistory } from "./mock_server/mock_models/discuss_call_history";
@@ -390,12 +387,6 @@ let discussAsTabId = 0;
  * }} [options]
  */
 export async function start(options) {
-    patch(Rtc.prototype, {
-        start() {
-            super.start();
-            after(() => this.clear());
-        },
-    });
     serverState.serverVersion = options?.serverVersion ?? [99, 9]; // so local storage entries upgrade to latest version. HOOT sets 1.0 otherwise, ignoring all upgrades...
     preventActualMediaUsage();
     if (!MockServer.current) {
@@ -707,107 +698,6 @@ function preventActualMediaUsage() {
     }
 }
 
-/**
- * A MockRemote represents the network API of a remote user, for example calling remote.updateUpload() behaves as if that remote user
- * had called this function on their own rtc_service.network
- *
- * @typedef {Object} MockRemote
- * @property {number} sessionId
- * @property {function(string):Promise} updateConnectionState (emits "update" event)
- * @property {function(import("@mail/discuss/call/common/rtc_service").streamType,MediaStreamTrack):Promise} updateUpload (emits "update" event)
- * @property {function(import("@mail/discuss/call/common/rtc_session_model").SessionInfo):Promise} updateInfo (emits "update" event)
- */
-
-/**
- * @typedef {Object} MockNetwork
- * @property { function(number): MockRemote } makeMockRemote
- */
-
-/**
- * Mocks {import("@mail/discuss/call/common/rtc_service").Network} and allows testing of features that rely on network behavior, such
- * as other participants changing the state of their microphone, sharing screen,...
- *
- * @param {Object} param0
- * @param {Partial<OdooEnv>} param0.env
- * @param {number} param0.channelId
- * @returns {Promise<MockNetwork>}
- */
-export async function makeMockRtcNetwork({ env, channelId }) {
-    const mockNetwork = new EventTarget();
-    const pyEnv = MockServer.current.env;
-    const rtc = env.services["discuss.rtc"];
-    const dispatchUpdate = (payload) => {
-        mockNetwork.dispatchEvent(new CustomEvent("update", { detail: payload }));
-    };
-    const { promise: rtcServiceIsListening, resolve: resolveRtcServiceIsListening } =
-        Promise.withResolvers();
-    patch(Network.prototype, {
-        addEventListener(name, f) {
-            if (name === "update") {
-                resolveRtcServiceIsListening();
-                // disabling the p2p network so that it does not try to send webRTC events like candidates and offers.
-                rtc.network.p2p.disconnect();
-            }
-            mockNetwork.addEventListener(name, f);
-            after(() => mockNetwork.removeEventListener(name, f));
-        },
-    });
-
-    return {
-        makeMockRemote(channelMemberId) {
-            const sessionId = pyEnv["discuss.channel.rtc.session"].create({
-                channel_member_id: channelMemberId,
-                channel_id: channelId,
-            });
-            return {
-                sessionId,
-                async updateConnectionState(state) {
-                    await rtcServiceIsListening;
-                    dispatchUpdate({
-                        name: UPDATE_EVENT.CONNECTION_CHANGE,
-                        payload: {
-                            id: sessionId,
-                            state,
-                        },
-                    });
-                },
-                async updateInfo(info) {
-                    await rtcServiceIsListening;
-                    // This helper calls the remote update functions directly, so it bypasses
-                    // the updateAndBroadcastDebounce() that a real participant goes through.
-                    // Write the values it would have stored, otherwise a store fetch brings the
-                    // outdated ones back and reverts them.
-                    const serverInfo = pick(
-                        info,
-                        "is_camera_on",
-                        "is_deaf",
-                        "is_muted",
-                        "is_screen_sharing_on"
-                    );
-                    if (Object.keys(serverInfo).length > 0) {
-                        pyEnv["discuss.channel.rtc.session"].write([sessionId], serverInfo);
-                    }
-                    dispatchUpdate({
-                        name: UPDATE_EVENT.INFO_CHANGE,
-                        payload: { [sessionId]: info },
-                    });
-                },
-                async updateUpload(type, track) {
-                    await rtcServiceIsListening;
-                    dispatchUpdate({
-                        name: UPDATE_EVENT.TRACK,
-                        payload: {
-                            sessionId,
-                            type,
-                            track,
-                            active: Boolean(track),
-                        },
-                    });
-                },
-            };
-        },
-    };
-}
 
 /**
  * Patch both the `Notification` and the `Permissions` API which are codependent

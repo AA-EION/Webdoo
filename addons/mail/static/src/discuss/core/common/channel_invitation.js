@@ -51,7 +51,6 @@ export class ChannelInvitation extends Component {
                 })
                 .optional(),
         });
-        this.rtc = useService("discuss.rtc");
         this.notification = useService("notification");
         this.suggestionService = useService("mail.suggestion");
         this.sequential = useSequential();
@@ -260,7 +259,7 @@ export class ChannelInvitation extends Component {
                 channel_id: channelId,
                 partner_ids: this.selectedPartners.map((partner) => partner.id),
                 emails: this.state.selectedEmails,
-                invite_to_rtc_call: this.rtc.localChannel?.eq(this.props.channel),
+                invite_to_rtc_call: false,
             });
         }
         this.state.selectedEmails = [];

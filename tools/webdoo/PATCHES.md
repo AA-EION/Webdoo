@@ -74,3 +74,25 @@ fusión, se divide en dos partes:
 | `addons/account/tests/__init__.py` | Sin `test_account_journal` ni `test_account_incoming_supplier_invoice` (importan `test_mail`, podado). `prune.py --check` avisa de estos imports |
 | `base_import_module`, `base_install_request` (en `exclude.txt`) | Podados: eran una segunda vía para instalar módulos por zip, fuera de `webdoo_modules` y del orquestador. `odoo-bin deploy` queda sin servidor que lo reciba |
 | `tools/webdoo/prune.py` | También borra carpetas de `addons/` sin `__manifest__.py` que upstream deja (p. ej. `mrp_subcontracting_repair`, solo traducciones) |
+
+## Sin llamadas ni chat
+
+`tools/webdoo/strip_calls.py` borra de `mail` las llamadas y videollamadas (cliente SFU, WebRTC, fondo difuminado), los mensajes de voz y el selector de GIF (unos 1,6 MB de JS y librerías). Es idempotente: correrlo después de `sync_upstream.sh` y de `rebrand.py`; si upstream agrega imports nuevos a lo borrado, falla y los lista. El chatter (mensajes, notas, actividades, seguidores) se conserva. El módulo nuevo `webdoo_backend` cierra el resto: Discuss sin menú, sin crear chats, canales ni grupos, y el tablero web como primera pantalla.
+
+| Archivo | Cambio |
+| --- | --- |
+| `addons/mail/__manifest__.py` | Sin `selfie_segmentation`, sin los tours de llamadas y sin los bundles `mail.assets_odoo_sfu` y `mail.assets_lamejs` |
+| `addons/mail/controllers/discuss/__init__.py` | Sin `gif` ni `voice` |
+| `addons/mail/static/src/core/common/thread_actions.js` | Sin la acción "Meeting chat" |
+| `addons/mail/static/src/core/common/composer.js`, `action_list.xml` | `store.rtc?.` (el servicio de llamadas ya no existe) |
+| `addons/mail/static/src/core/common/store_service.js` | `requestStartMeeting` no hace nada; sin `startMeeting` |
+| `addons/mail/static/src/utils/common/hooks.js` | Aviso en lugar del diálogo de llamada |
+| `addons/mail/static/src/discuss/core/public/welcome_page.js`, `.xml` | Sin vista previa de cámara |
+| `addons/mail/static/src/discuss/core/public_web/discuss_core_public_web_service.js` | Sin `joinCall` ni dependencia de `discuss.rtc` |
+| `addons/mail/static/src/discuss/core/common/channel_invitation.js` | Sin invitar a llamada |
+| `addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js` | Pestaña de reuniones sin acciones |
+| `addons/mail/static/tests/mail_test_helpers.js` | Sin `makeMockRtcNetwork` ni el parche de `Rtc` |
+| `addons/mail/static/tests/messaging_menu/messaging_menu_tab.test.js` | Sin la prueba "create new meeting" |
+| `addons/mail/tests/discuss/test_discuss_action.py`, `test_discuss_channel_as_guest.py` | Sin las pruebas que entran a una llamada |
+| `addons/mail/models/res_config_settings.py` | Sin cambio: los ajustes SFU/Twilio quedan inertes (no hay cliente que los use) |
+| `.dockerignore` | Sin `static/tests` (22 MB de pruebas JS y tours; solo los usan los bundles de prueba) |

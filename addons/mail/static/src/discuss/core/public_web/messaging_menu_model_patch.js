@@ -155,26 +155,7 @@ const messagingMenuPatch = {
                             sequence: 30,
                         },
                     ],
-                    actions:
-                        this.store.self_user?.share === false
-                            ? [
-                                  {
-                                      id: "start_meeting",
-                                      icon: "video_call",
-                                      iconClass: "oi-filled",
-                                      text: _t("Meeting"),
-                                      title: _t("New Meeting"),
-                                      subActions: [
-                                          {
-                                              id: "start_now",
-                                              text: _t("Start Now"),
-                                              onClick: () => this.store.requestStartMeeting(),
-                                          },
-                                          ...this.extraTabActions(MENU_TABS.MEETING),
-                                      ],
-                                  },
-                              ]
-                            : [],
+                    actions: [], // Webdoo: sin reuniones
                 };
             },
             eager: true,

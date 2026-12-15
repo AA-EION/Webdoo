@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sin chat, canales ni llamadas: el menú de Discuss no aparece -->
+    <record id="mail.menu_root_discuss" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="action_webdoo_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">webdoo_dashboard</field>
+    </record>
+
+    <!-- Primera app del menú: el tablero del sitio es la primera pantalla -->
+    <menuitem id="menu_webdoo_dashboard" name="Dashboard" action="action_webdoo_dashboard"
+              web_icon="webdoo_backend,static/description/icon.png" sequence="-100"
+              groups="base.group_user"/>
+</odoo>

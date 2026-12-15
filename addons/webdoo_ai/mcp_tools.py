@@ -58,7 +58,7 @@ def prompt_ai_tasks(env):
             description="Review every page and improve texts, SEO and image descriptions.",
             arguments=[{'name': 'focus', 'description': "What to improve first (optional)", 'required': False}])
 def prompt_optimize_site(env, focus=''):
-    website = env['website'].get_current_website()
+    website = (env.website or env['website'].search([], limit=1))
     return (f"Optimize the Webdoo website \"{website.name}\". List its pages with the website tools, read each "
             "one and improve: clear titles and paragraphs for the business, calls to action, SEO title and "
             "meta description, and alt text for every image. Run the site health check if it is available "

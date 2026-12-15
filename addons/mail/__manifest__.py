@@ -186,7 +186,6 @@ For more specific needs, you may also assign custom-defined actions
             'mail/static/src/scss/variables/derived_variables.scss',
             'mail/static/src/scss/*.scss',
             'mail/static/lib/idb-keyval/idb-keyval.js',
-            'mail/static/lib/selfie_segmentation/selfie_segmentation.js',
             'mail/static/src/js/**/*',
             'mail/static/src/model/**/*',
             # ensure core.scss before any other style
@@ -233,10 +232,7 @@ For more specific needs, you may also assign custom-defined actions
             ('include', 'web_tour.assets'),
             'mail/static/tests/tours/discuss_channel_public_tour.js',
             'mail/static/tests/tours/discuss_channel_as_guest_tour.js',
-            'mail/static/tests/tours/discuss_channel_call_action.js',
-            'mail/static/tests/tours/discuss_channel_call_public_tour.js',
             'mail/static/tests/tours/discuss_sidebar_in_public_page_tour.js',
-            'mail/static/tests/tours/discuss_channel_meeting_view_tour.js',
             'mail/static/tests/tours/discuss_channel_welcome_page_tour.js',
         ],
         # Unit test files
@@ -246,12 +242,6 @@ For more specific needs, you may also assign custom-defined actions
         ],
         'web.assets_tests': [
             'mail/static/tests/tours/**/*',
-        ],
-        'mail.assets_odoo_sfu': [
-            'mail/static/lib/odoo_sfu/odoo_sfu.js',
-        ],
-        'mail.assets_lamejs': [
-            'mail/static/lib/lame/lame.js',
         ],
         "mail.assets_message_email": [
             ("include", "web.icons_fonts"),
@@ -289,7 +279,6 @@ For more specific needs, you may also assign custom-defined actions
             'mail/static/src/**/common/**/*',
             'mail/static/src/**/public_web/**/*',
             'mail/static/src/**/public/**/*',
-            'mail/static/lib/selfie_segmentation/selfie_segmentation.js',
             ('remove', 'mail/static/src/**/*.dark.scss'),
             # discuss (loaded last to fix dependencies)
             ('remove', 'mail/static/src/discuss/**/*'),
