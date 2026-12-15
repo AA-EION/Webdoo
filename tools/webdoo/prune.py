@@ -119,7 +119,7 @@ def main():
     if args.check:
         return 1 if remove else 0
     if remove:
-        subprocess.run(['git', 'rm', '-r', '-q', '--', *remove], cwd=ROOT, check=True)
+        subprocess.run(['git', 'rm', '-r', '-q', '-f', '--', *remove], cwd=ROOT, check=True)
     return 0
 
 

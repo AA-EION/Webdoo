@@ -1,160 +1,159 @@
-# Cambios de Webdoo sobre archivos de Odoo
+# Webdoo changes to Odoo files
 
-Cada cambio a un archivo que viene de Odoo genera conflictos al sincronizar
-(`sync_upstream.sh`). Esta lista es la que se revisa a mano en cada fusión;
-cualquier cambio nuevo a un archivo de Odoo se anota aquí.
+Every change to a file that comes from Odoo can conflict when syncing
+(`sync_upstream.sh`). This list is what gets reviewed by hand on every merge;
+any new change to an Odoo file must be recorded here.
 
-| Archivo | Cambio | Motivo |
+| File | Change | Reason |
 | --- | --- | --- |
-| `odoo/addons/base/__manifest__.py` | Quita `data/ir_module_module.xml` | Son anuncios de módulos Enterprise que además apuntan a categorías de módulos podados |
-| `addons/payment/data/payment_provider_data.xml` | Quita `payment_provider_sepa_direct_debit` | Anuncio de un módulo Enterprise que ya no está registrado |
-| `addons/website/data/website_data.xml` | Quita `feature_module_career` y `feature_module_live_chat` del configurador | Apuntan a `website_hr_recruitment` y `website_livechat`, podados |
-| `addons/html_editor/controllers/main.py`, `addons/website/models/website.py` | Importan `odoo.tools.webdoo_rpc` en lugar de `odoo.addons.iap.tools.iap_tools` | Quita la dependencia no declarada de `iap`, que se poda; `webdoo_rpc` es un archivo nuevo de Webdoo con la misma interfaz |
-| `addons/website/tests/test_configurator.py` | Parchea `odoo.tools.webdoo_rpc.iap_jsonrpc` | Sigue al cambio anterior |
-| `addons/website/__manifest__.py`, `addons/website/models/__init__.py`, `addons/website/tests/__init__.py` | Quita `digest` de las dependencias y los archivos de digest | La integración con digest se movió al módulo nuevo `website_digest` (auto_install), así un sitio no instala `digest` ni `resource`. Si Odoo cambia `website/models/digest.py`, `website/data/digest_data.xml`, `website/views/digest_digest_views.xml` o `website/tests/test_digest.py`, el cambio se aplica a su copia en `website_digest` |
+| `odoo/addons/base/__manifest__.py` | Drops `data/ir_module_module.xml` | Those are ads for Enterprise modules, and they point to categories of pruned modules |
+| `addons/payment/data/payment_provider_data.xml` | Drops `payment_provider_sepa_direct_debit` | Ad for an Enterprise module that is no longer registered |
+| `addons/website/data/website_data.xml` | Drops `feature_module_career` and `feature_module_live_chat` from the configurator | They point to `website_hr_recruitment` and `website_livechat`, which are pruned |
+| `addons/html_editor/controllers/main.py`, `addons/website/models/website.py` | Import `odoo.tools.webdoo_rpc` instead of `odoo.addons.iap.tools.iap_tools` | Removes the undeclared dependency on `iap`, which is pruned; `webdoo_rpc` is a new Webdoo file with the same interface |
+| `addons/website/tests/test_configurator.py` | Patches `odoo.tools.webdoo_rpc.iap_jsonrpc` | Follows the previous change |
+| `addons/website/__manifest__.py`, `addons/website/models/__init__.py`, `addons/website/tests/__init__.py` | Drops `digest` from the dependencies, and the digest files | The digest integration moved to the new module `website_digest` (auto_install), so a site installs neither `digest` nor `resource`. If Odoo changes `website/models/digest.py`, `website/data/digest_data.xml`, `website/views/digest_digest_views.xml` or `website/tests/test_digest.py`, apply the change to its copy in `website_digest` |
 
-## Dependencias que se conservan a propósito
+## Dependencies kept on purpose
 
-- `utm`: `website` lo usa en 9 archivos (seguimiento de visitas, opciones de
-  visibilidad por campaña en el editor, plantillas). Cortarlo obligaría a
-  parchear todos esos archivos en cada fusión, y `utm` es pequeño (unas 500
-  líneas), así que se conserva.
+- `utm`: `website` uses it in 9 files (visit tracking, per-campaign visibility
+  options in the editor, templates). Cutting it would mean patching all those
+  files on every merge, and `utm` is small (about 500 lines), so it stays.
 
-## Rebrand de Odoo a Webdoo
+## Rebrand from Odoo to Webdoo
 
-El rebrand toca muchos archivos de Odoo. Para no revisarlos uno por uno en cada
-fusión, se divide en dos partes:
+The rebrand touches many Odoo files. To avoid reviewing them one by one on
+every merge, it has two parts:
 
-1. **Automático**: `python3 tools/webdoo/rebrand.py` cambia "Odoo" por "Webdoo"
-   en los textos visibles y en las traducciones (.po/.pot), y en las traducciones
-   tomadas de Odoo repone los enlaces de Webdoo ("Powered by", ejemplos) cuando
-   así su msgid vuelve a coincidir con el .pot del módulo. Ante un conflicto en
-   esos textos, se toma la versión de Odoo y se vuelve a correr el script.
-   El mismo script pasa los colores morados de Odoo (`#714B67`, `#71639e`,
-   `#875A7B`) a `#000000` en XML, Python, SCSS, JS y .po/.pot (msgid y msgstr,
-   para que los correos traducidos no queden morados), salvo `static/lib` y pruebas.
-   `python3 tools/webdoo/monochrome.py` (requiere Pillow) pasa a gris los íconos
-   de apps y el morado de los SVG.
-2. **A mano**: los cambios de esta tabla se revisan en cada fusión.
+1. **Automatic**: `python3 tools/webdoo/rebrand.py` replaces "Odoo" with
+   "Webdoo" in visible texts and translations (.po/.pot), and in translations
+   taken from Odoo it restores the Webdoo links ("Powered by", examples) when
+   that makes their msgid match the module's .pot again. On a conflict in those
+   texts, take Odoo's version and run the script again.
+   The same script turns Odoo's purple colors (`#714B67`, `#71639e`,
+   `#875A7B`) into `#000000` in XML, Python, SCSS, JS and .po/.pot (msgid and
+   msgstr, so translated emails are not purple), except `static/lib` and tests.
+   `python3 tools/webdoo/monochrome.py` (needs Pillow) turns app icons grey and
+   removes the purple from SVGs.
+2. **By hand**: the changes in this table are reviewed on every merge.
 
-| Archivo | Cambio |
+| File | Change |
 | --- | --- |
-| `addons/web/static/src/scss/primary_variables.scss` | Color de marca monocromo (`$o-webdoo-color: #000000`) |
-| `addons/html_editor/static/src/scss/html_editor.variables.scss` | Acento, éxito y primario del editor en blanco (UI oscura) |
-| `addons/website/static/src/img/snippets_thumbs/*.svg` | Verde `#00FDA3` a blanco |
-| `addons/web/static/img/` | Logos e íconos `webdoo*`, `logo*.png` y `favicon.ico` nuevos; íconos y logos de Odoo borrados |
-| `addons/web/controllers/webmanifest.py`, `addons/web/views/webclient_templates.xml`, `addons/mail/models/mail_thread.py`, `odoo/http/not_found_nodb.html` | Íconos `webdoo-icon-*`, nombre de app Webdoo, sin `twitter:site @Odoo` |
-| `addons/web/views/webclient_templates.xml`, `addons/portal/views/portal_templates.xml`, `addons/website/views/website_templates.xml`, `addons/mail/data/mail_templates_email_layouts.xml`, `addons/auth_signup/data/mail_template_data.xml`, `addons/digest/data/digest_data.xml` | "Powered by" y enlaces de marca apuntan a la repo de Webdoo |
-| `addons/website/views/website_templates.xml`, `addons/website/views/snippets/s_*.xml`, `addons/mass_mailing/static/src/snippets/mass_mailing_marketing_snippets.xml` | Textos de ejemplo sin cifras de clientes de Odoo |
-| `addons/website/static/src/builder/plugins/options/countdown.edit.xml`, `addons/website/views/snippets/s_form_aside.xml` | Textos de ejemplo sin Odoo |
-| `addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml` | "Based on Odoo." antes del copyright de Odoo S.A. |
-| `addons/web/static/src/core/install_scoped_app/install_scoped_app.xml` | El editor de la app instalable es Webdoo |
-| `addons/mail/models/res_company.py` | Color del botón de correo por defecto negro |
-| `addons/mail/static/src/core/common/message.js` | Colores de enlace monocromos |
+| `addons/web/static/src/scss/primary_variables.scss` | Monochrome brand color (`$o-webdoo-color: #000000`) |
+| `addons/html_editor/static/src/scss/html_editor.variables.scss` | Editor accent, success and primary in white (dark UI) |
+| `addons/website/static/src/img/snippets_thumbs/*.svg` | Green `#00FDA3` to white |
+| `addons/web/static/img/` | New `webdoo*` logos and icons, `logo*.png` and `favicon.ico`; Odoo icons and logos deleted |
+| `addons/web/controllers/webmanifest.py`, `addons/web/views/webclient_templates.xml`, `addons/mail/models/mail_thread.py`, `odoo/http/not_found_nodb.html` | `webdoo-icon-*` icons, Webdoo app name, no `twitter:site @Odoo` |
+| `addons/web/views/webclient_templates.xml`, `addons/portal/views/portal_templates.xml`, `addons/website/views/website_templates.xml`, `addons/mail/data/mail_templates_email_layouts.xml`, `addons/auth_signup/data/mail_template_data.xml`, `addons/digest/data/digest_data.xml` | "Powered by" and brand links point to Webdoo |
+| `addons/website/views/website_templates.xml`, `addons/website/views/snippets/s_*.xml`, `addons/mass_mailing/static/src/snippets/mass_mailing_marketing_snippets.xml` | Sample texts without Odoo customer figures |
+| `addons/website/static/src/builder/plugins/options/countdown.edit.xml`, `addons/website/views/snippets/s_form_aside.xml` | Sample texts without Odoo |
+| `addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml` | "Based on Odoo." before the Odoo S.A. copyright |
+| `addons/web/static/src/core/install_scoped_app/install_scoped_app.xml` | The publisher of the installable app is Webdoo |
+| `addons/mail/models/res_company.py` | Default email button color is black |
+| `addons/mail/static/src/core/common/message.js` | Monochrome link colors |
 | `odoo/http/dispatcher.py` | "Webdoo Server Error" |
-| Marcadores de ejemplo (`https://www.odoo.com`, redes sociales de Odoo) en `base`, `html_editor`, `website`, `mass_mailing`, `mass_mailing_themes` | Pasan a `example.com` o `YourCompany` |
-| `addons/mass_mailing_themes/views/mass_mailing_themes_templates.xml` | Enlaces a odoo.com pasan a `#` |
-| `addons/account/views/report_*.xml`, `addons/payment_paypal/controllers/onboarding.py` | Logo del QR y de PayPal pasan al de Webdoo |
-| `addons/base_setup/models/res_config_settings.py` | `_get_view` quita de Ajustes las opciones de módulos Enterprise (`widget="upgrade_boolean"`) |
-| `addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.*` | Sin anuncio de Odoo Enterprise: solo dice que la función no está disponible |
-| `addons/stock/views/res_config_settings_views.xml` | Sin "Buy Odoo Enterprise" en proveedores de envío |
-| `addons/digest/data/digest_data.xml` | Sin el banner de Odoo Mobile |
-| `addons/website_digest/data/digest_data.xml` | Consejo sin la app Odoo Social |
-| `addons/mass_mailing/static/src/snippets/mass_mailing_website_snippets.xml` | Imagen de Odoo Mobile cambiada por una genérica |
-| `addons/website/views/snippets/s_mega_menu_odoo_menu.xml`, `addons/website/static/src/builder/plugins/options/mega_menu_option.xml` | El estilo de menú "Odoo Menu" se llama "Store Menu" (los ids técnicos no cambian) |
-| `addons/web/static/src/scss/primary_variables.dark.scss` (nuevo), `addons/web/__manifest__.py` (`web.assets_web_dark`) | Modo oscuro de Webdoo: paleta invertida, marca en blanco |
-| `addons/web/models/ir_http.py` | `color_scheme()` lee la cookie `color_scheme` |
-| `addons/web/static/src/webclient/user_menu/color_scheme_item.js` (nuevo) | Interruptor "Dark mode" en el menú de usuario |
-| `SECURITY.md`, `CONTRIBUTING.md` | Reescritos para Webdoo |
-| `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md` | Reescritos para Webdoo (sin runbot, tickets ni CLA de Odoo) |
-| `addons/mail/data/res_partner_data.xml`, `addons/mail/static/src/img/odoobot*.webp` | El bot de sistema se llama "Webdoo Bot", con avatar monocromo (`webdoo_backend` lo renombra en bases existentes) |
+| Sample placeholders (`https://www.odoo.com`, Odoo social networks) in `base`, `html_editor`, `website`, `mass_mailing`, `mass_mailing_themes` | Become `example.com` or `YourCompany` |
+| `addons/mass_mailing_themes/views/mass_mailing_themes_templates.xml` | Links to odoo.com become `#` |
+| `addons/account/views/report_*.xml`, `addons/payment_paypal/controllers/onboarding.py` | The QR and PayPal logo become the Webdoo one |
+| `addons/base_setup/models/res_config_settings.py` | `_get_view` removes Enterprise module options (`widget="upgrade_boolean"`) from Settings |
+| `addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.*` | No Odoo Enterprise ad: it only says the feature is not available |
+| `addons/stock/views/res_config_settings_views.xml` | No "Buy Odoo Enterprise" in shipping providers |
+| `addons/digest/data/digest_data.xml` | No Odoo Mobile banner |
+| `addons/website_digest/data/digest_data.xml` | Tip without the Odoo Social app |
+| `addons/mass_mailing/static/src/snippets/mass_mailing_website_snippets.xml` | Odoo Mobile image replaced with a generic one |
+| `addons/website/views/snippets/s_mega_menu_odoo_menu.xml`, `addons/website/static/src/builder/plugins/options/mega_menu_option.xml` | The "Odoo Menu" style is called "Store Menu" (technical ids unchanged) |
+| `addons/web/static/src/scss/primary_variables.dark.scss` (new), `addons/web/__manifest__.py` (`web.assets_web_dark`) | Webdoo dark mode: inverted palette, white brand |
+| `addons/web/models/ir_http.py` | `color_scheme()` reads the `color_scheme` cookie |
+| `addons/web/static/src/webclient/user_menu/color_scheme_item.js` (new) | "Dark mode" switch in the user menu |
+| `SECURITY.md`, `CONTRIBUTING.md` | Rewritten for Webdoo |
+| `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md` | Rewritten for Webdoo (no Odoo runbot, tickets or CLA) |
+| `addons/mail/data/res_partner_data.xml`, `addons/mail/static/src/img/odoobot*.webp` | The system bot is called "Webdoo Bot", with a monochrome avatar (`webdoo_backend` renames it in existing databases) |
 
-### Rebrand a mano fuera de `rebrand.py`
+### Hand-made rebrand outside `rebrand.py`
 
-`rebrand.py` deja a propósito algunas frases (`EXCL`: "Odoo framework", "Odoo apps"...) y no toca pruebas ni enlaces de ejemplo. Estos archivos se cambiaron a mano y se revisan en cada fusión:
+`rebrand.py` leaves some phrases alone on purpose (`EXCL`: "Odoo framework", "Odoo apps"...) and does not touch tests or sample links. These files were changed by hand and are reviewed on every merge:
 
-| Archivo | Cambio |
+| File | Change |
 | --- | --- |
-| `addons/web/static/src/core/errors/error_service.js` | "Webdoo framework" en el error sin detalles |
-| `addons/mail/static/scripts/odoo-mailgate.py` | Ayuda de las opciones dice Webdoo |
-| `addons/website/static/src/components/website_loader/website_loader.scss` | Logo de carga `webdoo_logo.svg` |
-| `addons/account/views/report_invoice.xml`, `report_templates.xml` | Ícono `webdoo-icon.svg` en el QR |
-| `addons/html_editor/static/src/main/link/link_popover.xml`, `media_dialog/document_selector.js`, `image_selector.js` | Ejemplos de URL con `example.com` |
-| `addons/mass_mailing/static/src/builder/components/company_update_dialog.js`, `plugins/social_media_option_plugin.js`, `snippets/mass_mailing_inner_snippets.xml`, `views/themes_templates_blocks.xml` | Redes sociales de ejemplo `YourCompany` |
+| `addons/web/static/src/core/errors/error_service.js` | "Webdoo framework" in the error without details |
+| `addons/mail/static/scripts/odoo-mailgate.py` | Option help says Webdoo |
+| `addons/website/static/src/components/website_loader/website_loader.scss` | Loading logo `webdoo_logo.svg` |
+| `addons/account/views/report_invoice.xml`, `report_templates.xml` | `webdoo-icon.svg` icon in the QR |
+| `addons/html_editor/static/src/main/link/link_popover.xml`, `media_dialog/document_selector.js`, `image_selector.js` | Sample URLs with `example.com` |
+| `addons/mass_mailing/static/src/builder/components/company_update_dialog.js`, `plugins/social_media_option_plugin.js`, `snippets/mass_mailing_inner_snippets.xml`, `views/themes_templates_blocks.xml` | Sample social networks `YourCompany` |
 | `addons/mass_mailing/views/mailing_list_views.xml`, `mailing_mailing_views.xml` | "other Webdoo apps" |
-| `addons/website/static/src/builder/plugins/options/facebook_option_plugin.js`, `instagram_option.xml`, `website_info_option.xml` | Página de Facebook de ejemplo genérica; textos con Webdoo |
-| `addons/website/views/snippets/s_call_to_action.xml`, `s_cta_*.xml` | Llamados sin "50,000+ companies run Odoo" |
-| `addons/mail/static/src/discuss/core/public/welcome_page.xml` | Plantilla de vista previa de llamada vacía (sigue a `strip_calls.py`) |
-| `odoo/addons/base/views/ir_actions_views.xml`, `res_company_views.xml`, `res_partner_views.xml` | Textos con Webdoo y URL de ejemplo `example.com` |
-| `addons/web/tests/test_action.py`, `test_router.py`, `test_webmanifest.py`, `addons/web/static/tests/` (`mock_server_utils.js`, `clickbot.test.js`, `error_dialogs.test.js`, `download.test.js`, vistas de calendario, formulario y lista, `client_action.test.js`) | Esperan "Webdoo Server Error", el nombre Webdoo y los íconos `webdoo-icon-*` |
+| `addons/website/static/src/builder/plugins/options/facebook_option_plugin.js`, `instagram_option.xml`, `website_info_option.xml` | Generic sample Facebook page; texts with Webdoo |
+| `addons/website/views/snippets/s_call_to_action.xml`, `s_cta_*.xml` | Calls to action without "50,000+ companies run Odoo" |
+| `addons/mail/static/src/discuss/core/public/welcome_page.xml` | Empty call preview template (follows `strip_calls.py`) |
+| `odoo/addons/base/views/ir_actions_views.xml`, `res_company_views.xml`, `res_partner_views.xml` | Texts with Webdoo and sample URL `example.com` |
+| `addons/web/tests/test_action.py`, `test_router.py`, `test_webmanifest.py`, `addons/web/static/tests/` (`mock_server_utils.js`, `clickbot.test.js`, `error_dialogs.test.js`, `download.test.js`, calendar, form and list views, `client_action.test.js`) | Expect "Webdoo Server Error", the Webdoo name and the `webdoo-icon-*` icons |
 
-## Módulos y actualizaciones
+## Modules and updates
 
-| Archivo | Cambio |
+| File | Change |
 | --- | --- |
-| `addons/website/__manifest__.py` | `'version': '1.1'` para que corra `migrations/1.1` |
-| `addons/website/migrations/1.1/pre-migrate.py` (nuevo) | En bases existentes, pasa los registros de digest a `website_digest` y lo marca para instalar |
-| `odoo/tools/webdoo_package.py`, `odoo/tools/webdoo_records.py`, `odoo/tools/webdoo_runtime.py`, `odoo/cli/webdoo.py` (nuevos) | Contrato de releases, instantáneas por versión, modo de despliegue y CLI `odoo-bin webdoo` |
-| `odoo/release.py`, `setup.py` | `description`, `long_desc` y `url` de Webdoo; `maintainer = 'Issen Software Group'` como autor del paquete. `product_name` y `author` no cambian: de ellos salen las carpetas de datos por defecto (`~/.local/share/Odoo`) |
-| `tools/webdoo/removed_paths.txt` | Borra `debian/`, `setup/package.py`, `setup/docker/`, `setup/rpm/`, `setup/win32/` y `setup/iot_box_builder/` (paquetes de Odoo S.A.); `sync_upstream.sh` resuelve solos sus conflictos |
-| `tools/webdoo/sync_upstream.sh` | En un clon superficial trae la historia necesaria (`--shallow-since`) antes de fusionar |
-| `addons/account/tests/__init__.py` | Sin `test_account_journal` ni `test_account_incoming_supplier_invoice` (importan `test_mail`, podado). `prune.py --check` avisa de estos imports |
-| `base_import_module`, `base_install_request` (en `exclude.txt`) | Podados: eran una segunda vía para instalar módulos por zip, fuera de `webdoo_modules` y del orquestador. `odoo-bin deploy` queda sin servidor que lo reciba |
-| `tools/webdoo/prune.py` | También borra carpetas de `addons/` sin `__manifest__.py` que upstream deja (p. ej. `mrp_subcontracting_repair`, solo traducciones) |
+| `addons/website/__manifest__.py` | `'version': '1.1'` so that `migrations/1.1` runs |
+| `addons/website/migrations/1.1/pre-migrate.py` (new) | In existing databases, moves the digest records to `website_digest` and marks it for install |
+| `odoo/tools/webdoo_package.py`, `odoo/tools/webdoo_records.py`, `odoo/tools/webdoo_runtime.py`, `odoo/cli/webdoo.py` (new) | Release contract, per-version snapshots, deployment mode and the `odoo-bin webdoo` CLI |
+| `odoo/release.py`, `setup.py` | Webdoo `description`, `long_desc` and `url`; `maintainer = 'Issen Software Group'` as package author. `product_name` and `author` do not change: the default data folders (`~/.local/share/Odoo`) come from them |
+| `tools/webdoo/removed_paths.txt` | Deletes `debian/`, `setup/package.py`, `setup/docker/`, `setup/rpm/`, `setup/win32/` and `setup/iot_box_builder/` (Odoo S.A. packages); `sync_upstream.sh` resolves their conflicts by itself |
+| `tools/webdoo/sync_upstream.sh` | In a shallow clone, fetches the needed history (`--shallow-since`) before merging |
+| `addons/account/tests/__init__.py` | Without `test_account_journal` or `test_account_incoming_supplier_invoice` (they import `test_mail`, which is pruned). `prune.py --check` warns about these imports |
+| `base_import_module`, `base_install_request` (in `exclude.txt`) | Pruned: they were a second way to install modules by zip, outside `webdoo_modules` and the orchestrator. `odoo-bin deploy` has no server left to receive it |
+| `tools/webdoo/prune.py` | Also deletes `addons/` folders without `__manifest__.py` that upstream leaves behind (e.g. `mrp_subcontracting_repair`, translations only), and new upstream modules that the merge already staged (`git rm -f`) |
 
-## Sin llamadas ni chat
+## No calls or chat
 
-`tools/webdoo/strip_calls.py` borra de `mail` las llamadas y videollamadas (cliente SFU, WebRTC, fondo difuminado), los mensajes de voz y el selector de GIF (unos 1,6 MB de JS y librerías). Es idempotente: correrlo después de `sync_upstream.sh` y de `rebrand.py`; si upstream agrega imports nuevos a lo borrado, falla y los lista. El chatter (mensajes, notas, actividades, seguidores) se conserva. El módulo nuevo `webdoo_backend` cierra el resto: Discuss sin menú, sin crear chats, canales ni grupos, y el tablero web como primera pantalla.
+`tools/webdoo/strip_calls.py` removes from `mail` the calls and video calls (SFU client, WebRTC, background blur), voice messages and the GIF picker (about 1.6 MB of JS and libraries). It is idempotent: run it after `sync_upstream.sh` and `rebrand.py`; if upstream adds new imports of what was removed, it fails and lists them. The chatter (messages, notes, activities, followers) stays. The new module `webdoo_backend` closes the rest: Discuss without a menu, no creating chats, channels or groups, and the web dashboard as the first screen.
 
-| Archivo | Cambio |
+| File | Change |
 | --- | --- |
-| `addons/mail/__manifest__.py` | Sin `selfie_segmentation`, sin los tours de llamadas y sin los bundles `mail.assets_odoo_sfu` y `mail.assets_lamejs` |
-| `addons/mail/controllers/discuss/__init__.py` | Sin `gif` ni `voice` |
-| `addons/mail/static/src/core/common/thread_actions.js` | Sin la acción "Meeting chat" |
-| `addons/mail/static/src/core/common/composer.js`, `action_list.xml` | `store.rtc?.` (el servicio de llamadas ya no existe) |
-| `addons/mail/static/src/core/common/store_service.js` | `requestStartMeeting` no hace nada; sin `startMeeting` |
-| `addons/mail/static/src/utils/common/hooks.js` | Aviso en lugar del diálogo de llamada |
-| `addons/mail/static/src/discuss/core/public/welcome_page.js`, `.xml` | Sin vista previa de cámara |
-| `addons/mail/static/src/discuss/core/public_web/discuss_core_public_web_service.js` | Sin `joinCall` ni dependencia de `discuss.rtc` |
-| `addons/mail/static/src/discuss/core/common/channel_invitation.js` | Sin invitar a llamada |
-| `addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js` | Pestaña de reuniones sin acciones |
-| `addons/mail/static/tests/mail_test_helpers.js` | Sin `makeMockRtcNetwork` ni el parche de `Rtc` |
-| `addons/mail/static/tests/messaging_menu/messaging_menu_tab.test.js` | Sin la prueba "create new meeting" |
-| `addons/mail/tests/discuss/test_discuss_action.py`, `test_discuss_channel_as_guest.py` | Sin las pruebas que entran a una llamada |
-| `addons/mail/models/res_config_settings.py` | Sin cambio: los ajustes SFU/Twilio quedan inertes (no hay cliente que los use) |
-| `.dockerignore` | Sin `static/tests` (22 MB de pruebas JS y tours; solo los usan los bundles de prueba) |
+| `addons/mail/__manifest__.py` | No `selfie_segmentation`, no call tours, and no `mail.assets_odoo_sfu` or `mail.assets_lamejs` bundles |
+| `addons/mail/controllers/discuss/__init__.py` | No `gif` or `voice` |
+| `addons/mail/static/src/core/common/thread_actions.js` | No "Meeting chat" action |
+| `addons/mail/static/src/core/common/composer.js`, `action_list.xml` | `store.rtc?.` (the call service no longer exists) |
+| `addons/mail/static/src/core/common/store_service.js` | `requestStartMeeting` does nothing; no `startMeeting` |
+| `addons/mail/static/src/utils/common/hooks.js` | A notice instead of the call dialog |
+| `addons/mail/static/src/discuss/core/public/welcome_page.js`, `.xml` | No camera preview |
+| `addons/mail/static/src/discuss/core/public_web/discuss_core_public_web_service.js` | No `joinCall` and no dependency on `discuss.rtc` |
+| `addons/mail/static/src/discuss/core/common/channel_invitation.js` | No inviting to a call |
+| `addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js` | Meetings tab without actions |
+| `addons/mail/static/tests/mail_test_helpers.js` | No `makeMockRtcNetwork` and no `Rtc` patch |
+| `addons/mail/static/tests/messaging_menu/messaging_menu_tab.test.js` | No "create new meeting" test |
+| `addons/mail/tests/discuss/test_discuss_action.py`, `test_discuss_channel_as_guest.py` | No tests that join a call |
+| `addons/mail/models/res_config_settings.py` | No change: the SFU/Twilio settings stay inert (no client uses them) |
+| `.dockerignore` | No `static/tests` (22 MB of JS tests and tours; only the test bundles use them) |
 
-## Traducciones comprimidas
+## Compressed translations
 
-Se conservan todas las traducciones de todos los módulos, pero la imagen Docker las lleva comprimidas: la etapa `source` del `Dockerfile` corre `odoo/tools/webdoo_i18n.py compress`, que cambia cada `i18n/<lang>.po` por `<lang>.po.xz` (unos 500 MB pasan a 66 MB; los `.pot` no cambian). Cuando un idioma se usa, cada archivo se descomprime una vez en `<data_dir>/i18n/<sello>/<módulo>/i18n/<lang>.po` (el sello cambia con cada versión del archivo). No se descarga nada. Un checkout de git conserva los `.po` normales, que siempre tienen prioridad; la instalación directa (systemd) no comprime, para que `git pull` siga limpio.
+All translations of all modules are kept, but the Docker image ships them compressed: the `source` stage of the `Dockerfile` runs `odoo/tools/webdoo_i18n.py compress`, which replaces each `i18n/<lang>.po` with `<lang>.po.xz` (about 500 MB become 66 MB; `.pot` files do not change). When a language is used, each file is decompressed once into `<data_dir>/i18n/<stamp>/<module>/i18n/<lang>.po` (the stamp changes with every version of the file). Nothing is downloaded. A git checkout keeps the plain `.po` files, which always take priority; the direct (systemd) install does not compress, so that `git pull` stays clean.
 
-| Archivo | Cambio |
+| File | Change |
 | --- | --- |
-| `odoo/tools/webdoo_i18n.py` (nuevo) | Compresión en build, descompresión atómica y `.pot` del módulo |
-| `odoo/tools/translate.py` | `get_po_paths` usa `webdoo_i18n.find_po`; `PoFileReader` busca el `.pot` en el módulo si el `.po` viene de la caché |
-| `odoo/tools/misc.py` | `file_path` acepta `<data_dir>/i18n` (solo esa carpeta) |
-| `Dockerfile` | Etapa `source` (en la plataforma de build) que comprime las traducciones |
+| `odoo/tools/webdoo_i18n.py` (new) | Compression at build time, atomic decompression and the module's `.pot` |
+| `odoo/tools/translate.py` | `get_po_paths` uses `webdoo_i18n.find_po`; `PoFileReader` looks for the `.pot` in the module if the `.po` comes from the cache |
+| `odoo/tools/misc.py` | `file_path` accepts `<data_dir>/i18n` (that folder only) |
+| `Dockerfile` | `source` stage (on the build platform) that compresses the translations |
 
-## Temas
+## Themes
 
-`themes/` (al lado de `addons/`) trae los temas de Webdoo generados por `tools/webdoo/themes.py`. Los 33 temas de diseño de Odoo (odoo/design-themes 20.0) y las fotos que los temas de Webdoo recortan de ellos no se versionan: los descarga `odoo/tools/webdoo_themes.py` (Docker, `deploy/install.sh` o a mano en un checkout), porque cada tema de Odoo trae un LICENSE OPL-1 aunque su manifest diga LGPL-3. Ver `doc/webdoo/themes.md`.
+`themes/` (next to `addons/`) holds the Webdoo themes generated by `tools/webdoo/themes.py`. The 33 Odoo design themes (odoo/design-themes 20.0) and the photos the Webdoo themes crop from them are not versioned: `odoo/tools/webdoo_themes.py` downloads them (Docker, `deploy/install.sh` or by hand in a checkout), because each Odoo theme ships an OPL-1 LICENSE even though its manifest says LGPL-3. See `doc/webdoo/themes.md`.
 
-| Archivo | Cambio |
+| File | Change |
 | --- | --- |
-| `odoo/modules/module.py` | `initialize_sys_path` agrega `themes/` al addons path |
-| `odoo/tools/webdoo_i18n.py` | También comprime las traducciones de `themes/` |
-| `Dockerfile`, `deploy/install.sh` | Corren `odoo/tools/webdoo_themes.py fetch`; `WEBDOO_THEMES=all` suma los temas de Odoo (imagen `webdoo-full`) |
-| `odoo/tools/webdoo_themes.py`, `themes/odoo_photos.json` (nuevos) | Descarga de design-themes a un commit fijo y recorte de las fotos de los temas de Webdoo |
-| `tools/webdoo/theme_previews.py` | Adaptado de `tooling/theme_preview_generator.py` de design-themes (rutas de esta repo, solo los temas que se piden o los que no tienen vista previa) |
-| `addons/web/static/src/scss/bs_mixins_overrides.scss` | `mute-color` quita 20% de opacidad en vez de 30%: el texto atenuado (`text-muted`, copyright, autores de citas) llega a WCAG AA (4,5:1) también sobre fondos de color medio |
+| `odoo/modules/module.py` | `initialize_sys_path` adds `themes/` to the addons path |
+| `odoo/tools/webdoo_i18n.py` | Also compresses the translations in `themes/` |
+| `Dockerfile`, `deploy/install.sh` | Run `odoo/tools/webdoo_themes.py fetch`; `WEBDOO_THEMES=all` adds the Odoo themes (`webdoo-full` image) |
+| `odoo/tools/webdoo_themes.py`, `themes/odoo_photos.json` (new) | Download of design-themes at a pinned commit and cropping of the Webdoo theme photos |
+| `tools/webdoo/theme_previews.py` | Adapted from design-themes' `tooling/theme_preview_generator.py` (paths of this repo, only the requested themes or those without a preview) |
+| `addons/web/static/src/scss/bs_mixins_overrides.scss` | `mute-color` removes 20% opacity instead of 30%: muted text (`text-muted`, copyright, quote authors) reaches WCAG AA (4.5:1) also on medium-colored backgrounds |
 
-Los temas de Webdoo se revisan con `tools/webdoo/theme_qa.py`: arma un sitio real por tema y paleta y mide, en escritorio y teléfono, el contraste del texto con lo que tiene detrás, el texto sobre fotos y las formas de fondo que pasan bajo el texto.
+Webdoo themes are checked with `tools/webdoo/theme_qa.py`: it builds a real site per theme and palette and measures, on desktop and phone, the contrast of text against what is behind it, text over photos, and background shapes that pass under text.
 
-## IA en el editor
+## AI in the editor
 
-- `addons/html_editor/static/src/main/translate/translate_plugin.js`: el botón
-  dice "Translate with AI" (la traducción la hace el motor de IA de
-  `webdoo_ai`, no Google). El resto del editor no cambia: el botón "AI" de la
-  barra, el comando `/AI`, el autoguardado local y los borradores son
-  plugins de `webdoo_ai` y `webdoo_page_versions` registrados en
+- `addons/html_editor/static/src/main/translate/translate_plugin.js`: the
+  button says "Translate with AI" (the translation is done by the AI engine of
+  `webdoo_ai`, not Google). The rest of the editor does not change: the "AI"
+  button in the toolbar, the `/AI` command, local autosave and drafts are
+  `webdoo_ai` and `webdoo_page_versions` plugins registered in
   `website-plugins`.

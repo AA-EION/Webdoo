@@ -5,7 +5,7 @@
 Webdoo keeps the chatter (messages, notes, activities, followers) but not the
 chat client: no calls, no SFU, no voice recorder, no GIF picker. Idempotent:
 run it after ``sync_upstream.sh`` like ``rebrand.py``; the edits to the files
-that stay are listed in PATCHES.md ("Sin llamadas ni chat").
+that stay are listed in PATCHES.md ("No calls or chat").
 """
 import shutil
 import sys

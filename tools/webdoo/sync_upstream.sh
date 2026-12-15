@@ -79,7 +79,7 @@ done
 
 # Traducciones (.po/.pot) de módulos conservados: chocan porque el rebrand cambió
 # sus textos. Se toma la versión de Odoo y abajo se vuelve a aplicar el rebrand
-# (tools/webdoo/PATCHES.md, "Rebrand de Odoo a Webdoo").
+# (tools/webdoo/PATCHES.md, "Rebrand from Odoo to Webdoo").
 po=0
 while IFS= read -r path; do
     case "$path" in
