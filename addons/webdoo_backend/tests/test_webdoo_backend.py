@@ -33,3 +33,27 @@ class TestWebdooBackend(TransactionCase):
         partner = self.env['res.partner'].create({'name': 'Customer'})
         msg = partner.message_post(body='Note', message_type='comment', subtype_xmlid='mail.mt_note')
         self.assertIn(msg, partner.message_ids)
+
+
+class TestCompressedTranslations(TransactionCase):
+
+    def test_unpack_and_pot(self):
+        import lzma
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from odoo.tools import config, webdoo_i18n
+        from odoo.tools.misc import file_path
+
+        plain = Path(file_path('website/i18n/es.po'))
+        with tempfile.TemporaryDirectory() as tmp:
+            packed = Path(tmp, 'es.po.xz')
+            packed.write_bytes(lzma.compress(plain.read_bytes()))
+            with patch.dict(config.options, {'data_dir': tmp}):
+                out = webdoo_i18n.unpack(str(packed), 'website/i18n/es.po')
+                self.assertEqual(Path(out).read_bytes(), plain.read_bytes())
+                # a second call reuses the copy
+                self.assertEqual(webdoo_i18n.unpack(str(packed), 'website/i18n/es.po'), out)
+                # the decompressed copy can be opened like a module file
+                self.assertEqual(file_path(out), out)
+                self.assertTrue(webdoo_i18n.module_pot(out).endswith('website/i18n/website.pot'))

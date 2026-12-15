@@ -224,7 +224,9 @@ def file_path(file_path: str, filter_ext: tuple[str, ...] = ('',), env: Environm
     else:
         root_path = os.path.abspath(config.root_path)
         temporary_paths = env.transaction._Transaction__file_open_tmp_paths if env else []
-        addons_paths = [*odoo.addons.__path__, root_path, *temporary_paths]
+        # Webdoo: decompressed translations (odoo/tools/webdoo_i18n.py)
+        i18n_cache = os.path.join(config['data_dir'], 'i18n')
+        addons_paths = [*odoo.addons.__path__, root_path, *temporary_paths, i18n_cache]
 
     for addons_dir in addons_paths:
         # final path sep required to avoid partial match

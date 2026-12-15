@@ -17,6 +17,12 @@ RUN mkdir -p /opt/openupgrade && if [ -n "$OPENUPGRADE_BRANCH" ]; then \
         && pip install --no-cache-dir --prefix=/install openupgradelib ; \
     fi
 
+# Traducciones comprimidas (xz, ~500 MB -> ~66 MB); se descomprimen al usarse,
+# ver odoo/tools/webdoo_i18n.py. Corre en la plataforma de build: no depende de la arquitectura.
+FROM --platform=$BUILDPLATFORM ${PYTHON_IMAGE} AS source
+COPY . /opt/webdoo
+RUN python3 /opt/webdoo/odoo/tools/webdoo_i18n.py compress /opt/webdoo
+
 FROM ${PYTHON_IMAGE}
 LABEL org.opencontainers.image.title="Webdoo" \
       org.opencontainers.image.source="https://github.com/AA-EION/Webdoo" \
@@ -31,7 +37,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && chown -R webdoo:webdoo /var/lib/webdoo
 COPY --from=build /install /usr/local
 COPY --from=build /opt/openupgrade /opt/openupgrade
-COPY --chown=root:root . /opt/webdoo
+COPY --from=source --chown=root:root /opt/webdoo /opt/webdoo
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     WEBDOO_RUNTIME=docker \

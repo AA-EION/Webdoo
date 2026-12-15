@@ -96,3 +96,14 @@ fusión, se divide en dos partes:
 | `addons/mail/tests/discuss/test_discuss_action.py`, `test_discuss_channel_as_guest.py` | Sin las pruebas que entran a una llamada |
 | `addons/mail/models/res_config_settings.py` | Sin cambio: los ajustes SFU/Twilio quedan inertes (no hay cliente que los use) |
 | `.dockerignore` | Sin `static/tests` (22 MB de pruebas JS y tours; solo los usan los bundles de prueba) |
+
+## Traducciones comprimidas
+
+Se conservan todas las traducciones de todos los módulos, pero la imagen Docker las lleva comprimidas: la etapa `source` del `Dockerfile` corre `odoo/tools/webdoo_i18n.py compress`, que cambia cada `i18n/<lang>.po` por `<lang>.po.xz` (unos 500 MB pasan a 66 MB; los `.pot` no cambian). Cuando un idioma se usa, cada archivo se descomprime una vez en `<data_dir>/i18n/<sello>/<módulo>/i18n/<lang>.po` (el sello cambia con cada versión del archivo). No se descarga nada. Un checkout de git conserva los `.po` normales, que siempre tienen prioridad; la instalación directa (systemd) no comprime, para que `git pull` siga limpio.
+
+| Archivo | Cambio |
+| --- | --- |
+| `odoo/tools/webdoo_i18n.py` (nuevo) | Compresión en build, descompresión atómica y `.pot` del módulo |
+| `odoo/tools/translate.py` | `get_po_paths` usa `webdoo_i18n.find_po`; `PoFileReader` busca el `.pot` en el módulo si el `.po` viene de la caché |
+| `odoo/tools/misc.py` | `file_path` acepta `<data_dir>/i18n` (solo esa carpeta) |
+| `Dockerfile` | Etapa `source` (en la plataforma de build) que comprime las traducciones |

@@ -78,6 +78,13 @@ docker build -f orchestrator/Dockerfile -t webdoo-orchestrator:20.0 .
 docker build -t webdoo-upgrade:21.0 --build-arg OPENUPGRADE_BRANCH=21.0 .   # on the 21.0 code
 ```
 
+### Languages
+
+The image carries every translation of every module, compressed with xz (about
+66 MB instead of 500 MB). When a language is activated, the files it needs are
+decompressed once into `<data_dir>/i18n` (the `webdoo-data` volume). Nothing is
+downloaded, so activating a language works offline.
+
 ## Direct install (systemd)
 
 ```
