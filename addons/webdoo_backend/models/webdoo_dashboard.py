@@ -2,6 +2,8 @@
 from datetime import timedelta
 
 from odoo import _, api, fields, models
+from odoo.tools import BinaryBytes
+from odoo.tools.misc import file_open
 
 
 class WebdooDashboard(models.AbstractModel):
@@ -68,3 +70,11 @@ class WebdooDashboard(models.AbstractModel):
         if 'webdoo.backup' in env:
             data['backup'] = env['webdoo.backup'].sudo()._summary()
         return data
+
+    @api.model
+    def _rename_system_bot(self):
+        root = self.env.ref('base.partner_root', raise_if_not_found=False)
+        if root and root.name == 'OdooBot':
+            root.name = 'Webdoo Bot'
+            with file_open('mail/static/src/img/odoobot.webp', 'rb') as f:
+                root.image_1920 = BinaryBytes(f.read(), 'webdoo_bot.webp')

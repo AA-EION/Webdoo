@@ -63,6 +63,7 @@ fusión, se divide en dos partes:
 | `addons/web/models/ir_http.py` | `color_scheme()` lee la cookie `color_scheme` |
 | `addons/web/static/src/webclient/user_menu/color_scheme_item.js` (nuevo) | Interruptor "Dark mode" en el menú de usuario |
 | `SECURITY.md`, `CONTRIBUTING.md` | Reescritos para Webdoo |
+| `addons/mail/data/res_partner_data.xml`, `addons/mail/static/src/img/odoobot*.webp` | El bot de sistema se llama "Webdoo Bot", con avatar monocromo (`webdoo_backend` lo renombra en bases existentes) |
 
 ## Módulos y actualizaciones
 

@@ -55,3 +55,4 @@ webdoo_usage
 webdoo_ai
 webdoo_backend
 payment_wompi
+webdoo_page_versions

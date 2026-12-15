@@ -14,4 +14,7 @@
     <menuitem id="menu_webdoo_dashboard" name="Dashboard" action="action_webdoo_dashboard"
               web_icon="webdoo_backend,static/description/icon.png" sequence="-100"
               groups="base.group_user"/>
+
+    <!-- Bases que ya existían: el bot de sistema pasa a llamarse Webdoo Bot -->
+    <function model="webdoo.dashboard" name="_rename_system_bot"/>
 </odoo>

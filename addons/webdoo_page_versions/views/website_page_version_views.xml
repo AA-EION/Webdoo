@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="website_page_version_view_list" model="ir.ui.view">
+        <field name="name">website.page.version.list</field>
+        <field name="model">website.page.version</field>
+        <field name="arch" type="xml">
+            <list string="Versions" create="0" edit="0">
+                <field name="create_date" string="Date"/>
+                <field name="name"/>
+                <field name="page_url"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="create_uid" string="Edited by" widget="many2one_avatar_user"/>
+                <field name="reason"/>
+                <button name="action_restore" type="object" string="Restore" icon="fa-undo"
+                        confirm="The page goes back to this version. Its current state is kept as a new version."/>
+            </list>
+        </field>
+    </record>
+
+    <record id="website_page_version_view_form" model="ir.ui.view">
+        <field name="name">website.page.version.form</field>
+        <field name="model">website.page.version</field>
+        <field name="arch" type="xml">
+            <form string="Version" create="0" edit="0">
+                <header>
+                    <button name="action_restore" type="object" string="Restore this version" class="btn-primary"
+                            confirm="The page goes back to this version. Its current state is kept as a new version."/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="page_url"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Date"/>
+                            <field name="create_uid" string="Edited by"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">Changes from this version to the current page: removed text is struck
+                        through, added text is highlighted.</p>
+                    <field name="comparison" readonly="1" nolabel="1" class="o_webdoo_version_comparison"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="website_page_version_view_search" model="ir.ui.view">
+        <field name="name">website.page.version.search</field>
+        <field name="model">website.page.version</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="page_url"/>
+                <field name="view_key"/>
+                <field name="create_uid" string="Edited by"/>
+                <filter name="restores" string="Before a restore" domain="[('reason', '=', 'restore')]"/>
+                <group>
+                    <filter name="group_page" string="Page" context="{'group_by': 'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_website_page_version" model="ir.actions.act_window">
+        <field name="name">Page versions</field>
+        <field name="res_model">website.page.version</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No versions yet</p>
+            <p>Each time a page is edited, the state it had before is kept here.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_website_page_version" name="Page versions" action="action_website_page_version"
+              parent="website.menu_content" sequence="25" groups="website.group_website_designer"/>
+
+    <record id="website_pages_form_view_versions" model="ir.ui.view">
+        <field name="name">website.page.form.versions</field>
+        <field name="model">website.page</field>
+        <field name="inherit_id" ref="website.website_pages_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_webdoo_versions" type="object" string="Versions" icon="fa-history"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>
