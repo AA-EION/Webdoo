@@ -321,17 +321,40 @@ for the changes and new modules.
 
 **Webdoo is based on [Odoo Community Edition](https://github.com/odoo/odoo)**,
 copyright © Odoo S.A., also under the LGPL-3.0. The original copyright
-notices are kept in every file that comes from Odoo. Main changes to Odoo:
+notices are kept in every file that comes from Odoo.
 
-- Rebranding: Webdoo name, logos and a monochrome color scheme, with a dark mode.
-- Reduction: business applications the website builder does not need are removed.
-- Removal of Odoo Enterprise and Odoo services advertisements, and of any
-  dependency on Odoo's online services.
-- New modules and tools listed above, the Webdoo Orchestrator (`orchestrator/`)
-  and the deploy kits (`deploy/`).
+### Modifications
 
-The full list of changes is in the history of this repository and in
-[PATCHES.md](tools/webdoo/PATCHES.md).
+Webdoo modifies the original Odoo source code. The main changes are:
+
+- Rebranding: the Odoo name, logos and purple color scheme are replaced by the
+  Webdoo name, logos and a monochrome color scheme (2026).
+- Reduction: business applications that the website builder does not need are
+  removed (in progress, 2026).
+- Removal of Odoo Enterprise and Odoo services advertisements (2026).
+- Dark mode with an inverted monochrome palette (2026).
+- Additions (2026): module packages and installer (`webdoo_modules`), MCP
+  server with OAuth 2.1 and per-group permissions (`webdoo_mcp`), the Webdoo
+  Orchestrator for Docker and direct installs (`orchestrator/`,
+  `webdoo_orchestrator`), backups and series upgrades with OpenUpgrade
+  (`webdoo_upgrade`), usage metrics and limits (`webdoo_usage`) and the Wompi
+  payment provider (`payment_wompi`).
+- No dependency on Odoo's online services (2026): the AI engine of the site
+  (`webdoo_ai`: your own agent through MCP, an AI account or an API key)
+  writes, translates and configures; translations ship compressed in the
+  image; calls, chat and video calls are removed and the backend opens on a
+  website dashboard (`webdoo_backend`).
+- Website tools (2026): page versions, drafts and autosave
+  (`webdoo_page_versions`), form inbox with anti-spam and webhooks
+  (`webdoo_forms`), site health check (`webdoo_health`), analytics without
+  cookies (`webdoo_analytics`), page cache (`webdoo_performance`), content
+  collections (`webdoo_collections`), scheduled backups with one-click
+  restore, 27 new themes, 3D backgrounds for any block (`webdoo_3d`,
+  three.js shipped locally and loaded only where used) and the module kit
+  (`odoo-bin webdoo new`).
+
+The full list of changes is in the version control history of this repository
+and in [PATCHES.md](tools/webdoo/PATCHES.md).
 
 Webdoo also builds on [OpenUpgrade](https://github.com/OCA/OpenUpgrade) (OCA,
 used as a separate upgrade image) and [three.js](https://threejs.org) (MIT,
