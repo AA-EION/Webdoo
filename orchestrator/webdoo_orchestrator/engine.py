@@ -323,11 +323,29 @@ class Engine:
 
         return self.jobs.start('upgrade', job, {'target': target, 'plan': plan_id}, self.background)
 
-    def backup(self):
+    def backup(self, label='manual'):
         def job(step):
             step('backup')
-            return self.backups.create('manual', self.series(), self._generations())
-        return self.jobs.start('backup', job, {}, self.background)
+            return self.backups.create(label, self.series(), self._generations())
+        return self.jobs.start('backup', job, {'label': label}, self.background)
+
+    def scheduled_backup(self, now=None):
+        """Respaldo programado si el último tiene más de ``backup_every_hours``.
+
+        Lo llama el bucle de ``serve`` cada pocos minutos; si otro trabajo está
+        corriendo, se intenta en la siguiente vuelta.
+        """
+        hours = self.config.backup_every_hours
+        if hours <= 0:
+            return None
+        now = now or time.time()
+        last = max((b.get('created') or 0 for b in self.backups.list()), default=0)
+        if now - last < hours * 3600:
+            return None
+        try:
+            return self.backup('scheduled')
+        except guards.GuardError:
+            return None
 
     def rollback(self, backup_id):
         _folder, manifest = self.backups.get(backup_id)

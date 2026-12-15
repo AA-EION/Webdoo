@@ -119,6 +119,13 @@ Format `webdoo-backup` v1: `db.dump` (pg_dump custom format),
 `filestore.tar.gz` and `manifest.json` (instance, series, installed modules
 and versions, sha256 of each file). Only Webdoo backups are accepted.
 
+The orchestrator backs up the site every `backup_every_hours` (24 by default,
+0 turns it off), before every update or upgrade, and when an administrator asks
+(Webdoo > Backups > Back up now). It keeps the last `keep_backups` (10). Each
+backup in Webdoo > Backups has a Restore button: the orchestrator backs up the
+current state, stops the site, restores the database, files and module
+generation of that backup, and starts the site again.
+
 ## Moving to a new series
 
 Settings > Webdoo > Upgrade Webdoo lists the modules that do not come with

@@ -6,6 +6,7 @@ listen = "0.0.0.0:8070"        # solo accesible en la red interna del compose
 secret_file = "/run/secrets/orchestrator_secret"
 health_url = "http://web:8069/web/health"
 keep_backups = 10
+backup_every_hours = 24     # respaldo programado; 0 lo apaga
 
 [postgres]
 mode = "bundled"               # "external" para un Postgres dedicado (nunca el del servidor)

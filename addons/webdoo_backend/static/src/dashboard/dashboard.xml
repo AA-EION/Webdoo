@@ -89,8 +89,9 @@
                                 Site health: <t t-out="d.health.issues"/> issues to fix.
                                 <a href="#" t-on-click.prevent="() => this.open('webdoo_health.action_webdoo_health')">Check</a>
                             </p>
-                            <p class="mb-1" t-if="d.backup">
-                                Last backup: <t t-out="d.backup.last or 'never'"/>
+                            <p class="mb-1" t-if="d.backup and d.backup.managed">
+                                Last backup: <t t-out="d.backup.last or 'never'"/>.
+                                <a href="#" t-on-click.prevent="() => this.open('webdoo_orchestrator.action_webdoo_backup')">Backups</a>
                             </p>
                             <p class="mb-0 text-muted" t-if="!d.updates and !d.health and !d.backup">Everything is up to date.</p>
                         </div></div>

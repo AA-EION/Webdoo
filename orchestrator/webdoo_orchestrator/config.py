@@ -58,6 +58,7 @@ class Config:
     filestore_dir: str = '/var/lib/webdoo/data/filestore'
     backups_dir: str = '/var/lib/webdoo-orchestrator/backups'
     keep_backups: int = 10
+    backup_every_hours: int = 24         # respaldo programado (0 = sin respaldos programados)
     health_url: str = 'http://web:8069/web/health'
     reserve_mb: int = 512                # memoria que se deja a otras aplicaciones
     pip_only_binary: bool = True

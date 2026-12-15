@@ -35,3 +35,23 @@ class TestManagedInstance(ManagedInstanceCase):
         with patch.dict(os.environ, {'WEBDOO_ORCHESTRATOR_TOKEN': 'x' * 48}):
             with self.assertRaisesRegex(UserError, 'refused'):
                 self.env['webdoo.orchestrator']._request('GET', '/v1/status')
+
+    def test_backup_list_and_one_click_restore(self):
+        Backup = self.env['webdoo.backup']
+        job = self.env['webdoo.orchestrator.job'].browse(Backup.action_backup_now()['res_id'])
+        self._wait(job)
+        self.assertEqual(job.state, 'done', job.error)
+        Backup.action_refresh_backups()
+        backups = Backup.search([])
+        backup = backups.filtered(lambda b: b.label == 'manual')[:1]
+        self.assertTrue(backup)
+        self.assertTrue(backup.created)
+        self.assertEqual(backup.kind, 'By hand')
+        self.assertEqual(Backup._summary()['count'], len(backups))
+        restore = self.env['webdoo.orchestrator.job'].browse(backup.action_restore()['res_id'])
+        self.assertEqual(restore.kind, 'rollback')
+        self._wait(restore)
+        self.assertEqual(restore.state, 'done', restore.error)
+        # a backup that is gone from the orchestrator leaves the list
+        Backup._sync([])
+        self.assertFalse(Backup.search([]))

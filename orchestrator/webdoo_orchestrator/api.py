@@ -24,6 +24,7 @@ from .shared import signing
 
 _logger = logging.getLogger(__name__)
 MAX_BODY = 1024 * 1024
+SCHEDULER_SECONDS = 600
 
 
 class NonceCache:
@@ -131,4 +132,13 @@ def serve(engine, secret, listen):
     server = ThreadingHTTPServer((host or '0.0.0.0', int(port)), make_handler(engine, secret))
     server.daemon_threads = True
     _logger.info('webdoo-orchestrator for %s listening on %s', engine.config.instance, listen)
+
+    def scheduler():
+        while True:
+            try:
+                engine.scheduled_backup()
+            except Exception:  # noqa: BLE001  el servidor sigue aunque falle un respaldo
+                _logger.exception('scheduled backup failed')
+            time.sleep(SCHEDULER_SECONDS)
+    threading.Thread(target=scheduler, name='scheduler', daemon=True).start()
     server.serve_forever()

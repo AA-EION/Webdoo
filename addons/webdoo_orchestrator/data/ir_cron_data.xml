@@ -7,4 +7,11 @@
         <field name="interval_number">1</field>
         <field name="interval_type">minutes</field>
     </record>
+    <record id="ir_cron_sync_backups" model="ir.cron">
+        <field name="name">Webdoo: list the orchestrator backups</field>
+        <field name="model_id" ref="model_webdoo_backup"/>
+        <field name="code">model._cron_sync()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
 </odoo>

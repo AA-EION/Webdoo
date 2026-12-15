@@ -188,6 +188,20 @@ class TestEngine(OrchestratorCase):
         self.assertTrue(any(c[0].endswith('python3') or 'pip' in c for c in self.runner.calls))
         self.assertEqual(len(engine.backups.list()), 1)
 
+    def test_scheduled_backup(self):
+        engine = self.engine()
+        Generations(self.config.modules_dir).activate(Generations(self.config.modules_dir).create().name)
+        job = engine.scheduled_backup()
+        self.assertEqual(job['state'], 'done', job['error'])
+        backups = engine.backups.list()
+        self.assertEqual([b['label'] for b in backups], ['scheduled'])
+        # el último respaldo es reciente: nada que hacer
+        self.assertIsNone(engine.scheduled_backup())
+        # un día después, otro
+        self.assertIsNotNone(engine.scheduled_backup(now=backups[0]['created'] + 25 * 3600))
+        self.config.backup_every_hours = 0
+        self.assertIsNone(engine.scheduled_backup(now=backups[0]['created'] + 99 * 3600))
+
     def test_failed_update_rolls_back(self):
         engine = self.engine(fail_on='run_odoo')
         modules = Generations(self.config.modules_dir)

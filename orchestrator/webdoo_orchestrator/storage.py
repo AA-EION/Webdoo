@@ -194,7 +194,11 @@ class Backups:
         return result
 
     def create(self, label, series, generations):
-        backup_id = time.strftime('%Y%m%dT%H%M%S') + f'-{label}'
+        stamp = time.strftime('%Y%m%dT%H%M%S')
+        backup_id, n = f'{stamp}-{label}', 1
+        while (self.root / backup_id).exists():  # dos respaldos en el mismo segundo
+            n += 1
+            backup_id = f'{stamp}-{label}-{n}'
         folder = guards.inside(self.root, backup_id)
         folder.mkdir()
         try:
