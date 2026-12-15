@@ -17,7 +17,14 @@ PAGE_PROPERTIES = {'name', 'url', 'is_published', 'website_indexed',
 WEBSITE_SETTINGS = {'name', 'domain', 'default_lang_id', 'language_ids', 'company_id',
                     'social_facebook', 'social_twitter', 'social_linkedin', 'social_youtube',
                     'social_instagram', 'social_github', 'social_tiktok', 'cookies_bar',
-                    'auth_signup_uninvited', 'homepage_url'}
+                    'auth_signup_uninvited', 'homepage_url', 'auto_redirect_lang', 'cookie_policy_id',
+                    'block_third_party_domains', 'custom_blocked_third_party_domains',
+                    'google_analytics_key', 'google_search_console', 'google_maps_api_key',
+                    'plausible_shared_key', 'plausible_site', 'cdn_activated', 'cdn_url', 'cdn_filters',
+                    'header_search_type', 'header_search_order_by', 'header_search_limit',
+                    'specific_user_account'}
+# Ajustes que son claves de servicios de terceros.
+SECRET_SETTINGS = {'google_maps_api_key', 'plausible_shared_key'}
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 IMAGE_TYPES = {'image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/svg+xml'}
 
@@ -180,12 +187,17 @@ def website_upload_image(env, name, data_base64, mimetype):
           schema={'type': 'object', 'properties': {'website_id': WEBSITE_ID}})
 def website_get_settings(env, website_id=None):
     website = _website(env, website_id)
-    names = [name for name in sorted(WEBSITE_SETTINGS) if name in website._fields]
-    return website.read(names)[0]
+    names = [name for name in sorted(WEBSITE_SETTINGS - SECRET_SETTINGS) if name in website._fields]
+    data = website.read(names)[0]
+    for name in SECRET_SETTINGS & set(website._fields):
+        data[name + '_set'] = bool(website[name])
+    return data
 
 
 @mcp_tool('website_set_settings', title="Change website settings",
-          description="Change name, domain, languages, social links and other settings of a website.",
+          dynamic_gates=lambda env, args: {'secrets'} if set((args.get('values') or {})) & SECRET_SETTINGS else set(),
+          description="Change name, domain, languages, social links, cookie bar, blocking of third-party "
+                      "embeds, analytics, CDN, header search and other settings of a website.",
           schema={'type': 'object', 'required': ['values'], 'properties': {
               'values': {'type': 'object', 'description': ', '.join(sorted(WEBSITE_SETTINGS))},
               'website_id': WEBSITE_ID,

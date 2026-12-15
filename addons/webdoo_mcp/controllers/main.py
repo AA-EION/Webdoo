@@ -336,8 +336,14 @@ class WebdooMcp(http.Controller):
                 'capabilities': {'tools': {'listChanged': False}, 'prompts': {'listChanged': False}},
                 'serverInfo': {'name': SERVER_NAME, 'title': 'Webdoo', 'version': env['ir.module.module'].sudo().search(
                     [('name', '=', 'webdoo_mcp')]).latest_version or ''},
-                'instructions': "Webdoo website builder. Tools run as the signed-in user, with their "
-                                "access rights. Use server_info and list_models to discover what is installed.",
+                'instructions': (
+                    "Webdoo website builder. Tools run as the signed-in user, with their access rights. "
+                    "Prefer the specific tools: website_list_pages and website_list_blocks to see a page, "
+                    "website_list_block_types and website_insert_block to add blocks, website_set_text, "
+                    "website_set_image, website_set_link, website_set_animation and website_set_block_options to "
+                    "change them, website_get_design and website_set_design for colors, fonts, header and footer, "
+                    "website_list_themes for themes, settings_get for every setting. Use server_info, list_models "
+                    "and the generic record tools only for what no specific tool covers."),
             }}
         if method == 'ping':
             return {'jsonrpc': '2.0', 'id': msg_id, 'result': {}}

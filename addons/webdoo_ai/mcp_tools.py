@@ -64,3 +64,93 @@ def prompt_optimize_site(env, focus=''):
             "meta description, and alt text for every image. Run the site health check if it is available "
             "and fix what it reports. Keep the layout. "
             + (f"Focus first on: {focus}." if focus else ""))
+
+
+# -- Configuración del motor de IA ----------------------------------------------------
+
+ENGINE_FIELDS = ['mode', 'api_provider', 'oauth_provider', 'provider', 'base_url', 'account', 'connected',
+                 'status', 'last_error', 'pending_task_count', 'mcp_url']
+
+
+def _engine_data(engine):
+    from . import providers as P
+    data = engine.read(ENGINE_FIELDS)[0]
+    data['model'] = engine.model_id.model or False
+    data['api_key_set'] = bool(engine.sudo().api_key)
+    data['pexels_api_key_set'] = bool(engine.sudo().pexels_api_key)
+    data['modes'] = {'none': 'Not configured', 'mcp': 'Your own AI agent connected through MCP',
+                     'oauth': 'Sign in with an AI account', 'api': 'API key'}
+    data['api_providers'] = dict(P.provider_selection('api'))
+    data['oauth_providers'] = dict(P.provider_selection('oauth'))
+    return data
+
+
+@mcp_tool('ai_get_engine', module='webdoo_ai', readonly=True, title="AI engine",
+          description="How Webdoo uses AI for its own features (write texts, translate, generate pages): your "
+                      "agent through MCP, an AI account (OAuth) or an API key, with the provider, model and "
+                      "connection status. Secrets are reported as set or not set.")
+def ai_get_engine(env):
+    return _engine_data(env['webdoo.ai.engine']._get().with_env(env))
+
+
+@mcp_tool('ai_set_engine', module='webdoo_ai', title="Set up the AI engine",
+          dynamic_gates=lambda env, args: {'secrets'} if args.get('api_key') or args.get('pexels_api_key') else set(),
+          description="Choose how Webdoo uses AI: mode 'mcp' (your agent does the AI tasks through ai_list_tasks), "
+                      "'api' (api_provider and api_key; the model list is fetched automatically), 'oauth' "
+                      "(oauth_provider; the user must finish the sign-in in the browser at the returned URL) or "
+                      "'none'. model is a model id of the provider (ai_list_models). Optionally a Pexels key for "
+                      "stock photos.",
+          schema={'type': 'object', 'properties': {
+              'mode': {'type': 'string', 'enum': ['none', 'mcp', 'oauth', 'api']},
+              'api_provider': {'type': 'string'}, 'oauth_provider': {'type': 'string'},
+              'api_key': {'type': 'string'}, 'base_url': {'type': 'string', 'description': 'Ollama or another '
+                                                                                         'OpenAI-compatible API'},
+              'model': {'type': 'string'}, 'pexels_api_key': {'type': 'string'},
+              'test': {'type': 'boolean', 'default': False, 'description': 'Send a test prompt after saving'}}})
+def ai_set_engine(env, model=None, test=False, **values):
+    engine = env['webdoo.ai.engine']._get().with_env(env)
+    values = {k: v for k, v in values.items() if v is not None}
+    engine.write(values)
+    result = {}
+    if model:
+        record = env['webdoo.ai.model'].search([('provider', '=', engine.provider), ('model', '=', model)], limit=1)
+        if not record:
+            engine._refresh_models()
+            record = env['webdoo.ai.model'].search([('provider', '=', engine.provider), ('model', '=', model)], limit=1)
+        if not record:
+            raise ValueError(f"model {model!r} not offered by {engine.provider}; see ai_list_models")
+        engine.model_id = record
+    if engine.mode == 'oauth' and not engine.connected:
+        result['sign_in_url'] = engine.action_oauth_start()['url']
+    if test:
+        try:
+            result['test_answer'] = (engine.generate("Reply with the single word: ready", max_tokens=20,
+                                                     queue=False) or '').strip()[:80]
+        except Exception as e:  # noqa: BLE001
+            result['test_error'] = str(e)
+    result['engine'] = _engine_data(engine)
+    return result
+
+
+@mcp_tool('ai_list_models', module='webdoo_ai', title="AI models",
+          description="Models offered by the configured AI provider, fetched again from the provider when "
+                      "refresh is true.",
+          schema={'type': 'object', 'properties': {'refresh': {'type': 'boolean', 'default': False},
+                                                   'search': {'type': 'string'}}})
+def ai_list_models(env, refresh=False, search=None):
+    engine = env['webdoo.ai.engine']._get().with_env(env)
+    if refresh:
+        engine._refresh_models()
+    domain = [('provider', '=', engine.provider)]
+    if search:
+        domain += ['|', ('model', 'ilike', search), ('name', 'ilike', search)]
+    return {'provider': engine.provider, 'current': engine.model_id.model or False,
+            'models': env['webdoo.ai.model'].search_read(domain, ['model', 'name'], limit=300)}
+
+
+@mcp_tool('ai_sign_out', module='webdoo_ai', gates=('secrets',), title="Sign out of the AI account",
+          description="Forget the AI account tokens (and the API key in OAuth mode).")
+def ai_sign_out(env):
+    engine = env['webdoo.ai.engine']._get().with_env(env)
+    engine.action_sign_out()
+    return _engine_data(engine)

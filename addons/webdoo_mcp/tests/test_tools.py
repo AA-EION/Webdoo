@@ -30,7 +30,7 @@ class TestWebdooMcpTools(TransactionCase):
                 self.assertLessEqual(set(tool.gates), set(GATES))
                 for required in tool.schema.get('required', ()):
                     self.assertIn(required, tool.schema.get('properties', {}))
-                self.assertTrue(re.fullmatch(r'[a-z_]+', tool.module))
+                self.assertTrue(re.fullmatch(r'[a-z0-9_]+', tool.module))
         synced = self.env['webdoo.mcp.tool'].search([]).mapped('name')
         self.assertEqual(sorted(synced), sorted(tools))
 

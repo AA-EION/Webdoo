@@ -77,3 +77,35 @@ def modules_uninstall(env, name):
         raise ValueError(f"module {name!r} is not installed")
     module.button_immediate_uninstall()
     return {'name': name, 'state': module.state}
+
+
+@mcp_tool('modules_save_source', module='webdoo_modules', title="Set where a module updates from",
+          dynamic_gates=lambda env, args: {'secrets'} if args.get('token') else set(),
+          description="Tell Webdoo where to find new releases of a module: GitHub or GitLab releases "
+                      "(owner/repo), a URL with webdoo-manifest.json, a PyPI package, or upload only (you upload "
+                      "each new zip). token is for private repositories or storage.",
+          schema={'type': 'object', 'required': ['module', 'kind'], 'properties': {
+              'module': {'type': 'string'},
+              'kind': {'type': 'string', 'enum': ['github', 'gitlab', 'url', 'pypi', 'upload']},
+              'location': {'type': 'string'}, 'token': {'type': 'string'}}})
+def modules_save_source(env, module, kind, location=None, token=None):
+    Source = env['webdoo.module.source']
+    source = Source.search([('module', '=', module)], limit=1)
+    values = {'module': module, 'kind': kind, 'location': location or False}
+    if token is not None:
+        values['token'] = token
+    if source:
+        source.write(values)
+    else:
+        source = Source.create(values)
+    return source.read(SOURCE_FIELDS)[0]
+
+
+@mcp_tool('modules_discard', module='webdoo_modules', title="Discard a staged package",
+          description="Remove a downloaded or uploaded package that was not applied.",
+          schema={'type': 'object', 'required': ['package_ids'], 'properties': {
+              'package_ids': {'type': 'array', 'items': {'type': 'integer'}}}})
+def modules_discard(env, package_ids):
+    packages = env['webdoo.module.package'].browse(package_ids).exists()
+    packages.action_discard()
+    return {"packages": packages.read(PACKAGE_FIELDS)}
