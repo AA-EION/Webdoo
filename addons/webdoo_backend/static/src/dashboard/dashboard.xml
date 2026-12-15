@@ -66,6 +66,18 @@
                                     <td class="text-end" t-out="p.views"/>
                                 </tr>
                             </table>
+                            <t t-if="d.traffic.sources and d.traffic.sources.length">
+                                <h2 class="h6 mt-3">Where visitors come from</h2>
+                                <table class="table table-sm mb-0">
+                                    <tr t-foreach="d.traffic.sources" t-as="src" t-key="src.name">
+                                        <td t-out="src.name"/>
+                                        <td class="text-end" t-out="src.views"/>
+                                    </tr>
+                                </table>
+                            </t>
+                            <p t-if="d.traffic.cookieless" class="small text-muted mt-2 mb-0">
+                                Counted without cookies. <a href="#" t-on-click.prevent="() => this.open('webdoo_analytics.action_webdoo_analytics')">All visits</a>
+                            </p>
                         </div></div>
                     </div>
                     <div class="col-lg-6">

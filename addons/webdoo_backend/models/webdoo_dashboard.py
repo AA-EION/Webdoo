@@ -32,17 +32,15 @@ class WebdooDashboard(models.AbstractModel):
         published = Page.search_count([('website_id', 'in', (website.id, False)), ('website_published', '=', True)])
         data['pages'] = {'total': pages, 'published': published, 'draft': pages - published}
 
-        Track = env['website.track'].sudo()
-        views = Track.search_count([('visit_datetime', '>=', week_ago)])
-        views_before = Track.search_count([('visit_datetime', '>=', two_weeks_ago), ('visit_datetime', '<', week_ago)])
-        visitors = env['website.visitor'].sudo().search_count([('last_connection_datetime', '>=', week_ago),
-                                                               ('website_id', '=', website.id)])
-        top = Track._read_group([('visit_datetime', '>=', week_ago), ('url', '!=', False)], ['url'], ['__count'],
-                                order='__count desc', limit=5)
-        data['traffic'] = {
-            'views': views, 'views_before': views_before, 'visitors': visitors,
-            'top_pages': [{'url': url, 'views': count} for url, count in top],
-        }
+        if 'webdoo.analytics.hit' in env:
+            stats = env['webdoo.analytics.hit']._stats(website, 7)
+            data['traffic'] = {
+                'views': stats['views'], 'views_before': stats['previous_views'], 'visitors': stats['visitors'],
+                'top_pages': [{'url': p['name'], 'views': p['views']} for p in stats['top_pages']],
+                'sources': stats['sources'], 'cookieless': True,
+            }
+        else:
+            data['traffic'] = self._website_track_traffic(website, week_ago, two_weeks_ago)
 
         if 'webdoo.form.submission' in env:
             forms = env['webdoo.form.submission'].sudo()._summary(website)
@@ -67,6 +65,21 @@ class WebdooDashboard(models.AbstractModel):
         if 'webdoo.backup' in env:
             data['backup'] = env['webdoo.backup'].sudo()._summary()
         return data
+
+    @api.model
+    def _website_track_traffic(self, website, week_ago, two_weeks_ago):
+        env = self.env
+        Track = env['website.track'].sudo()
+        views = Track.search_count([('visit_datetime', '>=', week_ago)])
+        views_before = Track.search_count([('visit_datetime', '>=', two_weeks_ago), ('visit_datetime', '<', week_ago)])
+        visitors = env['website.visitor'].sudo().search_count([('last_connection_datetime', '>=', week_ago),
+                                                               ('website_id', '=', website.id)])
+        top = Track._read_group([('visit_datetime', '>=', week_ago), ('url', '!=', False)], ['url'], ['__count'],
+                                order='__count desc', limit=5)
+        return {
+            'views': views, 'views_before': views_before, 'visitors': visitors,
+            'top_pages': [{'url': url, 'views': count} for url, count in top],
+        }
 
     @api.model
     def _rename_system_bot(self):
