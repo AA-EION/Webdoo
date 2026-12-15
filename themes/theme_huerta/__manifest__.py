@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Huerta Theme',
-    'description': 'Olive and tomato on warm paper, humanist type and rounded buttons: a banner, categories, how it works, the farmers and the FAQ. Suited for organic farms, markets and grocers.',
+    'description': 'Leaf green and tomato on kraft, humanist type and rounded buttons: a banner, categories, how it works, the farmers and the FAQ. Suited for organic farms, markets and grocers.',
     'category': 'Theme/Retail',
     'summary': 'Organic, Farm, Market, Grocery, Vegetables',
     'sequence': 300,

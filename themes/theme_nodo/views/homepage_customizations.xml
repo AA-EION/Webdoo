@@ -5,13 +5,13 @@
 
 <template id="configurator_s_closer_look" inherit_id="website.configurator_s_closer_look">
     <xpath expr="//section[hasclass('s_closer_look')]" position="attributes">
-        <attribute name="class" add="o_cc o_cc1 o_colored_level pt128" remove="pt96" separator=" "/>
-        <attribute name="data-oe-shape-data">{"shape":"html_builder/Grids/05","colors":{"c5":"o-color-3"},"flip":[],"showOnMobile":false,"shapeAnimationSpeed":"0"}</attribute>
+        <attribute name="data-webdoo3d">glass</attribute>
+        <attribute name="class" add="o_cc o_cc5 o_colored_level pt160 pb160 o_full_screen_height" remove="pt96" separator=" "/>
+        <attribute name="data-oe-shape-data"></attribute>
     </xpath>
-    <xpath expr="//section[hasclass('s_closer_look')]/*[1]" position="before">
-        <div class="o_we_shape o_html_builder_Grids_05" style="background-image: url('/html_editor/shape/html_builder/Grids/05.svg?c5=o-color-3');"/>
-    </xpath>
-    <xpath expr="(//h1)[1]" position="replace" mode="inner">Ship faster, with less</xpath>
+    <xpath expr="//section[hasclass('s_closer_look')]/div/img" position="replace"/>
+    <xpath expr="//section[hasclass('s_closer_look')]/div/p[not(normalize-space()) and not(*[not(self::br)])]" position="replace"/>
+    <xpath expr="(//h1)[1]" position="replace" mode="inner">Software that stays out of your way</xpath>
 </template>
 
 <template id="configurator_s_numbers" inherit_id="website.configurator_s_numbers">

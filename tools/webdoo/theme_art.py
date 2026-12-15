@@ -10,6 +10,9 @@ so that every image tool of the editor (crop, filters, shapes, devices) keeps
 working on them. Being generated, they carry no third-party license and weigh
 a few kilobytes each.
 
+Themes with a 3D background on their intro (``art='3d:<scene>'``) get still
+frames of that same scene instead, rendered with the bundle of ``webdoo_3d``.
+
 Used by ``tools/webdoo/themes.py --art``; needs Pillow and the Playwright
 Chromium of the environment (``node`` with ``playwright``).
 """
@@ -460,38 +463,43 @@ def terminal(c):
 
 
 def care(c):
-    """Clinic: soft circles, a cross and a pulse line."""
+    """Clinic: daylight through a frosted window, soft overlapping discs (no cross, no pulse)."""
     r, w, h = c.rng, c.w, c.h
-    c.bg(c.lin([(0, c.c3), (1, mix(c.c2, c.c4, .8))], 0, 0, 1, 1))
     s = min(w, h)
-    for _ in range(3):
-        c.add(f'<circle cx="{f(w * r.random())}" cy="{f(h * r.random())}" r="{f(s * r.uniform(.15, .35))}" fill="{c.c4}" opacity=".6"/>')
-    cx, cy, z = w * r.uniform(.3, .7), h * r.uniform(.35, .55), s * .22
-    c.add(f'<rect x="{f(cx - z / 2)}" y="{f(cy - z * 1.5)}" width="{f(z)}" height="{f(z * 3)}" rx="{f(z * .25)}" fill="{c.c1}"/>')
-    c.add(f'<rect x="{f(cx - z * 1.5)}" y="{f(cy - z / 2)}" width="{f(z * 3)}" height="{f(z)}" rx="{f(z * .25)}" fill="{c.c1}"/>')
-    py = h * .85
-    c.add(f'<path d="M0,{f(py)} H{f(w * .35)} l{f(w * .03)},{f(-h * .12)} l{f(w * .04)},{f(h * .2)} l{f(w * .03)},{f(-h * .08)} H{w}" fill="none" stroke="{c.c2}" stroke-width="{f(s * .015)}" stroke-linejoin="round"/>')
+    c.bg(c.lin([(0, c.c4), (1, c.c3)], 0, 0, 1, 1))
+    for i in range(3):
+        cx, cy = w * r.uniform(.25, .75), h * r.uniform(.3, .7)
+        col = (c.c1, c.c2, mix(c.c1, c.c2, .5))[i]
+        c.add(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(s * r.uniform(.22, .38))}" '
+              f'fill="{c.rad([(0, col, .55), (1, col, .12)])}"/>')
+    cx, cy = w * r.uniform(.3, .7), h * r.uniform(.35, .65)
+    for k in range(1, 6):
+        c.add(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(s * .09 * k)}" fill="none" stroke="{c.c4}" '
+              f'stroke-opacity="{f(.7 - k * .1)}" stroke-width="{f(s * .004)}"/>')
+    for i in range(1, 4):  # mullions of the window
+        c.add(f'<rect x="{f(w * i / 4 - s * .003)}" y="0" width="{f(s * .006)}" height="{h}" fill="{c.c4}" opacity=".35"/>')
 
 
 def charts(c):
-    """Finance: rising bars, a trend line and coins."""
+    """Finance: one calm line on ledger paper, no bars or coins."""
     r, w, h = c.rng, c.w, c.h
-    c.bg(c.c3)
-    n = r.randint(6, 9)
-    bw = w / (n * 1.6)
-    vals = sorted(r.uniform(.15, .75) for _ in range(n))
-    pts = []
-    for i, v in enumerate(vals):
-        x = w * .1 + i * bw * 1.5
-        c.add(f'<rect x="{f(x)}" y="{f(h * (.9 - v))}" width="{f(bw)}" height="{f(h * v)}" fill="{c.c1}" opacity="{f(.45 + .5 * i / n)}"/>')
-        pts.append((x + bw / 2, h * (.82 - v)))
-    c.add(f'<path d="M{"L".join(f"{f(x)},{f(y)}" for x, y in pts)}" fill="none" stroke="{c.c2}" stroke-width="{f(min(w, h) * .012)}"/>')
-    for x, y in pts[-1:]:
-        c.add(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(min(w, h) * .025)}" fill="{c.c2}"/>')
-    for k in range(r.randint(2, 4)):
-        cx, cy, rr = w * r.uniform(.7, .92), h * (.25 + k * .1), min(w, h) * .08
-        c.add(f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rr)}" ry="{f(rr * .35)}" fill="{c.c2}" stroke="{mix(c.c2, c.c5, .3)}" stroke-width="2"/>')
-    c.add(f'<path d="M{f(w * .06)},{f(h * .9)} H{f(w * .94)}" stroke="{c.c5}" stroke-width="2"/>')
+    s = min(w, h)
+    c.bg(c.c4)
+    step = s / 14
+    grid = ''.join(f'M{f(x)},0V{h}' for x in [i * step for i in range(int(w / step) + 1)])
+    grid += ''.join(f'M0,{f(y)}H{w}' for y in [i * step for i in range(int(h / step) + 1)])
+    c.add(f'<path d="{grid}" stroke="{mix(c.c3, c.c5, .12)}" stroke-width="1"/>')
+    n = 40
+    y, pts = h * r.uniform(.65, .75), []
+    for i in range(n + 1):
+        y -= h * r.uniform(-.02, .035)
+        y = min(max(y, h * .2), h * .85)
+        pts.append((w * i / n, y))
+    line = 'M' + 'L'.join(f'{f(x)},{f(yy)}' for x, yy in pts)
+    c.add(f'<path d="{line}L{w},{h}L0,{h}Z" fill="{c.lin([(0, c.c1, .22), (1, c.c1, 0)])}"/>')
+    c.add(f'<path d="{line}" fill="none" stroke="{c.c1}" stroke-width="{f(s * .008)}" stroke-linejoin="round"/>')
+    x, yy = pts[-6]
+    c.add(f'<circle cx="{f(x)}" cy="{f(yy)}" r="{f(s * .018)}" fill="{c.c4}" stroke="{c.c2}" stroke-width="{f(s * .008)}"/>')
 
 
 def bauhaus(c):
@@ -620,18 +628,69 @@ const fs = require('fs');
 """
 
 
+LIB_3D = Path(__file__).resolve().parents[2] / 'addons/webdoo_3d/static/lib/webdoo_3d.min.js'
+# background of the pictures of each scene: o-color index
+SCENE_BG = {'glass': 5, 'terrain': 5, 'particles': 5, 'blob': 3, 'silk': 3, 'contours': 3, 'orbits': 3}
+
+
+def scene_job(scene, colors, w, h, seed):
+    """A still of a webdoo_3d scene in the colors of the theme (a job for render())."""
+    rng = random.Random(seed)
+    bg = colors[SCENE_BG.get(scene, 3) - 1]
+    if scene == 'contours' and rng.random() < .5:
+        bg = colors[4]
+    dark = lum(bg) < .5
+    return {'scene': scene, 'centered': True, 'time': rng.uniform(5, 300), 'pointer': [rng.uniform(-.6, .6), rng.uniform(-.4, .4)],
+            'colors': {'bg': bg, 'dark': dark, 'a': colors[0], 'b': colors[1], 'c': colors[2] if dark else colors[4]}}
+
+
+RENDER_3D_JS = r"""
+const {chromium} = require('playwright');
+const fs = require('fs');
+(async () => {
+  const [jobsFile, lib] = process.argv.slice(2);
+  const jobs = JSON.parse(fs.readFileSync(jobsFile, 'utf8'));
+  const browser = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist']});
+  const page = await browser.newPage();
+  await page.route('http://art.local/**', (r) => r.request().url().endsWith('/lib.js')
+    ? r.fulfill({body: fs.readFileSync(lib), contentType: 'text/javascript'})
+    : r.fulfill({body: '<html><body style="margin:0"><div id="b" style="width:100vw;height:100vh"></div></body></html>', contentType: 'text/html'}));
+  await page.goto('http://art.local/');
+  for (const [opts, png, w, h] of jobs) {
+    await page.setViewportSize({width: w, height: h});
+    await page.evaluate(async (opts) => {
+      const b = document.getElementById('b');
+      b.style.background = opts.colors.bg;
+      window.__stop?.();
+      const lib = await import('/lib.js');
+      window.__stop = lib.mount(b, {...opts, still: true});
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }, opts);
+    await page.screenshot({path: png, clip: {x: 0, y: 0, width: w, height: h}});
+  }
+  await browser.close();
+})();
+"""
+
+
 def render(jobs, quality=80):
-    """Rasterize ``jobs`` [(svg_text, out_webp_path, w, h)] to WebP files."""
+    """Rasterize ``jobs`` [(svg_text or scene_job(), out_webp_path, w, h)] to WebP files."""
     from PIL import Image
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        spec = []
+        import json
+        spec, spec3d = [], []
         for i, (svg, out, w, h) in enumerate(jobs):
+            if isinstance(svg, dict):
+                spec3d.append([svg, str(tmp / f'{i}.png'), w, h])
+                continue
             (tmp / f'{i}.svg').write_text(svg, encoding='utf-8')
             spec.append([str(tmp / f'{i}.svg'), str(tmp / f'{i}.png'), w, h])
-        (tmp / 'jobs.json').write_text(__import__('json').dumps(spec))
-        (tmp / 'r.js').write_text(RASTERIZE_JS)
-        subprocess.run(['node', str(tmp / 'r.js'), str(tmp / 'jobs.json')], check=True)
+        for name, script, todo, extra in (('r', RASTERIZE_JS, spec, []), ('r3d', RENDER_3D_JS, spec3d, [str(LIB_3D)])):
+            if todo:
+                (tmp / f'{name}.json').write_text(json.dumps(todo))
+                (tmp / f'{name}.js').write_text(script)
+                subprocess.run(['node', str(tmp / f'{name}.js'), str(tmp / f'{name}.json'), *extra], check=True)
         for i, (_svg, out, _w, _h) in enumerate(jobs):
             Path(out).parent.mkdir(parents=True, exist_ok=True)
             Image.open(tmp / f'{i}.png').convert('RGB').save(out, 'WEBP', quality=quality, method=6)

@@ -8,36 +8,35 @@
 
 $o-color-palettes: map-merge($o-color-palettes, (
     'codigo-1': (
-        'o-color-1': #22c55e,
-        'o-color-2': #38bdf8,
-        'o-color-3': #111827,
-        'o-color-4': #0b0f14,
-        'o-color-5': #e5e7eb,
-        'menu': 4,
-        'footer': 4,
+        'o-color-1': #0050d8,
+        'o-color-2': #b4009e,
+        'o-color-3': #f0f1f3,
+        'o-color-4': #ffffff,
+        'o-color-5': #000000,
+        'menu': 1,
+        'footer': 5,
     ),
     'codigo-2': (
-        'o-color-1': #16a34a,
-        'o-color-2': #0ea5e9,
-        'o-color-3': #f4f6f8,
+        'o-color-1': #0b7a5a,
+        'o-color-2': #0050d8,
+        'o-color-3': #eef3f1,
         'o-color-4': #ffffff,
-        'o-color-5': #0f172a,
+        'o-color-5': #0b1512,
         'menu': 1,
         'footer': 5,
     ),
     'codigo-3': (
-        'o-color-1': #f59e0b,
-        'o-color-2': #22c55e,
-        'o-color-3': #161616,
-        'o-color-4': #0d0d0d,
-        'o-color-5': #e7e5e4,
+        'o-color-1': #7aa2ff,
+        'o-color-2': #e07ad6,
+        'o-color-3': #1b1d23,
+        'o-color-4': #121317,
+        'o-color-5': #e6e6e6,
         'menu': 4,
         'footer': 4,
     ),
 ));
 
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'codigo-1');
-$o-dark-color-palette-names: append($o-dark-color-palette-names, 'codigo-1');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'codigo-2');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'codigo-3');
 $o-dark-color-palette-names: append($o-dark-color-palette-names, 'codigo-3');

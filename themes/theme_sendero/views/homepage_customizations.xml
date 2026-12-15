@@ -5,8 +5,11 @@
 
 <template id="configurator_s_image_title" inherit_id="website.configurator_s_image_title">
     <xpath expr="//section[hasclass('s_image_title')]" position="attributes">
-        <attribute name="class" add="o_cc5 o_colored_level pt192 pb96" remove="o_cc5 pt32 pb32" separator=" "/>
+        <attribute name="data-webdoo3d">contours</attribute>
+        <attribute name="style"></attribute>
+        <attribute name="class" add="o_cc5 o_colored_level pt192 pb96" remove="o_cc5 pt32 pb32 oe_img_bg" separator=" "/>
     </xpath>
+    <xpath expr="//section[hasclass('s_image_title')]/div[hasclass('o_we_bg_filter')]" position="replace"/>
     <xpath expr="(//h1)[1]" position="replace" mode="inner">Notes from the road</xpath>
 </template>
 

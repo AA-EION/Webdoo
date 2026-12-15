@@ -2,11 +2,6 @@
 <!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
 <!-- The theme's own pictures (tools/webdoo/theme_art.py) for the website picture keys. -->
 <odoo>
-<record id="image_ultrawide_lg_6" model="theme.ir.attachment">
-    <field name="key">website.ultrawide_lg_6</field>
-    <field name="name">website.ultrawide_lg_6</field>
-    <field name="url">/theme_sendero/static/src/img/ultrawide_lg_6.webp</field>
-</record>
 <record id="image_set_1_landscape_md_1" model="theme.ir.attachment">
     <field name="key">website.set_1_landscape_md_1</field>
     <field name="name">website.set_1_landscape_md_1</field>

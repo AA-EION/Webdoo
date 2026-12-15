@@ -258,7 +258,7 @@ const SCENES = {
     },
 
     // A living, slowly breathing form lit by the palette.
-    blob(colors) {
+    blob(colors, options) {
         const scene = new Scene();
         const camera = new PerspectiveCamera(45, 1, 0.1, 100);
         camera.position.z = 5.5;
@@ -291,7 +291,8 @@ const SCENES = {
             scene, camera, u,
             update(t, aspect) {
                 mesh.rotation.y = t * 0.05;
-                mesh.position.x = aspect > 1.2 ? 1.7 : 0;
+                // beside the text of a wide block; centered in a picture (options.centered)
+                mesh.position.x = aspect > 1.2 && !options.centered ? 1.7 : 0;
             },
         };
     },
@@ -414,12 +415,12 @@ export function mount(container, options) {
     const canvas = renderer.domElement;
     canvas.setAttribute("aria-hidden", "true");
     container.appendChild(canvas);
-    const world = build(options.colors);
+    const world = build(options.colors, options);
     if (world.u) {
         world.u.uRatio.value = ratio;
     }
-    const pointer = new Vector2(0, 0);
-    const target = new Vector2(0, 0);
+    const pointer = new Vector2(...(options.pointer || [0, 0]));
+    const target = pointer.clone();
     let aspect = 1;
     const resize = () => {
         const { width, height } = container.getBoundingClientRect();
@@ -435,7 +436,9 @@ export function mount(container, options) {
     };
     resize();
     const speed = options.speed || 1;
-    let time = 3;  // not 0: the first frame already has some movement in it
+    // not 0: the first frame already has some movement in it; a still picture
+    // can ask for another moment (options.time) and pointer (options.pointer)
+    let time = options.time ?? 3;
     let last = performance.now();
     let frame = null;
     let visible = true;

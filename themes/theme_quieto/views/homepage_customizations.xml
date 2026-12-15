@@ -5,8 +5,14 @@
 
 <template id="configurator_s_unveil" inherit_id="website.configurator_s_unveil">
     <xpath expr="//section[hasclass('s_unveil')]" position="attributes">
+        <attribute name="data-webdoo3d">orbits</attribute>
         <attribute name="class" add="o_cc o_cc1 o_colored_level pt128 pb96" remove="pt64 pb64" separator=" "/>
     </xpath>
+    <xpath expr="//section[hasclass('s_unveil')]//div[hasclass('o_grid_item_image')]" position="replace"/>
+    <xpath expr="//section[hasclass('s_unveil')]//div[hasclass('o_grid_item_image')]" position="replace"/>
+    <xpath expr="//section[hasclass('s_unveil')]//div[hasclass('o_grid_item_image')]" position="replace"/>
+    <xpath expr="//section[hasclass('s_unveil')]//div[hasclass('o_grid_item_image')]" position="replace"/>
+    <xpath expr="//section[hasclass('s_unveil')]//div[hasclass('o_grid_item_image')]" position="replace"/>
     <xpath expr="(//h2)[1]" position="replace" mode="inner">Hello. I make simple things.</xpath>
 </template>
 

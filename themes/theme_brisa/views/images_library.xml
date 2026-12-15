@@ -2,11 +2,6 @@
 <!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
 <!-- The theme's own pictures (tools/webdoo/theme_art.py) for the website picture keys. -->
 <odoo>
-<record id="image_landscape_xl_2" model="theme.ir.attachment">
-    <field name="key">website.landscape_xl_2</field>
-    <field name="name">website.landscape_xl_2</field>
-    <field name="url">/theme_brisa/static/src/img/landscape_xl_2.webp</field>
-</record>
 <record id="image_landscape_md_3" model="theme.ir.attachment">
     <field name="key">website.landscape_md_3</field>
     <field name="name">website.landscape_md_3</field>

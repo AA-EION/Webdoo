@@ -9,7 +9,7 @@
                 <div class="col-lg-7">
                     <h1 class="display-3">Build something that lasts</h1>
                     <p class="lead">Describe in one or two sentences what you do and for whom. The background moves with the colors of your theme.</p>
-                    <p><a href="/contactus" class="btn btn-primary btn-lg">Contact us</a></p>
+                    <p><a href="/contactus" class="btn btn-secondary btn-lg o_translate_inline">Contact us</a></p>
                 </div>
             </div>
         </div>

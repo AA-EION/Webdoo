@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Galería Theme',
-    'description': 'Black, white and one bold accent; neo-grotesque type, square shapes and big images: a split intro, a masonry of works, a quote and contact. Suited for artists, illustrators and galleries.',
+    'description': 'Ultramarine on a white cube, neo-grotesque type, square shapes and big images: a split intro, a masonry of works, a quote and contact. Suited for artists, illustrators and galleries.',
     'category': 'Theme/Personal',
     'summary': 'Artist, Portfolio, Gallery, Illustration, Creative',
     'sequence': 300,

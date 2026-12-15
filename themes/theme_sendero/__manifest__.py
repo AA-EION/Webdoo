@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Sendero Theme',
-    'description': 'Sand and ink with an old-style serif for reading: an image title, featured stories, a long text block, quotes and the newsletter. Suited for travel blogs, writers and small magazines.',
+    'description': 'Fountain-pen blue and stamp red with an old-style serif for reading, over 3D map contour lines: an image title, featured stories, a long text block, quotes and the newsletter. Suited for travel blogs, writers and small magazines.',
     'category': 'Theme/Blog',
     'summary': 'Travel blog, Magazine, Writer, Journal, Stories',
     'sequence': 300,

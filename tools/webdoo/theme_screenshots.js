@@ -67,7 +67,8 @@ function localFile(urlPath) {
                 !fs.existsSync(path.join(dir, `${slug}_screenshot.webp`));
         });
     }
-    const browser = await chromium.launch();
+    // WebGL without a GPU, for the 3D backgrounds of webdoo_3d
+    const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
     const page = await browser.newPage({ viewport: { width: 1280, height: 960 } });
     let current = null, colors = null;  // theme being shot and its palette
     const DEFAULT_SHAPE_COLORS = { 1: "#3AADAA", 2: "#7C6576", 3: "#F6F6F6", 4: "#FFFFFF", 5: "#383E45" };
@@ -131,6 +132,26 @@ function localFile(urlPath) {
             await page.addStyleTag({ content: ":root{" +
                 Object.entries(colors).map(([i, c]) => `--o-color-${i}: ${c} !important;`).join("") + cc + "}" });
         }
+        // 3D backgrounds (webdoo_3d): one still frame, painted like the module does
+        await page.evaluate(async () => {
+            const blocks = document.querySelectorAll("[data-webdoo3d]");
+            if (!blocks.length) return;
+            const lib = await import("/webdoo_3d/static/lib/webdoo_3d.min.js");
+            const lum = (c) => { const m = c.match(/\d+(\.\d+)?/g).map(Number); return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; };
+            for (const el of blocks) {
+                const style = getComputedStyle(el);
+                const bg = style.backgroundColor;
+                const dark = lum(bg) < 0.5;
+                const v = (n) => style.getPropertyValue(n).trim();
+                Object.assign(el.style, { position: "relative", isolation: "isolate", overflow: "hidden" });
+                const box = document.createElement("div");
+                box.style.cssText = "position:absolute;inset:0;z-index:-1;pointer-events:none";
+                el.prepend(box);
+                lib.mount(box, { scene: el.dataset.webdoo3d, still: true, time: 40, pointer: [0.25, 0.1],
+                    colors: { bg, dark, a: v("--o-color-1"), b: v("--o-color-2"), c: dark ? v("--o-color-3") : v("--o-color-5") } });
+            }
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        });
         await page.waitForTimeout(1000);
         // [file, width of the image, longest height kept]
         for (const [file, width, height] of [[`${slug}_screenshot.webp`, 720, 3200], [`${slug}_description.webp`, 1280, 2400]]) {

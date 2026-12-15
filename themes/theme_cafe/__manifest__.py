@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Café Theme',
-    'description': 'Roasted browns and cream with an antique serif: a cover, the menu, the origin story, a picture wall and opening hours. Suited for coffee shops, roasteries and brunch places.',
+    'description': 'Green coffee, crema and kraft paper with condensed headings like a coffee sack: a cover, the menu, the origin story, a picture wall and opening hours. Suited for coffee shops, roasteries and brunch places.',
     'category': 'Theme/Food',
     'summary': 'Coffee shop, Tea room, Brunch, Roastery, Bar',
     'sequence': 300,

@@ -5,7 +5,8 @@
 
 <template id="configurator_s_title_split" inherit_id="website.configurator_s_title_split">
     <xpath expr="//section[hasclass('s_title_split')]" position="attributes">
-        <attribute name="class" add="o_cc o_cc1 o_colored_level pt160 pb96" remove="pt80 pb80" separator=" "/>
+        <attribute name="data-webdoo3d">terrain</attribute>
+        <attribute name="class" add="o_cc o_cc5 o_colored_level pt192 pb192" remove="pt80 pb80" separator=" "/>
     </xpath>
     <xpath expr="(//h2)[1]" position="replace" mode="inner">I write software that ships.</xpath>
 </template>

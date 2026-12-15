@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Fogón Theme',
-    'description': 'Terracotta and charcoal with old-style serif headings: a full cover, the menu, a picture wall, reviews and a booking call to action. Suited for restaurants, grills and caterers.',
+    'description': 'Tile green, saffron and charcoal with sign-painter slab headings: a full cover, the menu, a picture wall, reviews and a booking call to action. Suited for restaurants, grills and caterers.',
     'category': 'Theme/Food',
     'summary': 'Restaurant, Grill, Bistro, Tapas, Catering',
     'sequence': 300,

@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Brisa Theme',
-    'description': 'Soft sea-glass palette, rounded buttons and airy sections: a banner, features, a timeline of the visit and the opening hours. Suited for spas, yoga studios and wellness centers.',
+    'description': 'Soft sea-glass palette, slow 3D silk behind the intro, rounded buttons and airy sections: a banner, features, a timeline of the visit and the opening hours. Suited for spas, yoga studios and wellness centers.',
     'category': 'Theme/Health and Fitness',
     'summary': 'Spa, Wellness, Yoga, Beauty, Massage',
     'sequence': 300,

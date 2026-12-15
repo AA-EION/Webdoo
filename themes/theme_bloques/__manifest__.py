@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Bloques Theme',
-    'description': 'Landing-page style of the open-source page builders: big hero, feature grid, a picture, numbers, testimonials and a sign-up block, in flat color blocks. Suited for product launches and campaigns.',
+    'description': 'Landing-page style of the open-source page builders: big hero, feature grid, a picture, numbers, testimonials and a sign-up block, with a soft 3D shape behind the intro. Suited for product launches and campaigns.',
     'category': 'Theme/Personal',
     'summary': 'Landing page, Product, Launch, Waitlist, Simple',
     'sequence': 300,
@@ -18,7 +18,7 @@
         'static/description/bloques_screenshot.webp',
     ],
     'configurator_snippets': {
-        'homepage': ['s_bento_grid', 's_features', 's_cta_mockups', 's_numbers', 's_quotes_carousel', 's_cta_box'],
+        'homepage': ['s_hero_about', 's_bento_grid', 's_cta_mockups', 's_numbers', 's_quotes_carousel', 's_cta_box'],
     },
     'author': 'Issen Software Group',
     'website': 'https://github.com/AA-EION/Webdoo',

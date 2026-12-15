@@ -8,11 +8,11 @@
 
 $o-color-palettes: map-merge($o-color-palettes, (
     'ensayo-1': (
-        'o-color-1': #1a1a1a,
+        'o-color-1': #000000,
         'o-color-2': #686868,
-        'o-color-3': #f1ece2,
-        'o-color-4': #f9f9f9,
-        'o-color-5': #111111,
+        'o-color-3': #ecebe6,
+        'o-color-4': #ffffff,
+        'o-color-5': #000000,
         'menu': 1,
         'footer': 5,
     ),
@@ -26,11 +26,11 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'footer': 5,
     ),
     'ensayo-3': (
-        'o-color-1': #f9f9f9,
-        'o-color-2': #d8613c,
+        'o-color-1': #f4f4f2,
+        'o-color-2': #9fb7c9,
         'o-color-3': #1c1c1c,
-        'o-color-4': #111111,
-        'o-color-5': #f9f9f9,
+        'o-color-4': #000000,
+        'o-color-5': #f4f4f2,
         'menu': 4,
         'footer': 4,
     ),

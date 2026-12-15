@@ -8,29 +8,29 @@
 
 $o-color-palettes: map-merge($o-color-palettes, (
     'nodo-1': (
-        'o-color-1': #4f46e5,
-        'o-color-2': #06b6d4,
-        'o-color-3': #f4f5ff,
+        'o-color-1': #2836c8,
+        'o-color-2': #0d8f86,
+        'o-color-3': #f2f3f7,
         'o-color-4': #ffffff,
-        'o-color-5': #0f172a,
+        'o-color-5': #10131c,
         'menu': 1,
         'footer': 5,
     ),
     'nodo-2': (
-        'o-color-1': #0ea5e9,
-        'o-color-2': #22c55e,
-        'o-color-3': #f0f9ff,
+        'o-color-1': #0b6e4f,
+        'o-color-2': #2836c8,
+        'o-color-3': #eff4f1,
         'o-color-4': #ffffff,
-        'o-color-5': #0b1220,
+        'o-color-5': #0f1a16,
         'menu': 1,
         'footer': 5,
     ),
     'nodo-3': (
-        'o-color-1': #818cf8,
-        'o-color-2': #22d3ee,
-        'o-color-3': #111827,
-        'o-color-4': #0b0f19,
-        'o-color-5': #e5e7eb,
+        'o-color-1': #b8c4ff,
+        'o-color-2': #7ee0d2,
+        'o-color-3': #171a22,
+        'o-color-4': #0c0e14,
+        'o-color-5': #e8e9ee,
         'menu': 4,
         'footer': 4,
     ),
@@ -48,9 +48,6 @@ $o-dark-color-palette-names: append($o-dark-color-palette-names, 'nodo-3');
 $o-theme-font-configs: (
     'Neo-Grotesque': (
         'family': (Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif),
-    ),
-    'Monospace Code': (
-        'family': (ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace),
     ),
     'System UI': (
         'family': (system-ui, sans-serif),
@@ -88,6 +85,9 @@ $o-theme-font-configs: (
     'Handwritten': (
         'family': ('Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive),
     ),
+    'Monospace Code': (
+        'family': (ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace),
+    ),
     'Monospace Slab': (
         'family': ('Nimbus Mono PS', 'Courier New', monospace),
     ),
@@ -103,7 +103,7 @@ $o-website-values-palettes: (
         'font': 'Neo-Grotesque',
         'headings-font': 'Neo-Grotesque',
         'navbar-font': 'Neo-Grotesque',
-        'buttons-font': 'Monospace Code',
+        'buttons-font': 'Neo-Grotesque',
         'header-template': 'sales_one',
         'footer-template': 'mega_links',
         'header-links-style': 'default',

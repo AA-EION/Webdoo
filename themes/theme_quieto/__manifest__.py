@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Quieto Theme',
-    'description': 'Minimal single-color style of the open-source site builders: one accent, lots of white, system fonts, a title, a text block, three columns and contact. Suited for personal sites and one-pagers.',
+    'description': 'Minimal single-color style of the open-source site builders: one accent, lots of white, fine 3D orbits, system fonts, a title, a text block, three columns and contact. Suited for personal sites and one-pagers.',
     'category': 'Theme/Personal',
     'summary': 'Minimal, Personal, Resume, One page, Simple',
     'sequence': 300,

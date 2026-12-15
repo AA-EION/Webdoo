@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Taller Theme',
-    'description': 'Rust, wood and paper with slab headings: a cover, the craft in steps, a picture wall, products and reviews. Suited for workshops, carpenters, craftsmen and repair shops.',
+    'description': 'Workwear blue, wood and sawdust grey with slab headings: a cover, the craft in steps, a picture wall, products and reviews. Suited for workshops, carpenters, craftsmen and repair shops.',
     'category': 'Theme/Services',
     'summary': 'Crafts, Workshop, Carpentry, Repair, Handmade',
     'sequence': 300,

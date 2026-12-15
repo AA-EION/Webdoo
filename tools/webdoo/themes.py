@@ -73,16 +73,27 @@ def T(slug, name, category, summary, description, palettes, font, headings, head
                 base_size=base_size, art=None, values={})
 
 
-def S(name, cc=None, pt=None, pb=None, shape=False, title=None, height=None):
+def S(name, cc=None, pt=None, pb=None, shape=False, title=None, height=None, scene=None, drop=(), classes=None):
     """A homepage block and how the theme styles it, with the builder's own options only.
 
     cc: color combination 1-5 (o_cc1..o_cc5); pt/pb: padding (multiple of 8);
     shape: background shape ``('Wavy/01', {'c5': 'next'})`` (a color is an
     ``o-color-N`` index or 'next'/'prev' for the background of the next or
     previous block, to join them), or ``None`` to remove the block's shape;
-    title: text of the block's main heading; height: 'full' or 'half' screen.
+    title: text of the block's main heading; height: 'full' or 'half' screen;
+    scene: 3D background of webdoo_3d ('glass', 'silk', ...): the block drops its
+    background picture and only gets ``data-webdoo3d``, which does nothing
+    without that module (the block keeps its color), so the theme stays
+    portable; drop: XPaths (relative to the block) of elements to remove;
+    classes: ``{xpath: (add, remove)}`` class changes inside the block.
     """
-    return dict(name=name, cc=cc, pt=pt, pb=pb, shape=shape, title=title, height=height)
+    return dict(name=name, cc=cc, pt=pt, pb=pb, shape=shape, title=title, height=height,
+                scene=scene, drop=tuple(drop), classes=classes or {})
+
+
+# Background picture of a block, removed when it gets a 3D background.
+BG_CLASSES = {'oe_img_bg', 'o_bg_img_center', 'o_bg_img_origin_border_box', 'parallax', 's_parallax_is_fixed'}
+BG_ATTRS = ('data-scroll-background-ratio', 'data-parallax-type')
 
 
 def P(c1, c2, c3, c4, c5, dark=False, menu=1, footer=5, copyright=None):
@@ -94,13 +105,13 @@ SPECS = [
     T('atelier', "Atelier", 'Theme/Fashion', "Fashion, Design, Studio, Boutique, Luxury",
       "Editorial layout with a big cover, a wall of images and a quiet palette of ivory and ink; tall "
       "Didone headings over a clean sans body. Suited for fashion brands, design studios and boutiques.",
-      [P('#111111', '#b49a7a', '#f4efe8', '#fbf9f6', '#151515'), P('#2b2b2b', '#c8a96b', '#efe9df', '#ffffff', '#1d1d1d'),
-       P('#e9e2d6', '#b49a7a', '#1f1f1f', '#111111', '#f4efe8', dark=True, menu=4, footer=4)],
+      [P('#000000', '#a67c52', '#ece6dc', '#ffffff', '#000000'), P('#5b1a1f', '#c9b79c', '#efe9e1', '#ffffff', '#1e1414'),
+       P('#ece6dc', '#a67c52', '#1c1a17', '#000000', '#ece6dc', dark=True, menu=4, footer=4)],
       'Neo-Grotesque', 'Didone', 'boxed', 'minimalist',
       ['s_cover', 's_images_wall', 's_text_image', 's_title', 's_image_text', 's_cta_centered'],
       shape='square', padding='large', links='underline', underline='never'),
     T('brisa', "Brisa", 'Theme/Health and Fitness', "Spa, Wellness, Yoga, Beauty, Massage",
-      "Soft sea-glass palette, rounded buttons and airy sections: a banner, features, a timeline of the "
+      "Soft sea-glass palette, slow 3D silk behind the intro, rounded buttons and airy sections: a banner, features, a timeline of the "
       "visit and the opening hours. Suited for spas, yoga studios and wellness centers.",
       [P('#4f8f86', '#d9a88c', '#eef5f3', '#ffffff', '#2c3e3b'), P('#7b9e89', '#e4b7a0', '#f3f0ea', '#ffffff', '#33403a'),
        P('#6d8fa6', '#e8c6b0', '#eef3f6', '#ffffff', '#2d3a44')],
@@ -110,15 +121,15 @@ SPECS = [
     T('cantera', "Cantera", 'Theme/Services', "Construction, Architecture, Engineering, Renovation, Real estate",
       "Concrete greys with a safety-orange accent, square buttons and condensed industrial headings; a "
       "project grid, numbers and the process step by step. Suited for builders, architects and engineers.",
-      [P('#e36414', '#495057', '#f1f3f5', '#ffffff', '#212529'), P('#f4a261', '#2a9d8f', '#eef1f0', '#ffffff', '#22303c'),
-       P('#e36414', '#adb5bd', '#2b2f33', '#1c1f22', '#f1f3f5', dark=True, menu=4, footer=4)],
+      [P('#f44611', '#5c5d5a', '#e9e7e2', '#ffffff', '#1f1f1d'), P('#1f4e79', '#f44611', '#e6e8ea', '#ffffff', '#161a1d'),
+       P('#f44611', '#a9a8a3', '#2d2e2b', '#1f1f1d', '#efeeea', dark=True, menu=4, footer=4)],
       'Neo-Grotesque', 'Industrial', 'stretch', 'mega_links',
       ['s_cover', 's_numbers_showcase', 's_process_steps', 's_images_wall', 's_text_image', 's_references', 's_call_to_action'],
       shape='square', padding='large', header_size='1.05rem'),
     T('cumbre', "Cumbre", 'Theme/Travel', "Outdoor, Adventure, Hiking, Tourism, Mountain",
       "Forest green and granite, sturdy slab headings and big photo sections: a parallax, key images, the "
       "itinerary as a timeline and the reviews. Suited for tour operators, guides and outdoor gear shops.",
-      [P('#2d6a4f', '#d68c45', '#eef3ee', '#ffffff', '#1b2e25'), P('#386641', '#bc4749', '#f2e8cf', '#ffffff', '#2b2d2b'),
+      [P('#2d6a4f', '#d68c45', '#eef3ee', '#ffffff', '#1b2e25'), P('#3f5e4a', '#c26a2d', '#ebe9e4', '#ffffff', '#22261f'),
        P('#52b788', '#d68c45', '#1e2a24', '#14201a', '#e8f1ec', dark=True, menu=4, footer=4)],
       'Humanist', 'Slab Serif', 'default', 'descriptive',
       ['s_parallax', 's_key_images', 's_text_image', 's_timeline', 's_reviews_wall', 's_cta_centered'],
@@ -127,129 +138,127 @@ SPECS = [
       "Strawberry and cream palette, handwritten headings and pill buttons; a cover, the menu as a product "
       "list, a picture wall and opening hours. Suited for bakeries, pastry shops and ice-cream parlors.",
       [P('#d6336c', '#f6c38f', '#fff4f1', '#ffffff', '#4a2c2a'), P('#b5838d', '#ffb4a2', '#fdf1ec', '#ffffff', '#3c2a2d'),
-       P('#e76f51', '#f4a261', '#fff6e9', '#ffffff', '#4a3226')],
+       P('#7f9a3e', '#e8a0b4', '#f7f4ec', '#ffffff', '#3b2f2a')],
       'Rounded Sans', 'Handwritten', 'hamburger', 'centered',
       ['s_cover', 's_product_list', 's_text_image', 's_images_wall', 's_opening_hours_alt', 's_cta_box'],
       shape='pill', padding='normal'),
     T('faro', "Faro", 'Theme/Corporate', "Consulting, Law firm, Accounting, Advisory, Corporate",
       "Deep navy and brass with transitional serif headings: a clear banner, services in three columns, "
       "numbers, the team and the FAQ. Suited for law firms, consultancies and accountants.",
-      [P('#1d3557', '#b08d57', '#f1f3f6', '#ffffff', '#1b1f24'), P('#14213d', '#fca311', '#eef0f4', '#ffffff', '#111111'),
-       P('#264653', '#2a9d8f', '#eef4f4', '#ffffff', '#1a2a30')],
+      [P('#1d3557', '#b08d57', '#f1f3f6', '#ffffff', '#1b1f24'), P('#2c2f5b', '#8c6d3f', '#eeeff4', '#ffffff', '#17182b'),
+       P('#3d4b3f', '#9a7b4f', '#eef1ee', '#ffffff', '#1b211c')],
       'Neo-Grotesque', 'Transitional', 'default', 'headline',
       ['s_banner', 's_three_columns', 's_numbers', 's_company_team', 's_faq_collapse', 's_call_to_action'],
       shape='square', padding='normal', links='border-bottom'),
     T('fogon', "Fogón", 'Theme/Food', "Restaurant, Grill, Bistro, Tapas, Catering",
-      "Terracotta and charcoal with old-style serif headings: a full cover, the menu, a picture wall, "
+      "Tile green, saffron and charcoal with sign-painter slab headings: a full cover, the menu, a picture wall, "
       "reviews and a booking call to action. Suited for restaurants, grills and caterers.",
-      [P('#bc4b2f', '#e9c46a', '#f7efe6', '#fffdf9', '#2b1d16'), P('#9c2f22', '#d4a373', '#f3eadf', '#ffffff', '#24160f'),
-       P('#e07a5f', '#f2cc8f', '#2a211d', '#1a1411', '#f7efe6', dark=True, menu=4, footer=4)],
-      'Classical Humanist', 'Old Style', 'boxed', 'call_to_action',
+      [P('#2f5d50', '#d9a441', '#e7e9e4', '#ffffff', '#1d1d1b'), P('#7a1f1f', '#d9a441', '#ece8e3', '#ffffff', '#231a18'),
+       P('#d9a441', '#6f9e8f', '#2a2c29', '#1d1d1b', '#efeeea', dark=True, menu=4, footer=4)],
+      'Humanist', 'Antique', 'boxed', 'call_to_action',
       ['s_cover', 's_product_list', 's_image_text', 's_images_wall', 's_reviews_wall', 's_cta_centered'],
       shape='soft', padding='large'),
     T('galeria', "Galería", 'Theme/Personal', "Artist, Portfolio, Gallery, Illustration, Creative",
-      "Black, white and one bold accent; neo-grotesque type, square shapes and big images: a split intro, "
+      "Ultramarine on a white cube, neo-grotesque type, square shapes and big images: a split intro, "
       "a masonry of works, a quote and contact. Suited for artists, illustrators and galleries.",
-      [P('#ff4d00', '#111111', '#f2f2f2', '#ffffff', '#111111'), P('#0047ff', '#111111', '#f2f2f2', '#ffffff', '#111111'),
-       P('#ffd400', '#ffffff', '#1a1a1a', '#0d0d0d', '#f2f2f2', dark=True, menu=4, footer=4)],
+      [P('#2340d8', '#000000', '#efefec', '#ffffff', '#000000'), P('#c8102e', '#000000', '#efefec', '#ffffff', '#000000'),
+       P('#8ea2ff', '#ffffff', '#1c1c1c', '#000000', '#efefec', dark=True, menu=4, footer=4)],
       'Neo-Grotesque', 'Neo-Grotesque', 'hamburger', 'minimalist',
       ['s_split_intro', 's_images_wall', 's_text_block', 's_quotes_carousel', 's_cta_centered'],
       shape='square', padding='normal', underline='always'),
     T('huerta', "Huerta", 'Theme/Retail', "Organic, Farm, Market, Grocery, Vegetables",
-      "Olive and tomato on warm paper, humanist type and rounded buttons: a banner, categories, how it "
+      "Leaf green and tomato on kraft, humanist type and rounded buttons: a banner, categories, how it "
       "works, the farmers and the FAQ. Suited for organic farms, markets and grocers.",
-      [P('#6a994e', '#d1495b', '#f4f1e8', '#fffdf8', '#283618'), P('#606c38', '#dda15e', '#fefae0', '#ffffff', '#283618'),
-       P('#3a7d44', '#f4a259', '#eef4e8', '#ffffff', '#1f2a1d')],
+      [P('#4d7c2a', '#c8442f', '#efeadf', '#ffffff', '#22301a'), P('#7b2d4f', '#6f8f3a', '#f1ece4', '#ffffff', '#2a1d24'),
+       P('#3f6b3a', '#e07b28', '#eef2e6', '#ffffff', '#1f2a1d')],
       'Humanist', 'Geometric Humanist', 'search', 'links',
       ['s_banner', 's_features', 's_process_steps', 's_image_text', 's_company_team', 's_faq_collapse', 's_cta_box'],
       shape='round', padding='normal'),
     T('lienzo', "Lienzo", 'Theme/Personal', "Photography, Film, Video, Portfolio, Wedding",
       "Dark canvas that lets pictures speak: a big carousel, an image wall, a short story and the services. "
       "Suited for photographers, filmmakers and video studios.",
-      [P('#e9c46a', '#bdbdbd', '#1c1c1c', '#101010', '#eeeeee', dark=True, menu=4, footer=4),
-       P('#ffffff', '#9e9e9e', '#1a1a1a', '#0b0b0b', '#f5f5f5', dark=True, menu=4, footer=4),
-       P('#222222', '#9e9e9e', '#f2f2f2', '#ffffff', '#111111')],
+      [P('#d8c8a8', '#a3a3a3', '#1a1a1a', '#000000', '#eeeeee', dark=True, menu=4, footer=4),
+       P('#ffffff', '#9e9e9e', '#1a1a1a', '#000000', '#f5f5f5', dark=True, menu=4, footer=4),
+       P('#000000', '#8a8a8a', '#f0f0ee', '#ffffff', '#000000')],
       'Geometric Humanist', 'Geometric Humanist', 'hamburger', 'minimalist',
       ['s_carousel', 's_images_wall', 's_text_block', 's_three_columns', 's_cta_centered'],
       shape='square', padding='large'),
     T('marea', "Marea", 'Theme/Travel', "Hotel, Beach, Surf, Resort, Holiday rental",
       "Ocean blue and sand, geometric type and rounded corners: a cover, rooms as cards, key images, "
       "reviews and booking. Suited for hotels, surf schools and holiday rentals.",
-      [P('#0077b6', '#f4a261', '#eaf6fb', '#ffffff', '#023047'), P('#118ab2', '#ffd166', '#effaff', '#ffffff', '#073b4c'),
-       P('#2a9d8f', '#e9c46a', '#eefaf8', '#ffffff', '#1d3557')],
+      [P('#0b5e7a', '#d9a86c', '#e9f1f2', '#ffffff', '#0c2a36'), P('#2f7f86', '#e9a23b', '#eef5f4', '#ffffff', '#123236'),
+       P('#28536b', '#c9b18f', '#eef1ee', '#ffffff', '#14262f')],
       'Geometric Humanist', 'Geometric Humanist', 'default', 'centered',
       ['s_cover', 's_cards_soft', 's_key_images', 's_text_image', 's_reviews_wall', 's_cta_box'],
       shape='round', padding='normal'),
     T('nodo', "Nodo", 'Theme/Technology', "Startup, Software, App, SaaS, Technology",
-      "Electric indigo on clean white with monospace details: a split intro, a bento grid of features, "
+      "Cobalt and teal on blue ink, with drifting 3D glass blocks behind the intro: a split intro, a bento grid of features, "
       "numbers, pricing comparison and the FAQ. Suited for startups, apps and software companies.",
-      [P('#4f46e5', '#06b6d4', '#f4f5ff', '#ffffff', '#0f172a'), P('#0ea5e9', '#22c55e', '#f0f9ff', '#ffffff', '#0b1220'),
-       P('#818cf8', '#22d3ee', '#111827', '#0b0f19', '#e5e7eb', dark=True, menu=4, footer=4)],
+      [P('#2836c8', '#0d8f86', '#f2f3f7', '#ffffff', '#10131c'), P('#0b6e4f', '#2836c8', '#eff4f1', '#ffffff', '#0f1a16'),
+       P('#b8c4ff', '#7ee0d2', '#171a22', '#0c0e14', '#e8e9ee', dark=True, menu=4, footer=4)],
       'Neo-Grotesque', 'Neo-Grotesque', 'sales_one', 'mega_links',
       ['s_split_intro', 's_bento_grid', 's_numbers', 's_comparisons', 's_references_lite', 's_faq_collapse', 's_cta_centered'],
-      shape='round', padding='normal', buttons='Monospace Code'),
+      shape='round', padding='normal'),
     T('pulso', "Pulso", 'Theme/Health and Fitness', "Gym, Fitness, CrossFit, Sports club, Coach",
-      "Black and acid lime, condensed industrial headings and hard edges: a cover, the classes, numbers, "
+      "Olympic plate red, blue and yellow on chalk white, condensed industrial headings and hard edges: a cover, the classes, numbers, "
       "pricing and the coaches. Suited for gyms, sport clubs and personal trainers.",
-      [P('#c6ff00', '#ff3d00', '#1a1a1a', '#0d0d0d', '#f5f5f5', dark=True, menu=4, footer=4),
-       P('#ff3d00', '#111111', '#f2f2f2', '#ffffff', '#111111'),
-       P('#00e5ff', '#c6ff00', '#141414', '#0a0a0a', '#f5f5f5', dark=True, menu=4, footer=4)],
+      [P('#d7262b', '#1e4fbf', '#ecebe8', '#ffffff', '#000000'), P('#1e4fbf', '#f2c200', '#eceef2', '#ffffff', '#0e1420'),
+       P('#f2c200', '#d7262b', '#2a2b2e', '#1a1b1d', '#f4f4f2', dark=True, menu=4, footer=4)],
       'Neo-Grotesque', 'Industrial', 'stretch', 'call_to_action',
       ['s_cover', 's_features_wall', 's_numbers_showcase', 's_comparisons', 's_company_team', 's_cta_box'],
       shape='square', padding='large', header_size='1.05rem'),
     T('raiz', "Raíz", 'Theme/Community', "Nonprofit, Foundation, Community, Charity, NGO",
       "Warm green and sun yellow, friendly humanist type: a banner, the mission, numbers of impact, the "
       "team, stories and a donate call to action. Suited for foundations, NGOs and community groups.",
-      [P('#2a9d8f', '#e9c46a', '#f1f7f2', '#ffffff', '#264653'), P('#40916c', '#ffb703', '#f3f8f1', '#ffffff', '#1b4332'),
-       P('#e76f51', '#2a9d8f', '#fdf3ee', '#ffffff', '#3d2b24')],
+      [P('#2f6f4e', '#e3a83b', '#eef3ec', '#ffffff', '#1f2d26'), P('#5a7d2a', '#d86f45', '#f2f3ea', '#ffffff', '#24301a'),
+       P('#b4462f', '#3c6e71', '#f6efe9', '#ffffff', '#2e221d')],
       'Humanist', 'Humanist', 'default', 'descriptive',
       ['s_banner', 's_text_image', 's_numbers_showcase', 's_company_team', 's_quotes_carousel', 's_call_to_action'],
       shape='round', padding='large'),
     T('semilla', "Semilla", 'Theme/Education', "School, Kindergarten, Kids, Classes, Daycare",
       "Bright primaries, rounded type and buttons, playful shapes: a banner, features, the timetable, the "
       "teachers and the FAQ. Suited for schools, kindergartens and kids' activities.",
-      [P('#ff6b6b', '#4ecdc4', '#fff8e7', '#ffffff', '#2d3047'), P('#5f8fff', '#ffc145', '#f3f6ff', '#ffffff', '#262b40'),
-       P('#06d6a0', '#ef476f', '#f0fff9', '#ffffff', '#1f2d3d')],
+      [P('#e63b2e', '#2b6fd6', '#fff4d6', '#ffffff', '#26304a'), P('#2b9348', '#ffb000', '#f1f8e9', '#ffffff', '#1d2b33'),
+       P('#7b4fc9', '#ff8a00', '#f6f0ff', '#ffffff', '#251d3a')],
       'Rounded Sans', 'Rounded Sans', 'default', 'centered',
       ['s_banner', 's_features', 's_image_text', 's_company_team', 's_faq_collapse', 's_cta_box'],
       shape='pill', padding='large'),
     T('sendero', "Sendero", 'Theme/Blog', "Travel blog, Magazine, Writer, Journal, Stories",
-      "Sand and ink with an old-style serif for reading: an image title, featured stories, a long text "
+      "Fountain-pen blue and stamp red with an old-style serif for reading, over 3D map contour lines: an image title, featured stories, a long text "
       "block, quotes and the newsletter. Suited for travel blogs, writers and small magazines.",
-      [P('#a0522d', '#5f7470', '#f5efe6', '#fffdf9', '#2b2622'), P('#8c5e58', '#6b9080', '#f6f1ea', '#ffffff', '#2a2522'),
-       P('#d4a373', '#a3b18a', '#22201d', '#161513', '#f2ece3', dark=True, menu=4, footer=4)],
+      [P('#24476b', '#b33a3a', '#e7ecef', '#ffffff', '#1d2733'), P('#3b5d50', '#b33a3a', '#ebefec', '#ffffff', '#1c2622'),
+       P('#9fb7d6', '#e08a7a', '#1b222b', '#121820', '#e9edf2', dark=True, menu=4, footer=4)],
       'Old Style', 'Old Style', 'vertical', 'headline',
       ['s_image_title', 's_key_images', 's_text_block', 's_quotes_carousel', 's_cta_centered'],
       shape='soft', padding='normal', underline='always', base_size='1.0625rem'),
     T('taller', "Taller", 'Theme/Services', "Crafts, Workshop, Carpentry, Repair, Handmade",
-      "Rust, wood and paper with slab headings: a cover, the craft in steps, a picture wall, products and "
+      "Workwear blue, wood and sawdust grey with slab headings: a cover, the craft in steps, a picture wall, products and "
       "reviews. Suited for workshops, carpenters, craftsmen and repair shops.",
-      [P('#9c4a1a', '#56776c', '#f3ede4', '#fffcf7', '#2c241d'), P('#7f5539', '#b08968', '#ede0d4', '#ffffff', '#2c1f16'),
-       P('#bb3e03', '#94d2bd', '#f8efe2', '#ffffff', '#1d2b2a')],
+      [P('#2f4f6f', '#c47a2c', '#e9e6e1', '#ffffff', '#22201d'), P('#7f5539', '#3d5a4c', '#ece5dc', '#ffffff', '#2c1f16'),
+       P('#9b3d12', '#4f6d7a', '#eceae6', '#ffffff', '#1d2b2a')],
       'Humanist', 'Slab Serif', 'boxed', 'links',
       ['s_cover', 's_process_steps', 's_images_wall', 's_text_image', 's_reviews_wall', 's_cta_box'],
       shape='soft', padding='normal'),
     T('vitral', "Vitral", 'Theme/Community', "Museum, Culture, Theater, Church, Heritage",
       "Deep crimson and gold with classical humanist type: a parallax, the program, key images, a "
       "timeline of history and opening hours. Suited for museums, theaters, churches and cultural centers.",
-      [P('#8d0801', '#bf9b30', '#f6efe6', '#ffffff', '#241010'), P('#5a189a', '#e0aaff', '#f5f0fa', '#ffffff', '#1d0e2c'),
+      [P('#8d0801', '#bf9b30', '#f6efe6', '#ffffff', '#241010'), P('#1f3c88', '#d4a017', '#eef0f6', '#ffffff', '#121a33'),
        P('#bf9b30', '#e5d3b3', '#1f1414', '#140d0d', '#f6efe6', dark=True, menu=4, footer=4)],
       'Classical Humanist', 'Classical Humanist', 'boxed', 'descriptive',
       ['s_parallax', 's_text_block', 's_key_images', 's_timeline', 's_opening_hours_alt', 's_cta_centered'],
       shape='square', padding='large'),
     T('codigo', "Código", 'Theme/Personal', "Developer, Portfolio, Open source, Documentation, Freelance",
-      "Terminal dark with a green accent and monospace headings: a split intro, projects grid, skills in "
+      "White paper, link blue and syntax magenta with monospace headings over a 3D wireframe terrain: a split intro, projects grid, skills in "
       "numbers, a timeline and contact. Suited for developers, freelancers and open-source projects.",
-      [P('#22c55e', '#38bdf8', '#111827', '#0b0f14', '#e5e7eb', dark=True, menu=4, footer=4),
-       P('#16a34a', '#0ea5e9', '#f4f6f8', '#ffffff', '#0f172a'),
-       P('#f59e0b', '#22c55e', '#161616', '#0d0d0d', '#e7e5e4', dark=True, menu=4, footer=4)],
+      [P('#0050d8', '#b4009e', '#f0f1f3', '#ffffff', '#000000'), P('#0b7a5a', '#0050d8', '#eef3f1', '#ffffff', '#0b1512'),
+       P('#7aa2ff', '#e07ad6', '#1b1d23', '#121317', '#e6e6e6', dark=True, menu=4, footer=4)],
       'System UI', 'Monospace Code', 'hamburger', 'minimalist',
       ['s_split_intro', 's_projects_grid_minimal', 's_numbers_list', 's_timeline', 's_cta_centered'],
       shape='soft', padding='compact', buttons='Monospace Code', navbar='Monospace Code'),
     T('clinica', "Clínica", 'Theme/Health and Fitness', "Clinic, Doctor, Dentist, Health, Veterinary",
       "Calm blue and mint, clean neo-grotesque type: a banner with booking, services, the doctors, "
       "numbers of trust, the FAQ and opening hours. Suited for clinics, dentists and vets.",
-      [P('#0a84ff', '#30c39e', '#f0f6ff', '#ffffff', '#102a43'), P('#2b7a78', '#3aafa9', '#eef7f6', '#ffffff', '#17252a'),
+      [P('#1f6f8b', '#5fa88f', '#eef4f5', '#ffffff', '#14262e'), P('#2b7a78', '#3aafa9', '#eef7f6', '#ffffff', '#17252a'),
        P('#3d5a80', '#98c1d9', '#f1f6fa', '#ffffff', '#293241')],
       'Neo-Grotesque', 'Neo-Grotesque', 'sales_two', 'contact',
       ['s_banner', 's_three_columns', 's_company_team', 's_numbers', 's_faq_collapse', 's_opening_hours_alt'],
@@ -257,7 +266,7 @@ SPECS = [
     T('balance', "Balance", 'Theme/Corporate', "Finance, Insurance, Accounting, Bank, Investment",
       "Bottle green and gold, transitional serif headings and precise layouts: a banner, numbers, "
       "services, a comparison of plans, references and the FAQ. Suited for finance and insurance firms.",
-      [P('#1b4332', '#c9a227', '#f1f5f2', '#ffffff', '#132a20'), P('#003049', '#f77f00', '#eef4f7', '#ffffff', '#0b1f2a'),
+      [P('#1b4332', '#c9a227', '#f1f5f2', '#ffffff', '#132a20'), P('#0d3b66', '#b5832f', '#eef3f7', '#ffffff', '#0b1f2a'),
        P('#2d3142', '#bfc0c0', '#f3f4f6', '#ffffff', '#1c1e26')],
       'Neo-Grotesque', 'Transitional', 'sales_three', 'mega',
       ['s_banner', 's_numbers_showcase', 's_three_columns', 's_comparisons', 's_references', 's_faq_collapse'],
@@ -265,17 +274,17 @@ SPECS = [
     T('estudio', "Estudio", 'Theme/Services', "Agency, Marketing, Branding, Digital, Creative studio",
       "Black, white and a loud yellow; heavy geometric headings and big type: a kickoff intro, services, "
       "work, clients and a bold call to action. Suited for agencies and creative studios.",
-      [P('#ffd60a', '#111111', '#f4f4f4', '#ffffff', '#111111'), P('#ff006e', '#111111', '#f4f4f4', '#ffffff', '#111111'),
-       P('#ffd60a', '#ffffff', '#181818', '#0b0b0b', '#f4f4f4', dark=True, menu=4, footer=4)],
+      [P('#ffd60a', '#000000', '#f0f0ee', '#ffffff', '#000000'), P('#ff006e', '#000000', '#f0f0ee', '#ffffff', '#000000'),
+       P('#ffd60a', '#ffffff', '#1d1d1d', '#000000', '#f0f0ee', dark=True, menu=4, footer=4)],
       'Geometric Humanist', 'Geometric Humanist', 'stretch', 'headline',
       ['s_kickoff', 's_features_wall', 's_images_wall', 's_references_lite', 's_cta_box'],
       shape='pill', padding='large', underline='always'),
     T('cafe', "Café", 'Theme/Food', "Coffee shop, Tea room, Brunch, Roastery, Bar",
-      "Roasted browns and cream with an antique serif: a cover, the menu, the origin story, a picture wall "
+      "Green coffee, crema and kraft paper with condensed headings like a coffee sack: a cover, the menu, the origin story, a picture wall "
       "and opening hours. Suited for coffee shops, roasteries and brunch places.",
-      [P('#6f4e37', '#c08552', '#f5ede3', '#fffbf5', '#2a1d14'), P('#3c2a21', '#d5a021', '#efe6da', '#ffffff', '#1a120d'),
-       P('#c08552', '#e6ccb2', '#241a14', '#16100c', '#f5ede3', dark=True, menu=4, footer=4)],
-      'Humanist', 'Antique', 'default', 'centered',
+      [P('#2b4a3b', '#c2843f', '#e6dccb', '#ffffff', '#231f1c'), P('#3c2a21', '#2b4a3b', '#ebe5dc', '#ffffff', '#1a120d'),
+       P('#c2843f', '#8fb29e', '#262320', '#1a1816', '#ece6dc', dark=True, menu=4, footer=4)],
+      'Humanist', 'Industrial', 'default', 'centered',
       ['s_cover', 's_product_list', 's_text_image', 's_images_wall', 's_opening_hours_alt', 's_cta_centered'],
       shape='soft', padding='normal'),
     T('alianza', "Alianza", 'Theme/Events', "Wedding, Events, Planner, Party, Celebration",
@@ -291,24 +300,24 @@ SPECS = [
     T('ensayo', "Ensayo", 'Theme/Blog', "Editorial, Blog, Essay, Publishing, Author",
       "Quiet editorial style of the open-source block themes: beige paper, a large serif, narrow reading "
       "column, a title, text, quotes and a newsletter. Suited for authors, blogs and publishers.",
-      [P('#1a1a1a', '#686868', '#f1ece2', '#f9f9f9', '#111111'), P('#383b3a', '#a2a68e', '#ecebe2', '#f8f8f6', '#1b1c1b'),
-       P('#f9f9f9', '#d8613c', '#1c1c1c', '#111111', '#f9f9f9', dark=True, menu=4, footer=4)],
+      [P('#000000', '#686868', '#ecebe6', '#ffffff', '#000000'), P('#383b3a', '#a2a68e', '#ecebe2', '#f8f8f6', '#1b1c1b'),
+       P('#f4f4f2', '#9fb7c9', '#1c1c1c', '#000000', '#f4f4f2', dark=True, menu=4, footer=4)],
       'Neo-Grotesque', 'Transitional', 'default', 'minimalist',
       ['s_title', 's_text_block', 's_image_text', 's_quotes_carousel', 's_text_block_split', 's_cta_centered'],
       shape='square', padding='normal', underline='always', base_size='1.0625rem'),
     T('quieto', "Quieto", 'Theme/Personal', "Minimal, Personal, Resume, One page, Simple",
-      "Minimal single-color style of the open-source site builders: one accent, lots of white, system "
+      "Minimal single-color style of the open-source site builders: one accent, lots of white, fine 3D orbits, system "
       "fonts, a title, a text block, three columns and contact. Suited for personal sites and one-pagers.",
-      [P('#2563eb', '#64748b', '#f8fafc', '#ffffff', '#0f172a'), P('#0f766e', '#64748b', '#f8fafc', '#ffffff', '#0f172a'),
-       P('#e11d48', '#71717a', '#fafafa', '#ffffff', '#18181b')],
+      [P('#2b4c7e', '#7d8590', '#f4f5f2', '#ffffff', '#1a1d21'), P('#3f6f5c', '#80868b', '#f2f4f2', '#ffffff', '#1a201d'),
+       P('#6b4f3a', '#8a8580', '#f5f3f0', '#ffffff', '#1f1b18')],
       'System UI', 'System UI', 'default', 'minimalist',
       ['s_title', 's_text_block', 's_three_columns', 's_hr', 's_cta_centered'],
       shape='soft', padding='compact'),
     T('bloques', "Bloques", 'Theme/Personal', "Landing page, Product, Launch, Waitlist, Simple",
       "Landing-page style of the open-source page builders: big hero, feature grid, a picture, numbers, "
-      "testimonials and a sign-up block, in flat color blocks. Suited for product launches and campaigns.",
-      [P('#7c3aed', '#f59e0b', '#f5f3ff', '#ffffff', '#1e1b4b'), P('#059669', '#f97316', '#ecfdf5', '#ffffff', '#064e3b'),
-       P('#dc2626', '#0ea5e9', '#fef2f2', '#ffffff', '#450a0a')],
+      "testimonials and a sign-up block, with a soft 3D shape behind the intro. Suited for product launches and campaigns.",
+      [P('#ff5a36', '#2b59c3', '#f3f1ee', '#ffffff', '#141b33'), P('#2b59c3', '#ffb000', '#eff2f8', '#ffffff', '#101a33'),
+       P('#0f8a5f', '#ff5a36', '#eef5f1', '#ffffff', '#0d241b')],
       'Neo-Grotesque', 'Geometric Humanist', 'sales_four', 'call_to_action',
       ['s_cover', 's_features', 's_image_text', 's_numbers', 's_quotes_carousel', 's_cta_box'],
       shape='round', padding='large'),
@@ -327,8 +336,8 @@ DESIGNS = {
         S('s_awards_list', cc=1),
         S('s_quotes_carousel_minimal', cc=2),
         S('s_cta_card', cc=1)]),
-    'brisa': ('pebbles', {}, [
-        S('s_banner_connected', cc=5, title="Breathe. Restore. Glow.", shape=('Connections/13', {'c5': N})),
+    'brisa': ('3d:silk', {}, [
+        S('s_banner_connected', cc=5, title="Slow down. Breathe out.", scene='silk', shape=('Connections/13', {'c5': N})),
         S('s_key_benefits', cc=1, shape=None),
         S('s_image_text_box', cc=2, shape=('Wavy/01', {'c4': N})),
         S('s_hours_and_place', cc=1),
@@ -397,8 +406,9 @@ DESIGNS = {
         S('s_features_wave', cc=3, shape=('Wavy/11_001', {'c5': N})),
         S('s_quotes_carousel', cc=1),
         S('s_cta_box', cc=4, pt=128, pb=128, shape=('Wavy/09', {'c1': 3, 'c5': 5}))]),
-    'nodo': ('interface', {}, [
-        S('s_closer_look', cc=1, pt=128, title="Ship faster, with less", shape=('Grids/05', {'c5': 3})),
+    'nodo': ('3d:glass', {}, [
+        S('s_closer_look', cc=5, pt=160, pb=160, height='full', title="Software that stays out of your way", scene='glass',
+          shape=None, drop=['/div/img', '/div/p[not(normalize-space()) and not(*[not(self::br)])]']),
         S('s_numbers', cc=2, pt=64, pb=64),
         S('s_comparisons', cc=1, pt=96, pb=96),
         S('s_references_tiles', cc=2),
@@ -425,8 +435,8 @@ DESIGNS = {
         S('s_company_team_shapes', cc=1),
         S('s_faq_collapse', cc=2, pt=80, pb=80),
         S('s_cta_box', cc=4, shape=('Geometric/03', {'c1': 2, 'c2': 3, 'c3': 4}))]),
-    'sendero': ('contour', {}, [
-        S('s_image_title', cc=5, pt=192, pb=96, title="Notes from the road"),
+    'sendero': ('3d:contours', {}, [
+        S('s_image_title', cc=5, pt=192, pb=96, title="Notes from the road", scene='contours'),
         S('s_media_list', cc=1, pt=80, pb=80),
         S('s_text_block', cc=1),
         S('s_picture', cc=2, shape=('Travel/08', {'c1': 2})),
@@ -445,8 +455,8 @@ DESIGNS = {
         S('s_timeline_images', cc=2),
         S('s_hours_and_place', cc=1),
         S('s_cta_centered', cc=5, pt=128, pb=128, shape=('Patterns/05', {'c5': 2}))]),
-    'codigo': ('terminal', {}, [
-        S('s_title_split', cc=1, pt=160, pb=96, title="I write software that ships."),
+    'codigo': ('3d:terrain', {}, [
+        S('s_title_split', cc=5, pt=192, pb=192, title="I write software that ships.", scene='terrain'),
         S('s_mockup_image', cc=2, shape=None),
         S('s_projects_grid_minimal', cc=1),
         S('s_numbers_list', cc=2),
@@ -494,19 +504,21 @@ DESIGNS = {
         S('s_manifesto', cc=1, pt=96, pb=96),
         S('s_text_block', cc=1, pt=96, pb=96),
         S('s_cta_centered', cc=2, pt=96, pb=96)]),
-    'quieto': ('minimal', {'btn-primary-outline': 'true'}, [
-        S('s_unveil', cc=1, pt=128, pb=96, title="Hello. I make simple things."),
+    'quieto': ('3d:orbits', {'btn-primary-outline': 'true'}, [
+        S('s_unveil', cc=1, pt=128, pb=96, title="Hello. I make simple things.", scene='orbits',
+          drop=["//div[hasclass('o_grid_item_image')]"]),
         S('s_text_block', cc=1, pt=48, pb=48),
         S('s_three_columns', cc=1, pt=48, pb=48),
         S('s_hr', cc=1),
         S('s_cta_centered', cc=1, pt=96, pb=128)]),
-    'bloques': ('mesh', {}, [
-        S('s_bento_grid', cc=1, pt=96, pb=96, shape=('Blurry/08', {'c1': 1, 'c2': 2})),
-        S('s_features', cc=2, pt=80, pb=80),
-        S('s_cta_mockups', cc=1, shape=('Blurry/06', {'c1': 2, 'c4': 4})),
+    'bloques': ('3d:blob', {}, [
+        S('s_hero_about', cc=1, pt=128, pb=128, title="The first version is almost ready. Be there when it ships.",
+          scene='blob', shape=None, drop=['/div/div/div[2]'], classes={'/div/div/div[1]': ('col-lg-7', 'col-lg-12')}),
+        S('s_bento_grid', cc=2, pt=96, pb=96, shape=None),
+        S('s_cta_mockups', cc=1, shape=None),
         S('s_numbers', cc=4, pt=64, pb=64),
         S('s_quotes_carousel', cc=1),
-        S('s_cta_box', cc=3, pt=112, pb=112, shape=('Blurry/02', {'c1': 1}))]),
+        S('s_cta_box', cc=5, pt=112, pb=112, shape=None)]),
 }
 for _spec in SPECS:
     _spec['art'], _spec['values'], _home = DESIGNS[_spec['slug']]
@@ -551,11 +563,13 @@ def check(spec):
     for block in spec['blocks']:
         if not snippet_exists(block['name']):
             errors.append(f"unknown snippet {block['name']}")
+        elif block['scene'] and block['scene'] not in theme_art_scenes():
+            errors.append(f"unknown 3D scene {block['scene']}")
         elif block['shape'] and block['shape'][0] not in shape_colors():
             errors.append(f"unknown shape {block['shape'][0]}")
     if spec['art']:
         import theme_art
-        if spec['art'] not in theme_art.MOTIFS:
+        if spec['art'] not in theme_art.MOTIFS and spec['art'][3:] not in theme_art.SCENE_BG:
             errors.append(f"unknown art motif {spec['art']}")
     for font in {spec['font'], spec['headings'], spec['navbar'], spec['buttons']}:
         if font not in FONTS:
@@ -585,6 +599,11 @@ def _snippet_templates():
                 if t.get('id', '').startswith('s_') and not t.get('inherit_id'):
                     _TEMPLATES[t.get('id')] = t
     return _TEMPLATES
+
+
+def theme_art_scenes():
+    import theme_art
+    return theme_art.SCENE_BG
 
 
 def snippet_root(name):
@@ -647,11 +666,28 @@ def theme_images(spec):
     out = {}
     for block in spec['blocks']:
         for key in snippet_images(block['name']):
+            if key in _removed_images(block):
+                continue
             if key in lib and not key.startswith(KEEP_IMAGES):
                 _url, w, h = lib[key]
                 scale = min(1, MAX_SIDE / max(w, h))
                 out[key] = (round(w * scale), round(h * scale))
     return out
+
+
+def _removed_images(block):
+    """Picture keys a block no longer shows: dropped elements, background of a 3D block."""
+    import re
+    from lxml import etree
+    if not block['drop'] and not block['scene']:
+        return set()
+    root = snippet_root(block['name'])
+    gone = [el for rel in block['drop'] for el in root.xpath('.' + _xpath_lxml(rel))]
+    xml = ''.join(etree.tostring(el).decode() for el in gone)
+    if block['scene']:
+        xml += (root.get('style') or '') + ''.join(etree.tostring(el).decode() for el in root.xpath(
+            "./span[contains(@class, 's_parallax_bg_wrap')]"))
+    return set(re.findall(r"/(?:web/image|html_editor/image_shape)/website\.([a-z0-9_]+)", xml))
 
 
 def _bg_index(block):
@@ -662,6 +698,13 @@ def _bg_index(block):
         if f'o_cc{n}' in classes:
             return CC_BG[n]
     return CC_BG[1]
+
+
+def _xpath_lxml(rel):
+    """The view xpath ``hasclass()`` written for plain lxml."""
+    import re
+    return re.sub(r"hasclass\('([^']+)'\)",
+                  lambda m: f"contains(concat(' ', normalize-space(@class), ' '), ' {m.group(1)} ')", rel)
 
 
 def customizations_xml(spec):
@@ -687,6 +730,14 @@ def customizations_xml(spec):
                 add.append(f'{side}{block[side]}')
         if block['height']:
             add.append(f"o_{block['height']}_screen_height")
+        drops = list(block['drop'])
+        if block['scene']:
+            remove += [c for c in classes if c in BG_CLASSES]
+            attrs.append(f'<attribute name="data-webdoo3d">{block["scene"]}</attribute>')
+            attrs += [f'<attribute name="{a}"></attribute>' for a in BG_ATTRS if root.get(a) is not None]
+            if 'background-image' in (root.get('style') or ''):
+                attrs.append('<attribute name="style"></attribute>')
+            drops += ["/span[hasclass('s_parallax_bg_wrap')]", "/div[hasclass('o_we_bg_filter')]"]
         add = [c for c in dict.fromkeys(add) if c not in classes or c in remove]
         if add or remove:
             attrs.append(f'<attribute name="class" add="{" ".join(add)}" remove="{" ".join(remove)}" separator=" "/>')
@@ -716,6 +767,14 @@ def customizations_xml(spec):
                              f'        <div class="o_we_shape o_html_builder_{css}" style="background-image: '
                              f"url('/html_editor/shape/html_builder/{shape}.svg?{query}');\"/>\n"
                              f'    </xpath>')
+        for rel, (cadd, cremove) in block['classes'].items():
+            inner.append(f'    <xpath expr="{sel}{rel}" position="attributes">\n'
+                         f'        <attribute name="class" add="{cadd}" remove="{cremove}" separator=" "/>\n'
+                         f'    </xpath>')
+        for rel in drops:
+            # an xpath only takes its first match: repeat it for each element
+            for _ in range(len(root.xpath('.' + _xpath_lxml(rel)))):
+                inner.append(f'    <xpath expr="{sel}{rel}" position="replace"/>')
         if block['title']:
             heading = next((el.tag for el in root.iter() if el.tag in ('h1', 'h2')), None)
             if heading:
@@ -752,7 +811,12 @@ def art_jobs(spec, images):
     import theme_art
     colors = spec['palettes'][0]['colors']
     base = THEMES / f"theme_{spec['slug']}" / 'static' / 'src' / 'img'
-    return [(theme_art.draw(spec['art'], colors, w, h, f"{spec['slug']}:{key}"), str(base / f'{key}.webp'), w, h)
+    art = spec['art']
+    if art.startswith('3d:'):
+        draw = lambda w, h, seed: theme_art.scene_job(art[3:], colors, w, h, seed)  # noqa: E731
+    else:
+        draw = lambda w, h, seed: theme_art.draw(art, colors, w, h, seed)  # noqa: E731
+    return [(draw(w, h, f"{spec['slug']}:{key}"), str(base / f'{key}.webp'), w, h)
             for key, (w, h) in images.items()]
 
 

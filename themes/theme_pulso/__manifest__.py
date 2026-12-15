@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Pulso Theme',
-    'description': 'Black and acid lime, condensed industrial headings and hard edges: a cover, the classes, numbers, pricing and the coaches. Suited for gyms, sport clubs and personal trainers.',
+    'description': 'Olympic plate red, blue and yellow on chalk white, condensed industrial headings and hard edges: a cover, the classes, numbers, pricing and the coaches. Suited for gyms, sport clubs and personal trainers.',
     'category': 'Theme/Health and Fitness',
     'summary': 'Gym, Fitness, CrossFit, Sports club, Coach',
     'sequence': 300,

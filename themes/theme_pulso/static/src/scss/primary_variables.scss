@@ -8,36 +8,35 @@
 
 $o-color-palettes: map-merge($o-color-palettes, (
     'pulso-1': (
-        'o-color-1': #c6ff00,
-        'o-color-2': #ff3d00,
-        'o-color-3': #1a1a1a,
-        'o-color-4': #0d0d0d,
-        'o-color-5': #f5f5f5,
-        'menu': 4,
-        'footer': 4,
+        'o-color-1': #d7262b,
+        'o-color-2': #1e4fbf,
+        'o-color-3': #ecebe8,
+        'o-color-4': #ffffff,
+        'o-color-5': #000000,
+        'menu': 1,
+        'footer': 5,
     ),
     'pulso-2': (
-        'o-color-1': #ff3d00,
-        'o-color-2': #111111,
-        'o-color-3': #f2f2f2,
+        'o-color-1': #1e4fbf,
+        'o-color-2': #f2c200,
+        'o-color-3': #eceef2,
         'o-color-4': #ffffff,
-        'o-color-5': #111111,
+        'o-color-5': #0e1420,
         'menu': 1,
         'footer': 5,
     ),
     'pulso-3': (
-        'o-color-1': #00e5ff,
-        'o-color-2': #c6ff00,
-        'o-color-3': #141414,
-        'o-color-4': #0a0a0a,
-        'o-color-5': #f5f5f5,
+        'o-color-1': #f2c200,
+        'o-color-2': #d7262b,
+        'o-color-3': #2a2b2e,
+        'o-color-4': #1a1b1d,
+        'o-color-5': #f4f4f2,
         'menu': 4,
         'footer': 4,
     ),
 ));
 
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'pulso-1');
-$o-dark-color-palette-names: append($o-dark-color-palette-names, 'pulso-1');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'pulso-2');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'pulso-3');
 $o-dark-color-palette-names: append($o-dark-color-palette-names, 'pulso-3');

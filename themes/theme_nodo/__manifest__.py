@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Nodo Theme',
-    'description': 'Electric indigo on clean white with monospace details: a split intro, a bento grid of features, numbers, pricing comparison and the FAQ. Suited for startups, apps and software companies.',
+    'description': 'Cobalt and teal on blue ink, with drifting 3D glass blocks behind the intro: a split intro, a bento grid of features, numbers, pricing comparison and the FAQ. Suited for startups, apps and software companies.',
     'category': 'Theme/Technology',
     'summary': 'Startup, Software, App, SaaS, Technology',
     'sequence': 300,

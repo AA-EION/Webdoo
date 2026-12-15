@@ -8,29 +8,29 @@
 
 $o-color-palettes: map-merge($o-color-palettes, (
     'fogon-1': (
-        'o-color-1': #bc4b2f,
-        'o-color-2': #e9c46a,
-        'o-color-3': #f7efe6,
-        'o-color-4': #fffdf9,
-        'o-color-5': #2b1d16,
+        'o-color-1': #2f5d50,
+        'o-color-2': #d9a441,
+        'o-color-3': #e7e9e4,
+        'o-color-4': #ffffff,
+        'o-color-5': #1d1d1b,
         'menu': 1,
         'footer': 5,
     ),
     'fogon-2': (
-        'o-color-1': #9c2f22,
-        'o-color-2': #d4a373,
-        'o-color-3': #f3eadf,
+        'o-color-1': #7a1f1f,
+        'o-color-2': #d9a441,
+        'o-color-3': #ece8e3,
         'o-color-4': #ffffff,
-        'o-color-5': #24160f,
+        'o-color-5': #231a18,
         'menu': 1,
         'footer': 5,
     ),
     'fogon-3': (
-        'o-color-1': #e07a5f,
-        'o-color-2': #f2cc8f,
-        'o-color-3': #2a211d,
-        'o-color-4': #1a1411,
-        'o-color-5': #f7efe6,
+        'o-color-1': #d9a441,
+        'o-color-2': #6f9e8f,
+        'o-color-3': #2a2c29,
+        'o-color-4': #1d1d1b,
+        'o-color-5': #efeeea,
         'menu': 4,
         'footer': 4,
     ),
@@ -46,11 +46,11 @@ $o-dark-color-palette-names: append($o-dark-color-palette-names, 'fogon-3');
 //------------------------------------------------------------------------------
 
 $o-theme-font-configs: (
-    'Classical Humanist': (
-        'family': (Optima, Candara, 'Noto Sans', source-sans-pro, sans-serif),
+    'Humanist': (
+        'family': (Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif),
     ),
-    'Old Style': (
-        'family': ('Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif),
+    'Antique': (
+        'family': (Superclarendon, 'Bookman Old Style', 'URW Bookman', 'URW Bookman L', 'Georgia Pro', Georgia, serif),
     ),
     'System UI': (
         'family': (system-ui, sans-serif),
@@ -58,11 +58,11 @@ $o-theme-font-configs: (
     'Neo-Grotesque': (
         'family': (Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif),
     ),
-    'Humanist': (
-        'family': (Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif),
-    ),
     'Geometric Humanist': (
         'family': (Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif),
+    ),
+    'Classical Humanist': (
+        'family': (Optima, Candara, 'Noto Sans', source-sans-pro, sans-serif),
     ),
     'Industrial': (
         'family': (Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif),
@@ -73,14 +73,14 @@ $o-theme-font-configs: (
     'Transitional': (
         'family': (Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif),
     ),
+    'Old Style': (
+        'family': ('Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif),
+    ),
     'Didone': (
         'family': (Didot, 'Bodoni MT', 'Noto Serif Display', 'URW Palladio L', P052, Sylfaen, serif),
     ),
     'Slab Serif': (
         'family': (Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', 'Sitka Small', serif),
-    ),
-    'Antique': (
-        'family': (Superclarendon, 'Bookman Old Style', 'URW Bookman', 'URW Bookman L', 'Georgia Pro', Georgia, serif),
     ),
     'Handwritten': (
         'family': ('Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive),
@@ -100,10 +100,10 @@ $o-theme-font-configs: (
 $o-website-values-palettes: (
     (
         'color-palettes-name': 'fogon-1',
-        'font': 'Classical Humanist',
-        'headings-font': 'Old Style',
-        'navbar-font': 'Classical Humanist',
-        'buttons-font': 'Classical Humanist',
+        'font': 'Humanist',
+        'headings-font': 'Antique',
+        'navbar-font': 'Humanist',
+        'buttons-font': 'Humanist',
         'header-template': 'boxed',
         'footer-template': 'call_to_action',
         'header-links-style': 'default',

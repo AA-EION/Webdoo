@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Código Theme',
-    'description': 'Terminal dark with a green accent and monospace headings: a split intro, projects grid, skills in numbers, a timeline and contact. Suited for developers, freelancers and open-source projects.',
+    'description': 'White paper, link blue and syntax magenta with monospace headings over a 3D wireframe terrain: a split intro, projects grid, skills in numbers, a timeline and contact. Suited for developers, freelancers and open-source projects.',
     'category': 'Theme/Personal',
     'summary': 'Developer, Portfolio, Open source, Documentation, Freelance',
     'sequence': 300,
