@@ -1,4 +1,1 @@
-from . import test_tools
-from . import test_http
-from . import test_coverage
-from . import test_builder_tools
+from . import test_builder_tools, test_coverage, test_http, test_tools

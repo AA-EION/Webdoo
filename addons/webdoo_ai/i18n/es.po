@@ -1,0 +1,1082 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_ai
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: webdoo_ai
+#: model:ir.module.module,description:base.module_webdoo_ai
+msgid ""
+"\n"
+"The AI engine writes, translates and optimizes the content of the website,\n"
+"without depending on any outside service:\n"
+"\n"
+"* **My AI agent (MCP)**: no key. Webdoo leaves the AI work as tasks and the\n"
+"  agent connected to the Webdoo MCP server (Claude, ChatGPT, Cursor...) does it.\n"
+"* **Sign in with an AI account**: ChatGPT (Plus or Pro plan), OpenRouter,\n"
+"  Hugging Face.\n"
+"* **API key**: OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, xAI, Groq,\n"
+"  OpenRouter, Hugging Face, Ollama or any OpenAI-compatible API. The models are\n"
+"  listed from the provider.\n"
+"\n"
+"It also replaces the remote services of the website configurator (industries,\n"
+"texts), the editor (AI text, translation) and the image library (Openverse, or\n"
+"Pexels with your key).\n"
+msgstr ""
+"\n"
+"El motor de IA escribe, traduce y optimiza el contenido del sitio web, sin\n"
+"depender de ningún servicio externo:\n"
+"\n"
+"* **Mi agente de IA (MCP)**: sin clave. Webdoo deja el trabajo de IA como tareas y\n"
+"  el agente conectado al servidor MCP de Webdoo (Claude, ChatGPT, Cursor...) las hace.\n"
+"* **Iniciar sesión con una cuenta de IA**: ChatGPT (plan Plus o Pro), OpenRouter,\n"
+"  Hugging Face.\n"
+"* **Clave de API**: OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, xAI, Groq,\n"
+"  OpenRouter, Hugging Face, Ollama o cualquier API compatible con OpenAI. Los\n"
+"  modelos se listan desde el proveedor.\n"
+"\n"
+"También reemplaza los servicios remotos del configurador del sitio web (sectores,\n"
+"textos), del editor (texto con IA, traducción) y de la biblioteca de imágenes\n"
+"(Openverse, o Pexels con tu clave).\n"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "%s models found."
+msgstr "%s modelos encontrados."
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.xml:0
+#: code:addons/webdoo_ai/static/src/editor/ai_plugin.js:0
+msgid "AI"
+msgstr "IA"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+#: model:ir.actions.server,name:webdoo_ai.webdoo_ai_engine_action
+#: model:ir.ui.menu,name:webdoo_ai.menu_webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "AI engine"
+msgstr "Motor de IA"
+
+#. module: webdoo_ai
+#: model:ir.model,name:webdoo_ai.model_webdoo_ai_engine
+msgid "AI engine of the website"
+msgstr "Motor de IA del sitio web"
+
+#. module: webdoo_ai
+#: model:ir.module.module,summary:base.module_webdoo_ai
+msgid ""
+"AI engine of the website: your own agent (MCP), an AI account (OAuth) or an "
+"API key"
+msgstr ""
+"Motor de IA del sitio web: tu propio agente (MCP), una cuenta de IA (OAuth) "
+"o una clave de API"
+
+#. module: webdoo_ai
+#: model:ir.model,name:webdoo_ai.model_webdoo_ai_model
+msgid "AI model offered by a provider"
+msgstr "Modelo de IA ofrecido por un proveedor"
+
+#. module: webdoo_ai
+#: model:ir.model,name:webdoo_ai.model_webdoo_ai_task
+msgid "AI task for the connected agent"
+msgstr "Tarea de IA para el agente conectado"
+
+#. module: webdoo_ai
+#: model:ir.actions.act_window,name:webdoo_ai.webdoo_ai_task_action
+#: model:ir.ui.menu,name:webdoo_ai.menu_webdoo_ai_tasks
+msgid "AI tasks"
+msgstr "Tareas de IA"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__base_url
+msgid "API URL"
+msgstr "URL de la API"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__api_key
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__mode__api
+msgid "API key"
+msgstr "Clave de API"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__access_token
+msgid "Access Token"
+msgstr "Token de acceso"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__oauth_provider
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Add the API key and choose a model."
+msgstr "Agrega la clave de API y elige un modelo."
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__chatgpt_return_url
+msgid "Address shown after signing in"
+msgstr "Dirección mostrada después de iniciar sesión"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid ""
+"After you allow Webdoo in ChatGPT, your browser opens an address that starts with\n"
+"                                <code>http://127.0.0.1:1455</code> and shows an error page. That is expected: copy the\n"
+"                                whole address from the address bar and paste it here."
+msgstr ""
+"Después de permitir Webdoo en ChatGPT, tu navegador abre una dirección que empieza por\n"
+"                                <code>http://127.0.0.1:1455</code> y muestra una página de error. Es lo esperado: copia la\n"
+"                                dirección completa de la barra de direcciones y pégala aquí."
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__anthropic
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__anthropic
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__anthropic
+msgid "Anthropic (Claude)"
+msgstr "Anthropic (Claude)"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__field_name
+msgid "Applies to field"
+msgstr "Aplica al campo"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__res_model
+msgid "Applies to model"
+msgstr "Aplica al modelo"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__res_id
+msgid "Applies to record"
+msgstr "Aplica al registro"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_writer.js:0
+msgid "Better for search engines"
+msgstr "Mejor para los buscadores"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.xml:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_task_view_form
+msgid "Cancel task"
+msgstr "Cancelar tarea"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_task__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__oauth_provider__chatgpt
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__chatgpt
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__chatgpt
+msgid "ChatGPT (Plus or Pro plan)"
+msgstr "ChatGPT (plan Plus o Pro)"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "ChatGPT did not allow using the plan. A Plus or Pro plan is needed."
+msgstr "ChatGPT no permitió usar el plan. Se necesita un plan Plus o Pro."
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__chatgpt_paste
+msgid "Chatgpt Paste"
+msgstr "Pegado de ChatGPT"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Choose \"Sign in with an AI account\" first."
+msgstr "Primero elige \"Iniciar sesión con una cuenta de IA\"."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Choose a model for the AI engine first."
+msgstr "Primero elige un modelo para el motor de IA."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Choose a provider first."
+msgstr "Primero elige un proveedor."
+
+#. module: webdoo_ai
+#: model:ir.actions.server,name:webdoo_ai.webdoo_ai_engine_setup_action
+msgid "Choose the AI engine"
+msgstr "Elige el motor de IA"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid ""
+"Claude Max, Ultra and Team plans include monthly Claude API credits: link a Claude Console\n"
+"                            organization in your Claude billing settings and create the key there."
+msgstr ""
+"Los planes Claude Max, Ultra y Team incluyen créditos mensuales de la API de Claude: vincula una organización\n"
+"                            de Claude Console en la configuración de facturación de Claude y crea allí la clave."
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid ""
+"Connect your own AI agent (Claude, ChatGPT, Cursor, VS Code…) to this site through MCP.\n"
+"                            No API key is needed: Webdoo leaves the AI work as tasks and your agent does it with the\n"
+"                            website tools."
+msgstr ""
+"Conecta tu propio agente de IA (Claude, ChatGPT, Cursor, VS Code…) a este sitio mediante MCP.\n"
+"                            No se necesita clave de API: Webdoo deja el trabajo de IA como tareas y tu agente lo hace con las\n"
+"                            herramientas del sitio web."
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__connected
+msgid "Connected"
+msgstr "Conectado"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/controllers/main.py:0
+msgid "Could not download the image: %s"
+msgstr "No se pudo descargar la imagen: %s"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Could not reach the provider: %s"
+msgstr "No se pudo contactar al proveedor: %s"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_task_view_list
+msgid "Created"
+msgstr "Creada"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__create_uid
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_model__create_uid
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__create_date
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_model__create_date
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid ""
+"Creates an OpenRouter key on your account; you choose any model OpenRouter "
+"offers."
+msgstr ""
+"Crea una clave de OpenRouter en tu cuenta; eliges cualquier modelo que "
+"ofrezca OpenRouter."
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__deepseek
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__deepseek
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__deepseek
+msgid "DeepSeek"
+msgstr "DeepSeek"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__display_name
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_model__display_name
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__display_name
+#: model:ir.model.fields,field_description:webdoo_ai.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_task__state__done
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_task_view_search
+msgid "Done"
+msgstr "Hecha"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__done_date
+msgid "Done Date"
+msgstr "Fecha de finalización"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.xml:0
+msgid "E.g. Write a short presentation of our bakery for the home page"
+msgstr ""
+"Ej.: Escribe una presentación corta de nuestra panadería para la página de "
+"inicio"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__provider
+msgid "Engine provider"
+msgstr "Proveedor del motor"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Finish sign-in"
+msgstr "Terminar inicio de sesión"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_writer.js:0
+msgid "Fix spelling and grammar"
+msgstr "Corregir ortografía y gramática"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.xml:0
+msgid "Generate"
+msgstr "Generar"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Get a key"
+msgstr "Obtener una clave"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__gemini
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__gemini
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__gemini
+msgid "Google Gemini"
+msgstr "Google Gemini"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__groq
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__groq
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__groq
+msgid "Groq"
+msgstr "Groq"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__mode
+msgid "How Webdoo uses AI"
+msgstr "Cómo usa Webdoo la IA"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__huggingface
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__oauth_provider__huggingface
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__huggingface
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__huggingface
+msgid "Hugging Face"
+msgstr "Hugging Face"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__id
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_model__id
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__id
+#: model:ir.model.fields,field_description:webdoo_ai.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_task__kind__images
+msgid "Image descriptions"
+msgstr "Descripciones de imágenes"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Image library"
+msgstr "Biblioteca de imágenes"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_writer.js:0
+msgid "Improve writing"
+msgstr "Mejorar la redacción"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid ""
+"In your agent, add a custom connector (remote MCP server) with this\n"
+"                            address and sign in with your Webdoo account. Then use the prompt\n"
+"                            \"Do the pending Webdoo AI tasks\" or ask it to optimize the site."
+msgstr ""
+"En tu agente, agrega un conector personalizado (servidor MCP remoto) con esta\n"
+"                            dirección e inicia sesión con tu cuenta de Webdoo. Luego usa la instrucción\n"
+"                            \"Haz las tareas de IA pendientes de Webdoo\" o pídele que optimice el sitio."
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.xml:0
+msgid "Insert"
+msgstr "Insertar"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__system
+msgid "Instructions"
+msgstr "Instrucciones"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__key_url
+msgid "Key Url"
+msgstr "URL de la clave"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__lang
+msgid "Lang"
+msgstr "Idioma"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__last_error
+msgid "Last Error"
+msgstr "Último error"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__write_uid
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_model__write_uid
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__write_date
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_model__write_date
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Later"
+msgstr "Más tarde"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "MCP server address"
+msgstr "Dirección del servidor MCP"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_writer.js:0
+msgid "Make longer"
+msgstr "Hacer más largo"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_writer.js:0
+msgid "Make shorter"
+msgstr "Hacer más corto"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__mcp_url
+msgid "Mcp Url"
+msgstr "URL de MCP"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__mistral
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__mistral
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__mistral
+msgid "Mistral AI"
+msgstr "Mistral AI"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__model_id
+msgid "Model"
+msgstr "Modelo"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__model_count
+msgid "Model Count"
+msgstr "Cantidad de modelos"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_model__model
+msgid "Model ID"
+msgstr "ID del modelo"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_writer.js:0
+msgid "More friendly"
+msgstr "Más cercano"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_writer.js:0
+msgid "More professional"
+msgstr "Más profesional"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__mode__mcp
+msgid "My AI agent (MCP)"
+msgstr "Mi agente de IA (MCP)"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__name
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_model__name
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__needs_base_url
+msgid "Needs Base Url"
+msgstr "Necesita URL base"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "No AI engine yet."
+msgstr "Aún no hay motor de IA."
+
+#. module: webdoo_ai
+#: model_terms:ir.actions.act_window,help:webdoo_ai.webdoo_ai_task_action
+msgid "No AI tasks"
+msgstr "No hay tareas de IA"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__mode__none
+msgid "Not configured"
+msgstr "Sin configurar"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__oauth_client_id
+msgid "Oauth Client"
+msgstr "Cliente OAuth"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__oauth_pending
+msgid "Oauth Pending"
+msgstr "OAuth pendiente"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__oauth_state
+msgid "Oauth State"
+msgstr "Estado de OAuth"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__oauth_verifier
+msgid "Oauth Verifier"
+msgstr "Verificador de OAuth"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__ollama
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__ollama
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__ollama
+msgid "Ollama (local models)"
+msgstr "Ollama (modelos locales)"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,help:webdoo_ai.field_webdoo_ai_engine__base_url
+msgid "Only for Ollama or another OpenAI-compatible API."
+msgstr "Solo para Ollama u otra API compatible con OpenAI."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/controllers/main.py:0
+msgid "Only internal users can translate with AI."
+msgstr "Solo los usuarios internos pueden traducir con IA."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/controllers/main.py:0
+msgid "Only internal users can use AI text generation."
+msgstr "Solo los usuarios internos pueden generar texto con IA."
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.oauth_done
+msgid "Open the AI engine"
+msgstr "Abrir el motor de IA"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__openai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__openai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__openai
+msgid "OpenAI"
+msgstr "OpenAI"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__openrouter
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__oauth_provider__openrouter
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__openrouter
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__openrouter
+msgid "OpenRouter"
+msgstr "OpenRouter"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_task__kind__optimize
+msgid "Optimize the site"
+msgstr "Optimizar el sitio"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,help:webdoo_ai.field_webdoo_ai_engine__pexels_api_key
+msgid ""
+"Optional. Without it the image library uses Openverse (free licensed "
+"images)."
+msgstr ""
+"Opcional. Sin ella la biblioteca de imágenes usa Openverse (imágenes con "
+"licencia libre)."
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__custom
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__custom
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__custom
+msgid "Other OpenAI-compatible API"
+msgstr "Otra API compatible con OpenAI"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.xml:0
+msgid "Other instruction..."
+msgstr "Otra instrucción..."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Paste the address of the page you landed on after signing in."
+msgstr ""
+"Pega la dirección de la página a la que llegaste después de iniciar sesión."
+
+#. module: webdoo_ai
+#: model:ir.model.fields,help:webdoo_ai.field_webdoo_ai_engine__chatgpt_return_url
+msgid "Paste the full address of the page you landed on after signing in."
+msgstr ""
+"Pega la dirección completa de la página a la que llegaste después de iniciar"
+" sesión."
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_task__state__pending
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_task_view_search
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Pending AI tasks"
+msgstr "Tareas de IA pendientes"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__pending_task_count
+msgid "Pending Task Count"
+msgstr "Cantidad de tareas pendientes"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__pexels_api_key
+msgid "Pexels API key"
+msgstr "Clave de API de Pexels"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__prompt
+msgid "Prompt"
+msgstr "Instrucción"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__api_provider
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_model__provider
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Ready: %s"
+msgstr "Listo: %s"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Ready: %s, %s"
+msgstr "Listo: %s, %s"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__refresh_token
+msgid "Refresh Token"
+msgstr "Token de actualización"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Refresh models"
+msgstr "Actualizar modelos"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Refresh the list, then choose"
+msgstr "Actualiza la lista y luego elige"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_task_view_form
+msgid "Request"
+msgstr "Solicitud"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__result
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_task_view_form
+msgid "Result"
+msgstr "Resultado"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.js:0
+#: code:addons/webdoo_ai/static/src/editor/ai_plugin.js:0
+msgid "Rewrite with AI"
+msgstr "Reescribir con IA"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_task__kind__seo
+msgid "SEO"
+msgstr "SEO"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Save"
+msgstr "Guardar"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "See tasks"
+msgstr "Ver tareas"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.xml:0
+msgid "Selected text"
+msgstr "Texto seleccionado"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid ""
+"Sent to your AI agent as task #%s. Ask your agent (connected through MCP) to"
+" complete the pending Webdoo AI tasks."
+msgstr ""
+"Enviado a tu agente de IA como la tarea #%s. Pídele a tu agente (conectado "
+"mediante MCP) que complete las tareas de IA pendientes de Webdoo."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Set up the AI engine first (Website > Configuration > AI engine)."
+msgstr ""
+"Primero configura el motor de IA (Sitio web > Configuración > Motor de IA)."
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Sign in again."
+msgstr "Inicia sesión de nuevo."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Sign in and choose a model."
+msgstr "Inicia sesión y elige un modelo."
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__mode__oauth
+msgid "Sign in with an AI account"
+msgstr "Iniciar sesión con una cuenta de IA"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Sign out"
+msgstr "Cerrar sesión"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.oauth_done
+msgid "Signed in"
+msgstr "Sesión iniciada"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__account
+msgid "Signed in as"
+msgstr "Sesión iniciada como"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Signed in with ChatGPT."
+msgstr "Sesión iniciada con ChatGPT."
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Start again"
+msgstr "Empezar de nuevo"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__state
+msgid "State"
+msgstr "Estado"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__status
+msgid "Status"
+msgstr "Estado"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_task.py:0
+msgid "Task #%s is not pending."
+msgstr "La tarea #%s no está pendiente."
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "Test"
+msgstr "Probar"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/controllers/main.py:0
+msgid "Text from the editor"
+msgstr "Texto del editor"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "The AI engine answered: %s"
+msgstr "El motor de IA respondió: %s"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.js:0
+msgid "The AI engine did not answer."
+msgstr "El motor de IA no respondió."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "The AI engine did not return valid data."
+msgstr "El motor de IA no devolvió datos válidos."
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.oauth_done
+msgid ""
+"The AI engine is connected. You can close this tab and go back to Webdoo."
+msgstr ""
+"El motor de IA está conectado. Puedes cerrar esta pestaña y volver a Webdoo."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid ""
+"The address does not include the app registration from ChatGPT. Copy the "
+"whole address and try again."
+msgstr ""
+"La dirección no incluye el registro de la aplicación de ChatGPT. Copia la "
+"dirección completa e inténtalo de nuevo."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/controllers/main.py:0
+msgid "The image is too large."
+msgstr "La imagen es demasiado grande."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_task.py:0
+msgid "The record of task #%s no longer exists."
+msgstr "El registro de la tarea #%s ya no existe."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "The sign-in could not be verified. Start it again."
+msgstr "No se pudo verificar el inicio de sesión. Empiézalo de nuevo."
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.oauth_done
+msgid "The sign-in did not work"
+msgstr "El inicio de sesión no funcionó"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "The sign-in expired. Sign in again in the AI engine settings."
+msgstr ""
+"La sesión expiró. Inicia sesión de nuevo en la configuración del motor de "
+"IA."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/controllers/main.py:0
+msgid ""
+"The text you are trying to translate is too long. Please select less text "
+"and try it again."
+msgstr ""
+"El texto que intentas traducir es demasiado largo. Selecciona menos texto e "
+"inténtalo de nuevo."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/controllers/main.py:0
+msgid "This image format is not supported."
+msgstr "Este formato de imagen no es compatible."
+
+#. module: webdoo_ai
+#: model:ir.model.constraint,message:webdoo_ai.constraint_webdoo_ai_model_unique_model
+msgid "This model is already listed."
+msgstr "Este modelo ya está en la lista."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "This provider has no sign-in."
+msgstr "Este proveedor no tiene inicio de sesión."
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__token_expiry
+msgid "Token Expiry"
+msgstr "Vencimiento del token"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_task__kind__translate
+msgid "Translate"
+msgstr "Traducir"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/controllers/main.py:0
+msgid "Translate to %s"
+msgstr "Traducir al %s"
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_task.py:0
+msgid "Unknown field %s."
+msgstr "Campo desconocido %s."
+
+#. module: webdoo_ai
+#: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_task__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid ""
+"Uses Hugging Face Inference Providers, billed to your Hugging Face account.\n"
+"                            This site must be reachable from the internet over HTTPS."
+msgstr ""
+"Usa los proveedores de inferencia de Hugging Face, facturados a tu cuenta de Hugging Face.\n"
+"                            Este sitio debe ser accesible desde internet por HTTPS."
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid ""
+"Uses your ChatGPT Plus or Pro plan, with the weekly limit you set in "
+"ChatGPT."
+msgstr ""
+"Usa tu plan ChatGPT Plus o Pro, con el límite semanal que fijaste en "
+"ChatGPT."
+
+#. module: webdoo_ai
+#: model:ir.module.module,shortdesc:base.module_webdoo_ai
+msgid "Webdoo AI"
+msgstr "IA de Webdoo"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid ""
+"Webdoo uses AI to write, translate and optimize the content of your website.\n"
+"                            Choose how. Everything also works without AI, with the template texts."
+msgstr ""
+"Webdoo usa IA para escribir, traducir y optimizar el contenido de tu sitio web.\n"
+"                            Elige cómo. Todo funciona también sin IA, con los textos de las plantillas."
+
+#. module: webdoo_ai
+#: model:ir.model,name:webdoo_ai.model_website
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.xml:0
+msgid "What should the AI do?"
+msgstr "¿Qué debe hacer la IA?"
+
+#. module: webdoo_ai
+#: model_terms:ir.actions.act_window,help:webdoo_ai.webdoo_ai_task_action
+msgid ""
+"When the AI engine is your own agent (MCP), the AI work waits here until "
+"your agent does it."
+msgstr ""
+"Cuando el motor de IA es tu propio agente (MCP), el trabajo de IA espera "
+"aquí hasta que tu agente lo haga."
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_task__kind__text
+msgid "Write text"
+msgstr "Escribir texto"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_plugin.js:0
+msgid "Write text with AI"
+msgstr "Escribir texto con IA"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.js:0
+msgid "Write with AI"
+msgstr "Escribir con IA"
+
+#. module: webdoo_ai
+#. odoo-javascript
+#: code:addons/webdoo_ai/static/src/editor/ai_dialog.xml:0
+msgid "Writing..."
+msgstr "Escribiendo..."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid "Your AI agent does the work through MCP."
+msgstr "Tu agente de IA hace el trabajo mediante MCP."
+
+#. module: webdoo_ai
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
+msgid ""
+"Your AI engine is your own agent through MCP: ask it to run the pending AI "
+"tasks."
+msgstr ""
+"Tu motor de IA es tu propio agente mediante MCP: pídele que ejecute las "
+"tareas de IA pendientes."
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "http://127.0.0.1:1455/auth/callback?code=…"
+msgstr "http://127.0.0.1:1455/auth/callback?code=…"
+
+#. module: webdoo_ai
+#: model_terms:ir.ui.view,arch_db:webdoo_ai.webdoo_ai_engine_view_form
+msgid "http://localhost:11434/v1"
+msgstr "http://localhost:11434/v1"
+
+#. module: webdoo_ai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__xai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__xai
+#: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__xai
+msgid "xAI (Grok)"
+msgstr "xAI (Grok)"

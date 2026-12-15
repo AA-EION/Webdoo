@@ -6,6 +6,7 @@ import time
 from collections import defaultdict, deque
 
 from odoo.http import request
+
 from odoo.addons.website.controllers.form import WebsiteForm
 
 _logger = logging.getLogger(__name__)

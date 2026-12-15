@@ -74,4 +74,3 @@ class SystemdDriver(Driver):
             tmp.unlink()
         os.symlink(os.path.relpath(target, self.root), tmp)
         os.replace(tmp, self.root / 'current')
-

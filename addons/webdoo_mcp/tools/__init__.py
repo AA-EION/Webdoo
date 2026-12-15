@@ -112,12 +112,14 @@ def _installed_modules(env):
 
 
 # Herramientas propias de Webdoo
-from . import core  # noqa: E402
-from . import website  # noqa: E402
-from . import modules  # noqa: E402
-from . import blocks  # noqa: E402
-from . import design  # noqa: E402
-from . import site  # noqa: E402
-from . import admin  # noqa: E402
-from . import settings  # noqa: E402
-from . import apps  # noqa: E402
+from . import (
+    admin,  # noqa: E402
+    apps,  # noqa: E402
+    blocks,  # noqa: E402
+    core,  # noqa: E402
+    design,  # noqa: E402
+    modules,  # noqa: E402
+    settings,  # noqa: E402
+    site,  # noqa: E402
+    website,  # noqa: E402
+)

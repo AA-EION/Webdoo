@@ -3,8 +3,9 @@
 from datetime import timedelta
 
 from odoo import Command, fields
-from odoo.addons.digest.tests.common import TestDigestCommon
 from odoo.tests import tagged
+
+from odoo.addons.digest.tests.common import TestDigestCommon
 
 
 @tagged('post_install', '-at_install')

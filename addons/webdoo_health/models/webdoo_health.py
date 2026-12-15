@@ -3,7 +3,8 @@ import json
 import logging
 from urllib.parse import urlparse
 
-from lxml import etree, html as lxml_html
+from lxml import etree
+from lxml import html as lxml_html
 
 from odoo import _, api, fields, models, tools
 from odoo.tools import file_open

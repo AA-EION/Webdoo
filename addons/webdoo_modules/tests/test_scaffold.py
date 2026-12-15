@@ -6,7 +6,7 @@ from pathlib import Path
 from lxml import etree
 
 from odoo.tests import BaseCase, tagged
-from odoo.tools.webdoo_package import inspect_zip, build_package
+from odoo.tools.webdoo_package import build_package, inspect_zip
 from odoo.tools.webdoo_scaffold import ScaffoldError, new_module
 
 

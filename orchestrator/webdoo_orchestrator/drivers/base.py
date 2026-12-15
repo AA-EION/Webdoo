@@ -21,7 +21,6 @@ class Driver:
         """
         raise NotImplementedError
 
-
     def has_series(self, series, upgrade=False):
         raise NotImplementedError
 

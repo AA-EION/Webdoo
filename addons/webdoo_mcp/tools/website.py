@@ -195,7 +195,7 @@ def website_get_settings(env, website_id=None):
 
 
 @mcp_tool('website_set_settings', title="Change website settings",
-          dynamic_gates=lambda env, args: {'secrets'} if set((args.get('values') or {})) & SECRET_SETTINGS else set(),
+          dynamic_gates=lambda env, args: {'secrets'} if set(args.get('values') or {}) & SECRET_SETTINGS else set(),
           description="Change name, domain, languages, social links, cookie bar, blocking of third-party "
                       "embeds, analytics, CDN, header search and other settings of a website.",
           schema={'type': 'object', 'required': ['values'], 'properties': {

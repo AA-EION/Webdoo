@@ -1,4 +1,2 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
-from . import models
-from . import controllers
-from . import mcp_tools
+from . import controllers, mcp_tools, models

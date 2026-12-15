@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 from datetime import timedelta
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.tools import BinaryBytes
 from odoo.tools.misc import file_open
 

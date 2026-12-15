@@ -18,7 +18,7 @@ ask for reduced motion, and the block keeps its normal background when the
 browser has no WebGL. Without this module a block just shows its normal
 background, so sites stay portable.
 """,
-    'version': '1.0',
+    'version': '1.0.0',
     'depends': ['website'],
     'data': [
         'views/snippets.xml',

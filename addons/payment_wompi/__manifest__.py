@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Payment Provider: Wompi',
-    'version': '1.0',
+    'version': '1.0.0',
     'category': 'Accounting/Payment Providers',
     'sequence': 350,
     'summary': "Colombian payment provider (Bancolombia): cards, PSE, Nequi and Bancolombia transfers.",

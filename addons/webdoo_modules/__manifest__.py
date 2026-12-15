@@ -16,7 +16,7 @@ Code is never written by Webdoo itself: packages are applied by the Webdoo
 orchestrator (module webdoo_orchestrator), or in development mode directly.
 """,
     'category': 'Administration',
-    'version': '20.0.1.0.0',
+    'version': '1.0.0',
     'depends': ['base_setup', 'web'],
     'data': [
         'security/ir.access.csv',

@@ -23,7 +23,7 @@ still for visitors who ask for reduced motion. Without this module the
 blocks keep their normal background and the texts and images show as usual,
 so sites stay portable.
 """,
-    'version': '1.0',
+    'version': '1.0.0',
     'depends': ['website'],
     'data': [
         'views/snippets.xml',

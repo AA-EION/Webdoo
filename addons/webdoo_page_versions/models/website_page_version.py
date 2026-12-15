@@ -6,6 +6,7 @@ from psycopg2.extras import Json as PgJson
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import html_sanitize
+
 from odoo.addons.html_editor.models.diff_utils import generate_comparison
 
 # Las ediciones de un mismo usuario dentro de esta ventana son una sola sesión:

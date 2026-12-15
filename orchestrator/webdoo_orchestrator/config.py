@@ -22,7 +22,7 @@ class Postgres:
 
     def password(self):
         if self.password_file and os.path.exists(self.password_file):
-            return Path(self.password_file).read_text().strip()
+            return Path(self.password_file).read_text(encoding='utf-8').strip()
         return ''
 
 
@@ -67,7 +67,7 @@ class Config:
     systemd: Systemd = field(default_factory=Systemd)
 
     def secret(self):
-        value = os.environ.get('WEBDOO_ORCHESTRATOR_SECRET') or Path(self.secret_file).read_text().strip()
+        value = os.environ.get('WEBDOO_ORCHESTRATOR_SECRET') or Path(self.secret_file).read_text(encoding='utf-8').strip()
         if len(value) < 32:
             raise ValueError('the orchestrator secret must have at least 32 characters')
         return value

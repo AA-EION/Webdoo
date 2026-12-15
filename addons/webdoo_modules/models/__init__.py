@@ -1,3 +1,1 @@
-from . import webdoo_module_source
-from . import webdoo_module_package
-from . import ir_module_module
+from . import ir_module_module, webdoo_module_package, webdoo_module_source

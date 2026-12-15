@@ -1,5 +1,5 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
@@ -41,7 +41,7 @@ class WebdooBackup(models.Model):
             created = item.get('created')
             self.sudo().create({
                 'backup_id': item['id'], 'label': item.get('label'), 'series': item.get('series'),
-                'created': datetime.fromtimestamp(created, timezone.utc).replace(tzinfo=None) if created else False,
+                'created': datetime.fromtimestamp(created, UTC).replace(tzinfo=None) if created else False,
             })
         for backup_id, record in known.items():
             if backup_id not in seen:

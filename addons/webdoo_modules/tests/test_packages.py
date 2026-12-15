@@ -1,10 +1,10 @@
-from odoo.tools.binary import BinaryBytes
 import os
 from unittest.mock import patch
 
 from odoo import release
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
+from odoo.tools.binary import BinaryBytes
 
 from .common import make_zip
 

@@ -27,7 +27,6 @@ def _image(data_base64):
         raise ValueError("image_base64 is not valid base64") from e
 
 
-
 def _get(env, model, record_id):
     record = env[model].browse(record_id).exists()
     if not record:

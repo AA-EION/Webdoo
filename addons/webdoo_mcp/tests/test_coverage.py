@@ -85,7 +85,10 @@ class TestOneMcpServer(TransactionCase):
         self.assertIn('/mcp/agent', text)
 
     def test_mcp_routes_belong_to_webdoo_mcp(self):
-        from odoo.addons.webdoo_mcp.models.ir_http import _endpoint_module, only_webdoo_mcp  # noqa: PLC0415
+        from odoo.addons.webdoo_mcp.models.ir_http import (  # noqa: PLC0415
+            _endpoint_module,
+            only_webdoo_mcp,
+        )
         routing_map = self.env['ir.http'].routing_map()
         rules = [rule for rule in routing_map.iter_rules() if rule.rule == '/mcp']
         self.assertTrue(rules)

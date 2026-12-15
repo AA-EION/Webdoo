@@ -42,6 +42,7 @@ class TestCompressedTranslations(TransactionCase):
         import tempfile
         from pathlib import Path
         from unittest.mock import patch
+
         from odoo.tools import config, webdoo_i18n
         from odoo.tools.misc import file_path
 

@@ -189,4 +189,3 @@ class DockerDriver(Driver):
         except Exception:
             self.api.request('POST', f'/containers/{web["Id"]}/rename?name={name}')
             raise
-

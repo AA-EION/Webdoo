@@ -11,7 +11,8 @@ import logging
 import sys
 from pathlib import Path
 
-from . import autotune, config as config_mod
+from . import autotune
+from . import config as config_mod
 from .api import serve
 from .drivers import make_driver
 from .engine import Engine
@@ -54,10 +55,10 @@ def main(argv=None):
             bundled = cfg.postgres.mode == 'bundled'
         tuning = autotune.compute(autotune.detect(), 512 if reserve is None else reserve, bundled)
         if args.odoo_conf:
-            base = Path(args.base).read_text() if args.base else '[options]\n'
-            Path(args.odoo_conf).write_text(base.rstrip('\n') + '\n# autotune\n' + autotune.odoo_options(tuning))
+            base = Path(args.base).read_text(encoding='utf-8') if args.base else '[options]\n'
+            Path(args.odoo_conf).write_text(base.rstrip('\n') + '\n# autotune\n' + autotune.odoo_options(tuning), encoding='utf-8')
         if args.postgres_conf:
-            Path(args.postgres_conf).write_text(autotune.postgres_options(tuning))
+            Path(args.postgres_conf).write_text(autotune.postgres_options(tuning), encoding='utf-8')
         print(json.dumps(tuning.to_dict(), indent=1))  # noqa: T201
         return 0
 

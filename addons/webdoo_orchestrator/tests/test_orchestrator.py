@@ -6,9 +6,8 @@ from unittest.mock import patch
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
-from odoo.addons.webdoo_modules.tests.common import make_zip
-
 from .common import ManagedInstanceCase
+from odoo.addons.webdoo_modules.tests.common import make_zip
 
 
 @tagged('post_install', '-at_install')

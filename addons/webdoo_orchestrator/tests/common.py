@@ -91,4 +91,3 @@ class ManagedInstanceCase(TransactionCase):
             if job.state != 'running':
                 return
             time.sleep(0.1)
-

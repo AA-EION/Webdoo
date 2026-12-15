@@ -8,12 +8,18 @@ from datetime import timedelta
 from urllib.parse import urlencode, urlsplit
 
 from odoo import fields, http
-from odoo.exceptions import AccessDenied, AccessError, MissingError, UserError, ValidationError
+from odoo.exceptions import (
+    AccessDenied,
+    AccessError,
+    MissingError,
+    UserError,
+    ValidationError,
+)
 from odoo.http import request
 from odoo.tools import json_default
 
-from odoo.addons.webdoo_mcp.tools import Tool
 from odoo.addons.webdoo_mcp.prompts import installed_prompts
+from odoo.addons.webdoo_mcp.tools import Tool
 
 _logger = logging.getLogger(__name__)
 

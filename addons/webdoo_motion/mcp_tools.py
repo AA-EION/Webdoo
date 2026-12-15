@@ -1,7 +1,13 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 """Herramientas MCP de webdoo_motion: fondos animados, efectos de animación y de imagen."""
 from odoo.addons.webdoo_mcp.tools import mcp_tool
-from odoo.addons.webdoo_mcp.tools.blocks import BLOCK, PAGE, TARGET, _doc, register_animation_effect
+from odoo.addons.webdoo_mcp.tools.blocks import (
+    BLOCK,
+    PAGE,
+    TARGET,
+    _doc,
+    register_animation_effect,
+)
 from odoo.addons.webdoo_mcp.tools.page_html import describe_element, set_attributes
 
 SCENES = {

@@ -55,6 +55,6 @@ class TestWebdooRecords(TransactionCase):
             self.assertEqual(webdoo_records.available_versions(module_dir), ['20.0.1.0.0', '20.0.1.1.0'])
             self.assertEqual(len(webdoo_records.check_chain(module_dir)), 1)
             os.makedirs(os.path.join(module_dir, 'migrations', '1.1.0'))
-            with open(os.path.join(module_dir, 'migrations', '1.1.0', 'pre-migrate.py'), 'w') as f:
+            with open(os.path.join(module_dir, 'migrations', '1.1.0', 'pre-migrate.py'), 'w', encoding='utf-8') as f:
                 f.write('def migrate(cr, version):\n    pass\n')
             self.assertEqual(webdoo_records.check_chain(module_dir), [])

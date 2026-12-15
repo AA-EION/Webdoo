@@ -1,2 +1,1 @@
-from . import ir_http
-from . import webdoo_mcp
+from . import ir_http, webdoo_mcp

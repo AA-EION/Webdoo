@@ -10,8 +10,14 @@ from lxml import etree
 
 from . import mcp_tool
 from .page_html import (
-    PageDocument, describe_block, describe_element, parse_fragment, set_attributes, set_classes,
-    set_style, set_text,
+    PageDocument,
+    describe_block,
+    describe_element,
+    parse_fragment,
+    set_attributes,
+    set_classes,
+    set_style,
+    set_text,
 )
 
 PAGE = {'type': 'integer', 'description': 'Page id (website_list_pages)'}

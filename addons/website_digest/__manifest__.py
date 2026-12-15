@@ -5,7 +5,7 @@
     'description': "Webdoo moves the digest integration out of `website`, so a site "
                    "does not need `digest`, `resource` and their data unless both are installed.",
     'category': 'Website/Website',
-    'version': '1.0',
+    'version': '1.0.0',
     'depends': ['website', 'digest'],
     'data': [
         'data/digest_data.xml',

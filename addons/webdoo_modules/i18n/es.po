@@ -1,0 +1,539 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_modules
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: webdoo_modules
+#: model:ir.module.module,description:base.module_webdoo_modules
+msgid ""
+"\n"
+"Module installer of Webdoo.\n"
+"\n"
+"* Upload a module zip (with Python code), validated without executing it.\n"
+"* Module sources: GitHub and GitLab releases, any URL serving a\n"
+"  webdoo-manifest.json, or PyPI (OCA modules are published there).\n"
+"* Checks for updates of the installed series and of the next one, downloads\n"
+"  and verifies them (sha256) so an upgrade has everything ready.\n"
+"* When a module has no compatible release, asks for its zip.\n"
+"\n"
+"Code is never written by Webdoo itself: packages are applied by the Webdoo\n"
+"orchestrator (module webdoo_orchestrator), or in development mode directly.\n"
+msgstr ""
+"\n"
+"Instalador de módulos de Webdoo.\n"
+"\n"
+"* Sube un zip de módulo (con código Python), validado sin ejecutarlo.\n"
+"* Fuentes de módulos: releases de GitHub y GitLab, cualquier URL que sirva un\n"
+"  webdoo-manifest.json, o PyPI (los módulos de la OCA se publican allí).\n"
+"* Busca actualizaciones de la serie instalada y de la siguiente, las descarga\n"
+"  y verifica (sha256) para que una actualización tenga todo listo.\n"
+"* Cuando un módulo no tiene una versión compatible, pide su zip.\n"
+"\n"
+"Webdoo nunca escribe código por sí mismo: los paquetes los aplica el\n"
+"orquestador de Webdoo (módulo webdoo_orchestrator), o directamente en modo desarrollo.\n"
+
+#. module: webdoo_modules
+#. odoo-python
+#: code:addons/webdoo_modules/models/webdoo_module_source.py:0
+msgid ""
+"%(module)s has no release for Webdoo %(series)s. Upload its zip instead."
+msgstr ""
+"%(module)s no tiene una versión para Webdoo %(series)s. Sube su zip en su "
+"lugar."
+
+#. module: webdoo_modules
+#: model:ir.model.constraint,message:webdoo_modules.constraint_webdoo_module_source_module_unique
+msgid "A module can only have one source."
+msgstr "Un módulo solo puede tener una fuente."
+
+#. module: webdoo_modules
+#: model:ir.model.fields,help:webdoo_modules.field_webdoo_module_source__token
+msgid "Access token for private repositories or storage"
+msgstr "Token de acceso para repositorios o almacenamiento privados"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__state__applied
+msgid "Applied"
+msgstr "Aplicado"
+
+#. module: webdoo_modules
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_package_view_form
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_package_view_list
+msgid "Apply"
+msgstr "Aplicar"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_upload__apply_now
+msgid "Apply Now"
+msgstr "Aplicar ahora"
+
+#. module: webdoo_modules
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_upload_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: webdoo_modules
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_source_view_list
+msgid "Check"
+msgstr "Revisar"
+
+#. module: webdoo_modules
+#. odoo-python
+#: code:addons/webdoo_modules/wizard/webdoo_module_upload.py:0
+msgid "Choose a zip file."
+msgstr "Elige un archivo zip."
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__create_uid
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__create_uid
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_upload__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__create_date
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__create_date
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_upload__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,help:webdoo_modules.field_webdoo_module_source__from_manifest
+msgid "Declared by the module itself in its manifest"
+msgstr "Declarada por el propio módulo en su manifiesto"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,help:webdoo_modules.field_webdoo_module_package__needs_rebuild
+msgid ""
+"Declares Python packages that this instance does not have yet; the "
+"orchestrator rebuilds the image before applying it"
+msgstr ""
+"Declara paquetes de Python que esta instancia aún no tiene; el orquestador "
+"reconstruye la imagen antes de aplicarlo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__depends
+msgid "Depends"
+msgstr "Depende de"
+
+#. module: webdoo_modules
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_package_view_form
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_package_view_list
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__state__discarded
+msgid "Discarded"
+msgstr "Descartado"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_ir_module_module__display_name
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__display_name
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__display_name
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_upload__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: webdoo_modules
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_source_view_list
+msgid "Download"
+msgstr "Descargar"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__origin__download
+msgid "Downloaded"
+msgstr "Descargado"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__state__failed
+msgid "Failed"
+msgstr "Fallido"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_upload__filename
+msgid "Filename"
+msgstr "Nombre de archivo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__from_manifest
+msgid "From Manifest"
+msgstr "Del manifiesto"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_source__kind__github
+msgid "GitHub releases"
+msgstr "Releases de GitHub"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_source__kind__gitlab
+msgid "GitLab releases"
+msgstr "Releases de GitLab"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_ir_module_module__id
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__id
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__id
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_upload__id
+msgid "ID"
+msgstr "ID"
+
+#. module: webdoo_modules
+#. odoo-python
+#: code:addons/webdoo_modules/models/webdoo_module_package.py:0
+msgid ""
+"In development mode, set webdoo_dev_addons_path in the configuration file to"
+" a folder of the addons path where Webdoo may extract modules."
+msgstr ""
+"En modo desarrollo, fija webdoo_dev_addons_path en el archivo de "
+"configuración con una carpeta del addons path donde Webdoo pueda extraer "
+"módulos."
+
+#. module: webdoo_modules
+#: model:ir.module.module,summary:base.module_webdoo_modules
+msgid "Install and update modules from a zip, GitHub, GitLab, a URL or PyPI"
+msgstr ""
+"Instala y actualiza módulos desde un zip, GitHub, GitLab, una URL o PyPI"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,help:webdoo_modules.field_webdoo_module_upload__apply_now
+msgid "Install or update the module right after uploading it"
+msgstr "Instalar o actualizar el módulo justo después de subirlo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__installed_version
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__installed_version
+msgid "Installed Version"
+msgstr "Versión instalada"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__kind
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__last_check
+msgid "Last Check"
+msgstr "Última revisión"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__last_error
+msgid "Last Error"
+msgstr "Último error"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__write_uid
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__write_uid
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_upload__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__write_date
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__write_date
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_upload__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__latest_version
+msgid "Latest Version"
+msgstr "Última versión"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__location
+msgid "Location"
+msgstr "Ubicación"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_source__kind__upload
+msgid "Manual upload only"
+msgstr "Solo subida manual"
+
+#. module: webdoo_modules
+#: model:ir.model,name:webdoo_modules.model_ir_module_module
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__module
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__module
+msgid "Module"
+msgstr "Módulo"
+
+#. module: webdoo_modules
+#: model:ir.actions.act_window,name:webdoo_modules.action_webdoo_module_package
+msgid "Module packages"
+msgstr "Paquetes de módulos"
+
+#. module: webdoo_modules
+#: model:ir.actions.act_window,name:webdoo_modules.action_webdoo_module_source
+#: model:ir.ui.menu,name:webdoo_modules.menu_webdoo_module_source
+msgid "Module sources"
+msgstr "Fuentes de módulos"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_upload__file
+msgid "Module zip"
+msgstr "Zip del módulo"
+
+#. module: webdoo_modules
+#: model:ir.ui.menu,name:webdoo_modules.menu_webdoo_module_package
+msgid "Modules"
+msgstr "Módulos"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__needs_rebuild
+msgid "Needs Rebuild"
+msgstr "Necesita reconstrucción"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__kind__install
+msgid "New module"
+msgstr "Módulo nuevo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,help:webdoo_modules.field_webdoo_module_source__next_series_version
+msgid "Newest release for the next Webdoo series"
+msgstr "Versión más reciente para la siguiente serie de Webdoo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,help:webdoo_modules.field_webdoo_module_source__latest_version
+msgid "Newest release for this Webdoo series"
+msgstr "Versión más reciente para esta serie de Webdoo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__next_series_version
+msgid "Next Series Version"
+msgstr "Versión de la siguiente serie"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__kind__downgrade
+msgid "Older version"
+msgstr "Versión anterior"
+
+#. module: webdoo_modules
+#. odoo-python
+#: code:addons/webdoo_modules/models/webdoo_module_package.py:0
+msgid "Only administrators can add modules."
+msgstr "Solo los administradores pueden agregar módulos."
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__origin
+msgid "Origin"
+msgstr "Origen"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_source__kind__pypi
+msgid "PyPI"
+msgstr "PyPI"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__python_requirements
+msgid "Python Requirements"
+msgstr "Requisitos de Python"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__state__staged
+msgid "Ready"
+msgstr "Listo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__kind__same
+msgid "Same version"
+msgstr "Misma versión"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__state__scheduled
+msgid "Sent to the orchestrator"
+msgstr "Enviado al orquestador"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__series
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_upload__series
+msgid "Series"
+msgstr "Serie"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__sha256
+msgid "Sha256"
+msgstr "Sha256"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__size
+msgid "Size"
+msgstr "Tamaño"
+
+#. module: webdoo_modules
+#. odoo-python
+#: code:addons/webdoo_modules/models/webdoo_module_package.py:0
+msgid ""
+"Some dependencies are missing:\n"
+"%s"
+msgstr ""
+"Faltan algunas dependencias:\n"
+"%s"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__source_id
+msgid "Source"
+msgstr "Fuente"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__state
+msgid "State"
+msgstr "Estado"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,help:webdoo_modules.field_webdoo_module_source__module
+msgid "Technical name of the module"
+msgstr "Nombre técnico del módulo"
+
+#. module: webdoo_modules
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_upload_view_form
+msgid ""
+"The zip must contain one folder named after the module, with its __manifest__.py.\n"
+"                    Its version must start with the Webdoo series, for example 20.0.1.0.0.\n"
+"                    Nothing in the zip is executed while it is checked."
+msgstr ""
+"El zip debe contener una carpeta con el nombre del módulo, con su __manifest__.py.\n"
+"                    Su versión debe empezar por la serie de Webdoo, por ejemplo 20.0.1.0.0.\n"
+"                    No se ejecuta nada del zip mientras se revisa."
+
+#. module: webdoo_modules
+#. odoo-python
+#: code:addons/webdoo_modules/models/webdoo_module_package.py:0
+msgid "There are no packages ready to apply."
+msgstr "No hay paquetes listos para aplicar."
+
+#. module: webdoo_modules
+#. odoo-python
+#: code:addons/webdoo_modules/models/webdoo_module_package.py:0
+msgid ""
+"This instance is managed by an orchestrator, but the module "
+"webdoo_orchestrator is not installed."
+msgstr ""
+"Esta instancia la gestiona un orquestador, pero el módulo "
+"webdoo_orchestrator no está instalado."
+
+#. module: webdoo_modules
+#. odoo-python
+#: code:addons/webdoo_modules/models/webdoo_module_package.py:0
+msgid ""
+"This module package is not valid:\n"
+"%s"
+msgstr ""
+"Este paquete de módulo no es válido:\n"
+"%s"
+
+#. module: webdoo_modules
+#: model:ir.model.constraint,message:webdoo_modules.constraint_webdoo_module_package_sha_unique
+msgid "This package is already staged."
+msgstr "Este paquete ya está preparado."
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__token
+msgid "Token"
+msgstr "Token"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_source__kind__url
+msgid "URL (webdoo-manifest.json)"
+msgstr "URL (webdoo-manifest.json)"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__kind__update
+msgid "Update"
+msgstr "Actualizar"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_source__update_available
+msgid "Update Available"
+msgstr "Actualización disponible"
+
+#. module: webdoo_modules
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_upload_view_form
+msgid "Upload"
+msgstr "Subir"
+
+#. module: webdoo_modules
+#: model:ir.model,name:webdoo_modules.model_webdoo_module_upload
+msgid "Upload a Webdoo module zip"
+msgstr "Subir un zip de módulo de Webdoo"
+
+#. module: webdoo_modules
+#: model:ir.actions.act_window,name:webdoo_modules.action_webdoo_module_upload
+#: model:ir.ui.menu,name:webdoo_modules.menu_webdoo_module_upload
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_package_view_list
+#: model_terms:ir.ui.view,arch_db:webdoo_modules.webdoo_module_upload_view_form
+msgid "Upload a module"
+msgstr "Subir un módulo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields.selection,name:webdoo_modules.selection__webdoo_module_package__origin__upload
+msgid "Uploaded"
+msgstr "Subido"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_webdoo_module_package__version
+msgid "Version"
+msgstr "Versión"
+
+#. module: webdoo_modules
+#: model:ir.ui.menu,name:webdoo_modules.menu_webdoo_root
+msgid "Webdoo"
+msgstr "Webdoo"
+
+#. module: webdoo_modules
+#: model:ir.module.module,shortdesc:base.module_webdoo_modules
+msgid "Webdoo Modules"
+msgstr "Módulos de Webdoo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,field_description:webdoo_modules.field_ir_module_module__webdoo_source_id
+msgid "Webdoo Source"
+msgstr "Fuente de Webdoo"
+
+#. module: webdoo_modules
+#: model:ir.model,name:webdoo_modules.model_webdoo_module_package
+msgid "Webdoo module package"
+msgstr "Paquete de módulo de Webdoo"
+
+#. module: webdoo_modules
+#: model:ir.model,name:webdoo_modules.model_webdoo_module_source
+msgid "Webdoo module source"
+msgstr "Fuente de módulos de Webdoo"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,help:webdoo_modules.field_webdoo_module_upload__series
+msgid ""
+"Webdoo series the module must be built for. Use the next series to prepare "
+"an upgrade."
+msgstr ""
+"Serie de Webdoo para la que debe estar construido el módulo. Usa la "
+"siguiente serie para preparar una actualización."
+
+#. module: webdoo_modules
+#: model:ir.actions.server,name:webdoo_modules.ir_cron_webdoo_check_updates_ir_actions_server
+msgid "Webdoo: check module updates"
+msgstr "Webdoo: buscar actualizaciones de módulos"
+
+#. module: webdoo_modules
+#: model:ir.model.fields,help:webdoo_modules.field_webdoo_module_source__location
+msgid "owner/repo, group/repo, URL or PyPI package, depending on the kind"
+msgstr "dueño/repo, grupo/repo, URL o paquete de PyPI, según el tipo"

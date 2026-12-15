@@ -1,8 +1,8 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 """Herramientas MCP del motor de IA: el agente conectado toma y completa las
 tareas de IA que Webdoo deja en cola (modo "Mi agente de IA")."""
-from odoo.addons.webdoo_mcp.tools import mcp_tool
 from odoo.addons.webdoo_mcp.prompts import mcp_prompt
+from odoo.addons.webdoo_mcp.tools import mcp_tool
 
 
 @mcp_tool('ai_list_tasks', module='webdoo_ai', readonly=True, title="Pending AI tasks",

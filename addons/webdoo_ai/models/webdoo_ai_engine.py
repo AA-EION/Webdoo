@@ -7,7 +7,7 @@ import re
 import secrets
 import uuid
 from datetime import timedelta
-from urllib.parse import urlencode, urlparse, parse_qs
+from urllib.parse import parse_qs, urlencode, urlparse
 
 import requests
 
@@ -196,7 +196,7 @@ class WebdooAiEngine(models.Model):
             self.model_id = False
 
     def write(self, vals):
-        if 'api_key' in vals and vals['api_key']:
+        if vals.get('api_key'):
             vals['api_key'] = vals['api_key'].strip()
         res = super().write(vals)
         if {'api_provider', 'oauth_provider', 'mode', 'api_key', 'base_url'} & set(vals):
