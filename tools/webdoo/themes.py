@@ -74,7 +74,7 @@ def T(slug, name, category, summary, description, palettes, font, headings, head
 
 
 def S(name, cc=None, pt=None, pb=None, shape=False, title=None, height=None, scene=None, drop=(), classes=None,
-      veil=None):
+      veil=None, motion=None, motion_side=None, anim=None):
     """A homepage block and how the theme styles it, with the builder's own options only.
 
     cc: color combination 1-5 (o_cc1..o_cc5); pt/pb: padding (multiple of 8);
@@ -89,10 +89,23 @@ def S(name, cc=None, pt=None, pb=None, shape=False, title=None, height=None, sce
     classes: ``{xpath: (add, remove)}`` class changes inside the block;
     veil: color filter laid over the background picture so the text on it stays
     readable (the builder's own filter, e.g. 'bg-black-50'), replacing the one of
-    the block if it has one.
+    the block if it has one;
+    motion: animated background of webdoo_motion ('code', 'rose', ...), applied
+    like ``scene`` (only a ``data-webdoo-motion`` attribute, nothing without the
+    module); motion_side: 'full' to draw over the whole block;
+    anim: effect of the Animation option on the block's main heading ('decode',
+    'typewriter', 'blur', 'wipe' or any of the website's own, e.g. 'fade'); the
+    effects of webdoo_motion fall back to a plain fade without the module.
     """
     return dict(name=name, cc=cc, pt=pt, pb=pb, shape=shape, title=title, height=height,
-                scene=scene, drop=tuple(drop), classes=classes or {}, veil=veil)
+                scene=scene, drop=tuple(drop), classes=classes or {}, veil=veil, motion=motion,
+                motion_side=motion_side, anim=anim)
+
+
+# webdoo_motion: background generators and the classes of the heading effects.
+MOTION_SCENES = {'code', 'rose', 'tribal', 'flow', 'truchet', 'circuit'}
+ANIM_CLASSES = {'decode': 'o_anim_decode', 'typewriter': 'o_anim_typewriter', 'blur': 'o_anim_blur_in',
+                'wipe': 'o_anim_wipe_in o_anim_from_left', 'fade': 'o_anim_fade_in'}
 
 
 # Background picture of a block, removed when it gets a 3D background.
@@ -325,6 +338,62 @@ SPECS = [
       'Neo-Grotesque', 'Geometric Humanist', 'sales_four', 'call_to_action',
       ['s_cover', 's_features', 's_image_text', 's_numbers', 's_quotes_carousel', 's_cta_box'],
       shape='round', padding='large'),
+    # Temas de webdoo_motion: cada uno nace de un generador animado y de
+    # referencias reales de su oficio (ver doc/webdoo/motion.md).
+    T('cifra', "Cifra", 'Theme/Technology', "Security, Software, Consulting, Infrastructure, DevOps",
+      "Amber-on-black terminal style for security and infrastructure firms: a code-rain intro whose "
+      "title decodes on load, monospace headings and server-room photographs.",
+      [P('#e8a33d', '#7fa7c9', '#211c16', '#16130f', '#efe6d8', dark=True, menu=4, footer=4),
+       P('#a9481c', '#2f5d7c', '#f3efe8', '#ffffff', '#1d1a16'),
+       P('#d9d4c7', '#e8a33d', '#23272c', '#181b1f', '#e9e6df', dark=True, menu=4, footer=4)],
+      'Neo-Grotesque', 'Monospace Code', 'search', 'minimalist',
+      ['s_banner_contained', 's_numbers_grid', 's_features_grid', 's_timeline_list', 's_faq_collapse', 's_cta_card'],
+      shape='square', padding='compact', navbar='Monospace Code', buttons='Monospace Code'),
+    T('rosal', "Rosal", 'Theme/Florist', "Florist, Roses, Garden, Wedding flowers, Nursery",
+      "Florist style with a climbing rose that grows beside the intro each time the page opens, an "
+      "old-style serif, garden greens and rose reds, and photographs of the workshop.",
+      [P('#b02e55', '#3e6b48', '#eef2ea', '#ffffff', '#1f2a22'),
+       P('#9e2a4f', '#6f8f5e', '#f6eef0', '#ffffff', '#2a1f24'),
+       P('#e48fa6', '#a7c4a0', '#1f2a22', '#16201a', '#f1efe9', dark=True, menu=4, footer=4)],
+      'Humanist', 'Old Style', 'sales_one', 'descriptive',
+      ['s_split_intro', 's_showcase', 's_text_image', 's_quotes_carousel_minimal', 's_cta_centered'],
+      shape='pill', padding='large'),
+    T('tinta', "Tinta", 'Theme/Tattoo', "Tattoo, Studio, Piercing, Illustration, Barber",
+      "Blackwork tattoo-studio style: a tribal flourish drawn in on the intro, bone and ink with an "
+      "oxblood accent, condensed industrial headings and a mosaic of portraits.",
+      [P('#b3261e', '#c9b79c', '#262220', '#1a1716', '#ece6dc', dark=True, menu=4, footer=4),
+       P('#a3241b', '#2b2b2b', '#ebe6de', '#f7f4ef', '#1a1716'),
+       P('#6f9dbd', '#c2a36b', '#20262b', '#171b1f', '#e8e6e1', dark=True, menu=4, footer=4)],
+      'Neo-Grotesque', 'Industrial', 'boxed', 'headline',
+      ['s_hero_minimalist', 's_images_mosaic', 's_process_steps', 's_company_team', 's_faq_collapse', 's_cta_box'],
+      shape='square', padding='normal'),
+    T('viento', "Viento", 'Theme/Energy', "Energy, Wind, Climate, Engineering, Infrastructure",
+      "Wind and climate engineering style: a flow field of moving air behind the intro, open sky blues "
+      "with a signal orange, geometric headings and engineering photographs.",
+      [P('#1d6fb8', '#2f8f80', '#eaf2f8', '#ffffff', '#0f2740'),
+       P('#f08a3c', '#6fb0e0', '#13304d', '#0c2238', '#e9f1f7', dark=True, menu=4, footer=4),
+       P('#2a7f62', '#2e6fa8', '#eef4f1', '#ffffff', '#12261e')],
+      'Geometric Humanist', 'Geometric Humanist', 'stretch', 'links',
+      ['s_kickoff', 's_numbers_framed', 's_image_features', 's_projects_grid', 's_tabs_images', 's_cta_centered'],
+      shape='round', padding='normal'),
+    T('azulejo', "Azulejo", 'Theme/Interior', "Tiles, Ceramics, Interior design, Architecture, Furniture",
+      "Ceramic-tile and interior studio style: Truchet tiles turning slowly behind a cover card, "
+      "cobalt and white with a glaze yellow, transitional headings and interior photographs.",
+      [P('#1f4e9c', '#c98a12', '#eef2f9', '#ffffff', '#14213d'),
+       P('#0e6f78', '#c0392b', '#f2f6f6', '#ffffff', '#102a2c'),
+       P('#f2c14e', '#8fb0e8', '#13233f', '#0d1930', '#eef2f9', dark=True, menu=4, footer=4)],
+      'Humanist', 'Transitional', 'default', 'centered',
+      ['s_text_cover', 's_showcase', 's_images_wall', 's_media_list', 's_cta_box'],
+      shape='soft', padding='large'),
+    T('placa', "Placa", 'Theme/Electronics', "Electronics, Hardware, Repair, IoT, Engineering lab",
+      "Hardware and electronics lab style: circuit traces with running pulses beside the intro, "
+      "solder-mask green and gold, slab monospace headings and lab photographs.",
+      [P('#1e7a46', '#a87a12', '#eef3ef', '#ffffff', '#132219'),
+       P('#d4a640', '#5fb383', '#16261d', '#0f1c15', '#eaf0ea', dark=True, menu=4, footer=4),
+       P('#2b5fab', '#c4541f', '#eff2f7', '#ffffff', '#141c2b')],
+      'System UI', 'Monospace Slab', 'sales_two', 'contact',
+      ['s_striped_top', 's_services_pack', 's_process_steps', 's_numbers_inline', 's_faq_collapse', 's_cta_mobile'],
+      shape='soft', padding='compact'),
 ]
 
 # Identity of each theme: its own hero block, block order, color bands, joining
@@ -524,6 +593,51 @@ DESIGNS = {
         S('s_numbers', cc=4, pt=64, pb=64),
         S('s_quotes_carousel', cc=1),
         S('s_cta_box', cc=5, pt=112, pb=112, shape=None)]),
+    'cifra': ('photo:theme_zap', {}, [
+        S('s_banner_contained', cc=1, pt=160, pb=160, height='full', title="We find the hole before someone else does.",
+          motion='code', anim='decode', shape=None),
+        S('s_numbers_grid', cc=2, pt=64, pb=64),
+        S('s_features_grid', cc=1, pt=96, pb=96),
+        S('s_timeline_list', cc=2, pt=80, pb=80),
+        S('s_faq_collapse', cc=1, pt=80, pb=80),
+        S('s_cta_card', cc=5, pt=96, pb=96, shape=None)]),
+    'rosal': ('photo:theme_orchid', {}, [
+        S('s_split_intro', cc=3, title="Roses grown here, cut this morning", motion='rose', anim='blur',
+          drop=['/div/div/div[2]'], classes={'/div/div/div[1]': ('col-lg-5', 'col-lg-4')}),
+        S('s_showcase', cc=1, pt=96, pb=96),
+        S('s_text_image', cc=2, pt=96, pb=96, shape=None),
+        S('s_quotes_carousel_minimal', cc=1),
+        S('s_cta_centered', cc=3, pt=112, pb=112, motion='rose', shape=None)]),
+    'tinta': ('photo:theme_linea', {}, [
+        S('s_hero_minimalist', cc=1, pt=160, pb=160, title="Black ink, drawn for one skin only.", motion='tribal', anim='wipe',
+          drop=['/div/div/div[3]'], classes={'/div/div/div[2]': ('col-lg-6 pt24', 'col-lg-4 offset-lg-1')}),
+        S('s_images_mosaic', cc=2),
+        S('s_process_steps', cc=1, pt=96, pb=96),
+        S('s_company_team', cc=2, pt=80, pb=80),
+        S('s_faq_collapse', cc=1, pt=80, pb=80),
+        S('s_cta_box', cc=5, pt=112, pb=112, shape=None)]),
+    'viento': ('photo:theme_enark', {}, [
+        S('s_kickoff', cc=5, pt=232, pb=120, title="Clean power from moving air", motion='flow', anim='blur', shape=None),
+        S('s_numbers_framed', cc=1, pt=96, pb=96),
+        S('s_image_features', cc=2, pt=96, pb=96),
+        S('s_projects_grid', cc=1),
+        S('s_tabs_images', cc=2, pt=80, pb=80),
+        S('s_cta_centered', cc=5, pt=128, pb=128, motion='flow', motion_side='full', shape=None)]),
+    'azulejo': ('photo:theme_loftspace', {}, [
+        S('s_text_cover', cc=5, title="Tiles that turn a floor into a pattern", motion='truchet', motion_side='full',
+          anim='wipe', drop=['/div/div/div[2]']),
+        S('s_showcase', cc=1, pt=96, pb=96),
+        S('s_images_wall', cc=1),
+        S('s_media_list', cc=2, pt=80, pb=80),
+        S('s_cta_box', cc=4, pt=112, pb=112, shape=None)]),
+    'placa': ('photo:theme_eclipse', {}, [
+        S('s_striped_top', cc=1, pt=128, pb=128, title="Boards designed, built and repaired here", motion='circuit',
+          anim='typewriter', shape=None, drop=['/div/div/div[1]']),
+        S('s_services_pack', cc=2, pt=96, pb=96),
+        S('s_process_steps', cc=1, pt=96, pb=96),
+        S('s_numbers_inline', cc=2, pt=64, pb=64),
+        S('s_faq_collapse', cc=1, pt=80, pb=80),
+        S('s_cta_mobile', cc=5, pt=96, pb=96, shape=None)]),
 }
 for _spec in SPECS:
     _spec['art'], _spec['values'], _home = DESIGNS[_spec['slug']]
@@ -570,6 +684,10 @@ def check(spec):
             errors.append(f"unknown snippet {block['name']}")
         elif block['scene'] and block['scene'] not in theme_art_scenes():
             errors.append(f"unknown 3D scene {block['scene']}")
+        elif block['motion'] and block['motion'] not in MOTION_SCENES:
+            errors.append(f"unknown motion background {block['motion']}")
+        elif block['anim'] and block['anim'] not in ANIM_CLASSES:
+            errors.append(f"unknown heading animation {block['anim']}")
         elif block['shape'] and block['shape'][0] not in shape_colors():
             errors.append(f"unknown shape {block['shape'][0]}")
         else:
@@ -749,9 +867,14 @@ def customizations_xml(spec):
         if block['height']:
             add.append(f"o_{block['height']}_screen_height")
         drops = list(block['drop'])
-        if block['scene']:
+        if block['scene'] or block['motion']:
             remove += [c for c in classes if c in BG_CLASSES]
-            attrs.append(f'<attribute name="data-webdoo3d">{block["scene"]}</attribute>')
+            if block['scene']:
+                attrs.append(f'<attribute name="data-webdoo3d">{block["scene"]}</attribute>')
+            else:
+                attrs.append(f'<attribute name="data-webdoo-motion">{block["motion"]}</attribute>')
+                if block['motion_side']:
+                    attrs.append(f'<attribute name="data-webdoo-motion-side">{block["motion_side"]}</attribute>')
             attrs += [f'<attribute name="{a}"></attribute>' for a in BG_ATTRS if root.get(a) is not None]
             if 'background-image' in (root.get('style') or ''):
                 attrs.append('<attribute name="style"></attribute>')
@@ -807,11 +930,15 @@ def customizations_xml(spec):
                 inner.append(f'    <xpath expr="{where}">\n'
                              f'        <div class="o_we_bg_filter {block["veil"]}"/>\n'
                              f'    </xpath>')
-        if block['title']:
+        if block['title'] or block['anim']:
             heading = next((el.tag for el in root.iter() if el.tag in ('h1', 'h2')), None)
-            if heading:
+            if heading and block['title']:
                 inner.append(f'    <xpath expr="(//{heading})[1]" position="replace" mode="inner">'
                              f'{html.escape(block["title"], quote=False)}</xpath>')
+            if heading and block['anim']:
+                inner.append(f'    <xpath expr="(//{heading})[1]" position="attributes">\n'
+                             f'        <attribute name="class" add="o_animate {ANIM_CLASSES[block["anim"]]}" separator=" "/>\n'
+                             f'    </xpath>')
         if not attrs and not inner:
             continue
         out.append(f'\n<template id="configurator_{name}" inherit_id="website.configurator_{name}">')

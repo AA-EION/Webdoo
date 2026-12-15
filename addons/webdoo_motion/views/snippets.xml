@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+
+<template id="s_webdoo_motion_hero" name="Motion Hero">
+    <section class="s_webdoo_motion_hero o_cc o_cc5 pt160 pb160 o_half_screen_height" data-webdoo-motion="code">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h1 class="display-3 o_animate o_anim_decode">Software that ships on time</h1>
+                    <p class="lead">Say in one or two sentences what you build and for whom. The background is drawn live in your theme colors and stays out of the way of this text.</p>
+                    <p><a href="/contactus" class="btn btn-primary btn-lg o_translate_inline">Start a project</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<template id="s_webdoo_motion_banner" name="Motion Banner">
+    <section class="s_webdoo_motion_banner o_cc o_cc2 pt64 pb64" data-webdoo-motion="truchet" data-webdoo-motion-speed="0.6">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5">
+                    <h2 class="h3 o_animate o_anim_wipe_in o_anim_from_left">Open on weekends, all year</h2>
+                    <p class="mb-0">One line about an offer, an opening or a date to remember.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<template id="s_webdoo_motion_split" name="Motion Split">
+    <section class="s_webdoo_motion_split o_cc o_cc1 pt80 pb80">
+        <div class="container">
+            <div class="row align-items-stretch">
+                <div class="col-lg-5 pt24 pb24 align-self-center">
+                    <h2 class="o_animate o_anim_blur_in">Grown slowly, cut this morning</h2>
+                    <p class="lead">Tell the story behind what you make. The panel beside this text grows a new drawing in your theme colors each time the page opens.</p>
+                    <p><a href="/contactus" class="btn btn-primary o_translate_inline">Visit us</a></p>
+                </div>
+                <div class="col-lg-6 offset-lg-1 pt24 pb24">
+                    <div class="s_webdoo_motion_panel o_cc o_cc2 h-100" data-webdoo-motion="rose" data-webdoo-motion-side="full"/>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<template id="snippets" inherit_id="website.snippets" name="Motion snippets">
+    <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+        <t t-snippet="webdoo_motion.s_webdoo_motion_hero" string="Motion Hero" group="intro">
+            <keywords>matrix, code, rain, animated, background, generative, hero, intro, motion, canvas</keywords>
+        </t>
+        <t t-snippet="webdoo_motion.s_webdoo_motion_banner" string="Motion Banner" group="content">
+            <keywords>banner, pattern, truchet, tiles, animated, generative, motion, band</keywords>
+        </t>
+        <t t-snippet="webdoo_motion.s_webdoo_motion_split" string="Motion Split" group="content">
+            <keywords>rose, flower, plant, tribal, flow, animated, generative, illustration, motion, split</keywords>
+        </t>
+    </xpath>
+</template>
+
+</odoo>

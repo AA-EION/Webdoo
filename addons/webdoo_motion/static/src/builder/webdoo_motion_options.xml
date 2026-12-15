@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<templates xml:space="preserve">
+
+    <t t-name="webdoo_motion.BackgroundOption">
+        <BuilderRow label.translate="Animated Background">
+            <BuilderSelect dataAttributeAction="'webdooMotion'">
+                <BuilderSelectItem id="'webdoo_motion_none'" dataAttributeActionValue="''">None</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'code'">Code rain</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'rose'">Climbing rose</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'tribal'">Tribal</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'flow'">Flow field</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'truchet'">Truchet tiles</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'circuit'">Circuit</BuilderSelectItem>
+            </BuilderSelect>
+        </BuilderRow>
+        <BuilderRow label.translate="Speed" level="1" t-if="!this.isActiveItem('webdoo_motion_none')">
+            <BuilderRange dataAttributeAction="'webdooMotionSpeed'" min="0.2" max="2" step="0.1" default="1"/>
+        </BuilderRow>
+        <BuilderRow label.translate="Placement" level="1" t-if="!this.isActiveItem('webdoo_motion_none')">
+            <BuilderSelect dataAttributeAction="'webdooMotionSide'">
+                <BuilderSelectItem dataAttributeActionValue="''">Beside the text</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'full'">Whole block</BuilderSelectItem>
+            </BuilderSelect>
+        </BuilderRow>
+    </t>
+
+    <t t-name="webdoo_motion.ImageEffectOption">
+        <BuilderRow label.translate="Image Effect">
+            <BuilderSelect dataAttributeAction="'webdooImageEffect'">
+                <BuilderSelectItem dataAttributeActionValue="''">None</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'tilt'">Tilt on hover</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'duotone'">Duotone (theme colors)</BuilderSelectItem>
+            </BuilderSelect>
+        </BuilderRow>
+    </t>
+
+    <t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+        <xpath expr="//t[@id='background_options']" position="inside">
+            <webdoo_motion_background_option
+                template="webdoo_motion.BackgroundOption"
+                selector="section, .s_webdoo_motion_panel"
+                exclude=".s_popup section, .s_carousel_wrapper section, header section, footer section"/>
+        </xpath>
+        <xpath expr="//t[@id='image_options']" position="inside">
+            <webdoo_motion_image_option
+                template="webdoo_motion.ImageEffectOption"
+                selector="img"
+                exclude="header img, footer img, .s_image_gallery img, [data-oe-type='image'] > img"/>
+        </xpath>
+    </t>
+
+</templates>

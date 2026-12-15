@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<!-- The theme's own pictures (tools/webdoo/theme_art.py) for the website picture keys. -->
+<odoo>
+<record id="image_landscape_xl_2" model="theme.ir.attachment">
+    <field name="key">website.landscape_xl_2</field>
+    <field name="name">website.landscape_xl_2</field>
+    <field name="url">/theme_viento/static/src/img/landscape_xl_2.webp</field>
+</record>
+<record id="image_s_mockup_image_default_image" model="theme.ir.attachment">
+    <field name="key">website.s_mockup_image_default_image</field>
+    <field name="name">website.s_mockup_image_default_image</field>
+    <field name="url">/theme_viento/static/src/img/s_mockup_image_default_image.webp</field>
+</record>
+<record id="image_landscape_md_2" model="theme.ir.attachment">
+    <field name="key">website.landscape_md_2</field>
+    <field name="name">website.landscape_md_2</field>
+    <field name="url">/theme_viento/static/src/img/landscape_md_2.webp</field>
+</record>
+<record id="image_portrait_lg_2" model="theme.ir.attachment">
+    <field name="key">website.portrait_lg_2</field>
+    <field name="name">website.portrait_lg_2</field>
+    <field name="url">/theme_viento/static/src/img/portrait_lg_2.webp</field>
+</record>
+<record id="image_landscape_md_1" model="theme.ir.attachment">
+    <field name="key">website.landscape_md_1</field>
+    <field name="name">website.landscape_md_1</field>
+    <field name="url">/theme_viento/static/src/img/landscape_md_1.webp</field>
+</record>
+<record id="image_ultrawide_lg_1" model="theme.ir.attachment">
+    <field name="key">website.ultrawide_lg_1</field>
+    <field name="name">website.ultrawide_lg_1</field>
+    <field name="url">/theme_viento/static/src/img/ultrawide_lg_1.webp</field>
+</record>
+<record id="image_ultrawide_lg_2" model="theme.ir.attachment">
+    <field name="key">website.ultrawide_lg_2</field>
+    <field name="name">website.ultrawide_lg_2</field>
+    <field name="url">/theme_viento/static/src/img/ultrawide_lg_2.webp</field>
+</record>
+<record id="image_ultrawide_lg_4" model="theme.ir.attachment">
+    <field name="key">website.ultrawide_lg_4</field>
+    <field name="name">website.ultrawide_lg_4</field>
+    <field name="url">/theme_viento/static/src/img/ultrawide_lg_4.webp</field>
+</record>
+</odoo>

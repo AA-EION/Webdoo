@@ -1,0 +1,116 @@
+// Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+
+// Generative backgrounds ------------------------------------------------------
+[data-webdoo-motion] {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    > .o_webdoo_motion_canvas {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+    }
+}
+
+// The panel of the "Motion Split" block: an empty column that only shows the
+// background, tall enough on phones.
+.s_webdoo_motion_panel {
+    min-height: 320px;
+    border-radius: var(--border-radius-lg, 0.5rem);
+}
+
+// Animation effects -----------------------------------------------------------
+// They plug into the website's Animation option (classes o_anim_*), so they
+// get its triggers, duration, delay and intensity for free.
+
+@keyframes o_anim_blur_in {
+    from {
+        opacity: 0;
+        filter: blur(calc(var(--wanim-intensity) * 0.3px));
+        transform: scale(calc(1 + var(--wanim-intensity) / 1000));
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: none;
+    }
+}
+.o_anim_blur_in {
+    animation-name: o_anim_blur_in;
+}
+
+// Wipe: the element is revealed by a moving edge (clip-path), from the side
+// chosen in "Direction"; "In place" opens from the middle.
+@keyframes o_anim_wipe_in {
+    from { clip-path: inset(0 50% 0 50%); }
+    to { clip-path: inset(0 0 0 0); }
+}
+@keyframes o_anim_wipe_in_left {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+@keyframes o_anim_wipe_in_right {
+    from { clip-path: inset(0 0 0 100%); }
+    to { clip-path: inset(0 0 0 0); }
+}
+@keyframes o_anim_wipe_in_top {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+@keyframes o_anim_wipe_in_bottom {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+.o_anim_wipe_in {
+    animation-name: o_anim_wipe_in;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+
+    &.o_anim_from_left { animation-name: o_anim_wipe_in_left; }
+    &.o_anim_from_right { animation-name: o_anim_wipe_in_right; }
+    &.o_anim_from_top { animation-name: o_anim_wipe_in_top; }
+    &.o_anim_from_bottom { animation-name: o_anim_wipe_in_bottom; }
+}
+
+// Decode and Typewriter are played by a script on the text; the keyframes
+// only keep the element's normal "appear" life cycle.
+@keyframes o_anim_text_in {
+    from { opacity: 0; }
+    10%, to { opacity: 1; }
+}
+.o_anim_decode,
+.o_anim_typewriter {
+    animation-name: o_anim_text_in;
+    animation-timing-function: linear;
+}
+.o_anim_decode {
+    font-variant-numeric: tabular-nums;
+}
+.o_webdoo_typewriter_rest {
+    color: transparent;
+
+    &.o_webdoo_typewriter_caret {
+        // the script sets the caret's color to the text color
+        border-inline-start: 0.08em solid;
+        margin-inline-start: -0.08em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_anim_blur_in,
+    .o_anim_wipe_in,
+    .o_anim_decode,
+    .o_anim_typewriter {
+        animation-name: o_anim_text_in !important;
+        animation-duration: 0.3s !important;
+    }
+}
+
+// Image effects ---------------------------------------------------------------
+// Duotone: the filter and its CSS rule are added by the script (motion_image.js)
+img[data-webdoo-image-effect="tilt"] {
+    transform: perspective(900px) rotateX(var(--webdoo-tilt-x, 0deg)) rotateY(var(--webdoo-tilt-y, 0deg));
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+}
