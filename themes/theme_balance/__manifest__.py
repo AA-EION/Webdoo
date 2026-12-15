@@ -10,13 +10,15 @@
     'data': [
         'data/generate_primary_template.xml',
         'data/ir_asset.xml',
+        'views/images_library.xml',
+        'views/homepage_customizations.xml',
     ],
     'images': [
         'static/description/balance_description.webp',
         'static/description/balance_screenshot.webp',
     ],
     'configurator_snippets': {
-        'homepage': ['s_banner', 's_numbers_showcase', 's_three_columns', 's_comparisons', 's_references', 's_faq_collapse'],
+        'homepage': ['s_card_offset', 's_numbers_showcase', 's_comparisons', 's_references_tiles', 's_faq_horizontal', 's_call_to_action'],
     },
     'author': 'Issen Software Group',
     'website': 'https://github.com/AA-EION/Webdoo',

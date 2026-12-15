@@ -69,9 +69,45 @@ function localFile(urlPath) {
     }
     const browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1280, height: 960 } });
+    let current = null, colors = null;  // theme being shot and its palette
+    const DEFAULT_SHAPE_COLORS = { 1: "#3AADAA", 2: "#7C6576", 3: "#F6F6F6", 4: "#FFFFFF", 5: "#383E45" };
+    const paint = (svg, params) => {
+        // what /html_editor/shape does on the server: default colors -> the colors asked for
+        const map = {};
+        for (const [k, v] of params) {
+            const m = k.match(/^c([1-5])$/);
+            if (!m) continue;
+            const o = v.match(/^o-color-([1-5])$/);
+            map[DEFAULT_SHAPE_COLORS[m[1]].toUpperCase()] = o ? (colors && colors[o[1]]) || v : v;
+        }
+        return svg.replace(/#[0-9A-Fa-f]{6}/g, (c) => map[c.toUpperCase()] || c);
+    };
     await page.route("**/*", (route) => {
         const url = new URL(route.request().url());
         if (url.origin !== ORIGIN) return route.abort();  // nada sale a internet
+        let m = url.pathname.match(/^\/html_editor\/shape\/([^/]+)\/(.+)$/);
+        if (m) {
+            const file = path.join(ROOT, "addons", m[1], "static/shapes", m[2]);
+            if (!fs.existsSync(file)) return route.fulfill({ status: 404, body: "" });
+            return route.fulfill({ status: 200, contentType: "image/svg+xml",
+                body: paint(fs.readFileSync(file, "utf8"), url.searchParams) });
+        }
+        m = url.pathname.match(/^\/html_editor\/image_shape\/website\.([^/]+)\/([^/]+)\/(.+)$/);
+        if (m) {
+            // the picture of the theme (or of the website library) inside the image shape
+            const own = current && path.join(THEMES, current, "static/src/img", `${m[1]}.webp`);
+            const img = own && fs.existsSync(own) ? own : localFile(IMAGES[`website.${m[1]}`] || "");
+            const file = path.join(ROOT, "addons", m[2], "static/image_shapes", m[3]);
+            if (!img || !fs.existsSync(file)) return route.fulfill({ status: 404, body: "" });
+            const uri = `data:${MIME[path.extname(img).toLowerCase()]};base64,${fs.readFileSync(img).toString("base64")}`;
+            let svg = paint(fs.readFileSync(file, "utf8"), url.searchParams);
+            const size = svg.includes("data-forced-size") ? "" : 'width="100%" height="100%" ';
+            svg = svg.replace(/<image ([^>]*?)xlink:href="([^>]*)>/, (tag, before, after) => {
+                const ratio = tag.includes("preserveAspectRatio") ? "" : 'preserveAspectRatio="xMidYMid slice" ';
+                return `<image ${size}${ratio}${before}xlink:href="${uri}${after}>`;
+            });
+            return route.fulfill({ status: 200, contentType: "image/svg+xml", body: svg });
+        }
         const file = localFile(url.pathname);
         if (!file) return route.fulfill({ status: 404, body: "" });
         return route.fulfill({ status: 200, body: fs.readFileSync(file),
@@ -80,11 +116,20 @@ function localFile(urlPath) {
     for (const name of names) {
         const slug = name.replace(/^theme_/, "");
         const dir = path.join(THEMES, name, "static/description");
+        current = name;
+        colors = firstPalette(name);
         await page.goto(`${ORIGIN}/${name}/static/description/preview.html`);
-        const colors = firstPalette(name);
+
         if (colors) {
+            // the preview was compiled with another palette: give each color combination
+            // the text color of the theme (the one that contrasts best with its background)
+            const lum = (hex) => { const v = hex.replace("#", "").match(/../g).map((x) => parseInt(x, 16) / 255);
+                return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+            const text = (bg) => (Math.abs(lum(bg) - lum(colors[5])) > Math.abs(lum(bg) - lum(colors[4])) ? colors[5] : colors[4]);
+            const cc = Object.entries({ 1: 4, 2: 3, 3: 2, 4: 1, 5: 5 }).map(([n, bg]) =>
+                `--o-cc${n}-text: ${text(colors[bg])} !important; --o-cc${n}-headings: ${text(colors[bg])} !important;`).join("");
             await page.addStyleTag({ content: ":root{" +
-                Object.entries(colors).map(([i, c]) => `--o-color-${i}: ${c} !important;`).join("") + "}" });
+                Object.entries(colors).map(([i, c]) => `--o-color-${i}: ${c} !important;`).join("") + cc + "}" });
         }
         await page.waitForTimeout(1000);
         // [file, width of the image, longest height kept]

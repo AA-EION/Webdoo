@@ -10,13 +10,15 @@
     'data': [
         'data/generate_primary_template.xml',
         'data/ir_asset.xml',
+        'views/images_library.xml',
+        'views/homepage_customizations.xml',
     ],
     'images': [
         'static/description/cafe_description.webp',
         'static/description/cafe_screenshot.webp',
     ],
     'configurator_snippets': {
-        'homepage': ['s_cover', 's_product_list', 's_text_image', 's_images_wall', 's_opening_hours_alt', 's_cta_centered'],
+        'homepage': ['s_bento_block', 's_pricelist_cafe', 's_text_image', 's_images_wall', 's_hours_and_place', 's_cta_centered'],
     },
     'author': 'Issen Software Group',
     'website': 'https://github.com/AA-EION/Webdoo',

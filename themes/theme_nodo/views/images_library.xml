@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<!-- The theme's own pictures (tools/webdoo/theme_art.py) for the website picture keys. -->
+<odoo>
+<record id="image_s_closer_look_default_image" model="theme.ir.attachment">
+    <field name="key">website.s_closer_look_default_image</field>
+    <field name="name">website.s_closer_look_default_image</field>
+    <field name="url">/theme_nodo/static/src/img/s_closer_look_default_image.webp</field>
+</record>
+<record id="image_s_cta_mockups_default_image" model="theme.ir.attachment">
+    <field name="key">website.s_cta_mockups_default_image</field>
+    <field name="name">website.s_cta_mockups_default_image</field>
+    <field name="url">/theme_nodo/static/src/img/s_cta_mockups_default_image.webp</field>
+</record>
+<record id="image_s_cta_mockups_default_image_1" model="theme.ir.attachment">
+    <field name="key">website.s_cta_mockups_default_image_1</field>
+    <field name="name">website.s_cta_mockups_default_image_1</field>
+    <field name="url">/theme_nodo/static/src/img/s_cta_mockups_default_image_1.webp</field>
+</record>
+</odoo>
