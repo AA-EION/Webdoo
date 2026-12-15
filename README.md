@@ -288,9 +288,10 @@ Report vulnerabilities privately as explained in [SECURITY.md](SECURITY.md).
 
 <table>
 <tr>
-<td align="center" width="160">
+<td align="center" width="200">
 <a href="https://github.com/AA-EION"><img src="https://github.com/AA-EION.png?size=120" width="80" alt=""><br><b>Issen Software Group</b></a><br>
-<sub>@AA-EION · lead maintainer</sub>
+@AA-EION<br>
+Lead maintainer
 </td>
 </tr>
 </table>
@@ -337,10 +338,12 @@ used as a separate upgrade image) and [three.js](https://threejs.org) (MIT,
 see `addons/webdoo_3d/static/lib/THREE_LICENSE`), among the other libraries
 Odoo already ships.
 
-<sub>"Odoo" and the Odoo logo are trademarks of Odoo S.A. Webdoo is not
+### Trademarks
+
+"Odoo" and the Odoo logo are trademarks of Odoo S.A. Webdoo is not
 affiliated with, sponsored by or endorsed by Odoo S.A. Technical identifiers
 inherited from Odoo (such as the `odoo` Python package) are kept so that
-Webdoo can follow new Odoo versions; they do not indicate any affiliation.</sub>
+Webdoo can follow new Odoo versions; they do not indicate any affiliation.
 
 <div align="center">
 <br>
@@ -348,6 +351,5 @@ Webdoo can follow new Odoo versions; they do not indicate any affiliation.</sub>
   <source media="(prefers-color-scheme: dark)" srcset="addons/web/static/img/webdoo_logo_dark.svg">
   <img alt="Webdoo" src="addons/web/static/img/webdoo_logo.svg" width="140">
 </picture>
-<br>
-<sub>Made by Issen Software Group</sub>
+<p>Made by Issen Software Group</p>
 </div>
