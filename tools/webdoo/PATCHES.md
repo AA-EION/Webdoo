@@ -113,13 +113,14 @@ Se conservan todas las traducciones de todos los módulos, pero la imagen Docker
 
 ## Temas
 
-`themes/` (al lado de `addons/`) trae los 33 temas de diseño de Odoo (LGPL-3, de odoo/design-themes 20.0) y 27 temas de Webdoo generados por `tools/webdoo/themes.py`. Ver `doc/webdoo/themes.md`.
+`themes/` (al lado de `addons/`) trae los temas de Webdoo generados por `tools/webdoo/themes.py`. Los 33 temas de diseño de Odoo (odoo/design-themes 20.0) y las fotos que los temas de Webdoo recortan de ellos no se versionan: los descarga `odoo/tools/webdoo_themes.py` (Docker, `deploy/install.sh` o a mano en un checkout), porque cada tema de Odoo trae un LICENSE OPL-1 aunque su manifest diga LGPL-3. Ver `doc/webdoo/themes.md`.
 
 | Archivo | Cambio |
 | --- | --- |
 | `odoo/modules/module.py` | `initialize_sys_path` agrega `themes/` al addons path |
 | `odoo/tools/webdoo_i18n.py` | También comprime las traducciones de `themes/` |
-| `Dockerfile` | `WEBDOO_THEMES=webdoo` (por defecto) deja solo los temas de Webdoo; `all` deja todos (imagen `webdoo-full`) |
+| `Dockerfile`, `deploy/install.sh` | Corren `odoo/tools/webdoo_themes.py fetch`; `WEBDOO_THEMES=all` suma los temas de Odoo (imagen `webdoo-full`) |
+| `odoo/tools/webdoo_themes.py`, `themes/odoo_photos.json` (nuevos) | Descarga de design-themes a un commit fijo y recorte de las fotos de los temas de Webdoo |
 | `tools/webdoo/theme_previews.py` | Adaptado de `tooling/theme_preview_generator.py` de design-themes (rutas de esta repo, solo los temas que se piden o los que no tienen vista previa) |
 | `addons/web/static/src/scss/bs_mixins_overrides.scss` | `mute-color` quita 20% de opacidad en vez de 30%: el texto atenuado (`text-muted`, copyright, autores de citas) llega a WCAG AA (4,5:1) también sobre fondos de color medio |
 

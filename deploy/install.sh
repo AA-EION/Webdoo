@@ -62,6 +62,10 @@ if [ ! -d "$RELEASE" ]; then
     "$RELEASE/venv/bin/pip" install --no-cache-dir --upgrade pip wheel
     "$RELEASE/venv/bin/pip" install --no-cache-dir -r "$RELEASE/requirements.txt"
 fi
+# Fotos de los temas de Webdoo (y, con WEBDOO_THEMES=all, los temas de Odoo):
+# se descargan de github.com/odoo/design-themes; no hace nada si ya están.
+"$RELEASE/venv/bin/python" "$RELEASE/odoo/tools/webdoo_themes.py" fetch "$RELEASE" \
+    $([ "${WEBDOO_THEMES:-webdoo}" = "all" ] && echo --odoo-themes)
 chown -R root:root "$ROOT"
 chmod -R go-w "$ROOT"
 [ -e "$ROOT/current" ] || ln -s "releases/$SERIES" "$ROOT/current"

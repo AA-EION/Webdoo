@@ -973,6 +973,8 @@ def art_jobs(spec, images):
     art = spec['art']
     if art.startswith('photo:'):
         source, _, prefer = art[6:].partition(':')
+        if not (THEMES / source / '__manifest__.py').is_file():
+            sys.exit(f"{source} is not in themes/: run `python3 odoo/tools/webdoo_themes.py fetch --odoo-themes` first")
         return theme_art.photo_jobs(THEMES / source, images, base, spec['slug'], prefer.split(',') if prefer else ())
     if art.startswith('3d:'):
         draw = lambda w, h, seed: theme_art.scene_job(art[3:], colors, w, h, seed)  # noqa: E731
@@ -1210,6 +1212,22 @@ def write(spec):
     return base
 
 
+def write_odoo_photos(jobs):
+    """Keep themes/odoo_photos.json in step with the photographs just cropped: the
+    Odoo design themes are not in the repository, so odoo/tools/webdoo_themes.py
+    downloads them and redoes these crops (needs them fetched first)."""
+    import json
+    path = THEMES / 'odoo_photos.json'
+    rows = {tuple(r[:1]): r for r in json.loads(path.read_text())} if path.is_file() else {}
+    for job, out, w, h in jobs:
+        dest = str(Path(out).resolve().relative_to(THEMES.resolve()))
+        rows.pop((dest,), None)
+        if isinstance(job, dict) and 'photo' in job:
+            rows[(dest,)] = [dest, str(Path(job['photo']).resolve().relative_to(THEMES.resolve())), w, h]
+    rows = sorted(rows.values())
+    path.write_text('[\n' + ',\n'.join(json.dumps(r) for r in rows) + '\n]\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--check', action='store_true')
@@ -1243,6 +1261,7 @@ def main():
                         old.unlink()
         theme_art.render(jobs)
         print(f"{len(jobs)} pictures drawn")
+        write_odoo_photos(jobs)
     print(f"{len(SPECS)} theme specs{' checked' if args.check else ' written'}")
     return 1 if failed else 0
 

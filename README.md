@@ -239,6 +239,7 @@ a dedicated PostgreSQL.
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
+python3 odoo/tools/webdoo_themes.py fetch   # photos of the themes, from odoo/design-themes
 ./odoo-bin -d webdoo -i website --dev=all
 ./odoo-bin webdoo new my_module -d path/to/addons --title "My module"
 ```

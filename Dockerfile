@@ -21,14 +21,14 @@ RUN mkdir -p /opt/openupgrade && if [ -n "$OPENUPGRADE_BRANCH" ]; then \
 # ver odoo/tools/webdoo_i18n.py. Corre en la plataforma de build: no depende de la arquitectura.
 FROM --platform=$BUILDPLATFORM ${PYTHON_IMAGE} AS source
 COPY . /opt/webdoo
-# Temas: "webdoo" deja solo los temas de Webdoo (sin imágenes propias, casi no pesan);
-# "all" suma los temas de diseño de Odoo (~230 MB de imágenes), imagen webdoo-full.
+# Temas: la repo no trae los temas de diseño de Odoo; se descargan de
+# github.com/odoo/design-themes (commit fijo en odoo/tools/webdoo_themes.py).
+# "webdoo" solo recorta las fotos que usan los temas de Webdoo; "all" suma los
+# 33 temas de Odoo (~230 MB de imágenes), imagen webdoo-full.
 ARG WEBDOO_THEMES=webdoo
-RUN if [ "$WEBDOO_THEMES" != "all" ]; then \
-        for d in /opt/webdoo/themes/theme_*; do \
-            grep -q "Issen Software Group" "$d/__manifest__.py" || rm -rf "$d"; \
-        done; \
-    fi \
+RUN pip install --no-cache-dir Pillow \
+    && python3 /opt/webdoo/odoo/tools/webdoo_themes.py fetch /opt/webdoo \
+        $([ "$WEBDOO_THEMES" = "all" ] && echo --odoo-themes) \
     && python3 /opt/webdoo/odoo/tools/webdoo_i18n.py compress /opt/webdoo
 
 FROM ${PYTHON_IMAGE}
