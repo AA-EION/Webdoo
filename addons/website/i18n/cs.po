@@ -23,10 +23,10 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-12-04 20:12+0000\n"
+"PO-Revision-Date: 2026-12-07 04:31+0000\n"
 "Last-Translator: \"Marta (wacm)\" <wacm@odoo.com>\n"
-"Language-Team: Czech <https://translate.odoo.com/projects/odoo-20/website/cs/"
-">\n"
+"Language-Team: Czech <https://translate.odoo.com/projects/odoo-20/website/"
+"cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -689,27 +689,31 @@ msgstr "50 m"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_card
 msgid ""
-"Join the companies that <br class=\"d-none d-lg-inline\"/>grow their "
-"business with us."
+"50,000+ companies run Odoo <br class=\"d-none d-lg-inline\"/>to grow their "
+"businesses."
 msgstr ""
+"Více než 50 000 společností provozuje Odoo,<br class=\"d-none d-lg-"
+"inline\"/> aby rozvíjelo své podnikání."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_call_to_action
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
-msgid "Join the companies that grow their business with us."
+msgid "50,000+ companies run Odoo to grow their businesses."
 msgstr ""
+"Více než 50 000 společností provozuje Odoo, aby rozvíjelo své podnikání."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_box
 #: model_terms:ir.ui.view,arch_db:website.s_cta_centered
-msgid "Join the companies that<br/>grow their business with us."
+msgid "50,000+ companies run Odoo<br/>to grow their businesses."
 msgstr ""
+"Více než 50 000 společností provozuje Odoo,<br/> aby rozvíjelo své podnikání."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mobile
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mockups
-msgid "Companies trust us."
-msgstr ""
+msgid "50,000+ companies trust Odoo."
+msgstr "50,000+ společnosti důvěřuje Odoo"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -1147,8 +1151,8 @@ msgid ""
 "<i class=\"oi oi-2x text-primary\" data-icon=\"arrow_forward\" title=\"URL\"/"
 ">"
 msgstr ""
-"<i class=\"oi oi-2x text-primary\" data-icon=\"arrow_forward\" title=\"URL\"/"
-">"
+"<i class=\"oi oi-2x text-primary\" data-icon=\"arrow_forward\" "
+"title=\"URL\"/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.protected_403
@@ -5481,7 +5485,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_form_aside
 msgid ""
 "Chat with us through or fill in this form to get information about anything "
-"related to our products, services, our company."
+"related to Odoo apps, services, our company."
 msgstr ""
 
 #. module: website
@@ -7148,8 +7152,8 @@ msgid ""
 "Design is the intermediary between <strong>information</strong> and "
 "<strong>understanding</strong>"
 msgstr ""
-"Design je prostředníkem mezi <strong>informaci</strong> a "
-"<strong>pochopením</strong>"
+"Design je prostředníkem mezi <strong>informaci</strong> a <strong>"
+"pochopením</strong>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_services_pack
@@ -8640,8 +8644,9 @@ msgid ""
 "><br/> Begin by identifying their needs and exceed their expectations."
 msgstr ""
 "Objevte, jak naše nejmodernější řešení znovu definuje standardy branže. "
-"Abychom uspěli, soustředíme se na to, na čem záleží naším klientům.<br/><br/"
-"> Počínaje identifikací jejích potřeb a konče překonáním jejích očekávání."
+"Abychom uspěli, soustředíme se na to, na čem záleží naším klientům.<br/>"
+"<br/> Počínaje identifikací jejích potřeb a konče překonáním jejích "
+"očekávání."
 
 #. module: website
 #. odoo-javascript
@@ -9647,8 +9652,8 @@ msgstr "Přejít na webové stránky"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.layout
-msgid "Go to your Webdoo Apps"
-msgstr "Přejděte do svých aplikací Webdoo"
+msgid "Go to your Odoo Apps"
+msgstr "Přejděte do svých aplikací Odoo"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -9869,8 +9874,8 @@ msgstr "Ručně vyráběné pochoutky: Všechno domácí, jen pro vás."
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
-msgid "Happy Anniversary!"
-msgstr ""
+msgid "Happy Odoo Anniversary!"
+msgstr "Šťastné výročí Odoo!"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_avatars
@@ -13119,8 +13124,15 @@ msgstr "Monitorujte výsledky vyhledávání Google"
 #. module: website
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_0
 msgid ""
-"Monitor your visitors while they are browsing your website. If they have completed one of your forms, you can call them right away while they are browsing your website."
+"Monitor your visitors while they are browsing your website with the Odoo "
+"Social app. Engage with them in just a click using a live chat request or a "
+"push notification. If they have completed one of your forms, you can send "
+"them an SMS, or call them right away while they are browsing your website."
 msgstr ""
+"Sledujte své návštěvníky při procházení vašeho webu pomocí aplikace Odoo "
+"Social. Zapojte se do nich pouhým kliknutím pomocí žádosti o živý chat nebo "
+"oznámení push. Pokud vyplnili některý z vašich formulářů, můžete mu poslat "
+"SMS nebo mu hned zavolat při procházení vašeho webu."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -13817,19 +13829,19 @@ msgstr ""
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/website_info_option.xml:0
-msgid "Webdoo Information"
-msgstr "Informace o Webdoo"
+msgid "Odoo Information"
+msgstr "Informace o Odoo"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/mega_menu_option.xml:0
-msgid "Store Menu"
-msgstr ""
+msgid "Odoo Menu"
+msgstr "Menu Odoo"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
-msgid "Webdoo Version"
-msgstr "Verze Webdoo"
+msgid "Odoo Version"
+msgstr "Verze Odoo"
 
 #. module: website
 #: model:ir.module.module,description:base.module_website
@@ -13970,8 +13982,8 @@ msgstr ""
 "\n"
 "Získejte úžasný <a href=\"https://www.odoo.com/app/website\">website zdarma</"
 "a>,\n"
-"jednoduše upravitelný s Odoo <a href=\"https://www.odoo.com/app/"
-"website\">website builder</a>.\n"
+"jednoduše upravitelný s Odoo <a href=\"https://www.odoo.com/app/website\">"
+"website builder</a>.\n"
 "\n"
 "Vytvářejte profesionální webové stránky s úžasně jednoduchým designérem. "
 "Používejte \n"
@@ -14014,8 +14026,8 @@ msgstr ""
 "výzvy k akci, inzerce pracovnách pozic, události, reference zákazníků, blogy "
 "atd.\n"
 "\n"
-"Tradiční eCommerce a CMS systémy mají nedostatčně navžen backend, který "
-"není \n"
+"Tradiční eCommerce a CMS systémy mají nedostatčně navžen backend, který není "
+"\n"
 "v centru jejich zájmu. S integrovaným Odoo, získáváte výhody z nejlepšího "
 "software\n"
 "pro správu vašich objednávek, uchazečů o zaměstnání, potenciálních zákazníků "
@@ -14037,8 +14049,8 @@ msgstr ""
 "\n"
 "Nástroje na *podporu* navrhují klíčová slova podle nejvíce hledaných termínů "
 "na Google.\n"
-"Nástroje optimalizace pro vyhledávače jsou připraveny k použití bez "
-"nutnosti \n"
+"Nástroje optimalizace pro vyhledávače jsou připraveny k použití bez nutnosti "
+"\n"
 "konfigurace.\n"
 "\n"
 "Google Analytics sleduje události v nakupním košíku. Mapa stránek a\n"
@@ -18806,8 +18818,7 @@ msgstr ""
 #: model:ir.model.fields,help:website.field_ir_actions_server__website_url
 #: model:ir.model.fields,help:website.field_ir_cron__website_url
 msgid "The full URL to access the server action through the website."
-msgstr ""
-"Plná adresa URL pro přístup k serveru prostřednictvím webových stránek."
+msgstr "Plná adresa URL pro přístup k serveru prostřednictvím webových stránek."
 
 #. module: website
 #: model:ir.model.fields,help:website.field_res_partner__website_absolute_url
@@ -18841,8 +18852,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/website/models/website.py:0
 msgid "The homepage URL should be relative and start with '/'."
-msgstr ""
-"Adresa URL domovské stránky by měla být relativní a začínat znakem „/“."
+msgstr "Adresa URL domovské stránky by měla být relativní a začínat znakem „/“."
 
 #. module: website
 #. odoo-javascript
@@ -19473,8 +19483,7 @@ msgstr "Tip: Přidejte tvary, aby se váš web nabil energií"
 #: model:digest.tip,name:website.digest_tip_website_0
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_0
 msgid "Tip: Engage with visitors to convert them into leads"
-msgstr ""
-"Tip: Spolupracujte s návštěvníky a přeměňte je na potenciální zákazníky"
+msgstr "Tip: Spolupracujte s návštěvníky a přeměňte je na potenciální zákazníky"
 
 #. module: website
 #. odoo-javascript
@@ -22006,7 +22015,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/instagram_option.xml:0
 msgid ""
-"Your Instagram page must be public to be integrated into a Webdoo website."
+"Your Instagram page must be public to be integrated into an Webdoo website."
 msgstr ""
 
 #. module: website
@@ -23067,8 +23076,8 @@ msgstr "info@yourcompany.example.com"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 msgid ""
-"instance of Webdoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://github.com/AA-EION/Webdoo\">open source website builder</a>."
+"instance of Odoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
+"href=\"https://www.odoo.com\">Open Source ERP</a>."
 msgstr ""
 
 #. module: website

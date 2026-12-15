@@ -6,7 +6,7 @@
     'summary': 'AI engine of the website: your own agent (MCP), an AI account (OAuth) or an API key',
     'description': """
 The AI engine writes, translates and optimizes the content of the website,
-without any Odoo service:
+without depending on any outside service:
 
 * **My AI agent (MCP)**: no key. Webdoo leaves the AI work as tasks and the
   agent connected to the Webdoo MCP server (Claude, ChatGPT, Cursor...) does it.
