@@ -99,8 +99,8 @@ orchestrator.
 </td>
 <td valign="top">
 
-### 🎨 60 themes, motion and 3D
-27 new themes with their own identity, animated backgrounds, text and image
+### 🎨 66 themes, motion and 3D
+33 new themes with their own identity, animated backgrounds, text and image
 effects, and 3D backgrounds for any block, with three.js shipped locally and
 loaded only where it is used.
 
@@ -306,6 +306,7 @@ Webdoo keeps Odoo's website, editor, portal, mail and backend, and adds:
 | `webdoo_collections` | Lists of items with their own pages (team, portfolio, services) |
 | `webdoo_usage` | Usage metrics and optional limits |
 | `webdoo_3d` | Animated 3D backgrounds for any block |
+| `webdoo_motion` | Generative backgrounds (code rain, rose, tribal, flow, tiles, circuit), text and image effects |
 | `payment_wompi` | Wompi payments (cards, PSE, Nequi, Bancolombia) |
 
 ## 📚 Documentation
