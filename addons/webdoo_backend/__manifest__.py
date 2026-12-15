@@ -19,6 +19,7 @@ The backend of Webdoo is about the website:
     'depends': ['website', 'mail', 'webdoo_ai'],
     'data': [
         'data/webdoo_backend_data.xml',
+        'views/theme_views.xml',
     ],
     'assets': {
         'web.assets_backend': [

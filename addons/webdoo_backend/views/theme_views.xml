@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <!-- Theme picker: tell apart the themes made for Webdoo from the Odoo design themes. -->
+    <record id="theme_view_search_origin" model="ir.ui.view">
+        <field name="name">Themes Search: origin</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="website.theme_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="before">
+                <filter string="Webdoo themes" name="webdoo_themes" domain="[('author', '=', 'Issen Software Group')]"/>
+                <filter string="Odoo design themes" name="odoo_themes" domain="[('author', '!=', 'Issen Software Group')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

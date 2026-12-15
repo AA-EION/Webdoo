@@ -1,7 +1,7 @@
 // Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 // Screenshots of the themes from their configurator preview (static/description/preview.html):
 //   node tools/webdoo/theme_screenshots.js [theme_x ...]   (default: Webdoo themes without a screenshot)
-// Writes <slug>_screenshot.webp (1280x960, theme list) and <slug>_description.webp
+// Writes <slug>_screenshot.webp (whole page, 720 wide like the Odoo themes, for the theme list) and <slug>_description.webp
 // (top of the page, 1280 wide) next to preview.html. The preview is painted with
 // the theme's first palette; static files are read from this repository, no server.
 const { chromium } = require("playwright");
@@ -87,18 +87,22 @@ function localFile(urlPath) {
                 Object.entries(colors).map(([i, c]) => `--o-color-${i}: ${c} !important;`).join("") + "}" });
         }
         await page.waitForTimeout(1000);
-        for (const [file, height] of [[`${slug}_screenshot.webp`, 960], [`${slug}_description.webp`, 2400]]) {
-            const png = await page.screenshot({ type: "png", fullPage: height > 960 });
-            const webp = await page.evaluate(async ([b64, maxH]) => {
+        // [file, width of the image, longest height kept]
+        for (const [file, width, height] of [[`${slug}_screenshot.webp`, 720, 3200], [`${slug}_description.webp`, 1280, 2400]]) {
+            const png = await page.screenshot({ type: "png", fullPage: true });
+            const webp = await page.evaluate(async ([b64, width, maxH]) => {
                 const img = new Image();
                 img.src = "data:image/png;base64," + b64;
                 await img.decode();
+                const scale = width / img.width;
                 const c = document.createElement("canvas");
-                c.width = img.width;
-                c.height = Math.min(img.height, maxH);
-                c.getContext("2d").drawImage(img, 0, 0);
+                c.width = width;
+                c.height = Math.min(Math.round(img.height * scale), maxH);
+                const ctx = c.getContext("2d");
+                ctx.imageSmoothingQuality = "high";
+                ctx.drawImage(img, 0, 0, width, img.height * scale);
                 return c.toDataURL("image/webp", 0.8).split(",")[1];
-            }, [png.toString("base64"), height]);
+            }, [png.toString("base64"), width, height]);
             fs.writeFileSync(path.join(dir, file), Buffer.from(webp, "base64"));
         }
         console.log("screenshot", name);
