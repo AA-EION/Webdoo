@@ -79,7 +79,7 @@ export class MassMailingSocialMediaOptionPlugin extends Plugin {
         return {
             facebook: "https://www.facebook.com/YourCompany",
             instagram: "https://www.instagram.com/yourcompany/",
-            twitter: "https://x.com/Webdoo",
+            twitter: "https://x.com/YourCompany",
             linkedin: "https://www.linkedin.com/company/yourcompany",
             tiktok: "https://www.tiktok.com/@odoo",
         };

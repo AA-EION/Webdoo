@@ -1,0 +1,8 @@
+# Archivos y carpetas de Odoo (fuera de addons/) que Webdoo no usa y borra.
+# sync_upstream.sh resuelve solos sus conflictos y vuelve a borrar lo que Odoo agregue ahí.
+debian/                    # paquete .deb de Odoo (mantenedor Odoo S.A.); Webdoo usa Docker o deploy/install.sh
+setup/package.py           # constructor de paquetes .deb/.rpm/.exe de Odoo
+setup/docker/              # imágenes de compilación de setup/package.py
+setup/rpm/                 # paquete .rpm de Odoo
+setup/win32/               # instalador de Windows de Odoo
+setup/iot_box_builder/     # imagen de la IoT Box de Odoo (Raspberry Pi)

@@ -26,7 +26,9 @@ El rebrand toca muchos archivos de Odoo. Para no revisarlos uno por uno en cada
 fusión, se divide en dos partes:
 
 1. **Automático**: `python3 tools/webdoo/rebrand.py` cambia "Odoo" por "Webdoo"
-   en los textos visibles y en las traducciones (.po/.pot). Ante un conflicto en
+   en los textos visibles y en las traducciones (.po/.pot), y en las traducciones
+   tomadas de Odoo repone los enlaces de Webdoo ("Powered by", ejemplos) cuando
+   así su msgid vuelve a coincidir con el .pot del módulo. Ante un conflicto en
    esos textos, se toma la versión de Odoo y se vuelve a correr el script.
    El mismo script pasa los colores morados de Odoo (`#714B67`, `#71639e`,
    `#875A7B`) a `#000000` en XML, Python, SCSS, JS y .po/.pot (msgid y msgstr,
@@ -67,6 +69,25 @@ fusión, se divide en dos partes:
 | `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md` | Reescritos para Webdoo (sin runbot, tickets ni CLA de Odoo) |
 | `addons/mail/data/res_partner_data.xml`, `addons/mail/static/src/img/odoobot*.webp` | El bot de sistema se llama "Webdoo Bot", con avatar monocromo (`webdoo_backend` lo renombra en bases existentes) |
 
+### Rebrand a mano fuera de `rebrand.py`
+
+`rebrand.py` deja a propósito algunas frases (`EXCL`: "Odoo framework", "Odoo apps"...) y no toca pruebas ni enlaces de ejemplo. Estos archivos se cambiaron a mano y se revisan en cada fusión:
+
+| Archivo | Cambio |
+| --- | --- |
+| `addons/web/static/src/core/errors/error_service.js` | "Webdoo framework" en el error sin detalles |
+| `addons/mail/static/scripts/odoo-mailgate.py` | Ayuda de las opciones dice Webdoo |
+| `addons/website/static/src/components/website_loader/website_loader.scss` | Logo de carga `webdoo_logo.svg` |
+| `addons/account/views/report_invoice.xml`, `report_templates.xml` | Ícono `webdoo-icon.svg` en el QR |
+| `addons/html_editor/static/src/main/link/link_popover.xml`, `media_dialog/document_selector.js`, `image_selector.js` | Ejemplos de URL con `example.com` |
+| `addons/mass_mailing/static/src/builder/components/company_update_dialog.js`, `plugins/social_media_option_plugin.js`, `snippets/mass_mailing_inner_snippets.xml`, `views/themes_templates_blocks.xml` | Redes sociales de ejemplo `YourCompany` |
+| `addons/mass_mailing/views/mailing_list_views.xml`, `mailing_mailing_views.xml` | "other Webdoo apps" |
+| `addons/website/static/src/builder/plugins/options/facebook_option_plugin.js`, `instagram_option.xml`, `website_info_option.xml` | Página de Facebook de ejemplo genérica; textos con Webdoo |
+| `addons/website/views/snippets/s_call_to_action.xml`, `s_cta_*.xml` | Llamados sin "50,000+ companies run Odoo" |
+| `addons/mail/static/src/discuss/core/public/welcome_page.xml` | Plantilla de vista previa de llamada vacía (sigue a `strip_calls.py`) |
+| `odoo/addons/base/views/ir_actions_views.xml`, `res_company_views.xml`, `res_partner_views.xml` | Textos con Webdoo y URL de ejemplo `example.com` |
+| `addons/web/tests/test_action.py`, `test_router.py`, `test_webmanifest.py`, `addons/web/static/tests/` (`mock_server_utils.js`, `clickbot.test.js`, `error_dialogs.test.js`, `download.test.js`, vistas de calendario, formulario y lista, `client_action.test.js`) | Esperan "Webdoo Server Error", el nombre Webdoo y los íconos `webdoo-icon-*` |
+
 ## Módulos y actualizaciones
 
 | Archivo | Cambio |
@@ -74,6 +95,9 @@ fusión, se divide en dos partes:
 | `addons/website/__manifest__.py` | `'version': '1.1'` para que corra `migrations/1.1` |
 | `addons/website/migrations/1.1/pre-migrate.py` (nuevo) | En bases existentes, pasa los registros de digest a `website_digest` y lo marca para instalar |
 | `odoo/tools/webdoo_package.py`, `odoo/tools/webdoo_records.py`, `odoo/tools/webdoo_runtime.py`, `odoo/cli/webdoo.py` (nuevos) | Contrato de releases, instantáneas por versión, modo de despliegue y CLI `odoo-bin webdoo` |
+| `odoo/release.py`, `setup.py` | `description`, `long_desc` y `url` de Webdoo; `maintainer = 'Issen Software Group'` como autor del paquete. `product_name` y `author` no cambian: de ellos salen las carpetas de datos por defecto (`~/.local/share/Odoo`) |
+| `tools/webdoo/removed_paths.txt` | Borra `debian/`, `setup/package.py`, `setup/docker/`, `setup/rpm/`, `setup/win32/` y `setup/iot_box_builder/` (paquetes de Odoo S.A.); `sync_upstream.sh` resuelve solos sus conflictos |
+| `tools/webdoo/sync_upstream.sh` | En un clon superficial trae la historia necesaria (`--shallow-since`) antes de fusionar |
 | `addons/account/tests/__init__.py` | Sin `test_account_journal` ni `test_account_incoming_supplier_invoice` (importan `test_mail`, podado). `prune.py --check` avisa de estos imports |
 | `base_import_module`, `base_install_request` (en `exclude.txt`) | Podados: eran una segunda vía para instalar módulos por zip, fuera de `webdoo_modules` y del orquestador. `odoo-bin deploy` queda sin servidor que lo reciba |
 | `tools/webdoo/prune.py` | También borra carpetas de `addons/` sin `__manifest__.py` que upstream deja (p. ej. `mrp_subcontracting_repair`, solo traducciones) |

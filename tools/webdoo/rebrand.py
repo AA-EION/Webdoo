@@ -27,6 +27,9 @@ MODS = sorted(
     for base in ('addons', 'odoo/addons')
     for m in os.listdir(os.path.join(ROOT, base))
     if os.path.isfile(os.path.join(ROOT, base, m, '__manifest__.py'))
+    # Webdoo's own modules already say Webdoo and may name Odoo on purpose
+    # ("Odoo design themes"): only modules that come from Odoo are rebranded.
+    and 'Issen Software Group' not in open(os.path.join(ROOT, base, m, '__manifest__.py'), encoding='utf-8').read()
 )
 EXCL = re.compile(r"Odoo S\.A|Odoo Studio|Odoo Enterprise|Odoo\.sh|Odoo Mobile|Odoo SaaS|Odoo Social|Odoo \d|Odoo v\d|Odoo Account|Odoo Community|Odoo-Link|Odoo Unicode|Odoo Proprietary|Odoo Menu|odoo_menu|Odoo support\b|Odoo platform|publisher warranty|X-Odoo|facebook\.com/Odoo|twitter\.com/Odoo|@Odoo|XML loader|importing modules in Odoo|Odoo Web Client|Odoo public|In-App Purchase|Odoo Users|Odoo Version|instance of Odoo|Odoo Information|Odoo Apps|run Odoo|trust Odoo|Odoo apps|Odoo Anniversary|since Odoo|in Odoo 1|Odoo framework|Odoo's publisher")
 WORD = re.compile(r"\bOdoo\b")
@@ -97,3 +100,67 @@ for m in MODS:
                 open(p, 'w', encoding='utf-8').write(new)
                 colors += n
 print('colores morados cambiados a negro:', colors)
+
+# Links that Webdoo changed in its sources (the "Powered by" and "uses Webdoo"
+# links of e-mails and pages, example URLs). Translations taken from Odoo by
+# sync_upstream.sh still carry the old link, so their msgid no longer matches
+# the .pot of the module and the translation is lost. An entry is changed only
+# when the change makes its msgid equal to one of the .pot: nothing else moves.
+GH = 'https://github.com/AA-EION/Webdoo'
+LINKS = [
+    ('https://www.odoo.com?utm_source=db&amp;utm_medium=email', GH),
+    ('https://www.odoo.com?utm_source=db&amp;utm_medium=auth', GH),
+    ('http://www.odoo.com?utm_source=db&amp;utm_medium=portal', GH),
+    ('https://www.odoo.com?utm_source=db&amp;utm_medium=website', GH),
+    ('https://odoo.com', GH),
+    ('https://www.odoo.com', GH),
+    ('https://www.odoo.com', 'https://www.example.com'),
+    ('https://www.odoo.com', 'https://example.com'),
+]
+
+
+def _entries(txt):
+    """[(block, msgid)] of a .po/.pot text split on blank lines."""
+    res = []
+    for b in txt.split('\n\n'):
+        msgid, cur = [], None
+        for l in b.split('\n'):
+            if l.startswith('msgid '):
+                cur = 'id'; msgid.append(l[6:])
+            elif l.startswith(('msgstr', 'msgid_plural', 'msgctxt')):
+                cur = None
+            elif l.startswith('"') and cur == 'id':
+                msgid.append(l)
+        res.append((b, ''.join(x.strip()[1:-1] for x in msgid)))
+    return res
+
+
+links = 0
+for m in MODS:
+    d = os.path.join(ROOT, m, 'i18n')
+    if not os.path.isdir(d):
+        continue
+    pots = [f for f in os.listdir(d) if f.endswith('.pot')]
+    if not pots:
+        continue
+    known = {mid for _b, mid in _entries(open(os.path.join(d, pots[0]), encoding='utf-8').read())}
+    for f in os.listdir(d):
+        if not f.endswith('.po'):
+            continue
+        p = os.path.join(d, f)
+        txt = open(p, encoding='utf-8').read()
+        out, mod = [], False
+        for b, mid in _entries(txt):
+            if mid and mid not in known and not b.lstrip().startswith('#~'):
+                for old, new in LINKS:
+                    if old in mid and mid.replace(old, new) in known:
+                        b = '\n'.join(l.replace(old, new) if l.startswith(('msgid', 'msgstr', '"')) else l
+                                      for l in b.split('\n'))
+                        mid = mid.replace(old, new)
+                        mod = True; links += 1
+                        if mid in known:
+                            break
+            out.append(b)
+        if mod:
+            open(p, 'w', encoding='utf-8').write('\n\n'.join(out))
+print('traducciones con enlaces de Webdoo:', links)

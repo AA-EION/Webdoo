@@ -16,8 +16,8 @@ setup(
     description=description,
     long_description=long_desc,
     url=url,
-    author=author,
-    author_email=author_email,
+    author=maintainer,  # Webdoo: release.author stays for the appdirs folders
+    maintainer=maintainer,
     classifiers=[c for c in classifiers.split('\n') if c],
     license=license,
     scripts=['setup/odoo'],

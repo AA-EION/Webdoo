@@ -119,7 +119,7 @@
     <t t-set="social_links" t-value="{
         social_facebook: company_id.social_links.social_facebook || 'https://www.facebook.com/odoo',
         social_instagram: company_id.social_links.social_instagram || 'https://www.instagram.com/yourcompany',
-        social_twitter: company_id.social_links.social_twitter || 'https://x.com/Webdoo',
+        social_twitter: company_id.social_links.social_twitter || 'https://x.com/YourCompany',
         social_linkedin: company_id.social_links.social_linkedin || 'https://www.linkedin.com/company/yourcompany',
         social_tiktok: company_id.social_links.social_tiktok || 'https://www.tiktok.com/@odoo',
         social_youtube: company_id.social_links.social_youtube || 'https://www.youtube.com/@YourCompany'

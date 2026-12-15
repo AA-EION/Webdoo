@@ -30,7 +30,7 @@
     <t t-set="base_social_links" t-value="{
         'social_facebook': 'https://www.facebook.com/odoo',
         'social_instagram': 'https://www.instagram.com/yourcompany/',
-        'social_twitter': 'https://x.com/Webdoo',
+        'social_twitter': 'https://x.com/YourCompany',
         'social_linkedin': 'https://www.linkedin.com/company/yourcompany',
         'social_tiktok': 'https://www.tiktok.com/@odoo',
     }"/>
