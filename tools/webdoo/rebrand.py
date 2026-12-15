@@ -77,3 +77,23 @@ for m in MODS:
             out.append('\n'.join(ls))
         if mod: open(p, 'w', encoding='utf-8').write('\n\n'.join(out))
 print('entradas .po/.pot cambiadas:', pon)
+# Purple brand colors of Odoo -> black, in sources and in translations (msgid and
+# msgstr alike, so that every language keeps matching the source and translated
+# e-mails are not purple). Skips bundled libraries (static/lib) and tests, whose
+# expected values follow the code they test.
+PURPLE = re.compile(r"#(?:714B67|71639e|875A7B)\b", re.I)
+colors = 0
+for m in MODS:
+    for dp, dn, fn in os.walk(os.path.join(ROOT, m)):
+        if '/static/lib' in dp or '/tests' in dp:
+            continue
+        for f in fn:
+            if f.rsplit('.', 1)[-1] not in ('xml', 'py', 'js', 'scss', 'css', 'po', 'pot'):
+                continue
+            p = os.path.join(dp, f)
+            txt = open(p, encoding='utf-8').read()
+            new, n = PURPLE.subn('#000000', txt)
+            if n:
+                open(p, 'w', encoding='utf-8').write(new)
+                colors += n
+print('colores morados cambiados a negro:', colors)
