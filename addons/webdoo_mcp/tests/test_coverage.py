@@ -50,3 +50,52 @@ class TestWebdooMcpCoverage(TransactionCase):
         ]
         missing = [name for name in expected if name not in tools]
         self.assertFalse(missing, f"missing MCP tools: {missing}")
+
+
+@tagged('post_install', '-at_install')
+class TestOneMcpServer(TransactionCase):
+    """Los módulos declaran herramientas; solo webdoo_mcp sirve MCP."""
+
+    def test_no_module_serves_its_own_mcp(self):
+        from odoo.tools import webdoo_mcp_policy  # noqa: PLC0415
+        addons = os.path.dirname(get_module_path('webdoo_mcp'))
+        for name in sorted(os.listdir(addons)):
+            path = os.path.join(addons, name)
+            if os.path.isfile(os.path.join(path, '__manifest__.py')):
+                with self.subTest(module=name):
+                    self.assertEqual(webdoo_mcp_policy.check_module_dir(path), [])
+
+    def test_zip_with_an_mcp_server_is_refused(self):
+        import io  # noqa: PLC0415
+        import zipfile  # noqa: PLC0415
+
+        from odoo.tools import webdoo_package  # noqa: PLC0415
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w') as archive:
+            archive.writestr('my_agent/__manifest__.py', "{'name': 'Agent', 'version': '20.0.1.0.0', "
+                             "'depends': ['website'], 'external_dependencies': {'python': ['fastmcp']}}")
+            archive.writestr('my_agent/__init__.py', 'from . import controllers\n')
+            archive.writestr('my_agent/controllers.py', "from odoo import http\n\nclass A(http.Controller):\n"
+                             "    @http.route('/mcp/agent', type='http', auth='public')\n"
+                             "    def agent(self):\n        return ''\n")
+        with self.assertRaises(webdoo_package.PackageError) as caught:
+            webdoo_package.inspect_zip(buffer.getvalue(), series='20.0')
+        text = '\n'.join(caught.exception.errors)
+        self.assertIn('fastmcp', text)
+        self.assertIn('/mcp/agent', text)
+
+    def test_mcp_routes_belong_to_webdoo_mcp(self):
+        from odoo.addons.webdoo_mcp.models.ir_http import _endpoint_module, only_webdoo_mcp  # noqa: PLC0415
+        routing_map = self.env['ir.http'].routing_map()
+        rules = [rule for rule in routing_map.iter_rules() if rule.rule == '/mcp']
+        self.assertTrue(rules)
+        for rule in rules:
+            self.assertEqual(_endpoint_module(rule.endpoint), 'webdoo_mcp')
+
+        def foreign():
+            pass
+        foreign.__module__ = 'odoo.addons.my_agent.controllers.main'
+        with self.assertLogs('odoo.addons.webdoo_mcp.models.ir_http', 'ERROR'):
+            urls = [url for url, _e in only_webdoo_mcp([('/mcp', foreign), ('/mcp/oauth/token', foreign),
+                                                        ('/agent', foreign)])]
+        self.assertEqual(urls, ['/agent'])

@@ -5,6 +5,10 @@ depends on modules that Webdoo keeps installs on Webdoo. Webdoo adds a release
 contract so that modules can be installed from a zip, kept up to date and
 carried across major versions.
 
+Every rule a module must follow (Odoo rules that still apply, MCP tools,
+permissions, releases, translations, weight, licenses) is in
+[module-guidelines.md](module-guidelines.md).
+
 ## Create a module
 
 ```
@@ -117,4 +121,6 @@ versions at once.
 
 ## MCP tools
 
-Modules can expose tools to the Webdoo MCP server. See [mcp.md](mcp.md).
+Modules declare tools for the Webdoo MCP server and never serve an MCP server
+of their own: `odoo-bin webdoo check`, the zip check and the routing map
+refuse one. See [mcp.md](mcp.md).

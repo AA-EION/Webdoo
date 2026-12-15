@@ -125,6 +125,17 @@ def _check_member(info, errors):
         errors.append(f'symbolic links are not allowed: {info.filename}')
 
 
+def _mcp_problems(archive, root, python):
+    """Un módulo no puede servir su propio servidor MCP (ver ``webdoo_mcp_policy``)."""
+    from odoo.tools import webdoo_mcp_policy  # noqa: PLC0415
+    files = []
+    for name in archive.namelist():
+        parts = PurePosixPath(name).parts
+        if name.endswith('.py') and 'tests' not in parts[1:]:
+            files.append((name, archive.read(name).decode('utf-8', errors='replace')))
+    return webdoo_mcp_policy.check_requirements(python) + webdoo_mcp_policy.check_files(root, files)
+
+
 def inspect_zip(source, series=None, module=None):
     """Valida un zip de módulo y devuelve su ``PackageInfo``.
 
@@ -180,6 +191,7 @@ def inspect_zip(source, series=None, module=None):
             errors.append('depends must be a list of module names')
             depends = []
         python = (manifest.get('external_dependencies') or {}).get('python', [])
+        errors += _mcp_problems(archive, root, python)
         webdoo = manifest.get('webdoo') or {}
         if not isinstance(webdoo, dict):
             errors.append("the 'webdoo' key of the manifest must be a dict")

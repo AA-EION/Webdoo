@@ -59,7 +59,7 @@ class Webdoo(Command):
         p.add_argument('new')
         p.set_defaults(func=self._diff)
 
-        p = sub.add_parser('check', help="Check snapshots and migration scripts of a module")
+        p = sub.add_parser('check', help="Check snapshots, migration scripts and the MCP rules of a module")
         p.add_argument('module_dir')
         p.set_defaults(func=self._check)
 
@@ -138,8 +138,8 @@ class Webdoo(Command):
         return 0
 
     def _check(self, args):
-        from odoo.tools import webdoo_records  # noqa: PLC0415
-        problems = webdoo_records.check_chain(args.module_dir)
+        from odoo.tools import webdoo_mcp_policy, webdoo_records  # noqa: PLC0415
+        problems = webdoo_records.check_chain(args.module_dir) + webdoo_mcp_policy.check_module_dir(args.module_dir)
         for problem in problems:
             print(f"error: {problem}", file=sys.stderr)  # noqa: T201
         return 2 if problems else 0
