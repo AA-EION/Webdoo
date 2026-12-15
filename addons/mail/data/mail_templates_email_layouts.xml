@@ -81,7 +81,7 @@
     </p>
 </div>
 <div t-if="show_footer" style="color: #555555; font-size:11px;">
-    Powered by <a target="_blank" href="https://github.com/AA-EION/Webdoo"
+    Powered by <a target="_blank" href="https://issensoftware.com"
               t-attf-style="color: {{company.email_secondary_color or '#000000'}};">Webdoo</a>
     <span t-if="show_unfollow" id="mail_unfollow">
         | <a href="/mail/unfollow" style="text-decoration:none; color:#555555;">Unfollow</a>
@@ -155,7 +155,7 @@
 </td></tr>
 <!-- POWERED BY -->
 <tr><td align="center" style="min-width: 590px;">
-    Powered by <a target="_blank" href="https://github.com/AA-EION/Webdoo"
+    Powered by <a target="_blank" href="https://issensoftware.com"
               t-attf-style="color: {{company.email_secondary_color or '#000000'}};">Webdoo</a>
     <span t-if="show_unfollow" id="mail_unfollow">
         | <a href="/mail/unfollow" style="text-decoration:none; color:#555555;">Unfollow</a>

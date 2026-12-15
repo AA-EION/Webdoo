@@ -19,7 +19,7 @@ reduced (setting base.image_autoresize_max_px), the editor saves the images it
 shows as resized WebP copies, and every image is loaded lazily.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['website'],
     'data': [
         'views/res_config_settings_views.xml',

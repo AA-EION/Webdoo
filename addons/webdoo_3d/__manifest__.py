@@ -36,6 +36,6 @@ background, so sites stay portable.
     # option is in the builder out of the box; uninstall it to remove it
     'auto_install': ['website'],
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'license': 'LGPL-3',
 }

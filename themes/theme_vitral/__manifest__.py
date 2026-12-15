@@ -21,6 +21,6 @@
         'homepage': ['s_motto', 's_key_images', 's_timeline_images', 's_hours_and_place', 's_cta_centered'],
     },
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'license': 'LGPL-3',
 }

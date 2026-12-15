@@ -18,7 +18,7 @@ The editor also keeps unsaved changes in the browser: after a closed tab, a
 crash or a lost connection, it offers to restore them.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['website', 'html_editor', 'webdoo_mcp'],
     'data': [
         'security/ir.access.csv',

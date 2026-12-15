@@ -410,7 +410,7 @@
                                                     <t t-out="preference" />
                                                 </div>
                                                 <div class="by_odoo" style="margin-bottom: 15px;">
-                                                    Sent by <a href="https://github.com/AA-EION/Webdoo" target="_blank">
+                                                    Sent by <a href="https://issensoftware.com" target="_blank">
                                                     <span class="odoo_link_text">Webdoo</span></a>
                                                     <t t-if="unsubscribe_token">
                                                         –
@@ -447,7 +447,7 @@
                             <div id="footer">
                                 <p style="font-weight: bold;" t-out="company.name" />
                                 <p class="by_odoo" id="powered">
-                                    Powered by <a href="https://github.com/AA-EION/Webdoo" target="_blank" class="odoo_link">
+                                    Powered by <a href="https://issensoftware.com" target="_blank" class="odoo_link">
                                         <span class="odoo_link_text">Webdoo</span></a>
                                 </p>
                             </div>

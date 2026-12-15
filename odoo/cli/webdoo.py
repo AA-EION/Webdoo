@@ -9,7 +9,6 @@
     odoo-bin webdoo check RUTA_MODULO                 # instantáneas + migraciones
     odoo-bin webdoo runtime                           # docker / local / dev
 """
-import argparse
 import json
 import sys
 from pathlib import Path

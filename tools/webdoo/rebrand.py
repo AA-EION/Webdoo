@@ -106,14 +106,14 @@ print('colores morados cambiados a negro:', colors)
 # sync_upstream.sh still carry the old link, so their msgid no longer matches
 # the .pot of the module and the translation is lost. An entry is changed only
 # when the change makes its msgid equal to one of the .pot: nothing else moves.
-GH = 'https://github.com/AA-EION/Webdoo'
+WEBDOO_URL = 'https://issensoftware.com'
 LINKS = [
-    ('https://www.odoo.com?utm_source=db&amp;utm_medium=email', GH),
-    ('https://www.odoo.com?utm_source=db&amp;utm_medium=auth', GH),
-    ('http://www.odoo.com?utm_source=db&amp;utm_medium=portal', GH),
-    ('https://www.odoo.com?utm_source=db&amp;utm_medium=website', GH),
-    ('https://odoo.com', GH),
-    ('https://www.odoo.com', GH),
+    ('https://www.odoo.com?utm_source=db&amp;utm_medium=email', WEBDOO_URL),
+    ('https://www.odoo.com?utm_source=db&amp;utm_medium=auth', WEBDOO_URL),
+    ('http://www.odoo.com?utm_source=db&amp;utm_medium=portal', WEBDOO_URL),
+    ('https://www.odoo.com?utm_source=db&amp;utm_medium=website', WEBDOO_URL),
+    ('https://odoo.com', WEBDOO_URL),
+    ('https://www.odoo.com', WEBDOO_URL),
     ('https://www.odoo.com', 'https://www.example.com'),
     ('https://www.odoo.com', 'https://example.com'),
 ]

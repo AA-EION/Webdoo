@@ -11,7 +11,7 @@ follows the jobs (backup, update, smoke test, automatic rollback) and lets
 administrators make backups and roll back.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['webdoo_modules', 'website'],
     'data': [
         'security/ir.access.csv',

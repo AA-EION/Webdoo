@@ -16,7 +16,7 @@ Every form sent from the website lands in an inbox, whatever the form does
 * Reply from the submission, export to CSV, MCP tools for agents.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['website', 'mail', 'webdoo_mcp'],
     'data': [
         'security/ir.access.csv',

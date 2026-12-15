@@ -18,7 +18,7 @@ Exposes Webdoo to AI agents through the Model Context Protocol (MCP).
   files, users) they may touch.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['website', 'webdoo_modules'],
     'data': [
         'security/ir.access.csv',

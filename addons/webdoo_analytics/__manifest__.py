@@ -16,7 +16,7 @@ Privacy-friendly statistics of the website, kept in its own database:
 * Nothing is sent to Google or any other service.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['website', 'webdoo_mcp'],
     'data': [
         'security/ir.access.csv',

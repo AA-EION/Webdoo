@@ -21,7 +21,7 @@ texts), the editor (AI text, translation) and the image library (Openverse, or
 Pexels with your key).
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['website', 'html_editor', 'webdoo_mcp'],
     'data': [
         'security/ir.access.csv',

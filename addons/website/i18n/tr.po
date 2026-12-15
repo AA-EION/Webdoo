@@ -24163,7 +24163,7 @@ msgstr "info@yourcompany.example.com"
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 msgid ""
 "instance of Webdoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://github.com/AA-EION/Webdoo\">open source website builder</a>."
+"href=\"https://issensoftware.com\">open source website builder</a>."
 msgstr ""
 
 #. module: website

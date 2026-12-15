@@ -34,6 +34,7 @@ RUN pip install --no-cache-dir Pillow \
 FROM ${PYTHON_IMAGE}
 LABEL org.opencontainers.image.title="Webdoo" \
       org.opencontainers.image.source="https://github.com/AA-EION/Webdoo" \
+      org.opencontainers.image.url="https://issensoftware.com" \
       org.opencontainers.image.licenses="LGPL-3.0-only" \
       org.opencontainers.image.vendor="Issen Software Group"
 RUN apt-get update && apt-get install -y --no-install-recommends \

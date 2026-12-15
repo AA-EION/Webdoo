@@ -1142,7 +1142,7 @@ def manifest(spec):
         'homepage': {spec['homepage']!r},
     }},
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'license': 'LGPL-3',
 }}
 '''

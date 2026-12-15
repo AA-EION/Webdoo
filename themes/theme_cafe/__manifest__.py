@@ -21,6 +21,6 @@
         'homepage': ['s_bento_block', 's_pricelist_cafe', 's_text_image', 's_images_wall', 's_hours_and_place', 's_cta_centered'],
     },
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'license': 'LGPL-3',
 }

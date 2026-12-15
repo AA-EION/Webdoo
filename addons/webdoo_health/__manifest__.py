@@ -18,7 +18,7 @@ A list of what to fix on the website, checked locally (nothing is sent out):
 Every check links to where it is fixed. Also available to agents as an MCP tool.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['website', 'webdoo_mcp'],
     'data': [
         'security/ir.access.csv',

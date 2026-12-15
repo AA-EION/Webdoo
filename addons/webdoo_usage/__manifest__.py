@@ -14,7 +14,7 @@ The metrics are also available to the MCP server (``usage_report``) and, signed
 with the orchestrator secret, at ``/webdoo/usage.json`` for monitoring.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['website', 'webdoo_modules'],
     'data': [
         'security/ir.access.csv',

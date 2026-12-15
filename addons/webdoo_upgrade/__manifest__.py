@@ -14,7 +14,7 @@
   automatic rollback.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['webdoo_orchestrator'],
     'data': [
         'security/ir.access.csv',

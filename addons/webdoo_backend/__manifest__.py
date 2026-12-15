@@ -15,7 +15,7 @@ The backend of Webdoo is about the website:
   customers, the inbox) stays.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['website', 'mail', 'webdoo_ai'],
     'data': [
         'data/webdoo_backend_data.xml',

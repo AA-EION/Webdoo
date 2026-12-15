@@ -20,6 +20,9 @@ parties. In this case the original copyright of
 the contributions can be traced through the
 history of the source version control system.
 
+THIRD_PARTY_NOTICES.md lists the bundled third-party components, their
+licenses and where they apply.
+
 When that is not the case, the files contain a prominent
 notice stating the original copyright and applicable
 license, or come with their own dedicated COPYRIGHT

@@ -213,7 +213,7 @@ one; `odoo-bin webdoo check` fails without it.
     'README.md': '''\
 # {title}
 
-A module for [Webdoo](https://github.com/AA-EION/Webdoo). It also installs on
+A module for [Webdoo](https://issensoftware.com). It also installs on
 Odoo 20.0 with the `webdoo_mcp` module.
 
 ## Develop

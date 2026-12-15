@@ -469,7 +469,7 @@
 <template id="brand_promotion" inherit_id="web.brand_promotion" name="Brand Promotion">
     <xpath expr="//t[@t-call='web.brand_promotion_message']" position="replace">
         <t t-set="_message">
-            Create a <a target="_blank" href="https://github.com/AA-EION/Webdoo">free website</a>
+            Create a <a target="_blank" href="https://issensoftware.com">free website</a>
         </t>
         <t t-call="web.brand_promotion_message"
             _utm_medium.f="website"/>
@@ -2917,7 +2917,7 @@
                     <small groups='base.group_no_one'>Webdoo Version <t t-out="version.get('server_version')"/></small>
                 </h1>
                 <p>
-                    Information about the <t t-out="res_company.name"/> instance of Webdoo, the <a class="o_translate_inline" target="_blank" href="https://github.com/AA-EION/Webdoo">open source website builder</a>.
+                    Information about the <t t-out="res_company.name"/> instance of Webdoo, the <a class="o_translate_inline" target="_blank" href="https://issensoftware.com">open source website builder</a>.
                 </p>
 
                 <div class="alert alert-warning alert-dismissible mt16" groups="website.group_website_designer" role="status">

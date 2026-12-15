@@ -16,7 +16,7 @@ so the listing and item pages can be edited, translated and extended with
 blocks like any other page.
 """,
     'author': 'Issen Software Group',
-    'website': 'https://github.com/AA-EION/Webdoo',
+    'website': 'https://issensoftware.com',
     'depends': ['website', 'webdoo_mcp'],
     'data': [
         'security/ir.access.csv',

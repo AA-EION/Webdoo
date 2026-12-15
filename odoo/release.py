@@ -30,10 +30,10 @@ License :: OSI Approved :: GNU Lesser General Public License v3
 
 Programming Language :: Python
 """
-url = 'https://github.com/AA-EION/Webdoo'
+url = 'https://issensoftware.com'
 author = 'OpenERP S.A.'
 maintainer = 'Issen Software Group'
-author_email = ''
+author_email = 'contactus@issensoftware.com'
 license = 'LGPL-3'
 
 nt_service_name = "odoo-server-" + series.replace('~','-')

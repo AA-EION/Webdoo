@@ -21538,8 +21538,8 @@ msgstr "e.g. https://maker.ifttt.com/use/..."
 #: model_terms:ir.ui.view,arch_db:base.view_company_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_address_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
-msgid "e.g. https://www.odoo.com"
-msgstr "مثلا https://www.odoo.com"
+msgid "e.g. https://www.example.com"
+msgstr "مثلا https://www.example.com"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
