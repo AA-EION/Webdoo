@@ -5,6 +5,20 @@ depends on modules that Webdoo keeps installs on Webdoo. Webdoo adds a release
 contract so that modules can be installed from a zip, kept up to date and
 carried across major versions.
 
+## Create a module
+
+```
+odoo-bin webdoo new my_module -d path/to/addons --title "My module" --source github:me/my_module
+```
+
+The new module installs as it is and follows the release contract below: a
+model with its list, form and menu (Website > Content), a public page at
+`/my-module`, two MCP tools, a test, the `upgrade/records` and `migrations`
+folders, a README and a GitHub Actions workflow that tests the module with the
+Webdoo image on every push and, on every `v*` tag, attaches the zip and
+`webdoo-manifest.json` to the release. Options: `--summary`, `--author`,
+`--website`, `--license` (LGPL-3 by default).
+
 ## Versions
 
 A module version has five parts: `<series>.<major>.<minor>.<patch>`, for

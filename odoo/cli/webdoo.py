@@ -1,6 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 """Herramientas para autores de módulos de Webdoo.
 
+    odoo-bin webdoo new NOMBRE [-d CARPETA]           # módulo nuevo listo para publicar
     odoo-bin webdoo package RUTA_MODULO [-o dist]     # zip + webdoo-manifest.json
     odoo-bin webdoo inspect PAQUETE.zip [--series 20.0]
     odoo-bin webdoo snapshot -d BD -m MODULO [--out RUTA]
@@ -22,6 +23,17 @@ class Webdoo(Command):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         sub = self.parser.add_subparsers(dest='subcommand', required=True)
+
+        p = sub.add_parser('new', help="Create a module ready to release (model, page, MCP tools, tests, CI)")
+        p.add_argument('name', help="technical name, e.g. my_module")
+        p.add_argument('-d', '--dest', default='.', help="folder where the module is created")
+        p.add_argument('--title')
+        p.add_argument('--summary')
+        p.add_argument('--author')
+        p.add_argument('--website')
+        p.add_argument('--source', help="github:owner/repo, gitlab:group/project, url:https://... or pypi:name")
+        p.add_argument('--license', default='LGPL-3')
+        p.set_defaults(func=self._new)
 
         p = sub.add_parser('package', help="Build <module>-<version>.zip and webdoo-manifest.json")
         p.add_argument('module_dir')
@@ -60,6 +72,17 @@ class Webdoo(Command):
             self.parser.error(f"unrecognized arguments: {' '.join(extra)}")
         args.server_args = extra  # snapshot: --db_host, --db_port… van a la config
         sys.exit(args.func(args) or 0)
+
+    def _new(self, args):
+        from odoo.tools.webdoo_scaffold import ScaffoldError, new_module  # noqa: PLC0415
+        try:
+            path = new_module(args.name, args.dest, title=args.title, summary=args.summary, author=args.author,
+                              website=args.website, source=args.source, license=args.license)
+        except ScaffoldError as e:
+            print(f"error: {e}", file=sys.stderr)  # noqa: T201
+            return 2
+        print(path)  # noqa: T201
+        return 0
 
     def _package(self, args):
         from odoo.tools.webdoo_package import PackageError, build_package  # noqa: PLC0415
