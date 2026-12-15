@@ -119,6 +119,9 @@ Se conservan todas las traducciones de todos los módulos, pero la imagen Docker
 | `odoo/tools/webdoo_i18n.py` | También comprime las traducciones de `themes/` |
 | `Dockerfile` | `WEBDOO_THEMES=webdoo` (por defecto) deja solo los temas de Webdoo; `all` deja todos (imagen `webdoo-full`) |
 | `tools/webdoo/theme_previews.py` | Adaptado de `tooling/theme_preview_generator.py` de design-themes (rutas de esta repo, solo los temas que se piden o los que no tienen vista previa) |
+| `addons/web/static/src/scss/bs_mixins_overrides.scss` | `mute-color` quita 20% de opacidad en vez de 30%: el texto atenuado (`text-muted`, copyright, autores de citas) llega a WCAG AA (4,5:1) también sobre fondos de color medio |
+
+Los temas de Webdoo se revisan con `tools/webdoo/theme_qa.py`: arma un sitio real por tema y paleta y mide, en escritorio y teléfono, el contraste del texto con lo que tiene detrás, el texto sobre fotos y las formas de fondo que pasan bajo el texto.
 
 ## IA en el editor
 

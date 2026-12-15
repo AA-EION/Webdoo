@@ -15,6 +15,11 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #2c3e3b,
         'menu': 1,
         'footer': 5,
+        'o-cc1-link': 'o-color-5',
+        'o-cc2-link': 'o-color-5',
+        'o-cc3-link': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc5-link': 'o-color-2',
     ),
     'brisa-2': (
         'o-color-1': #7b9e89,
@@ -24,6 +29,10 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #33403a,
         'menu': 1,
         'footer': 5,
+        'o-cc1-link': 'o-color-5',
+        'o-cc2-link': 'o-color-5',
+        'o-cc3-link': 'o-color-5',
+        'o-cc5-link': 'o-color-2',
     ),
     'brisa-3': (
         'o-color-1': #6d8fa6,
@@ -33,12 +42,21 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #2d3a44,
         'menu': 1,
         'footer': 5,
+        'o-cc1-link': 'o-color-5',
+        'o-cc2-link': 'o-color-5',
+        'o-cc2-btn-secondary': 'o-color-1',
+        'o-cc3-link': 'o-color-5',
+        'o-cc3-btn-secondary': 'o-color-1',
+        'o-cc4-link': 'o-color-4',
+        'o-cc5-link': 'o-color-2',
     ),
 ));
 
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'brisa-1');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'brisa-2');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'brisa-3');
+
+$o-frontend-min-contrast-ratio: 4.5;
 
 //------------------------------------------------------------------------------
 // Fonts: system font stacks, nothing is downloaded

@@ -22,6 +22,15 @@
         <attribute name="class" add="o_cc o_cc2 pt96 pb96" remove="pt64 pb64" separator=" "/>
         <attribute name="data-oe-shape-data"></attribute>
     </xpath>
+    <xpath expr="//section[hasclass('s_bento_grid')]/div/div/div[1]/div[hasclass('o_we_bg_filter')]" position="attributes">
+        <attribute name="class" add="bg-black-75" remove="bg-black-50" separator=" "/>
+    </xpath>
+    <xpath expr="//section[hasclass('s_bento_grid')]/div/div/div[4]/div[hasclass('o_we_bg_filter')]" position="attributes">
+        <attribute name="class" add="bg-black-75" remove="bg-black-50" separator=" "/>
+    </xpath>
+    <xpath expr="//section[hasclass('s_bento_grid')]/div/div/div[5]/div[hasclass('o_we_bg_filter')]" position="attributes">
+        <attribute name="class" add="bg-black-75" remove="bg-black-50" separator=" "/>
+    </xpath>
 </template>
 
 <template id="configurator_s_cta_mockups" inherit_id="website.configurator_s_cta_mockups">

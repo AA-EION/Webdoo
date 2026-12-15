@@ -15,6 +15,11 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #3a2e2f,
         'menu': 1,
         'footer': 5,
+        'o-cc1-link': 'o-color-5',
+        'o-cc2-link': 'o-color-5',
+        'o-cc3-link': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc5-link': 'o-color-2',
     ),
     'alianza-2': (
         'o-color-1': #9a8c98,
@@ -24,6 +29,9 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #22223b,
         'menu': 1,
         'footer': 5,
+        'o-cc1-link': 'o-color-5',
+        'o-cc2-link': 'o-color-5',
+        'o-cc3-link': 'o-color-5',
     ),
     'alianza-3': (
         'o-color-1': #bc8a5f,
@@ -33,12 +41,17 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #2f2a24,
         'menu': 1,
         'footer': 5,
+        'o-cc1-link': 'o-color-2',
+        'o-cc2-link': 'o-color-2',
+        'o-cc3-link': 'o-color-4',
     ),
 ));
 
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'alianza-1');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'alianza-2');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'alianza-3');
+
+$o-frontend-min-contrast-ratio: 4.5;
 
 //------------------------------------------------------------------------------
 // Fonts: system font stacks, nothing is downloaded

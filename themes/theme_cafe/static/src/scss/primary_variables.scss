@@ -15,6 +15,9 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #231f1c,
         'menu': 1,
         'footer': 5,
+        'o-cc3-link': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc5-link': 'o-color-2',
     ),
     'cafe-2': (
         'o-color-1': #3c2a21,
@@ -24,6 +27,12 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #1a120d,
         'menu': 1,
         'footer': 5,
+        'o-cc3-link': 'o-color-4',
+        'o-cc3-btn-primary': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc4-btn-primary': 'o-color-4',
+        'o-cc5-link': 'o-color-4',
+        'o-cc5-btn-primary': 'o-color-2',
     ),
     'cafe-3': (
         'o-color-1': #c2843f,
@@ -33,6 +42,11 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #ece6dc,
         'menu': 4,
         'footer': 4,
+        'copyright': 2,
+        'o-cc3-link': 'o-color-4',
+        'o-cc3-btn-primary': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc5-link': 'o-color-4',
     ),
 ));
 
@@ -40,6 +54,8 @@ $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'cafe
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'cafe-2');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'cafe-3');
 $o-dark-color-palette-names: append($o-dark-color-palette-names, 'cafe-3');
+
+$o-frontend-min-contrast-ratio: 4.5;
 
 //------------------------------------------------------------------------------
 // Fonts: system font stacks, nothing is downloaded

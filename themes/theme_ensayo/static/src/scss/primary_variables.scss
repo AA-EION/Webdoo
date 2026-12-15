@@ -15,6 +15,12 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #000000,
         'menu': 1,
         'footer': 5,
+        'o-cc3-link': 'o-color-4',
+        'o-cc3-btn-primary': 'o-color-4',
+        'o-cc4-link': 'o-color-4',
+        'o-cc4-btn-primary': 'o-color-4',
+        'o-cc5-link': 'o-color-4',
+        'o-cc5-btn-primary': 'o-color-4',
     ),
     'ensayo-2': (
         'o-color-1': #383b3a,
@@ -24,6 +30,10 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #1b1c1b,
         'menu': 1,
         'footer': 5,
+        'o-cc4-link': 'o-color-2',
+        'o-cc4-btn-primary': 'o-color-2',
+        'o-cc5-link': 'o-color-2',
+        'o-cc5-btn-primary': 'o-color-2',
     ),
     'ensayo-3': (
         'o-color-1': #f4f4f2,
@@ -33,6 +43,12 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #f4f4f2,
         'menu': 4,
         'footer': 4,
+        'o-cc3-link': 'o-color-4',
+        'o-cc3-btn-primary': 'o-color-4',
+        'o-cc4-link': 'o-color-4',
+        'o-cc4-btn-primary': 'o-color-4',
+        'o-cc5-link': 'o-color-4',
+        'o-cc5-btn-primary': 'o-color-4',
     ),
 ));
 
@@ -40,6 +56,8 @@ $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'ensa
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'ensayo-2');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'ensayo-3');
 $o-dark-color-palette-names: append($o-dark-color-palette-names, 'ensayo-3');
+
+$o-frontend-min-contrast-ratio: 4.5;
 
 //------------------------------------------------------------------------------
 // Fonts: system font stacks, nothing is downloaded

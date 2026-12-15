@@ -73,7 +73,8 @@ def T(slug, name, category, summary, description, palettes, font, headings, head
                 base_size=base_size, art=None, values={})
 
 
-def S(name, cc=None, pt=None, pb=None, shape=False, title=None, height=None, scene=None, drop=(), classes=None):
+def S(name, cc=None, pt=None, pb=None, shape=False, title=None, height=None, scene=None, drop=(), classes=None,
+      veil=None):
     """A homepage block and how the theme styles it, with the builder's own options only.
 
     cc: color combination 1-5 (o_cc1..o_cc5); pt/pb: padding (multiple of 8);
@@ -85,10 +86,13 @@ def S(name, cc=None, pt=None, pb=None, shape=False, title=None, height=None, sce
     background picture and only gets ``data-webdoo3d``, which does nothing
     without that module (the block keeps its color), so the theme stays
     portable; drop: XPaths (relative to the block) of elements to remove;
-    classes: ``{xpath: (add, remove)}`` class changes inside the block.
+    classes: ``{xpath: (add, remove)}`` class changes inside the block;
+    veil: color filter laid over the background picture so the text on it stays
+    readable (the builder's own filter, e.g. 'bg-black-50'), replacing the one of
+    the block if it has one.
     """
     return dict(name=name, cc=cc, pt=pt, pb=pb, shape=shape, title=title, height=height,
-                scene=scene, drop=tuple(drop), classes=classes or {})
+                scene=scene, drop=tuple(drop), classes=classes or {}, veil=veil)
 
 
 # Background picture of a block, removed when it gets a 3D background.
@@ -329,15 +333,15 @@ SPECS = [
 N = 'next'
 DESIGNS = {
     'atelier': ('photo:theme_anelusia', {'btn-primary-outline': 'true'}, [
-        S('s_image_punchy', cc=1, pt=96, pb=96, title="The Autumn Edit"),
+        S('s_framed_intro', cc=1, pt=96, pb=96, title="The Autumn Edit"),
         S('s_duo_images', cc=1, pt=0, pb=64),
         S('s_text_block_split', cc=2, pt=96, pb=96),
         S('s_images_mosaic', cc=5, pt=96, pb=96),
         S('s_awards_list', cc=1),
         S('s_quotes_carousel_minimal', cc=2),
-        S('s_cta_card', cc=1)]),
+        S('s_cta_card', cc=1, shape=None)]),
     'brisa': ('photo:theme_beauty', {}, [
-        S('s_banner_connected', cc=5, title="Slow down. Breathe out.", shape=('Connections/13', {'c5': N})),
+        S('s_banner_connected', cc=5, title="Slow down. Breathe out.", shape=('Connections/13', {'c5': N}), veil='bg-black-50'),
         S('s_key_benefits', cc=1, shape=None),
         S('s_image_text_box', cc=2, shape=('Wavy/01', {'c4': N})),
         S('s_hours_and_place', cc=1),
@@ -372,7 +376,7 @@ DESIGNS = {
         S('s_achievements_list', cc=1),
         S('s_company_team', cc=2, pt=80, pb=80),
         S('s_faq_horizontal', cc=1),
-        S('s_call_to_action', cc=5, shape=('Origins/13', {'c3': 1, 'c5': 5}))]),
+        S('s_call_to_action', cc=5, shape=None)]),
     'fogon': ('photo:theme_bistro:set_catalog_landscape_lg_4,portrait_lg_3,set_catalog_landscape_lg_1,ultrawide_lg_6,set_catalog_landscape_lg_2,ultrawide_lg_3,set_catalog_square_md_4,set_2_square_md_4', {}, [
         S('s_text_cover', cc=5, title="Fire, smoke and good company"),
         S('s_product_list', cc=1, pt=96, pb=96),
@@ -388,10 +392,10 @@ DESIGNS = {
         S('s_quotes_carousel_minimal', cc=2),
         S('s_cta_centered', cc=5, pt=128, pb=128)]),
     'huerta': ('photo:theme_orchid', {}, [
-        S('s_wavy_grid', cc=2, title="Grown slowly, picked today", shape=('Nature/02', {'c1': 1})),
+        S('s_wavy_grid', cc=2, title="Grown slowly, picked today", shape=None),
         S('s_cards_soft', cc=1, pt=80, pb=80),
         S('s_showcase_square', cc=1),
-        S('s_company_team_shapes', cc=2, shape=('Nature/01', {'c1': 1})),
+        S('s_company_team_shapes', cc=2, shape=None),
         S('s_faq_collapse', cc=1, pt=80, pb=80),
         S('s_cta_box', cc=4, pt=112, pb=112, shape=('Nature/03', {'c1': 3}))]),
     'lienzo': ('photo:theme_monglia', {}, [
@@ -401,21 +405,22 @@ DESIGNS = {
         S('s_text_block', cc=1, pt=96, pb=48),
         S('s_cta_centered', cc=5, pt=128, pb=128, shape=('Grids/06', {'c5': 1}))]),
     'marea': ('photo:theme_real_estate', {}, [
-        S('s_cover', cc=5, height='full', title="Wake up to the sound of the sea", shape=('Wavy/31', {'c1': 1, 'c3': 3, 'c5': 4})),
+        S('s_cover', cc=5, height='full', title="Wake up to the sound of the sea", shape=('Wavy/31', {'c1': 1, 'c3': 3, 'c5': 4}),
+          veil='bg-black-75'),
         S('s_sidegrid', cc=1),
-        S('s_features_wave', cc=3, shape=('Wavy/11_001', {'c5': N})),
+        S('s_features_wave', cc=3, shape=None),
         S('s_quotes_carousel', cc=1),
         S('s_cta_box', cc=4, pt=128, pb=128, shape=('Wavy/09', {'c1': 3, 'c5': 5}))]),
     'nodo': ('3d:glass', {}, [
-        S('s_closer_look', cc=5, pt=160, pb=160, height='full', title="Software that stays out of your way", scene='glass',
-          shape=None, drop=['/div/img', '/div/p[not(normalize-space()) and not(*[not(self::br)])]']),
+        S('s_banner', cc=5, pt=160, pb=160, height='full', title="Software that stays out of your way", scene='glass',
+          shape=None, drop=['/div/div/div[4]', '/div/div/div[3]', '/div/div/div[2]']),
         S('s_numbers', cc=2, pt=64, pb=64),
         S('s_comparisons', cc=1, pt=96, pb=96),
         S('s_references_tiles', cc=2),
         S('s_faq_collapse', cc=1, pt=80, pb=80),
         S('s_cta_mockups', cc=5, shape=('Floats/12', {'c1': 1, 'c2': 2, 'c3': 3, 'c5': 4}))]),
     'pulso': ('photo:theme_zenith:landscape_md_2,landscape_md_6,ultrawide_lg_2,set_2_square_md_2,landscape_md_5,portrait_lg_3,set_catalog_landscape_lg_2,ultrawide_lg_6,set_2_square_md_6', {'btn-ripple': 'true'}, [
-        S('s_striped_center_top', cc=5, pt=96, title="No excuses. Just results.", shape=('Bold/21', {'c5': 1})),
+        S('s_striped_center_top', cc=5, pt=96, title="No excuses. Just results.", shape=None, drop=['//figcaption']),
         S('s_numbers_showcase', cc=4, pt=96, pb=96),
         S('s_services_grid', cc=1),
         S('s_company_team', cc=2, pt=80, pb=80),
@@ -427,9 +432,9 @@ DESIGNS = {
         S('s_image_text', cc=1, pt=96, pb=96),
         S('s_timeline', cc=2, pt=80, pb=80),
         S('s_quotes_carousel', cc=1),
-        S('s_call_to_action', cc=3, pt=112, pb=112, shape=('Blobs/13', {'c1': 1, 'c5': 4}))]),
+        S('s_call_to_action', cc=3, pt=112, pb=112, shape=None)]),
     'semilla': ('photo:theme_kiddo:set_1_landscape_md_3,landscape_xl_3,set_2_square_md_2,set_1_landscape_md_1,ultrawide_lg_4,set_catalog_landscape_lg_3,ultrawide_lg_1,set_catalog_landscape_lg_1', {}, [
-        S('s_image_hexagonal', cc=2, pt=96, pb=96, title="Where curious kids grow", shape=None),
+        S('s_intro_pill', cc=2, pt=96, pb=96, title="Where curious kids grow"),
         S('s_features', cc=1, pt=80, pb=80),
         S('s_cards_soft', cc=3, shape=('Wavy/14', {'c1': 4, 'c3': 4})),
         S('s_company_team_shapes', cc=1),
@@ -439,7 +444,7 @@ DESIGNS = {
         S('s_image_title', cc=5, pt=192, pb=96, title="Notes from the road"),
         S('s_media_list', cc=1, pt=80, pb=80),
         S('s_text_block', cc=1),
-        S('s_picture', cc=2, shape=('Travel/08', {'c1': 2})),
+        S('s_picture', cc=2, shape=None),
         S('s_quotes_carousel_minimal', cc=1),
         S('s_cta_centered', cc=2, pt=112, pb=112, shape=('Travel/03', {'c1': 1, 'c3': 3, 'c5': 5}))]),
     'taller': ('photo:theme_vehicle', {}, [
@@ -468,7 +473,7 @@ DESIGNS = {
         S('s_numbers_framed', cc=1, shape=('Blobs/05_001', {'c1': 3})),
         S('s_company_team', cc=2, pt=80, pb=80),
         S('s_faq_collapse', cc=1, pt=80, pb=80),
-        S('s_hours_and_place', cc=3, shape=('Wavy/02', {'c4': 4}))]),
+        S('s_hours_and_place', cc=3, shape=None)]),
     'balance': ('photo:theme_nano', {}, [
         S('s_card_offset', cc=5, pt=96, pb=96, title="Grow your wealth with clarity"),
         S('s_numbers_showcase', cc=1),
@@ -486,16 +491,16 @@ DESIGNS = {
     'cafe': ('photo:theme_bistro:landscape_md_1,ultrawide_lg_5,portrait_lg_1,set_catalog_landscape_lg_3,set_2_square_md_5,landscape_xl_2', {}, [
         S('s_bento_block', cc=2, pt=48, pb=48, title="Slow coffee, warm mornings"),
         S('s_pricelist_cafe', cc=1),
-        S('s_text_image', cc=2, pt=96, pb=96, shape=('Lines/03', {'c1': 1})),
+        S('s_text_image', cc=2, pt=96, pb=96, shape=None),
         S('s_images_wall', cc=1),
         S('s_hours_and_place', cc=5, shape=('Miscellaneous/05', {'c3': 2, 'c4': 1})),
         S('s_cta_centered', cc=1, pt=96, pb=96)]),
     'alianza': ('photo:theme_yes', {}, [
         S('s_carousel_intro', cc=2),
         S('s_text_block_split', cc=1, pt=96, pb=96),
-        S('s_timeline', cc=2, pt=80, pb=80, shape=('Lines/05', {'c1': 1})),
+        S('s_timeline', cc=2, pt=80, pb=80, shape=None),
         S('s_duo_images', cc=1),
-        S('s_quotes_carousel_minimal', cc=3),
+        S('s_quotes_carousel_minimal', cc=2),
         S('s_cta_centered', cc=1, pt=128, pb=128, shape=('Airy/06', {'c2': 1}))]),
     'ensayo': ('photo:theme_bookstore', {'btn-primary-outline': 'true'}, [
         S('s_title', cc=1, pt=160, pb=48, title="Essays on slow living"),
@@ -513,7 +518,8 @@ DESIGNS = {
     'bloques': ('photo:theme_graphene:set_catalog_square_md_1,set_2_square_md_4,landscape_xl_3,set_2_square_md_6,landscape_md_4,set_2_square_md_3', {}, [
         S('s_hero_about', cc=1, pt=128, pb=128, title="The first version is almost ready. Be there when it ships.",
           scene='blob', shape=None, drop=['/div/div/div[2]'], classes={'/div/div/div[1]': ('col-lg-7', 'col-lg-12')}),
-        S('s_bento_grid', cc=2, pt=96, pb=96, shape=None),
+        S('s_bento_grid', cc=2, pt=96, pb=96, shape=None, classes={
+            f'/div/div/div[{n}]/div[hasclass(\'o_we_bg_filter\')]': ('bg-black-75', 'bg-black-50') for n in (1, 4, 5)}),
         S('s_cta_mockups', cc=1, shape=None),
         S('s_numbers', cc=4, pt=64, pb=64),
         S('s_quotes_carousel', cc=1),
@@ -566,6 +572,12 @@ def check(spec):
             errors.append(f"unknown 3D scene {block['scene']}")
         elif block['shape'] and block['shape'][0] not in shape_colors():
             errors.append(f"unknown shape {block['shape'][0]}")
+        else:
+            # an xpath that finds nothing breaks the configurator of the theme
+            root = snippet_root(block['name'])
+            for rel in [*block['drop'], *block['classes']]:
+                if not root.xpath('.' + _xpath_lxml(rel)):
+                    errors.append(f"{block['name']}: nothing at {rel}")
     if spec['art']:
         import theme_art
         if spec['art'].startswith('photo:'):
@@ -781,6 +793,20 @@ def customizations_xml(spec):
             # an xpath only takes its first match: repeat it for each element
             for _ in range(len(root.xpath('.' + _xpath_lxml(rel)))):
                 inner.append(f'    <xpath expr="{sel}{rel}" position="replace"/>')
+        if block.get('veil'):
+            own = [d for d in root.findall('div') if 'o_we_bg_filter' in (d.get('class') or '').split()]
+            if own:  # the block's own filter, where it is (after its parallax picture)
+                inner.append(f"    <xpath expr=\"{sel}/div[hasclass('o_we_bg_filter')]\" position=\"attributes\">\n"
+                             f'        <attribute name="class">o_we_bg_filter {block["veil"]}</attribute>\n'
+                             f'        <attribute name="style"></attribute>\n'
+                             f'    </xpath>')
+            else:
+                parallax = root.find("span[@class='s_parallax_bg_wrap']") is not None
+                where = (f"{sel}/span[hasclass('s_parallax_bg_wrap')]\" position=\"after" if parallax
+                         else f"{sel}/*[1]\" position=\"before")
+                inner.append(f'    <xpath expr="{where}">\n'
+                             f'        <div class="o_we_bg_filter {block["veil"]}"/>\n'
+                             f'    </xpath>')
         if block['title']:
             heading = next((el.tag for el in root.iter() if el.tag in ('h1', 'h2')), None)
             if heading:
@@ -833,6 +859,73 @@ HEADER = "// Part of Webdoo, based on Odoo. See LICENSE file for full copyright 
 PY_HEADER = "# Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.\n"
 
 
+# Color combinations of the builder: background, then the default link, primary
+# and secondary button colors of each (html_editor.variables.scss presets).
+CC_DEFAULTS = {1: (4, 1, 1, 2), 2: (3, 1, 1, 2), 3: (2, 1, 1, 3), 4: (1, 5, 5, 3), 5: (5, 1, 1, 3)}
+
+
+def _luminance(hex_color):
+    v = [int(hex_color.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    v = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in v]
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+
+
+def contrast(a, b):
+    la, lb = _luminance(a), _luminance(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def _label(color):
+    """Contrast of a color with the black or white text the frontend puts on it."""
+    return max(contrast(color, '#212529'), contrast(color, '#ffffff'))
+
+
+def _muted(bg):
+    """Contrast of muted text (80% opaque, see mute-color) on ``bg``."""
+    text = '#212529' if contrast('#212529', bg) >= 4.5 or contrast('#212529', bg) > contrast('#ffffff', bg) else '#ffffff'
+    t = [int(text[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(bg[i:i + 2], 16) for i in (1, 3, 5)]
+    mix = '#' + ''.join(f'{round(x * 0.8 + y * 0.2):02x}' for x, y in zip(t, b))
+    return contrast(mix, bg)
+
+
+def copyright_cc(colors, footer):
+    """Color combination of the copyright bar: the footer's when its muted text
+    reaches 4.5:1, else the first one that does."""
+    for cc in (footer, 2, 1, 5, 4, 3):
+        if _muted(colors[CC_DEFAULTS[cc][0] - 1]) >= 4.5:
+            return cc
+    return footer
+
+
+def contrast_keys(colors, outline=()):
+    """Palette keys ('o-cc3-link': 'o-color-5', ...) for the combinations whose
+    default link or button color does not reach WCAG AA on their background:
+    links need 4.5:1 with the background, a button needs 4.5:1 between its color
+    and its own black or white label, and 1.5:1 with the background to be seen;
+    an outline button (``outline``: 'btn-primary', 'btn-secondary') is only its
+    label, so 4.5:1 with the background."""
+    keys = {}
+    c = dict(enumerate(colors, 1))
+    label = lambda x: max(contrast(c[x], '#000000'), contrast(c[x], '#ffffff'))  # noqa: E731
+    for cc, (bg, link, primary, secondary) in CC_DEFAULTS.items():
+        order = lambda first: [first] + [k for k in (1, 2, 5, 4, 3) if k not in (first, bg)]  # noqa: E731
+        ok = [k for k in order(link) if contrast(c[k], c[bg]) >= 4.5]
+        best = ok[0] if ok else max(order(link), key=lambda k: contrast(c[k], c[bg]))
+        if best != link:
+            keys[f'o-cc{cc}-link'] = f'o-color-{best}'
+        for role, default in (('btn-primary', primary), ('btn-secondary', secondary)):
+            if role in outline:
+                good = lambda k: contrast(c[k], c[bg]) >= 4.5  # noqa: E731
+            else:
+                good = lambda k: label(k) >= 4.5 and contrast(c[k], c[bg]) >= 1.5  # noqa: E731
+            ok = [k for k in order(default) if good(k)]
+            best = ok[0] if ok else max(order(default), key=lambda k: min(label(k), contrast(c[k], c[bg]) * 3))
+            if best != default:
+                keys[f'o-cc{cc}-{role}'] = f'o-color-{best}'
+    return keys
+
+
 def scss(spec):
     slug = spec['slug']
     lines = [HEADER, "// Generated by tools/webdoo/themes.py: edit the spec there, not this file.\n",
@@ -845,8 +938,11 @@ def scss(spec):
         names.append((name, pal))
         c = pal['colors']
         extra = f"\n        'menu': {pal['menu']},\n        'footer': {pal['footer']},"
-        if pal['copyright']:
-            extra += f"\n        'copyright': {pal['copyright']},"
+        copyright = pal['copyright'] or copyright_cc(c, pal['footer'])
+        if copyright != pal['footer'] or pal['copyright']:
+            extra += f"\n        'copyright': {copyright},"
+        outline = [r for r in ('btn-primary', 'btn-secondary') if spec['values'].get(f'{r}-outline') == 'true']
+        extra += ''.join(f"\n        '{k}': '{v}'," for k, v in contrast_keys(c, outline).items())
         lines.append(f"    '{name}': (\n" + ''.join(
             f"        'o-color-{k}': {v},\n" for k, v in enumerate(c, 1)) + extra.lstrip('\n') + "\n    ),")
     lines.append("));\n")
@@ -854,6 +950,8 @@ def scss(spec):
         lines.append(f"$o-selected-color-palettes-names: append($o-selected-color-palettes-names, '{name}');")
         if pal['dark']:
             lines.append(f"$o-dark-color-palette-names: append($o-dark-color-palette-names, '{name}');")
+    # text and button labels: black or white, whichever reaches WCAG AA (Odoo: 2.9)
+    lines += ["", "$o-frontend-min-contrast-ratio: 4.5;"]
     lines += ["", "//------------------------------------------------------------------------------",
               "// Fonts: system font stacks, nothing is downloaded",
               "//------------------------------------------------------------------------------\n",

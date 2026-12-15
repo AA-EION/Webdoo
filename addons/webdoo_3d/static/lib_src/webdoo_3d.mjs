@@ -151,10 +151,14 @@ const SCENES = {
         return {
             scene, camera, u,
             update(t, aspect) {
-                // beside the text of a wide block; centered in a picture (options.centered)
-                mesh.position.x = aspect > 1.2 && !options.centered ? 2.6 : 0;
-                mesh.rotation.y = 0.0;
+                // beside the text of a wide block; in a narrow one (a phone) it only
+                // rises from the bottom edge, under the text; centered in a picture
+                // (options.centered)
                 camera.position.z = aspect < 1 ? 17 : 13;
+                const wide = aspect > 1.2;
+                mesh.position.x = wide && !options.centered ? 2.6 : 0;
+                mesh.position.y = wide || options.centered ? 0 : -Math.tan((17.5 * Math.PI) / 180) * camera.position.z - 0.6;
+                mesh.rotation.y = 0.0;
             },
         };
     },
@@ -275,8 +279,12 @@ const SCENES = {
             scene, camera, u,
             update(t, aspect) {
                 mesh.rotation.y = t * 0.05;
-                // beside the text of a wide block; centered in a picture (options.centered)
-                mesh.position.x = aspect > 1.2 && !options.centered ? Math.min(1.15 * aspect, 3.0) : 0;
+                // beside the text of a wide block; in a narrow one (a phone) it only
+                // rises from the bottom edge, under the text; centered in a picture
+                // (options.centered)
+                const wide = aspect > 1.2;
+                mesh.position.x = wide && !options.centered ? Math.min(1.15 * aspect, 3.0) : options.centered ? 0 : 0.8;
+                mesh.position.y = wide || options.centered ? 0 : -Math.tan(Math.PI / 8) * 5.5 - 0.5;
             },
         };
     },

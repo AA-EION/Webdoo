@@ -25,10 +25,7 @@
 <template id="configurator_s_picture" inherit_id="website.configurator_s_picture">
     <xpath expr="//section[hasclass('s_picture')]" position="attributes">
         <attribute name="class" add="o_cc o_cc2 o_colored_level" remove="" separator=" "/>
-        <attribute name="data-oe-shape-data">{"shape":"html_builder/Travel/08","colors":{"c1":"o-color-2"},"flip":[],"showOnMobile":false,"shapeAnimationSpeed":"0"}</attribute>
-    </xpath>
-    <xpath expr="//section[hasclass('s_picture')]/*[1]" position="before">
-        <div class="o_we_shape o_html_builder_Travel_08" style="background-image: url('/html_editor/shape/html_builder/Travel/08.svg?c1=o-color-2');"/>
+        <attribute name="data-oe-shape-data"></attribute>
     </xpath>
 </template>
 

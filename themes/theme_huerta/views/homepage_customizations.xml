@@ -6,12 +6,9 @@
 <template id="configurator_s_wavy_grid" inherit_id="website.configurator_s_wavy_grid">
     <xpath expr="//section[hasclass('s_wavy_grid')]" position="attributes">
         <attribute name="class" add="o_cc o_cc2 o_colored_level" remove="" separator=" "/>
-        <attribute name="data-oe-shape-data">{"shape":"html_builder/Nature/02","colors":{"c1":"o-color-1"},"flip":[],"showOnMobile":false,"shapeAnimationSpeed":"0"}</attribute>
+        <attribute name="data-oe-shape-data"></attribute>
     </xpath>
     <xpath expr="//section[hasclass('s_wavy_grid')]/div[hasclass('o_we_shape')]" position="replace"/>
-    <xpath expr="//section[hasclass('s_wavy_grid')]/*[1]" position="before">
-        <div class="o_we_shape o_html_builder_Nature_02" style="background-image: url('/html_editor/shape/html_builder/Nature/02.svg?c1=o-color-1');"/>
-    </xpath>
     <xpath expr="(//h2)[1]" position="replace" mode="inner">Grown slowly, picked today</xpath>
 </template>
 
@@ -30,10 +27,7 @@
 <template id="configurator_s_company_team_shapes" inherit_id="website.configurator_s_company_team_shapes">
     <xpath expr="//section[hasclass('s_company_team_shapes')]" position="attributes">
         <attribute name="class" add="o_cc2 o_colored_level" remove="o_cc2" separator=" "/>
-        <attribute name="data-oe-shape-data">{"shape":"html_builder/Nature/01","colors":{"c1":"o-color-1"},"flip":[],"showOnMobile":false,"shapeAnimationSpeed":"0"}</attribute>
-    </xpath>
-    <xpath expr="//section[hasclass('s_company_team_shapes')]/*[1]" position="before">
-        <div class="o_we_shape o_html_builder_Nature_01" style="background-image: url('/html_editor/shape/html_builder/Nature/01.svg?c1=o-color-1');"/>
+        <attribute name="data-oe-shape-data"></attribute>
     </xpath>
 </template>
 

@@ -12,6 +12,10 @@
     <xpath expr="//section[hasclass('s_banner_connected')]/*[1]" position="before">
         <div class="o_we_shape o_html_builder_Connections_13" style="background-image: url('/html_editor/shape/html_builder/Connections/13.svg?c5=o-color-4');"/>
     </xpath>
+    <xpath expr="//section[hasclass('s_banner_connected')]/div[hasclass('o_we_bg_filter')]" position="attributes">
+        <attribute name="class">o_we_bg_filter bg-black-50</attribute>
+        <attribute name="style"></attribute>
+    </xpath>
     <xpath expr="(//h1)[1]" position="replace" mode="inner">Slow down. Breathe out.</xpath>
 </template>
 

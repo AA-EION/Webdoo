@@ -78,6 +78,14 @@ fonts are switched in the editor.
 2. Generate the configurator preview and the screenshots:
    `PGHOST=/var/run/postgresql python3 tools/webdoo/theme_previews.py theme_<slug>`
    then `node tools/webdoo/theme_screenshots.js theme_<slug>`.
+3. Check it on real websites: `PGHOST=/var/run/postgresql python3 tools/webdoo/theme_qa.py theme_<slug>`
+   builds one website per palette with the configurator and must report
+   `0 problems`. At desktop and phone widths it measures, for every line of
+   text, the contrast with the pixels behind it (WCAG AA: 4.5:1, 3:1 for large
+   text), text drawn right on a picture, and background shapes passing under
+   text. The palettes already pick link and button colors that pass
+   (`contrast_keys` in `themes.py`); a layout that fails is fixed in `DESIGNS`
+   (`shape=None`, `drop=`, `veil=` for a darker filter over a photo).
 
 ## Updating the Odoo design themes
 

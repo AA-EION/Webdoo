@@ -15,6 +15,12 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #1a1d21,
         'menu': 1,
         'footer': 5,
+        'o-cc3-link': 'o-color-5',
+        'o-cc3-btn-primary': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc4-btn-primary': 'o-color-4',
+        'o-cc5-link': 'o-color-2',
+        'o-cc5-btn-primary': 'o-color-2',
     ),
     'quieto-2': (
         'o-color-1': #3f6f5c,
@@ -24,6 +30,12 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #1a201d,
         'menu': 1,
         'footer': 5,
+        'o-cc3-link': 'o-color-5',
+        'o-cc3-btn-primary': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc4-btn-primary': 'o-color-4',
+        'o-cc5-link': 'o-color-4',
+        'o-cc5-btn-primary': 'o-color-4',
     ),
     'quieto-3': (
         'o-color-1': #6b4f3a,
@@ -33,12 +45,20 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #1f1b18,
         'menu': 1,
         'footer': 5,
+        'o-cc3-link': 'o-color-5',
+        'o-cc3-btn-primary': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc4-btn-primary': 'o-color-4',
+        'o-cc5-link': 'o-color-2',
+        'o-cc5-btn-primary': 'o-color-2',
     ),
 ));
 
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'quieto-1');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'quieto-2');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'quieto-3');
+
+$o-frontend-min-contrast-ratio: 4.5;
 
 //------------------------------------------------------------------------------
 // Fonts: system font stacks, nothing is downloaded

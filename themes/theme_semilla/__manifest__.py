@@ -18,7 +18,7 @@
         'static/description/semilla_screenshot.webp',
     ],
     'configurator_snippets': {
-        'homepage': ['s_image_hexagonal', 's_features', 's_cards_soft', 's_company_team_shapes', 's_faq_collapse', 's_cta_box'],
+        'homepage': ['s_intro_pill', 's_features', 's_cards_soft', 's_company_team_shapes', 's_faq_collapse', 's_cta_box'],
     },
     'author': 'Issen Software Group',
     'website': 'https://github.com/AA-EION/Webdoo',

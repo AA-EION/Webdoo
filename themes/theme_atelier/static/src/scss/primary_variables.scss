@@ -15,6 +15,10 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #000000,
         'menu': 1,
         'footer': 5,
+        'o-cc4-link': 'o-color-2',
+        'o-cc4-btn-primary': 'o-color-2',
+        'o-cc5-link': 'o-color-2',
+        'o-cc5-btn-primary': 'o-color-2',
     ),
     'atelier-2': (
         'o-color-1': #5b1a1f,
@@ -24,6 +28,10 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #1e1414,
         'menu': 1,
         'footer': 5,
+        'o-cc4-link': 'o-color-2',
+        'o-cc4-btn-primary': 'o-color-2',
+        'o-cc5-link': 'o-color-2',
+        'o-cc5-btn-primary': 'o-color-2',
     ),
     'atelier-3': (
         'o-color-1': #ece6dc,
@@ -33,6 +41,12 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #ece6dc,
         'menu': 4,
         'footer': 4,
+        'o-cc3-link': 'o-color-4',
+        'o-cc3-btn-primary': 'o-color-4',
+        'o-cc4-link': 'o-color-4',
+        'o-cc4-btn-primary': 'o-color-4',
+        'o-cc5-link': 'o-color-4',
+        'o-cc5-btn-primary': 'o-color-4',
     ),
 ));
 
@@ -40,6 +54,8 @@ $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'atel
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'atelier-2');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'atelier-3');
 $o-dark-color-palette-names: append($o-dark-color-palette-names, 'atelier-3');
+
+$o-frontend-min-contrast-ratio: 4.5;
 
 //------------------------------------------------------------------------------
 // Fonts: system font stacks, nothing is downloaded

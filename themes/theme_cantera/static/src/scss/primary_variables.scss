@@ -15,6 +15,9 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #1f1f1d,
         'menu': 1,
         'footer': 5,
+        'o-cc1-link': 'o-color-2',
+        'o-cc2-link': 'o-color-2',
+        'o-cc3-link': 'o-color-4',
     ),
     'cantera-2': (
         'o-color-1': #1f4e79,
@@ -24,6 +27,9 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #161a1d,
         'menu': 1,
         'footer': 5,
+        'o-cc3-link': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc5-link': 'o-color-2',
     ),
     'cantera-3': (
         'o-color-1': #f44611,
@@ -33,6 +39,11 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #efeeea,
         'menu': 4,
         'footer': 4,
+        'copyright': 2,
+        'o-cc2-link': 'o-color-2',
+        'o-cc3-link': 'o-color-4',
+        'o-cc4-link': 'o-color-4',
+        'o-cc5-link': 'o-color-4',
     ),
 ));
 
@@ -40,6 +51,8 @@ $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'cant
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'cantera-2');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'cantera-3');
 $o-dark-color-palette-names: append($o-dark-color-palette-names, 'cantera-3');
+
+$o-frontend-min-contrast-ratio: 4.5;
 
 //------------------------------------------------------------------------------
 // Fonts: system font stacks, nothing is downloaded

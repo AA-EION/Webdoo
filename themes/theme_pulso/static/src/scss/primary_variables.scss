@@ -15,6 +15,11 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #000000,
         'menu': 1,
         'footer': 5,
+        'o-cc2-link': 'o-color-2',
+        'o-cc3-link': 'o-color-4',
+        'o-cc3-btn-primary': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc5-link': 'o-color-4',
     ),
     'pulso-2': (
         'o-color-1': #1e4fbf,
@@ -24,6 +29,11 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #0e1420,
         'menu': 1,
         'footer': 5,
+        'o-cc2-btn-secondary': 'o-color-1',
+        'o-cc3-link': 'o-color-5',
+        'o-cc3-btn-secondary': 'o-color-1',
+        'o-cc4-link': 'o-color-4',
+        'o-cc5-link': 'o-color-2',
     ),
     'pulso-3': (
         'o-color-1': #f2c200,
@@ -33,6 +43,9 @@ $o-color-palettes: map-merge($o-color-palettes, (
         'o-color-5': #f4f4f2,
         'menu': 4,
         'footer': 4,
+        'o-cc3-link': 'o-color-5',
+        'o-cc4-link': 'o-color-4',
+        'o-cc5-link': 'o-color-2',
     ),
 ));
 
@@ -40,6 +53,8 @@ $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'puls
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'pulso-2');
 $o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'pulso-3');
 $o-dark-color-palette-names: append($o-dark-color-palette-names, 'pulso-3');
+
+$o-frontend-min-contrast-ratio: 4.5;
 
 //------------------------------------------------------------------------------
 // Fonts: system font stacks, nothing is downloaded

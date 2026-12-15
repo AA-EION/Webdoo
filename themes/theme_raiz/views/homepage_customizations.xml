@@ -42,10 +42,7 @@
 <template id="configurator_s_call_to_action" inherit_id="website.configurator_s_call_to_action">
     <xpath expr="//section[hasclass('s_call_to_action')]" position="attributes">
         <attribute name="class" add="o_cc3 o_colored_level pt112 pb112" remove="o_cc5 pt64 pb64" separator=" "/>
-        <attribute name="data-oe-shape-data">{"shape":"html_builder/Blobs/13","colors":{"c1":"o-color-1","c5":"o-color-4"},"flip":[],"showOnMobile":false,"shapeAnimationSpeed":"0"}</attribute>
-    </xpath>
-    <xpath expr="//section[hasclass('s_call_to_action')]/*[1]" position="before">
-        <div class="o_we_shape o_html_builder_Blobs_13" style="background-image: url('/html_editor/shape/html_builder/Blobs/13.svg?c1=o-color-1&amp;c5=o-color-4');"/>
+        <attribute name="data-oe-shape-data"></attribute>
     </xpath>
 </template>
 </odoo>
