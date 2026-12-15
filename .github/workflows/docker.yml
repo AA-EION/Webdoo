@@ -107,6 +107,10 @@ jobs:
           - image: webdoo
             file: Dockerfile
             openupgrade: false
+          - image: webdoo-full
+            file: Dockerfile
+            openupgrade: false
+            themes: all
           - image: webdoo-orchestrator
             file: orchestrator/Dockerfile
             openupgrade: false
@@ -172,6 +176,7 @@ jobs:
           push: true
           build-args: |
             OPENUPGRADE_BRANCH=${{ steps.meta0.outputs.openupgrade }}
+            WEBDOO_THEMES=${{ matrix.themes || 'webdoo' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           provenance: mode=max

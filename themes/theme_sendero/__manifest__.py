@@ -1,0 +1,24 @@
+# Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+{
+    'name': 'Sendero Theme',
+    'description': 'Sand and ink with an old-style serif for reading: an image title, featured stories, a long text block, quotes and the newsletter. Suited for travel blogs, writers and small magazines.',
+    'category': 'Theme/Blog',
+    'summary': 'Travel blog, Magazine, Writer, Journal, Stories',
+    'sequence': 300,
+    'version': '1.0.0',
+    'depends': ['website'],
+    'data': [
+        'data/generate_primary_template.xml',
+        'data/ir_asset.xml',
+    ],
+    'images': [
+        'static/description/sendero_description.webp',
+        'static/description/sendero_screenshot.webp',
+    ],
+    'configurator_snippets': {
+        'homepage': ['s_image_title', 's_key_images', 's_text_block', 's_quotes_carousel', 's_cta_centered'],
+    },
+    'author': 'Issen Software Group',
+    'website': 'https://github.com/AA-EION/Webdoo',
+    'license': 'LGPL-3',
+}

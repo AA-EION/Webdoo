@@ -1,0 +1,24 @@
+# Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+{
+    'name': 'Pulso Theme',
+    'description': 'Black and acid lime, condensed industrial headings and hard edges: a cover, the classes, numbers, pricing and the coaches. Suited for gyms, sport clubs and personal trainers.',
+    'category': 'Theme/Health and Fitness',
+    'summary': 'Gym, Fitness, CrossFit, Sports club, Coach',
+    'sequence': 300,
+    'version': '1.0.0',
+    'depends': ['website'],
+    'data': [
+        'data/generate_primary_template.xml',
+        'data/ir_asset.xml',
+    ],
+    'images': [
+        'static/description/pulso_description.webp',
+        'static/description/pulso_screenshot.webp',
+    ],
+    'configurator_snippets': {
+        'homepage': ['s_cover', 's_features_wall', 's_numbers_showcase', 's_comparisons', 's_company_team', 's_cta_box'],
+    },
+    'author': 'Issen Software Group',
+    'website': 'https://github.com/AA-EION/Webdoo',
+    'license': 'LGPL-3',
+}

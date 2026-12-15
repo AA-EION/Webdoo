@@ -108,3 +108,14 @@ Se conservan todas las traducciones de todos los módulos, pero la imagen Docker
 | `odoo/tools/translate.py` | `get_po_paths` usa `webdoo_i18n.find_po`; `PoFileReader` busca el `.pot` en el módulo si el `.po` viene de la caché |
 | `odoo/tools/misc.py` | `file_path` acepta `<data_dir>/i18n` (solo esa carpeta) |
 | `Dockerfile` | Etapa `source` (en la plataforma de build) que comprime las traducciones |
+
+## Temas
+
+`themes/` (al lado de `addons/`) trae los 33 temas de diseño de Odoo (LGPL-3, de odoo/design-themes 20.0) y 27 temas de Webdoo generados por `tools/webdoo/themes.py`. Ver `doc/webdoo/themes.md`.
+
+| Archivo | Cambio |
+| --- | --- |
+| `odoo/modules/module.py` | `initialize_sys_path` agrega `themes/` al addons path |
+| `odoo/tools/webdoo_i18n.py` | También comprime las traducciones de `themes/` |
+| `Dockerfile` | `WEBDOO_THEMES=webdoo` (por defecto) deja solo los temas de Webdoo; `all` deja todos (imagen `webdoo-full`) |
+| `tools/webdoo/theme_previews.py` | Adaptado de `tooling/theme_preview_generator.py` de design-themes (rutas de esta repo, solo los temas que se piden o los que no tienen vista previa) |

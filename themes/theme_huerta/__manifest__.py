@@ -1,0 +1,24 @@
+# Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+{
+    'name': 'Huerta Theme',
+    'description': 'Olive and tomato on warm paper, humanist type and rounded buttons: a banner, categories, how it works, the farmers and the FAQ. Suited for organic farms, markets and grocers.',
+    'category': 'Theme/Retail',
+    'summary': 'Organic, Farm, Market, Grocery, Vegetables',
+    'sequence': 300,
+    'version': '1.0.0',
+    'depends': ['website'],
+    'data': [
+        'data/generate_primary_template.xml',
+        'data/ir_asset.xml',
+    ],
+    'images': [
+        'static/description/huerta_description.webp',
+        'static/description/huerta_screenshot.webp',
+    ],
+    'configurator_snippets': {
+        'homepage': ['s_banner', 's_features', 's_process_steps', 's_image_text', 's_company_team', 's_faq_collapse', 's_cta_box'],
+    },
+    'author': 'Issen Software Group',
+    'website': 'https://github.com/AA-EION/Webdoo',
+    'license': 'LGPL-3',
+}

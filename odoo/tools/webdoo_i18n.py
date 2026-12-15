@@ -87,7 +87,7 @@ def module_pot(po_path):
 def compress(root):
     """Compress every ``i18n*/<lang>.po`` under ``root`` (build time)."""
     before = after = count = 0
-    for base in ('addons', 'odoo/addons'):
+    for base in ('addons', 'odoo/addons', 'themes'):
         for po in sorted(Path(root, base).glob('*/i18n*/*.po')):
             data = po.read_bytes()
             packed = lzma.compress(data, preset=6)
