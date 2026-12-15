@@ -1,0 +1,37 @@
+# Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+{
+    'name': 'Webdoo AI',
+    'version': '1.0.0',
+    'category': 'Website/Website',
+    'summary': 'AI engine of the website: your own agent (MCP), an AI account (OAuth) or an API key',
+    'description': """
+The AI engine writes, translates and optimizes the content of the website,
+without any Odoo service:
+
+* **My AI agent (MCP)**: no key. Webdoo leaves the AI work as tasks and the
+  agent connected to the Webdoo MCP server (Claude, ChatGPT, Cursor...) does it.
+* **Sign in with an AI account**: ChatGPT (Plus or Pro plan), OpenRouter,
+  Hugging Face.
+* **API key**: OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, xAI, Groq,
+  OpenRouter, Hugging Face, Ollama or any OpenAI-compatible API. The models are
+  listed from the provider.
+
+It also replaces the remote services of the website configurator (industries,
+texts), the editor (AI text, translation) and the image library (Openverse, or
+Pexels with your key).
+""",
+    'author': 'Issen Software Group',
+    'website': 'https://github.com/AA-EION/Webdoo',
+    'depends': ['website', 'html_editor', 'webdoo_mcp'],
+    'data': [
+        'security/ir.access.csv',
+        'views/webdoo_ai_views.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'webdoo_ai/static/src/configurator/**/*',
+        ],
+    },
+    'auto_install': ['website'],
+    'license': 'LGPL-3',
+}

@@ -13,6 +13,7 @@ from odoo.http import request
 from odoo.tools import json_default
 
 from odoo.addons.webdoo_mcp.tools import Tool
+from odoo.addons.webdoo_mcp.prompts import installed_prompts
 
 _logger = logging.getLogger(__name__)
 
@@ -332,7 +333,7 @@ class WebdooMcp(http.Controller):
             asked = params.get('protocolVersion')
             return {'jsonrpc': '2.0', 'id': msg_id, 'result': {
                 'protocolVersion': asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
-                'capabilities': {'tools': {'listChanged': False}},
+                'capabilities': {'tools': {'listChanged': False}, 'prompts': {'listChanged': False}},
                 'serverInfo': {'name': SERVER_NAME, 'title': 'Webdoo', 'version': env['ir.module.module'].sudo().search(
                     [('name', '=', 'webdoo_mcp')]).latest_version or ''},
                 'instructions': "Webdoo website builder. Tools run as the signed-in user, with their "
@@ -346,6 +347,20 @@ class WebdooMcp(http.Controller):
                 'tools': [tool.to_mcp() for _name, tool in sorted(tools.items())]}}
         if method == 'tools/call':
             return self._call_tool(env, client, msg_id, params)
+        if method == 'prompts/list':
+            prompts = installed_prompts(env)
+            return {'jsonrpc': '2.0', 'id': msg_id, 'result': {
+                'prompts': [prompt.to_mcp() for _name, prompt in sorted(prompts.items())]}}
+        if method == 'prompts/get':
+            prompt = installed_prompts(env).get(params.get('name'))
+            if not prompt:
+                return self._error(msg_id, INVALID_PARAMS, f"unknown prompt: {params.get('name')}")
+            arguments = {k: v for k, v in (params.get('arguments') or {}).items()
+                         if k in {a['name'] for a in prompt.arguments} and isinstance(v, str)}
+            text = prompt.func(env, **arguments)
+            return {'jsonrpc': '2.0', 'id': msg_id, 'result': {
+                'description': prompt.description,
+                'messages': [{'role': 'user', 'content': {'type': 'text', 'text': text}}]}}
         return self._error(msg_id, METHOD_NOT_FOUND, f'method not found: {method}')
 
     def _call_tool(self, env, client, msg_id, params):
