@@ -205,11 +205,11 @@ MCP tool declarations and the folder for its database changes. See
 <table>
 <tr>
 <td width="50%"><img alt="New Webdoo themes" src=".github/assets/themes.jpg"></td>
-<td width="50%"><img alt="Theme picker" src=".github/assets/theme-picker.jpg"></td>
+<td width="50%"><img alt="A 3D hero block" src=".github/assets/hero-3d.jpg"></td>
 </tr>
 <tr>
 <td align="center"><sub><b>Themes</b> with their own identity, photos and palettes</sub></td>
-<td align="center"><sub><b>Theme picker</b> on the first visit to the editor</sub></td>
+<td align="center"><sub><b>3D Hero</b> block with a glass scene</sub></td>
 </tr>
 <tr>
 <td width="50%"><img alt="3D backgrounds" src=".github/assets/backgrounds-3d.jpg"></td>
