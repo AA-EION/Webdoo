@@ -10,6 +10,10 @@ so that every image tool of the editor (crop, filters, shapes, devices) keeps
 working on them. Being generated, they carry no third-party license and weigh
 a few kilobytes each.
 
+Themes of trades that people visit or hire (``art='photo:theme_x'``) use
+photographs instead: the licensed photographs of the Odoo design theme of the
+same trade in this repository, cropped to each picture key.
+
 Themes with a 3D background on their intro (``art='3d:<scene>'``) get still
 frames of that same scene instead, rendered with the bundle of ``webdoo_3d``.
 
@@ -644,6 +648,35 @@ def scene_job(scene, colors, w, h, seed):
             'colors': {'bg': bg, 'dark': dark, 'a': colors[0], 'b': colors[1], 'c': colors[2] if dark else colors[4]}}
 
 
+def photo_jobs(source, images, base, slug, prefer=()):
+    """Jobs [({'photo': path}, out, w, h)]: each picture key gets the photograph of
+    ``source`` (an Odoo design theme) whose shape fits it best, none used twice;
+    ``prefer`` (file names without extension) come first, in that order, so the
+    first blocks of the homepage get the photographs that show the trade best."""
+    prefer = list(prefer)
+    import hashlib
+    from PIL import Image
+    folder = Path(source) / 'static/src/img/configurator'
+    pool = []
+    for p in sorted(folder.glob('*.webp')):
+        if p.name.startswith(('set_avatars', 'set_doers')):
+            continue
+        w, h = Image.open(p).size
+        pool.append((p, w / h))
+    jobs, used = [], set()
+    for key, (w, h) in images.items():
+        def score(item):
+            p, ratio = item
+            jitter = int(hashlib.md5(f'{slug}:{key}:{p.name}'.encode()).hexdigest()[:4], 16) / 65535 * .15
+            rank = prefer.index(p.stem) if p.stem in prefer else None
+            bonus = -1.2 + rank * .02 if rank is not None else 0
+            return abs(math.log(ratio / (w / h))) + jitter + bonus + (5 if p in used else 0)
+        p = min(pool, key=score)[0]
+        used.add(p)
+        jobs.append(({'photo': str(p)}, str(Path(base) / f'{key}.webp'), w, h))
+    return jobs
+
+
 RENDER_3D_JS = r"""
 const {chromium} = require('playwright');
 const fs = require('fs');
@@ -681,6 +714,13 @@ def render(jobs, quality=80):
         import json
         spec, spec3d = [], []
         for i, (svg, out, w, h) in enumerate(jobs):
+            if isinstance(svg, dict) and 'photo' in svg:
+                # a photograph: cover-crop to the key's shape, written directly
+                from PIL import ImageOps
+                im = ImageOps.fit(Image.open(svg['photo']).convert('RGB'), (w, h), Image.LANCZOS)
+                Path(out).parent.mkdir(parents=True, exist_ok=True)
+                im.save(out, 'WEBP', quality=78, method=6)
+                continue
             if isinstance(svg, dict):
                 spec3d.append([svg, str(tmp / f'{i}.png'), w, h])
                 continue
@@ -692,5 +732,7 @@ def render(jobs, quality=80):
                 (tmp / f'{name}.js').write_text(script)
                 subprocess.run(['node', str(tmp / f'{name}.js'), str(tmp / f'{name}.json'), *extra], check=True)
         for i, (_svg, out, _w, _h) in enumerate(jobs):
+            if isinstance(_svg, dict) and 'photo' in _svg:
+                continue
             Path(out).parent.mkdir(parents=True, exist_ok=True)
             Image.open(tmp / f'{i}.png').convert('RGB').save(out, 'WEBP', quality=quality, method=6)

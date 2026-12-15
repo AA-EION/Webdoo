@@ -111,7 +111,7 @@ SPECS = [
       ['s_cover', 's_images_wall', 's_text_image', 's_title', 's_image_text', 's_cta_centered'],
       shape='square', padding='large', links='underline', underline='never'),
     T('brisa', "Brisa", 'Theme/Health and Fitness', "Spa, Wellness, Yoga, Beauty, Massage",
-      "Soft sea-glass palette, slow 3D silk behind the intro, rounded buttons and airy sections: a banner, features, a timeline of the "
+      "Soft sea-glass palette, calm photographs, rounded buttons and airy sections: a banner, features, a timeline of the "
       "visit and the opening hours. Suited for spas, yoga studios and wellness centers.",
       [P('#4f8f86', '#d9a88c', '#eef5f3', '#ffffff', '#2c3e3b'), P('#7b9e89', '#e4b7a0', '#f3f0ea', '#ffffff', '#33403a'),
        P('#6d8fa6', '#e8c6b0', '#eef3f6', '#ffffff', '#2d3a44')],
@@ -162,7 +162,7 @@ SPECS = [
       "Ultramarine on a white cube, neo-grotesque type, square shapes and big images: a split intro, "
       "a masonry of works, a quote and contact. Suited for artists, illustrators and galleries.",
       [P('#2340d8', '#000000', '#efefec', '#ffffff', '#000000'), P('#c8102e', '#000000', '#efefec', '#ffffff', '#000000'),
-       P('#8ea2ff', '#ffffff', '#1c1c1c', '#000000', '#efefec', dark=True, menu=4, footer=4)],
+       P('#ffb547', '#ffffff', '#1c1c1c', '#000000', '#efefec', dark=True, menu=4, footer=4)],
       'Neo-Grotesque', 'Neo-Grotesque', 'hamburger', 'minimalist',
       ['s_split_intro', 's_images_wall', 's_text_block', 's_quotes_carousel', 's_cta_centered'],
       shape='square', padding='normal', underline='always'),
@@ -192,10 +192,10 @@ SPECS = [
       ['s_cover', 's_cards_soft', 's_key_images', 's_text_image', 's_reviews_wall', 's_cta_box'],
       shape='round', padding='normal'),
     T('nodo', "Nodo", 'Theme/Technology', "Startup, Software, App, SaaS, Technology",
-      "Cobalt and teal on blue ink, with drifting 3D glass blocks behind the intro: a split intro, a bento grid of features, "
+      "Cobalt and teal on blue ink, with a slow fan of 3D glass panes beside the intro: a split intro, a bento grid of features, "
       "numbers, pricing comparison and the FAQ. Suited for startups, apps and software companies.",
       [P('#2836c8', '#0d8f86', '#f2f3f7', '#ffffff', '#10131c'), P('#0b6e4f', '#2836c8', '#eff4f1', '#ffffff', '#0f1a16'),
-       P('#b8c4ff', '#7ee0d2', '#171a22', '#0c0e14', '#e8e9ee', dark=True, menu=4, footer=4)],
+       P('#8fd0ff', '#7ee0d2', '#171a22', '#0c0e14', '#e8e9ee', dark=True, menu=4, footer=4)],
       'Neo-Grotesque', 'Neo-Grotesque', 'sales_one', 'mega_links',
       ['s_split_intro', 's_bento_grid', 's_numbers', 's_comparisons', 's_references_lite', 's_faq_collapse', 's_cta_centered'],
       shape='round', padding='normal'),
@@ -219,12 +219,12 @@ SPECS = [
       "Bright primaries, rounded type and buttons, playful shapes: a banner, features, the timetable, the "
       "teachers and the FAQ. Suited for schools, kindergartens and kids' activities.",
       [P('#e63b2e', '#2b6fd6', '#fff4d6', '#ffffff', '#26304a'), P('#2b9348', '#ffb000', '#f1f8e9', '#ffffff', '#1d2b33'),
-       P('#7b4fc9', '#ff8a00', '#f6f0ff', '#ffffff', '#251d3a')],
+       P('#1f7a8c', '#ff8a00', '#eef6f7', '#ffffff', '#1d2a33')],
       'Rounded Sans', 'Rounded Sans', 'default', 'centered',
       ['s_banner', 's_features', 's_image_text', 's_company_team', 's_faq_collapse', 's_cta_box'],
       shape='pill', padding='large'),
     T('sendero', "Sendero", 'Theme/Blog', "Travel blog, Magazine, Writer, Journal, Stories",
-      "Fountain-pen blue and stamp red with an old-style serif for reading, over 3D map contour lines: an image title, featured stories, a long text "
+      "Fountain-pen blue and stamp red with an old-style serif for reading: an image title, featured stories, a long text "
       "block, quotes and the newsletter. Suited for travel blogs, writers and small magazines.",
       [P('#24476b', '#b33a3a', '#e7ecef', '#ffffff', '#1d2733'), P('#3b5d50', '#b33a3a', '#ebefec', '#ffffff', '#1c2622'),
        P('#9fb7d6', '#e08a7a', '#1b222b', '#121820', '#e9edf2', dark=True, menu=4, footer=4)],
@@ -306,7 +306,7 @@ SPECS = [
       ['s_title', 's_text_block', 's_image_text', 's_quotes_carousel', 's_text_block_split', 's_cta_centered'],
       shape='square', padding='normal', underline='always', base_size='1.0625rem'),
     T('quieto', "Quieto", 'Theme/Personal', "Minimal, Personal, Resume, One page, Simple",
-      "Minimal single-color style of the open-source site builders: one accent, lots of white, fine 3D orbits, system "
+      "Minimal single-color style of the open-source site builders: one accent, lots of white, system "
       "fonts, a title, a text block, three columns and contact. Suited for personal sites and one-pagers.",
       [P('#2b4c7e', '#7d8590', '#f4f5f2', '#ffffff', '#1a1d21'), P('#3f6f5c', '#80868b', '#f2f4f2', '#ffffff', '#1a201d'),
        P('#6b4f3a', '#8a8580', '#f5f3f0', '#ffffff', '#1f1b18')],
@@ -328,7 +328,7 @@ SPECS = [
 # values. Every hero is different, and none of them is the hero of an Odoo theme.
 N = 'next'
 DESIGNS = {
-    'atelier': ('arches', {'btn-primary-outline': 'true'}, [
+    'atelier': ('photo:theme_anelusia', {'btn-primary-outline': 'true'}, [
         S('s_image_punchy', cc=1, pt=96, pb=96, title="The Autumn Edit"),
         S('s_duo_images', cc=1, pt=0, pb=64),
         S('s_text_block_split', cc=2, pt=96, pb=96),
@@ -336,14 +336,14 @@ DESIGNS = {
         S('s_awards_list', cc=1),
         S('s_quotes_carousel_minimal', cc=2),
         S('s_cta_card', cc=1)]),
-    'brisa': ('3d:silk', {}, [
-        S('s_banner_connected', cc=5, title="Slow down. Breathe out.", scene='silk', shape=('Connections/13', {'c5': N})),
+    'brisa': ('photo:theme_beauty', {}, [
+        S('s_banner_connected', cc=5, title="Slow down. Breathe out.", shape=('Connections/13', {'c5': N})),
         S('s_key_benefits', cc=1, shape=None),
         S('s_image_text_box', cc=2, shape=('Wavy/01', {'c4': N})),
         S('s_hours_and_place', cc=1),
         S('s_quotes_carousel_minimal', cc=3),
         S('s_cta_box', cc=2, pt=120, pb=120, shape=('Blobs/05', {'c1': 1}))]),
-    'cantera': ('blueprint', {}, [
+    'cantera': ('photo:theme_enark', {}, [
         S('s_striped_top', cc=5, pt=96, pb=128, title="We build what lasts", shape=('Connections/20', {'c5': N})),
         S('s_numbers_framed', cc=1, shape=None),
         S('s_process_steps', cc=2),
@@ -351,21 +351,21 @@ DESIGNS = {
         S('s_timeline_images', cc=5, pt=96, pb=96),
         S('s_references_tiles', cc=2),
         S('s_call_to_action', cc=4, pt=96, pb=96, shape=('Zigs/06', {'c4': 1, 'c5': 5}))]),
-    'cumbre': ('mountains', {}, [
+    'cumbre': ('photo:theme_treehouse:landscape_xl_1,set_2_square_md_5,ultrawide_lg_3,ultrawide_lg_6,landscape_xl_3,portrait_lg_1,set_catalog_landscape_lg_3,landscape_md_9', {}, [
         S('s_adventure', cc=1, height='full', shape=('Angular/05', {'c5': N})),
         S('s_key_images', cc=1),
         S('s_wavy_grid', cc=2, shape=None),
         S('s_timeline', cc=1, pt=96, pb=96),
         S('s_reviews_wall', cc=5, shape=('Nature/06', {'c1': 4, 'c3': 3, 'c5': 1})),
         S('s_cta_centered', cc=4, pt=128, pb=128, shape=('Angular/04', {'c5': 5}))]),
-    'dulce': ('sweets', {}, [
+    'dulce': ('photo:theme_bistro:ultrawide_lg_4,set_catalog_square_md_6,landscape_xl_3,set_2_square_md_5,portrait_lg_2,set_catalog_landscape_lg_3,landscape_xl_2', {}, [
         S('s_bento_banner', cc=2, pt=48, pb=48, title="Freshly baked, every morning"),
         S('s_product_list', cc=1, pt=96, pb=96),
         S('s_shape_image', cc=3, pt=96, pb=96, shape=('Wavy/14', {'c1': 4, 'c3': 4})),
         S('s_images_wall', cc=1),
         S('s_hours_and_place', cc=2, shape=('Blobs/02', {'c1': 1, 'c2': 2})),
         S('s_cta_box', cc=4, shape=('Floats/13', {'c1': 4, 'c2': 3, 'c5': 2}))]),
-    'faro': ('beams', {}, [
+    'faro': ('photo:theme_clean', {}, [
         S('s_about_bold', cc=1, pt=128, pb=112, title="Counsel you can rely on, for decades to come."),
         S('s_three_columns', cc=2, pt=80, pb=80),
         S('s_big_number', cc=5, shape=None),
@@ -373,34 +373,34 @@ DESIGNS = {
         S('s_company_team', cc=2, pt=80, pb=80),
         S('s_faq_horizontal', cc=1),
         S('s_call_to_action', cc=5, shape=('Origins/13', {'c3': 1, 'c5': 5}))]),
-    'fogon': ('embers', {}, [
+    'fogon': ('photo:theme_bistro:set_catalog_landscape_lg_4,portrait_lg_3,set_catalog_landscape_lg_1,ultrawide_lg_6,set_catalog_landscape_lg_2,ultrawide_lg_3,set_catalog_square_md_4,set_2_square_md_4', {}, [
         S('s_text_cover', cc=5, title="Fire, smoke and good company"),
         S('s_product_list', cc=1, pt=96, pb=96),
         S('s_image_frame', cc=2, shape=('Rainy/04', {'c1': 1, 'c5': 5})),
         S('s_masonry_block', cc=1),
         S('s_reviews_wall', cc=5),
         S('s_cta_centered', cc=4, pt=112, pb=112, shape=('Zigs/06', {'c4': 4, 'c5': 5}))]),
-    'galeria': ('cutouts', {'btn-primary-outline': 'true', 'btn-primary-outline-border-width': '2px'}, [
+    'galeria': ('photo:theme_avantgarde', {'btn-primary-outline': 'true', 'btn-primary-outline-border-width': '2px'}, [
         S('s_images_constellation', cc=5, pt=96, pb=96, title="Shapes, colors and stories"),
         S('s_image_frame', cc=4, pt=96, pb=96),
         S('s_masonry_block', cc=1),
         S('s_title_split', cc=1, pt=96, pb=96),
         S('s_quotes_carousel_minimal', cc=2),
         S('s_cta_centered', cc=5, pt=128, pb=128)]),
-    'huerta': ('harvest', {}, [
+    'huerta': ('photo:theme_orchid', {}, [
         S('s_wavy_grid', cc=2, title="Grown slowly, picked today", shape=('Nature/02', {'c1': 1})),
         S('s_cards_soft', cc=1, pt=80, pb=80),
         S('s_showcase_square', cc=1),
         S('s_company_team_shapes', cc=2, shape=('Nature/01', {'c1': 1})),
         S('s_faq_collapse', cc=1, pt=80, pb=80),
         S('s_cta_box', cc=4, pt=112, pb=112, shape=('Nature/03', {'c1': 3}))]),
-    'lienzo': ('aperture', {}, [
+    'lienzo': ('photo:theme_monglia', {}, [
         S('s_quadrant', cc=1, height='full'),
         S('s_images_wall', cc=1),
         S('s_tabs_images', cc=2, pt=96, pb=96),
         S('s_text_block', cc=1, pt=96, pb=48),
         S('s_cta_centered', cc=5, pt=128, pb=128, shape=('Grids/06', {'c5': 1}))]),
-    'marea': ('sea', {}, [
+    'marea': ('photo:theme_real_estate', {}, [
         S('s_cover', cc=5, height='full', title="Wake up to the sound of the sea", shape=('Wavy/31', {'c1': 1, 'c3': 3, 'c5': 4})),
         S('s_sidegrid', cc=1),
         S('s_features_wave', cc=3, shape=('Wavy/11_001', {'c5': N})),
@@ -414,42 +414,42 @@ DESIGNS = {
         S('s_references_tiles', cc=2),
         S('s_faq_collapse', cc=1, pt=80, pb=80),
         S('s_cta_mockups', cc=5, shape=('Floats/12', {'c1': 1, 'c2': 2, 'c3': 3, 'c5': 4}))]),
-    'pulso': ('speed', {'btn-ripple': 'true'}, [
+    'pulso': ('photo:theme_zenith:landscape_md_2,landscape_md_6,ultrawide_lg_2,set_2_square_md_2,landscape_md_5,portrait_lg_3,set_catalog_landscape_lg_2,ultrawide_lg_6,set_2_square_md_6', {'btn-ripple': 'true'}, [
         S('s_striped_center_top', cc=5, pt=96, title="No excuses. Just results.", shape=('Bold/21', {'c5': 1})),
         S('s_numbers_showcase', cc=4, pt=96, pb=96),
         S('s_services_grid', cc=1),
         S('s_company_team', cc=2, pt=80, pb=80),
         S('s_comparisons', cc=1),
         S('s_cta_box', cc=4, shape=('Rainy/06', {'c1': 5, 'c2': 2, 'c3': 3}))]),
-    'raiz': ('roots', {}, [
+    'raiz': ('photo:theme_treehouse:set_catalog_landscape_lg_1,landscape_md_5,ultrawide_lg_5,landscape_md_3,portrait_lg_2,set_2_square_md_3,set_catalog_square_md_3', {}, [
         S('s_empowerment', cc=1, pt=96, pb=96, title="Together, we grow deeper roots"),
         S('s_big_number', cc=4, shape=('Connections/07', {'c5': N})),
         S('s_image_text', cc=1, pt=96, pb=96),
         S('s_timeline', cc=2, pt=80, pb=80),
         S('s_quotes_carousel', cc=1),
         S('s_call_to_action', cc=3, pt=112, pb=112, shape=('Blobs/13', {'c1': 1, 'c5': 4}))]),
-    'semilla': ('toys', {}, [
-        S('s_image_hexagonal', cc=2, pt=96, pb=96, title="Where curious kids grow", shape=('Floats/14', {'c1': 1, 'c2': 2, 'c3': 3, 'c5': 5})),
+    'semilla': ('photo:theme_kiddo:set_1_landscape_md_3,landscape_xl_3,set_2_square_md_2,set_1_landscape_md_1,ultrawide_lg_4,set_catalog_landscape_lg_3,ultrawide_lg_1,set_catalog_landscape_lg_1', {}, [
+        S('s_image_hexagonal', cc=2, pt=96, pb=96, title="Where curious kids grow", shape=None),
         S('s_features', cc=1, pt=80, pb=80),
         S('s_cards_soft', cc=3, shape=('Wavy/14', {'c1': 4, 'c3': 4})),
         S('s_company_team_shapes', cc=1),
         S('s_faq_collapse', cc=2, pt=80, pb=80),
         S('s_cta_box', cc=4, shape=('Geometric/03', {'c1': 2, 'c2': 3, 'c3': 4}))]),
-    'sendero': ('3d:contours', {}, [
-        S('s_image_title', cc=5, pt=192, pb=96, title="Notes from the road", scene='contours'),
+    'sendero': ('photo:theme_aviato', {}, [
+        S('s_image_title', cc=5, pt=192, pb=96, title="Notes from the road"),
         S('s_media_list', cc=1, pt=80, pb=80),
         S('s_text_block', cc=1),
         S('s_picture', cc=2, shape=('Travel/08', {'c1': 2})),
         S('s_quotes_carousel_minimal', cc=1),
         S('s_cta_centered', cc=2, pt=112, pb=112, shape=('Travel/03', {'c1': 1, 'c3': 3, 'c5': 5}))]),
-    'taller': ('grain', {}, [
+    'taller': ('photo:theme_vehicle', {}, [
         S('s_image_text_overlap', cc=2, pt=96, pb=96, title="Made by hand, built to last"),
         S('s_process_steps', cc=1),
         S('s_images_wall', cc=5),
         S('s_product_list', cc=2, pt=80, pb=80),
         S('s_reviews_wall', cc=1),
         S('s_cta_box', cc=4, shape=('Patterns/02', {'c5': 2}))]),
-    'vitral': ('glass', {}, [
+    'vitral': ('photo:theme_notes', {}, [
         S('s_motto', cc=5, title="Art is the memory of a people", shape=('Geometric/02', {'c1': 1, 'c2': 2, 'c3': 4})),
         S('s_key_images', cc=1, pt=96, pb=96),
         S('s_timeline_images', cc=2),
@@ -462,56 +462,55 @@ DESIGNS = {
         S('s_numbers_list', cc=2),
         S('s_timeline', cc=1, pt=80, pb=80),
         S('s_cta_centered', cc=4, pt=96, pb=96, shape=('Grids/01', {'c5': 5}))]),
-    'clinica': ('care', {}, [
+    'clinica': ('photo:theme_care', {}, [
         S('s_image_text_box', cc=2, pt=96, pb=128, title="Care you can trust", shape=('Connections/08', {'c5': N})),
         S('s_three_columns', cc=1, pt=64, pb=64),
         S('s_numbers_framed', cc=1, shape=('Blobs/05_001', {'c1': 3})),
         S('s_company_team', cc=2, pt=80, pb=80),
         S('s_faq_collapse', cc=1, pt=80, pb=80),
         S('s_hours_and_place', cc=3, shape=('Wavy/02', {'c4': 4}))]),
-    'balance': ('charts', {}, [
+    'balance': ('photo:theme_nano', {}, [
         S('s_card_offset', cc=5, pt=96, pb=96, title="Grow your wealth with clarity"),
         S('s_numbers_showcase', cc=1),
         S('s_comparisons', cc=2, pt=80, pb=80),
         S('s_references_tiles', cc=1),
         S('s_faq_horizontal', cc=2),
         S('s_call_to_action', cc=5, shape=('Airy/16', {'c5': 2}))]),
-    'estudio': ('bauhaus', {'btn-primary-flat': 'true'}, [
+    'estudio': ('photo:theme_artists', {'btn-primary-flat': 'true'}, [
         S('s_features_wall', cc=4, title="We make brands impossible to ignore", shape=None),
         S('s_services_grid', cc=1, pt=96, pb=96),
         S('s_big_number', cc=5, shape=('Bold/14', {'c1': 1, 'c5': 4})),
         S('s_images_mosaic', cc=1),
         S('s_references_tiles', cc=2),
         S('s_cta_box', cc=4, pt=128, pb=128, shape=('Geometric/02', {'c1': 5, 'c2': 2, 'c3': 4}))]),
-    'cafe': ('brew', {}, [
+    'cafe': ('photo:theme_bistro:landscape_md_1,ultrawide_lg_5,portrait_lg_1,set_catalog_landscape_lg_3,set_2_square_md_5,landscape_xl_2', {}, [
         S('s_bento_block', cc=2, pt=48, pb=48, title="Slow coffee, warm mornings"),
         S('s_pricelist_cafe', cc=1),
         S('s_text_image', cc=2, pt=96, pb=96, shape=('Lines/03', {'c1': 1})),
         S('s_images_wall', cc=1),
         S('s_hours_and_place', cc=5, shape=('Miscellaneous/05', {'c3': 2, 'c4': 1})),
         S('s_cta_centered', cc=1, pt=96, pb=96)]),
-    'alianza': ('petals', {}, [
+    'alianza': ('photo:theme_yes', {}, [
         S('s_carousel_intro', cc=2),
         S('s_text_block_split', cc=1, pt=96, pb=96),
         S('s_timeline', cc=2, pt=80, pb=80, shape=('Lines/05', {'c1': 1})),
         S('s_duo_images', cc=1),
         S('s_quotes_carousel_minimal', cc=3),
         S('s_cta_centered', cc=1, pt=128, pb=128, shape=('Airy/06', {'c2': 1}))]),
-    'ensayo': ('ink', {'btn-primary-outline': 'true'}, [
+    'ensayo': ('photo:theme_bookstore', {'btn-primary-outline': 'true'}, [
         S('s_title', cc=1, pt=160, pb=48, title="Essays on slow living"),
         S('s_text_block_split', cc=1, pt=48, pb=96),
         S('s_picture', cc=2),
         S('s_manifesto', cc=1, pt=96, pb=96),
         S('s_text_block', cc=1, pt=96, pb=96),
         S('s_cta_centered', cc=2, pt=96, pb=96)]),
-    'quieto': ('3d:orbits', {'btn-primary-outline': 'true'}, [
-        S('s_unveil', cc=1, pt=128, pb=96, title="Hello. I make simple things.", scene='orbits',
-          drop=["//div[hasclass('o_grid_item_image')]"]),
+    'quieto': ('photo:theme_muse', {'btn-primary-outline': 'true'}, [
+        S('s_unveil', cc=1, pt=128, pb=96, title="Hello. I make simple things."),
         S('s_text_block', cc=1, pt=48, pb=48),
         S('s_three_columns', cc=1, pt=48, pb=48),
         S('s_hr', cc=1),
         S('s_cta_centered', cc=1, pt=96, pb=128)]),
-    'bloques': ('3d:blob', {}, [
+    'bloques': ('photo:theme_graphene:set_catalog_square_md_1,set_2_square_md_4,landscape_xl_3,set_2_square_md_6,landscape_md_4,set_2_square_md_3', {}, [
         S('s_hero_about', cc=1, pt=128, pb=128, title="The first version is almost ready. Be there when it ships.",
           scene='blob', shape=None, drop=['/div/div/div[2]'], classes={'/div/div/div[1]': ('col-lg-7', 'col-lg-12')}),
         S('s_bento_grid', cc=2, pt=96, pb=96, shape=None),
@@ -569,7 +568,14 @@ def check(spec):
             errors.append(f"unknown shape {block['shape'][0]}")
     if spec['art']:
         import theme_art
-        if spec['art'] not in theme_art.MOTIFS and spec['art'][3:] not in theme_art.SCENE_BG:
+        if spec['art'].startswith('photo:'):
+            source, _, prefer = spec['art'][6:].partition(':')
+            folder = THEMES / source / 'static/src/img/configurator'
+            if not folder.is_dir():
+                errors.append(f"no photographs in {source}")
+            errors += [f"no photograph {name} in {source}" for name in filter(None, prefer.split(','))
+                       if not (folder / f'{name}.webp').exists()]
+        elif spec['art'] not in theme_art.MOTIFS and spec['art'][3:] not in theme_art.SCENE_BG:
             errors.append(f"unknown art motif {spec['art']}")
     for font in {spec['font'], spec['headings'], spec['navbar'], spec['buttons']}:
         if font not in FONTS:
@@ -812,6 +818,9 @@ def art_jobs(spec, images):
     colors = spec['palettes'][0]['colors']
     base = THEMES / f"theme_{spec['slug']}" / 'static' / 'src' / 'img'
     art = spec['art']
+    if art.startswith('photo:'):
+        source, _, prefer = art[6:].partition(':')
+        return theme_art.photo_jobs(THEMES / source, images, base, spec['slug'], prefer.split(',') if prefer else ())
     if art.startswith('3d:'):
         draw = lambda w, h, seed: theme_art.scene_job(art[3:], colors, w, h, seed)  # noqa: E731
     else:

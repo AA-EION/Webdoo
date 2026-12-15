@@ -6,7 +6,7 @@
         <BuilderRow label.translate="3D Background">
             <BuilderSelect dataAttributeAction="'webdoo3d'">
                 <BuilderSelectItem id="'webdoo3d_none'" dataAttributeActionValue="''">None</BuilderSelectItem>
-                <BuilderSelectItem dataAttributeActionValue="'glass'">Glass blocks</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'glass'">Glass panes</BuilderSelectItem>
                 <BuilderSelectItem dataAttributeActionValue="'terrain'">Terrain</BuilderSelectItem>
                 <BuilderSelectItem dataAttributeActionValue="'particles'">Particles</BuilderSelectItem>
                 <BuilderSelectItem dataAttributeActionValue="'blob'">Blob</BuilderSelectItem>

@@ -8,7 +8,7 @@
 ======================================
 
 Adds a "3D background" option to every section of the website builder, and a
-"3D Hero" block. Scenes: glass blocks, terrain, particles, blob, silk, contour
+"3D Hero" block. Scenes: glass panes, terrain, particles, blob, silk, contour
 lines and orbits, all painted with the colors of the theme.
 
 three.js (MIT) is shipped inside the module and is only downloaded by the

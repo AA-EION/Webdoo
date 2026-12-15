@@ -30,8 +30,11 @@ Each Webdoo theme has its own look, not just its own colors:
   (`views/images_library.xml`). Pictures of people and logos are kept. They are
   WebP files, so crop, filters, image shapes and device frames keep working;
   generated, they carry no third-party license (about 2.3 MB for the 27 themes).
-* **3D intros.** Nodo (glass blocks), Código (terrain), Sendero (contour
-  lines), Brisa (silk), Quieto (orbits) and Bloques (blob) open with a 3D
+* **Photographs for trades, 3D only for tech.** Themes of places and services
+  (café, spa, clinic, workshop...) use the licensed photographs of the Odoo
+  design theme of the same trade in this repository, cropped to each picture
+  key (`art='photo:theme_x'`). Only the tech themes, Nodo (glass panes),
+  Código (terrain) and Bloques (blob), open with a 3D
   background of `webdoo_3d` (see [3d.md](3d.md)); their pictures are still
   frames of the same scene. The block only carries `data-webdoo3d`, so without
   that module it keeps its plain color and the theme stays portable.

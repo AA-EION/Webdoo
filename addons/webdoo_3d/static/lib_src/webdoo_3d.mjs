@@ -6,7 +6,6 @@
 // a 3D background.
 import {
     AdditiveBlending,
-    BoxGeometry,
     NormalBlending,
     DoubleSide,
     InstancedBufferAttribute,
@@ -78,103 +77,88 @@ function uniforms(colors) {
  * companions, so a scene always matches the theme.
  */
 const SCENES = {
-    // Rounded glass blocks drifting through an endless room (the look of the
-    // Issen Software Group site). On a dark block the glass adds light; on a
-    // light block it takes light out of the page, so it reads in both.
-    glass(colors) {
+    // Glass panes: on a dark block the glass adds light; on a light block it
+    // lays tinted glass over the page, so it reads in both.
+    glass(colors, options) {
+        // A slow fan of thin glass panes around an upright axis, beside the text:
+        // the theme colors run through each pane and its edges catch the light.
         const scene = new Scene();
-        const camera = new PerspectiveCamera(55, 1, 0.1, 120);
-        // a subdivided cube projected on a rounded box: exact round bevels and normals
-        const geometry = new BoxGeometry(1, 1, 1, 5, 5, 5);
-        const pos = geometry.attributes.position;
-        const nor = geometry.attributes.normal;
-        const h = 0.5, r = 0.16;
-        for (let i = 0; i < pos.count; i++) {
-            const p = [pos.getX(i), pos.getY(i), pos.getZ(i)];
-            const q = p.map((v) => Math.max(-(h - r), Math.min(h - r, v)));
-            const d = p.map((v, k) => v - q[k]);
-            const len = Math.hypot(...d) || 1;
-            const n = d.map((v) => v / len);
-            pos.setXYZ(i, q[0] + r * n[0], q[1] + r * n[1], q[2] + r * n[2]);
-            nor.setXYZ(i, n[0], n[1], n[2]);
-        }
-        const count = 46;
+        const camera = new PerspectiveCamera(35, 1, 0.1, 60);
+        camera.position.set(0, 0, 13);
+        const count = 18;
+        const geometry = new PlaneGeometry(2.1, 3.0, 1, 1);
         const seeds = new Float32Array(count);
-        const spins = new Float32Array(count * 4);
+        for (let i = 0; i < count; i++) {
+            seeds[i] = i / count;
+        }
+        geometry.setAttribute("aSeed", new InstancedBufferAttribute(seeds, 1));
         const u = uniforms(colors);
-        u.uDepth = { value: 60 };
         u.uDark = { value: colors.dark ? 1 : 0 };
         const material = new ShaderMaterial({
             uniforms: u,
             transparent: true,
             depthWrite: false,
             side: DoubleSide,
-            // dark pages: light is added; light pages: tinted ink laid over the page
             blending: colors.dark ? AdditiveBlending : NormalBlending,
             premultipliedAlpha: true,
             vertexShader: `
-                uniform float uTime; uniform float uDepth; uniform vec2 uPointer;
-                attribute float aSeed; attribute vec4 aSpin; varying vec3 vN; varying vec3 vV; varying float vFade; varying float vSeed;
-                mat3 axisAngle(vec3 a, float g){ float s=sin(g), c=cos(g), t=1.0-c;
-                  return mat3(t*a.x*a.x+c, t*a.x*a.y+s*a.z, t*a.x*a.z-s*a.y, t*a.x*a.y-s*a.z, t*a.y*a.y+c, t*a.y*a.z+s*a.x, t*a.x*a.z+s*a.y, t*a.y*a.z-s*a.x, t*a.z*a.z+c); }
+                uniform float uTime; uniform vec2 uPointer;
+                attribute float aSeed; varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying float vSeed;
                 void main(){
-                  vSeed=aSeed;
-                  mat3 rot=axisAngle(normalize(aSpin.xyz), uTime*aSpin.w+aSeed*6.28);
-                  vec3 base=(instanceMatrix*vec4(0.0,0.0,0.0,1.0)).xyz;
-                  vec3 scale=vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
-                  base.z=mod(base.z+uTime*1.2, uDepth)-uDepth+4.0;
-                  base.xy+=vec2(cos(uTime*0.09+aSeed*7.0), sin(uTime*0.12+aSeed*12.0))*0.6;
-                  vec3 world=base+rot*(position*scale);
-                  vN=normalize(mat3(viewMatrix)*rot*(normal/scale));
-                  vec4 mv=viewMatrix*vec4(world,1.0); vV=normalize(-mv.xyz);
+                  vUv=uv; vSeed=aSeed;
+                  // each pane sits on a helix and turns with it, opening like a fan
+                  float a=aSeed*6.28+uTime*0.07+uPointer.x*0.35;
+                  float y=(aSeed-0.5)*4.4+sin(uTime*0.2+aSeed*6.28)*0.12;
+                  float c=cos(a), s=sin(a);
+                  float tilt=0.35+0.25*sin(aSeed*12.0+uTime*0.1)+uPointer.y*0.2;
+                  vec3 p=position;
+                  p=vec3(p.x, p.y*cos(tilt)-p.z*sin(tilt), p.y*sin(tilt)+p.z*cos(tilt));
+                  p+=vec3(1.7,0.0,0.0);
+                  vec3 w=vec3(c*p.x+s*p.z, p.y+y, -s*p.x+c*p.z);
+                  vec3 n=vec3(0.0,-sin(tilt),cos(tilt)); n=vec3(c*n.x+s*n.z, n.y, -s*n.x+c*n.z);
+                  vec4 mv=modelViewMatrix*instanceMatrix*vec4(w,1.0);
+                  vN=normalize(normalMatrix*n); vV=normalize(-mv.xyz);
                   gl_Position=projectionMatrix*mv;
-                  float dist=-mv.z; vFade=smoothstep(1.5,8.0,dist)*(1.0-smoothstep(uDepth*0.6,uDepth*0.95,dist));
                 }`,
             fragmentShader: `
-                uniform vec3 uA; uniform vec3 uB; uniform float uDark; varying vec3 vN; varying vec3 vV; varying float vFade; varying float vSeed;
-                vec3 env(vec3 d){
-                  float hz=smoothstep(-0.55,0.65,d.y); float b=0.03+hz*hz*0.5;
-                  float k1=pow(max(dot(d,normalize(vec3(0.42,0.78,0.46))),0.0),22.0);
-                  float k2=pow(max(dot(d,normalize(vec3(-0.68,0.22,-0.7))),0.0),40.0);
-                  return vec3(b+k1*3.0+k2*2.4);
-                }
+                uniform vec3 uA; uniform vec3 uB; uniform vec3 uC; uniform float uDark; uniform float uTime;
+                varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying float vSeed;
                 void main(){
-                  if(vFade<=0.002) discard;
-                  vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 v=normalize(vV);
-                  float fr=0.045+0.955*pow(1.0-max(dot(n,v),0.0),5.0);
-                  vec3 c=mix(env(refract(-v,n,1.0/1.46))*0.85, env(reflect(-v,n)), fr);
-                  c+=vec3(pow(1.0-max(dot(n,v),0.0),5.0))*1.6;
-                  c*=0.8+0.4*fract(vSeed*17.13);
-                  c=c/(1.0+c);
-                  // tint: added as the color on dark, taken out as its opposite on light
-                  vec3 tint=mix(uB,uA,fract(vSeed*7.31));
-                  float k=vFade*(gl_FrontFacing?1.0:0.45);
-                  if(uDark>0.5){ vec3 o=c*(tint*0.6+0.55)*k; gl_FragColor=vec4(o,max(o.r,max(o.g,o.b))); }
-                  else { float a=clamp(c.r*1.1*k,0.0,0.85); gl_FragColor=vec4(tint*0.35*a,a); }
+                  vec3 n=normalize(vN); vec3 v=normalize(vV);
+                  float facing=abs(dot(n,v));
+                  float fr=pow(1.0-facing,3.0);
+                  float e=min(min(vUv.x,1.0-vUv.x),min(vUv.y,1.0-vUv.y));
+                  float edge=smoothstep(0.018,0.0,e);
+                  // a band of color sliding through the glass
+                  float band=smoothstep(0.0,1.0,0.5+0.5*sin(vUv.y*3.2+vUv.x*1.3+vSeed*9.0+uTime*0.25));
+                  vec3 tint=mix(uA,uB,band);
+                  float body=0.06+0.32*fr+0.10*band;
+                  if(uDark>0.5){
+                    vec3 o=tint*body+mix(uC,tint,0.35)*edge*(0.35+0.65*fr);
+                    gl_FragColor=vec4(o,max(o.r,max(o.g,o.b)));
+                  } else {
+                    float a=clamp(body*0.9+edge*0.55,0.0,0.75);
+                    gl_FragColor=vec4(mix(tint,uC,0.25+0.5*edge)*a,a);
+                  }
                 }`,
         });
         const mesh = new InstancedMesh(geometry, material, count);
         const m = new Matrix4();
         for (let i = 0; i < count; i++) {
-            const s = 0.35 + Math.random() * 1.1;
-            m.makeScale(s * (0.6 + Math.random() * 0.8), s * (0.6 + Math.random() * 1.2), s * (0.6 + Math.random() * 0.8));
-            m.setPosition((Math.random() - 0.5) * 22, (Math.random() - 0.5) * 13, -Math.random() * 60);
             mesh.setMatrixAt(i, m);
-            seeds[i] = Math.random();
-            spins.set([Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5, 0.05 + Math.random() * 0.25], i * 4);
         }
-        geometry.setAttribute("aSeed", new InstancedBufferAttribute(seeds, 1));
-        geometry.setAttribute("aSpin", new InstancedBufferAttribute(spins, 4));
-        mesh.frustumCulled = false;
         scene.add(mesh);
         return {
             scene, camera, u,
-            update(t, aspect, pointer) {
-                camera.rotation.y = -pointer.x * 0.08;
-                camera.rotation.x = pointer.y * 0.05;
+            update(t, aspect) {
+                // beside the text of a wide block; centered in a picture (options.centered)
+                mesh.position.x = aspect > 1.2 && !options.centered ? 2.6 : 0;
+                mesh.rotation.y = 0.0;
+                camera.position.z = aspect < 1 ? 17 : 13;
             },
         };
     },
+
 
     // A slow, folded landscape of light lines.
     terrain(colors) {
@@ -292,7 +276,7 @@ const SCENES = {
             update(t, aspect) {
                 mesh.rotation.y = t * 0.05;
                 // beside the text of a wide block; centered in a picture (options.centered)
-                mesh.position.x = aspect > 1.2 && !options.centered ? 1.7 : 0;
+                mesh.position.x = aspect > 1.2 && !options.centered ? Math.min(1.15 * aspect, 3.0) : 0;
             },
         };
     },
