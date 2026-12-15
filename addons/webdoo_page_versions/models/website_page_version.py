@@ -28,6 +28,7 @@ class WebsitePageVersion(models.Model):
     reason = fields.Selection([
         ('edit', "Before editing"),
         ('restore', "Before restoring"),
+        ('draft', "Before publishing a draft"),
         ('manual', "Saved by hand"),
     ], default='edit', required=True)
     comparison = fields.Html("Changes since this version", compute='_compute_comparison', sanitize=False)

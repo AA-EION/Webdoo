@@ -119,3 +119,12 @@ Se conservan todas las traducciones de todos los módulos, pero la imagen Docker
 | `odoo/tools/webdoo_i18n.py` | También comprime las traducciones de `themes/` |
 | `Dockerfile` | `WEBDOO_THEMES=webdoo` (por defecto) deja solo los temas de Webdoo; `all` deja todos (imagen `webdoo-full`) |
 | `tools/webdoo/theme_previews.py` | Adaptado de `tooling/theme_preview_generator.py` de design-themes (rutas de esta repo, solo los temas que se piden o los que no tienen vista previa) |
+
+## IA en el editor
+
+- `addons/html_editor/static/src/main/translate/translate_plugin.js`: el botón
+  dice "Translate with AI" (la traducción la hace el motor de IA de
+  `webdoo_ai`, no Google). El resto del editor no cambia: el botón "AI" de la
+  barra, el comando `/AI`, el autoguardado local y los borradores son
+  plugins de `webdoo_ai` y `webdoo_page_versions` registrados en
+  `website-plugins`.

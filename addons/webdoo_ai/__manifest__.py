@@ -31,6 +31,9 @@ Pexels with your key).
         'web.assets_backend': [
             'webdoo_ai/static/src/configurator/**/*',
         ],
+        'website.website_builder_assets': [
+            'webdoo_ai/static/src/editor/**/*',
+        ],
     },
     'auto_install': ['website'],
     'license': 'LGPL-3',

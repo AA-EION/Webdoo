@@ -27,7 +27,7 @@ export class TranslatePlugin extends Plugin {
             {
                 id: "translate",
                 groupId: "translate",
-                description: _t("Translate with Google Translate"),
+                description: _t("Translate with AI"),
                 isAvailable: (selection) => !selection.isCollapsed && user.userId,
                 isDisabled: this.isNotReplaceableByAI.bind(this),
                 Component: LanguageSelector,

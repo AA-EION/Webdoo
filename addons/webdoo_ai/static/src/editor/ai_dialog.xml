@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="webdoo_ai.AiDialog">
+        <Dialog size="'lg'" title="this.title">
+            <div t-if="this.props.originalText" class="mb-3">
+                <div class="small text-muted mb-1">Selected text</div>
+                <div class="border rounded p-2 small text-muted" style="max-height: 8rem; overflow: auto; white-space: pre-wrap;" t-out="this.props.originalText"/>
+            </div>
+            <label class="form-label small text-muted" for="webdoo_ai_instruction">What should the AI do?</label>
+            <div class="d-flex gap-2 mb-3">
+                <textarea id="webdoo_ai_instruction" class="form-control o_webdoo_ai_instruction" rows="2"
+                    t-model="this.instruction" t-on-keydown="this.onKeydown"
+                    placeholder="E.g. Write a short presentation of our bakery for the home page"/>
+                <button class="btn btn-secondary o_webdoo_ai_generate" t-att-disabled="this.state.loading"
+                    t-on-click="this.generate">Generate</button>
+            </div>
+            <div t-if="this.state.loading" class="text-muted"><em>Writing...</em></div>
+            <div t-elif="this.state.error" class="alert alert-warning mb-0" t-out="this.state.error"/>
+            <textarea t-elif="this.result()" class="form-control o_webdoo_ai_result" rows="8" t-model="this.result"/>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o_webdoo_ai_insert" t-att-disabled="this.state.loading or !this.result()"
+                    t-on-click="this.confirm">Insert</button>
+                <button class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="webdoo_ai.AiToolbarButton">
+        <Dropdown menuRef="this.menuRef">
+            <button class="btn btn-light o_webdoo_ai_button fw-bold" name="webdoo_ai" t-att-title="this.props.title"
+                t-att-disabled="this.props.isDisabled">AI</button>
+            <t t-set-slot="content">
+                <div data-prevent-closing-overlay="true">
+                    <t t-foreach="this.actions" t-as="action" t-key="action.id">
+                        <DropdownItem class="'user-select-none'" onSelected="() => this.props.onSelected(action)">
+                            <t t-out="action.label"/>
+                        </DropdownItem>
+                    </t>
+                    <DropdownItem class="'user-select-none'" onSelected="() => this.props.onSelected(null)">
+                        <em>Other instruction...</em>
+                    </DropdownItem>
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

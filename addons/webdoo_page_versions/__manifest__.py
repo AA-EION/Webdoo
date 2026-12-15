@@ -3,12 +3,19 @@
     'name': 'Page Versions',
     'version': '1.0.0',
     'category': 'Website/Website',
-    'summary': 'Version history of the website pages, compare and restore',
+    'summary': 'Version history, drafts and autosave of the website pages',
     'description': """
 Every time a page (or any website template: header, footer...) is edited, the
 state it had before the editing session is kept as a version, with all its
 translations. Versions can be compared with the current page and restored in
 one click; restoring keeps a version of what it replaces, so it can be undone.
+
+Drafts: "Edit as draft" prepares changes in a hidden copy of a page; "Publish
+draft" (one page, or every draft at once from the list of pages) puts them on
+the page, keeping the previous content as a version.
+
+The editor also keeps unsaved changes in the browser: after a closed tab, a
+crash or a lost connection, it offers to restore them.
 """,
     'author': 'Issen Software Group',
     'website': 'https://github.com/AA-EION/Webdoo',
@@ -17,6 +24,11 @@ one click; restoring keeps a version of what it replaces, so it can be undone.
         'security/ir.access.csv',
         'views/website_page_version_views.xml',
     ],
+    'assets': {
+        'website.website_builder_assets': [
+            'webdoo_page_versions/static/src/builder/**/*',
+        ],
+    },
     'auto_install': ['website'],
     'license': 'LGPL-3',
 }

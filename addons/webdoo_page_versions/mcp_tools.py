@@ -35,3 +35,29 @@ def website_restore_page_version(env, version_id):
         raise ValueError(f"version {version_id} not found")
     version.action_restore()
     return {'restored': version._as_dict()}
+
+
+@mcp_tool('website_create_page_draft', module='webdoo_page_versions', gates=('code',),
+          title="Create a page draft",
+          description="A hidden, unpublished copy of a page to prepare changes on. Edit the draft page, then "
+                      "publish it with website_publish_page_drafts. Returns the existing draft if there is one.",
+          schema={'type': 'object', 'properties': {'page_id': {'type': 'integer'}}, 'required': ['page_id']})
+def website_create_page_draft(env, page_id):
+    page = env['website.page'].browse(page_id).exists()
+    if not page:
+        raise ValueError(f"page {page_id} not found")
+    draft = page._webdoo_new_draft()
+    return {'draft_id': draft.id, 'url': draft.url, 'view_key': draft.key, 'draft_of': page.id}
+
+
+@mcp_tool('website_publish_page_drafts', module='webdoo_page_versions', gates=('code',),
+          title="Publish page drafts",
+          description="Put drafts on their pages (all drafts when no id is given). Each page keeps its previous "
+                      "content as a version.",
+          schema={'type': 'object', 'properties': {
+              'draft_ids': {'type': 'array', 'items': {'type': 'integer'}}}})
+def website_publish_page_drafts(env, draft_ids=None):
+    Page = env['website.page']
+    drafts = Page.browse(draft_ids).exists() if draft_ids else Page.search([('webdoo_draft_of_id', '!=', False)])
+    published = [draft._webdoo_publish_draft() for draft in drafts]
+    return {'published': [{'page_id': p.id, 'url': p.url} for p in published]}
