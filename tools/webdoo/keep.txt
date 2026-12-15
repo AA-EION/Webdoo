@@ -60,3 +60,4 @@ webdoo_forms
 webdoo_health
 webdoo_analytics
 webdoo_performance
+webdoo_collections
