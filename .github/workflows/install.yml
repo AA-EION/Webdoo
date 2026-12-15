@@ -43,7 +43,7 @@ jobs:
           sudo systemctl disable --now postgresql 2>/dev/null || true
 
       - name: Install the instance
-        run: sudo deploy/install.sh --instance ci --port 8069
+        run: sudo deploy/install.sh --instance demo --port 8069
 
       - name: Check the site
         run: |
@@ -53,20 +53,20 @@ jobs:
           echo "home page: $code"; [ "$code" = 200 ]
           code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8069/web/login)
           echo "login page: $code"; [ "$code" = 200 ]
-          systemctl is-active webdoo@ci webdoo-db@ci webdoo-orchestrator@ci
+          systemctl is-active webdoo@demo webdoo-db@demo webdoo-orchestrator@demo
           # El Postgres de la instancia solo escucha en su socket.
           if sudo ss -ltnp | grep -q postgres; then sudo ss -ltnp; echo "Postgres listens on TCP"; exit 1; fi
-          sudo test -S /run/webdoo-ci/.s.PGSQL.5432
+          sudo test -S /run/webdoo-demo/.s.PGSQL.5432
           # Secretos sin acceso para otros usuarios.
-          [ "$(sudo stat -c %a /etc/webdoo/ci/db_password)" = 640 ]
-          [ "$(sudo stat -c %U /opt/webdoo/ci/current/odoo-bin)" = root ]
+          [ "$(sudo stat -c %a /etc/webdoo/demo/db_password)" = 640 ]
+          [ "$(sudo stat -c %U /opt/webdoo/demo/current/odoo-bin)" = root ]
 
       - name: Run the installer again (idempotent)
         run: |
-          sudo deploy/install.sh --instance ci --port 8069
+          sudo deploy/install.sh --instance demo --port 8069
           for i in $(seq 30); do curl -fsS http://127.0.0.1:8069/web/health && break; sleep 5; done
           curl -fsS http://127.0.0.1:8069/web/health
 
       - name: Logs
         if: failure()
-        run: sudo journalctl -u webdoo@ci -u webdoo-db@ci -u webdoo-orchestrator@ci --no-pager | tail -300
+        run: sudo journalctl -u webdoo@demo -u webdoo-db@demo -u webdoo-orchestrator@demo --no-pager | tail -300
