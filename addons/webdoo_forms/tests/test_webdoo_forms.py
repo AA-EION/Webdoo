@@ -19,6 +19,7 @@ class TestWebdooForms(HttpCase):
         self.env.company.email = 'owner@example.com'
         self.website = self.env['website'].search([], limit=1)
         self.Sub = self.env['webdoo.form.submission']
+        self.Sub.with_context(active_test=False).search([]).unlink()  # start from an empty inbox
 
     def _post(self, **extra):
         values = {

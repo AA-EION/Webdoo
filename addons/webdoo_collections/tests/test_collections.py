@@ -8,6 +8,7 @@ class TestCollections(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env['webdoo.collection'].search([]).unlink()
         cls.collection = cls.env['webdoo.collection'].create({'name': 'Our team'})
         Item = cls.env['webdoo.collection.item']
         cls.ana = Item.create({'collection_id': cls.collection.id, 'name': 'Ana Gómez', 'summary': 'Designer',

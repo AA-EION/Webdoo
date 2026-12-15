@@ -38,6 +38,9 @@ class TestWebdooAi(TransactionCase):
     def setUp(self):
         super().setUp()
         self.engine = self.env['webdoo.ai.engine']._get()
+        # Tests start from an engine that is not configured, whatever the database has.
+        self.engine.sudo().write({'mode': 'none', 'model_id': False, 'base_url': False, 'api_key': False,
+                                  'access_token': False, 'refresh_token': False, 'account': False})
 
     def test_industries_are_local(self):
         result = self.env['website']._website_api_rpc('/api/website/1/configurator/industries', {})
