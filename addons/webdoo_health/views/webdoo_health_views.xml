@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="webdoo_health_view_form" model="ir.ui.view">
+        <field name="name">webdoo.health.form</field>
+        <field name="model">webdoo.health</field>
+        <field name="arch" type="xml">
+            <form string="Site health" create="0" edit="0">
+                <header>
+                    <button name="action_run_again" type="object" string="Check again" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Site health: <field name="score" class="d-inline"/> / 100</h1>
+                        <p class="text-muted">
+                            <field name="error_count" class="d-inline"/> to fix,
+                            <field name="warning_count" class="d-inline"/> to improve,
+                            <field name="info_count" class="d-inline"/> good to know. Checked on this server, nothing is sent out.
+                        </p>
+                    </div>
+                    <field name="website_id" groups="website.group_multi_website" readonly="1"/>
+                    <field name="line_ids" nolabel="1" readonly="1">
+                        <list decoration-danger="level == 'error'" decoration-warning="level == 'warning'"
+                              decoration-muted="level == 'info'" create="0" delete="0">
+                            <field name="level" widget="badge" decoration-danger="level == 'error'"
+                                   decoration-warning="level == 'warning'" decoration-info="level == 'info'"/>
+                            <field name="category"/>
+                            <field name="title"/>
+                            <field name="detail"/>
+                            <button name="action_fix" type="object" string="Fix" icon="oi-arrow-right"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_webdoo_health" model="ir.actions.server">
+        <field name="name">Site health</field>
+        <field name="model_id" ref="model_webdoo_health"/>
+        <field name="state">code</field>
+        <field name="code">action = {'type': 'ir.actions.act_window', 'res_model': 'webdoo.health', 'view_mode': 'form',
+          'res_id': model.create({}).id, 'name': 'Site health'}</field>
+    </record>
+
+    <menuitem id="menu_webdoo_health" name="Site health" action="action_webdoo_health"
+              parent="website.menu_reporting" sequence="1" groups="website.group_website_designer"/>
+</odoo>
