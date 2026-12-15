@@ -32,6 +32,17 @@ Webdoo modifies the original Odoo source code. The main changes are:
   `webdoo_orchestrator`), backups and series upgrades with OpenUpgrade
   (`webdoo_upgrade`), usage metrics and limits (`webdoo_usage`) and the Wompi
   payment provider (`payment_wompi`).
+- No dependency on Odoo's online services (2026): the AI engine of the site
+  (`webdoo_ai`: your own agent through MCP, an AI account or an API key)
+  writes, translates and configures; translations ship compressed in the
+  image; calls, chat and video calls are removed and the backend opens on a
+  website dashboard (`webdoo_backend`).
+- Website tools (2026): page versions, drafts and autosave
+  (`webdoo_page_versions`), form inbox with anti-spam and webhooks
+  (`webdoo_forms`), site health check (`webdoo_health`), analytics without
+  cookies (`webdoo_analytics`), page cache (`webdoo_performance`), content
+  collections (`webdoo_collections`), scheduled backups with one-click
+  restore, 27 new themes and the module kit (`odoo-bin webdoo new`).
 
 The full list of changes is in the version control history of this repository.
 
@@ -52,6 +63,7 @@ See [Deploying Webdoo](doc/webdoo/deploy.md) before going to production.
 - [Deploying Webdoo](doc/webdoo/deploy.md): Docker, direct install, orchestrator, backups and upgrades.
 - [Webdoo modules](doc/webdoo/modules.md): release contract, sources, database changes across versions.
 - [MCP server](doc/webdoo/mcp.md): connecting agents, permissions, declaring tools.
+- [Themes](doc/webdoo/themes.md): the themes that ship with Webdoo and how they are built.
 - [Reduction tools](tools/webdoo/README.md): pruning, upstream sync and the list of patches to Odoo files.
 
 ## Trademarks

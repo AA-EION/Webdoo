@@ -6,7 +6,9 @@
 # 1. Fusiona odoo/odoo:<rama> sin hacer commit.
 # 2. Resuelve solos los conflictos de módulos podados (Odoo los cambió, Webdoo los borró).
 # 3. Vuelve a podar: los módulos nuevos de Odoo que no estén en keep.txt se borran.
-# 4. Deja para revisión humana solo los conflictos reales, en los archivos de PATCHES.md.
+# 4. Toma de Odoo las traducciones en conflicto y vuelve a correr rebrand.py,
+#    strip_calls.py y monochrome.py.
+# 5. Deja para revisión humana solo los conflictos reales, en los archivos de PATCHES.md.
 #
 # Nunca empuja a Odoo: el remoto `odoo` queda con la URL de push desactivada.
 set -euo pipefail
@@ -48,6 +50,19 @@ while IFS= read -r path; do
     esac
 done < <(git diff --name-only --diff-filter=U)
 
+# Traducciones (.po/.pot) de módulos conservados: chocan porque el rebrand cambió
+# sus textos. Se toma la versión de Odoo y abajo se vuelve a aplicar el rebrand
+# (tools/webdoo/PATCHES.md, "Rebrand de Odoo a Webdoo").
+po=0
+while IFS= read -r path; do
+    case "$path" in
+        *.po|*.pot)
+            git checkout -q --theirs -- "$path" && git add -- "$path"
+            po=$((po + 1))
+            ;;
+    esac
+done < <(git diff --name-only --diff-filter=U)
+
 # Archivos nuevos de Odoo dentro de módulos podados entran sin conflicto y dejan
 # carpetas sin manifest: también se quitan.
 for dir in addons/*/; do
@@ -57,7 +72,17 @@ done
 python3 tools/webdoo/prune.py --apply || true
 python3 tools/webdoo/prune.py --check
 
+# Cambios de Webdoo que se rehacen por script después de cada fusión.
+python3 tools/webdoo/rebrand.py .
+python3 tools/webdoo/strip_calls.py
+if python3 -c 'import PIL' 2>/dev/null; then
+    python3 tools/webdoo/monochrome.py
+else
+    echo "Aviso: sin Pillow no se corrió tools/webdoo/monochrome.py (íconos de apps nuevos quedan en color)."
+fi
+
 echo "Conflictos resueltos solos (módulos podados): $auto"
+echo "Traducciones tomadas de Odoo y rebrandeadas de nuevo: $po"
 remaining="$(git diff --name-only --diff-filter=U)"
 if [ -n "$remaining" ]; then
     echo "Conflictos por revisar a mano (compáralos con tools/webdoo/PATCHES.md):"
