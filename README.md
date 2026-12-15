@@ -135,9 +135,62 @@ Odoo ships.
 
 ## ⚡ Quick start
 
+Four ways to install, from the easiest to the most hands-on. Each one installs
+one site with its own PostgreSQL and its own orchestrator.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/install-script-dark.svg">
+  <img alt="One command: run the installer, it checks Docker, open your site" src=".github/assets/install-script-light.svg" width="100%">
+</picture>
+
+**Linux and macOS**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AA-EION/Webdoo/20.0/install.sh | sh
+```
+
+**Windows** (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/AA-EION/Webdoo/20.0/install.ps1 | iex
+```
+
+The installer looks for Docker, starts it when it is stopped and offers to
+install it when it is missing. Docker is required on macOS and Windows. On
+Linux without Docker it can install Docker or install Webdoo natively with
+systemd (`| sh -s -- --native`). Inside a container it uses the Docker of the
+host when its socket is mounted. Options: `--instance`, `--port`, `--version`,
+`--local` (`-Instance`, `-Port`, `-Version`, `-Public` on Windows).
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/install-compose-dark.svg">
+  <img alt="One compose file: get it, deploy it with Docker Compose or Portainer, open your site" src=".github/assets/install-compose-light.svg" width="100%">
+</picture>
+
+```bash
+curl -fsSLO https://github.com/AA-EION/Webdoo/releases/latest/download/webdoo-compose.yaml
+docker compose -f webdoo-compose.yaml up -d
+```
+
+One file, no other setup: the secrets are created on the first start, and
+every image is pulled from `ghcr.io`. In **Portainer**, add a stack with the
+web editor (paste the file) or from this repository (compose path
+`deploy/webdoo-compose.yaml`). Variables: `WEBDOO_INSTANCE`, `WEBDOO_PORT`,
+`WEBDOO_BIND`, `WEBDOO_MEMORY`.
+
+> [!NOTE]
+> Webdoo runs a **fixed version** (`WEBDOO_VERSION`), because moving to a new
+> one means checking versions and running migrations. The **orchestrator always
+> runs the latest release** and is the one that moves the site forward, from
+> Settings > Webdoo, with a backup and an automatic rollback.
+
+<br>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/install-docker-dark.svg">
-  <img alt="Docker install in four steps: download, configure, launch, build" src=".github/assets/install-docker-light.svg" width="100%">
+  <img alt="Deploy kit: download, configure, launch, build" src=".github/assets/install-docker-light.svg" width="100%">
 </picture>
 
 ```bash
@@ -148,18 +201,15 @@ cp .env.example .env      # instance name, images, resources
 docker compose up -d      # web, db, orchestrator, socket-proxy
 ```
 
-Then open <http://localhost:8069>. Images are public for `linux/amd64` and
-`linux/arm64`, signed, and carry an SBOM:
-`ghcr.io/aa-eion/webdoo`, `ghcr.io/aa-eion/webdoo-orchestrator` and
-`ghcr.io/aa-eion/webdoo-upgrade`.
+The kit keeps every setting in plain files (`.env`, `orchestrator.toml`,
+`secrets/`) and supports a dedicated external PostgreSQL. Images are public for
+`linux/amd64` and `linux/arm64`, signed, and carry an SBOM.
 
-<details>
-<summary><b>Without Docker (systemd)</b></summary>
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/install-direct-dark.svg">
-  <img alt="Direct install: clone, install, check" src=".github/assets/install-direct-light.svg" width="100%">
+  <img alt="Native install: clone, install, check" src=".github/assets/install-direct-light.svg" width="100%">
 </picture>
 
 ```bash
@@ -167,13 +217,15 @@ git clone https://github.com/AA-EION/Webdoo.git && cd Webdoo
 sudo deploy/install.sh --instance acme --port 8069
 ```
 
-The installer creates the user `webdoo-acme`, the code in `/opt/webdoo/acme`,
-the data in `/var/lib/webdoo/acme` and three sandboxed services:
-`webdoo-db@acme` (PostgreSQL on a Unix socket only), `webdoo@acme` and
-`webdoo-orchestrator@acme`. Use `--external-db HOST:PORT:USER:DBNAME` for a
-dedicated PostgreSQL.
+Linux with systemd, Python 3.12+ and PostgreSQL 16 binaries (Ubuntu 24.04 has
+them). The installer creates the user `webdoo-acme` and three sandboxed
+services: `webdoo-db@acme` (PostgreSQL on a Unix socket only), `webdoo@acme`
+and `webdoo-orchestrator@acme`. Use `--external-db HOST:PORT:USER:DBNAME` for
+a dedicated PostgreSQL.
 
-</details>
+> [!IMPORTANT]
+> Put a reverse proxy with TLS in front, and read
+> [Deploying Webdoo](doc/webdoo/deploy.md), before going to production.
 
 <details>
 <summary><b>For developers: run from source and make a module</b></summary>
@@ -196,9 +248,6 @@ MCP tool declarations and the folder for its database changes. See
 [Webdoo modules](doc/webdoo/modules.md).
 
 </details>
-
-> [!IMPORTANT]
-> Read [Deploying Webdoo](doc/webdoo/deploy.md) before going to production.
 
 ## 📸 Screenshots
 

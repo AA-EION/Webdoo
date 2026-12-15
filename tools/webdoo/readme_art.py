@@ -116,6 +116,24 @@ def steps(t, title, items, width=1280):
     return svg(width, h, "".join(body), t)
 
 
+SCRIPT_STEPS = [
+    ("Run one command", "Linux, macOS and Windows", [
+        "# Linux, macOS", "curl -fsSL …/install.sh | sh", "# Windows (PowerShell)", "irm …/install.ps1 | iex"]),
+    ("It checks Docker", "Starts it, or offers to install it", [
+        "✓ Docker running", "✓ compose.yaml and .env", "✓ images from ghcr.io", "✓ site installed"]),
+    ("Open your site", "Address and master password", [
+        "==> Webdoo is ready", "Open: localhost:8069", "Master password: ••••"]),
+]
+
+COMPOSE_STEPS = [
+    ("Get one file", "Every image comes from ghcr.io", [
+        "curl -fsSLO …/releases/", "  latest/download/", "  webdoo-compose.yaml"]),
+    ("Deploy", "Docker Compose or a Portainer stack", [
+        "docker compose \\", "  -f webdoo-compose.yaml \\", "  up -d", "# or Portainer > Stacks"]),
+    ("Open your site", "Secrets are created on first start", [
+        "open http://localhost:8069", "# Webdoo: fixed version", "# orchestrator: latest"]),
+]
+
 DOCKER_STEPS = [
     ("Download", "The deploy kit of the last release", [
         "curl -fsSL \\", "  …/webdoo-docker.tar.gz \\", "  | tar xz", "cd webdoo-docker"]),
@@ -227,8 +245,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = {
         "banner": banner,
-        "install-docker": lambda t: steps(t, "Docker: four steps", DOCKER_STEPS),
-        "install-direct": lambda t: steps(t, "Without Docker: one installer, systemd services", DIRECT_STEPS),
+        "install-script": lambda t: steps(t, "1 · One command: the installer does the rest", SCRIPT_STEPS),
+        "install-compose": lambda t: steps(t, "2 · One compose file: Docker Compose or Portainer", COMPOSE_STEPS),
+        "install-docker": lambda t: steps(t, "3 · Deploy kit: Docker with every setting at hand", DOCKER_STEPS),
+        "install-direct": lambda t: steps(t, "4 · Native install: systemd services, no Docker", DIRECT_STEPS),
         "develop": lambda t: steps(t, "For developers: run from source", DEV_STEPS),
         "architecture": architecture,
         "updates": update_flow,
