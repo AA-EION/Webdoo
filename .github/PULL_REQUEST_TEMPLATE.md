@@ -4,8 +4,9 @@ Current behavior before PR:
 
 Desired behavior after PR is merged:
 
+Files that come from Odoo and are changed here (listed in tools/webdoo/PATCHES.md):
 
 
 
 ---
-I confirm I have signed the CLA and read the PR guidelines at www.odoo.com/submit-pr
+I agree that my contribution is published under the LGPL-3.0 (see LICENSE and CONTRIBUTING.md).

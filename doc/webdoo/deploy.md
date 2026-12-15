@@ -21,7 +21,7 @@ The images are public on GitHub Container Registry, for `linux/amd64` and
 | Image | Contents |
 | --- | --- |
 | `ghcr.io/aa-eion/webdoo:20.0` | Webdoo |
-| `ghcr.io/aa-eion/webdoo-orchestrator:20.0` | Webdoo Orchestrator |
+| `ghcr.io/aa-eion/webdoo-orchestrator:latest` | Webdoo Orchestrator (always the latest release) |
 | `ghcr.io/aa-eion/webdoo-upgrade:20.0` | Webdoo with OpenUpgrade, used by the orchestrator to migrate to this series |
 
 Tags: the series (`20.0`, follows the series branch), each release (`20.0.1`),
@@ -29,7 +29,47 @@ Tags: the series (`20.0`, follows the series branch), each release (`20.0.1`),
 signed build provenance and an SBOM:
 `gh attestation verify oci://ghcr.io/aa-eion/webdoo:20.0 --owner aa-eion`.
 
-Quick start, with the deploy kit of the last release:
+Versions: Webdoo always runs a fixed version (a release such as `20.0.1`, or
+the series tag), never `latest`, because moving to a new version means
+checking versions and running migrations. The orchestrator always runs
+`latest` and is the one that moves Webdoo to a new version, from
+Settings > Webdoo, after a backup and with an automatic rollback.
+
+### One-line installer
+
+```
+curl -fsSL https://raw.githubusercontent.com/AA-EION/Webdoo/20.0/install.sh | sh     # Linux, macOS
+irm https://raw.githubusercontent.com/AA-EION/Webdoo/20.0/install.ps1 | iex          # Windows
+```
+
+`install.sh` and `install.ps1` check that Docker is installed and running
+(they start Docker Desktop, and offer to install Docker when it is missing),
+download the single-file compose of the release into `~/webdoo/<instance>`,
+write its `.env` and start the site. Docker is required on macOS and Windows.
+On Linux without Docker, `install.sh` can install Docker (get.docker.com) or
+install Webdoo natively (`--native`, which runs `deploy/install.sh`; packages
+are installed with apt on Debian and Ubuntu 24.04+). Inside a container
+without access to Docker it stops and explains how to mount the socket.
+Options: `--instance`, `--port`, `--version`, `--dir`, `--local`, `--yes`
+(`-Instance`, `-Port`, `-Version`, `-Dir`, `-Public`, `-Yes` on Windows).
+
+### Single-file compose (Docker Compose and Portainer)
+
+`deploy/webdoo-compose.yaml` (attached to every release as
+`webdoo-compose.yaml`, pinned to that release) needs no other file: a one-shot
+`secrets` service creates the secrets in the `webdoo_<instance>_secrets`
+volume on the first start, the orchestrator writes its configuration from the
+variables, and PostgreSQL tunes itself inline. In Portainer, use Stacks > Add
+stack with the web editor or with this repository and the compose path
+`deploy/webdoo-compose.yaml`. Variables: `WEBDOO_INSTANCE` (letters and digits),
+`WEBDOO_VERSION`, `WEBDOO_PORT`, `WEBDOO_BIND` (`0.0.0.0` by default; use
+`127.0.0.1` behind a reverse proxy), `WEBDOO_MEMORY`, `WEBDOO_CPUS`,
+`POSTGRES_MEMORY`. Master password:
+`docker run --rm -v webdoo_<instance>_secrets:/s:ro alpine cat /s/admin_password`.
+
+### Deploy kit
+
+With the deploy kit of the last release, every setting stays in plain files:
 
 ```
 curl -fsSL https://github.com/AA-EION/Webdoo/releases/latest/download/webdoo-docker.tar.gz | tar xz

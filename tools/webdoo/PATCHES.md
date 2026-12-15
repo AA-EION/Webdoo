@@ -28,8 +28,9 @@ fusión, se divide en dos partes:
 1. **Automático**: `python3 tools/webdoo/rebrand.py` cambia "Odoo" por "Webdoo"
    en los textos visibles y en las traducciones (.po/.pot). Ante un conflicto en
    esos textos, se toma la versión de Odoo y se vuelve a correr el script.
-   También hay que pasar los colores morados de Odoo (`#714B67`, `#71639e`,
-   `#875A7B`) a `#000000` en XML, Python, SCSS, JS y .po/.pot.
+   El mismo script pasa los colores morados de Odoo (`#714B67`, `#71639e`,
+   `#875A7B`) a `#000000` en XML, Python, SCSS, JS y .po/.pot (msgid y msgstr,
+   para que los correos traducidos no queden morados), salvo `static/lib` y pruebas.
    `python3 tools/webdoo/monochrome.py` (requiere Pillow) pasa a gris los íconos
    de apps y el morado de los SVG.
 2. **A mano**: los cambios de esta tabla se revisan en cada fusión.
@@ -63,6 +64,7 @@ fusión, se divide en dos partes:
 | `addons/web/models/ir_http.py` | `color_scheme()` lee la cookie `color_scheme` |
 | `addons/web/static/src/webclient/user_menu/color_scheme_item.js` (nuevo) | Interruptor "Dark mode" en el menú de usuario |
 | `SECURITY.md`, `CONTRIBUTING.md` | Reescritos para Webdoo |
+| `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md` | Reescritos para Webdoo (sin runbot, tickets ni CLA de Odoo) |
 | `addons/mail/data/res_partner_data.xml`, `addons/mail/static/src/img/odoobot*.webp` | El bot de sistema se llama "Webdoo Bot", con avatar monocromo (`webdoo_backend` lo renombra en bases existentes) |
 
 ## Módulos y actualizaciones
