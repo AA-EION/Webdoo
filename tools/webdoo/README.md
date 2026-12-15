@@ -7,6 +7,7 @@
 | `prune.py` | Calcula lo que se conserva y poda el resto (`--check`, `--apply`, `--list`) |
 | `sync_upstream.sh` | Fusiona una rama de Odoo y vuelve a podar |
 | `smoke_test.sh` | Instala todo lo conservado en una base nueva y falla ante errores |
+| `build_3d.sh` | Empaqueta three.js y las escenas de `webdoo_3d` en `static/lib/webdoo_3d.min.js` |
 | `PATCHES.md` | Cambios de Webdoo sobre archivos de Odoo, a revisar en cada fusión |
 
 Para añadir un módulo de Odoo a Webdoo: agrégalo a `keep.txt`, recupéralo con

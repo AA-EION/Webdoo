@@ -42,7 +42,9 @@ Webdoo modifies the original Odoo source code. The main changes are:
   (`webdoo_forms`), site health check (`webdoo_health`), analytics without
   cookies (`webdoo_analytics`), page cache (`webdoo_performance`), content
   collections (`webdoo_collections`), scheduled backups with one-click
-  restore, 27 new themes and the module kit (`odoo-bin webdoo new`).
+  restore, 27 new themes, 3D backgrounds for any block (`webdoo_3d`,
+  three.js shipped locally and loaded only where used) and the module kit
+  (`odoo-bin webdoo new`).
 
 The full list of changes is in the version control history of this repository.
 

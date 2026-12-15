@@ -61,3 +61,4 @@ webdoo_health
 webdoo_analytics
 webdoo_performance
 webdoo_collections
+webdoo_3d

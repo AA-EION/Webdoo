@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+
+<template id="s_webdoo_3d_hero" name="3D Hero">
+    <section class="s_webdoo_3d_hero o_cc o_cc5 pt160 pb160 o_half_screen_height" data-webdoo3d="glass">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7">
+                    <h1 class="display-3">Build something that lasts</h1>
+                    <p class="lead">Describe in one or two sentences what you do and for whom. The background moves with the colors of your theme.</p>
+                    <p><a href="/contactus" class="btn btn-primary btn-lg">Contact us</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<template id="snippets" inherit_id="website.snippets" name="3D Backgrounds snippets">
+    <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+        <t t-snippet="webdoo_3d.s_webdoo_3d_hero" string="3D Hero" group="intro">
+            <keywords>3d, three, animated, background, glass, particles, hero, intro, motion, webgl</keywords>
+        </t>
+    </xpath>
+</template>
+
+</odoo>

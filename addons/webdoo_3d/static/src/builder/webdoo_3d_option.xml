@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<templates xml:space="preserve">
+
+    <t t-name="webdoo_3d.BackgroundOption">
+        <BuilderRow label.translate="3D Background">
+            <BuilderSelect dataAttributeAction="'webdoo3d'">
+                <BuilderSelectItem id="'webdoo3d_none'" dataAttributeActionValue="''">None</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'glass'">Glass blocks</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'terrain'">Terrain</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'particles'">Particles</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'blob'">Blob</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'silk'">Silk</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'contours'">Contour lines</BuilderSelectItem>
+                <BuilderSelectItem dataAttributeActionValue="'orbits'">Orbits</BuilderSelectItem>
+            </BuilderSelect>
+        </BuilderRow>
+        <BuilderRow label.translate="Speed" level="1" t-if="!this.isActiveItem('webdoo3d_none')">
+            <BuilderRange dataAttributeAction="'webdoo3dSpeed'" min="0.2" max="2" step="0.1" default="1"/>
+        </BuilderRow>
+        <BuilderRow label.translate="Ignore the pointer" level="1" t-if="!this.isActiveItem('webdoo3d_none')">
+            <BuilderCheckbox dataAttributeAction="'webdoo3dInteractive'" dataAttributeActionValue="'false'"/>
+        </BuilderRow>
+    </t>
+
+    <t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+        <xpath expr="//t[@id='background_options']" position="inside">
+            <webdoo_3d_background_option
+                template="webdoo_3d.BackgroundOption"
+                selector="section"
+                exclude=".s_popup section, .s_carousel_wrapper section, header section, footer section"/>
+        </xpath>
+    </t>
+
+</templates>
