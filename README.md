@@ -20,6 +20,7 @@
 [![Docker build](https://img.shields.io/github/actions/workflow/status/AA-EION/Webdoo/docker.yml?style=flat-square&label=docker&labelColor=333333)](.github/workflows/docker.yml)
 [![Direct install](https://img.shields.io/github/actions/workflow/status/AA-EION/Webdoo/install.yml?style=flat-square&label=direct%20install&labelColor=333333)](.github/workflows/install.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-000000?style=flat-square&labelColor=333333)](CONTRIBUTING.md)
+[![Website](https://img.shields.io/badge/web-issensoftware.com-000000?style=flat-square&labelColor=333333)](https://issensoftware.com)
 
 **[Quick start](#-quick-start)** ·
 **[Features](#-features)** ·
@@ -333,6 +334,9 @@ from Odoo is listed in [PATCHES.md](tools/webdoo/PATCHES.md).
 
 Pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; bugs
 that also exist in Odoo are better fixed [upstream](https://github.com/odoo/odoo).
+Every commit is signed off under the
+[Developer Certificate of Origin](https://developercertificate.org)
+(`git commit -s`); the `DCO` check tells which commits are missing it.
 Report vulnerabilities privately as explained in [SECURITY.md](SECURITY.md).
 
 ### Maintainers
@@ -342,7 +346,8 @@ Report vulnerabilities privately as explained in [SECURITY.md](SECURITY.md).
 <td align="center" width="200">
 <a href="https://github.com/AA-EION"><img src="https://github.com/AA-EION.png?size=120" width="80" alt=""><br><b>Issen Software Group</b></a><br>
 @AA-EION<br>
-Lead maintainer
+Lead maintainer<br>
+<a href="https://issensoftware.com">issensoftware.com</a>
 </td>
 </tr>
 </table>
@@ -411,7 +416,8 @@ and in [PATCHES.md](tools/webdoo/PATCHES.md).
 Webdoo also builds on [OpenUpgrade](https://github.com/OCA/OpenUpgrade) (OCA,
 used as a separate upgrade image) and [three.js](https://threejs.org) (MIT,
 see `addons/webdoo_3d/static/lib/THREE_LICENSE`), among the other libraries
-Odoo already ships.
+Odoo already ships. Every bundled library, font and image, with its license,
+is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Trademarks
 
@@ -426,5 +432,5 @@ Webdoo can follow new Odoo versions; they do not indicate any affiliation.
   <source media="(prefers-color-scheme: dark)" srcset="addons/web/static/img/webdoo_logo_dark.svg">
   <img alt="Webdoo" src="addons/web/static/img/webdoo_logo.svg" width="140">
 </picture>
-<p>Made by Issen Software Group</p>
+<p>Made by <a href="https://issensoftware.com">Issen Software Group</a> · <a href="mailto:contactus@issensoftware.com">contactus@issensoftware.com</a></p>
 </div>
