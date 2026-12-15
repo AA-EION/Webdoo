@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="res_config_settings_view_form_forms" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.webdoo.forms</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_info_settings']" position="after">
+                <block title="Forms" id="webdoo_forms_settings">
+                    <setting string="Form submissions" help="Every form sent from the website is kept in the inbox and emailed to this address (empty: the company email).">
+                        <field name="webdoo_forms_notify_email" placeholder="owner@example.com"/>
+                        <div class="mt8">
+                            <button type="action" name="%(webdoo_forms.action_webdoo_form_submission)d" string="Open the inbox" class="btn-link" icon="oi-arrow-right"/>
+                        </div>
+                    </setting>
+                    <setting string="Webhook" help="Send each submission as JSON to another app (CRM, Zapier, n8n...). Retried up to 5 times.">
+                        <field name="webdoo_forms_webhook_url" placeholder="https://..."/>
+                        <div class="mt8" groups="base.group_system">
+                            <label for="webdoo_forms_webhook_secret" class="o_light_label"/>
+                            <field name="webdoo_forms_webhook_secret" password="True"/>
+                        </div>
+                    </setting>
+                    <setting string="Antispam" help="Forms reject bots without any external service: hidden trap field, minimum fill time and 10 submissions per visitor every 10 minutes. Cloudflare Turnstile can be added in the Security settings."/>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

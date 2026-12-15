@@ -45,11 +45,8 @@ class WebdooDashboard(models.AbstractModel):
         }
 
         if 'webdoo.form.submission' in env:
-            Submission = env['webdoo.form.submission']
-            data['forms'] = {
-                'new': Submission.search_count([('state', '=', 'new')]),
-                'week': Submission.search_count([('create_date', '>=', week_ago)]),
-            }
+            forms = env['webdoo.form.submission'].sudo()._summary(website)
+            data['forms'] = {'new': forms['unread'], 'week': forms['week']}
         if 'sale.order' in env and 'website_id' in env['sale.order']._fields:
             Order = env['sale.order'].sudo()
             domain = [('website_id', '=', website.id), ('state', '=', 'sale'), ('date_order', '>=', week_ago)]
