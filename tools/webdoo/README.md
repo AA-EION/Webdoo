@@ -19,6 +19,10 @@ listed in [PATCHES.md](PATCHES.md).
 | `theme_previews.py`, `theme_screenshots.js`, `theme_qa.py`, `theme_qa.js` | Theme previews, screenshots and visual checks on real sites (WCAG AA contrast, text over pictures and shapes; desktop and phone) |
 | `build_3d.sh` | Bundles three.js and the `webdoo_3d` scenes into `static/lib/webdoo_3d.min.js` |
 | `PATCHES.md` | Webdoo's changes to Odoo files, reviewed at every merge |
+| `check_patches.py` | Fails if a file of a kept Odoo module differs from Odoo without coming from the scripts above, `removed_paths.txt` or `PATCHES.md` (`--list-modules` prints the Odoo modules Webdoo changes in code) |
+| `check_compat.py` | Fails if a Webdoo module does not declare `'webdoo': {'versions': ...}` or does not accept the release being built |
+| `ci_test_groups.py` | Groups of modules for the test matrix of `.github/workflows/tests.yml` (`--leaf-first`: Webdoo modules in uninstall order) |
+| `release_manifest.py` | Writes `release.json` and `WEBDOO_VERSION` for a release |
 
 The Odoo design themes are downloaded by `odoo/tools/webdoo_themes.py`, not
 kept in the repository (see `doc/webdoo/themes.md`).

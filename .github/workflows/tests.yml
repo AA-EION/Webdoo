@@ -1,0 +1,196 @@
+# Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+#
+# Checks and tests of the Webdoo code, modeled on Odoo's runbot:
+#
+# - checks: every change to Odoo's files is explained (check_patches.py), every
+#   Webdoo module declares the releases it supports (check_compat.py) and passes
+#   `odoo-bin webdoo check` (snapshots, migrations, MCP rule).
+# - lint: Odoo's own test_lint module (pylint checkers, eslint, icons,
+#   manifests, translations, docstrings, override signatures...).
+# - tests: the tests of every Webdoo module, and of every Odoo module that
+#   Webdoo changes in code, grouped so each job stays under the time limit.
+# - lifecycle: each Webdoo module installs, uninstalls and installs again
+#   (odoo/tests/test_module_operations.py, as Odoo's runbot does).
+#
+# Runs on pull requests, on pushes to series branches, every night and from
+# the Release workflow (a release is only cut from green code).
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: ['[0-9][0-9].0']
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PGHOST: 127.0.0.1
+  PGUSER: webdoo
+  PGPASSWORD: webdoo
+  ODOO_ARGS: --db_host 127.0.0.1 --db_user webdoo --db_password webdoo --addons-path addons,odoo/addons
+
+jobs:
+  checks:
+    name: Webdoo checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.groups.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the history back to the last merge with Odoo
+        run: |
+          series=$(python3 -c "import runpy; print(runpy.run_path('odoo/release.py')['series'])")
+          since=$(date -u -d '-150 days' +%F)
+          git fetch -q --shallow-since="$since" origin "+${GITHUB_SHA}:refs/heads/ci-head" || git fetch -q --unshallow origin
+          git remote add odoo https://github.com/odoo/odoo.git
+          git remote set-url --push odoo no-pushing
+          git fetch -q --no-tags --shallow-since="$since" odoo "+$series:refs/remotes/odoo/$series"
+          git merge-base HEAD "odoo/$series" > /dev/null || {
+            echo "::error::the last merge with Odoo $series is older than $since; deepen the fetch"; exit 1; }
+          echo "SERIES=$series" >> "$GITHUB_ENV"
+      - name: Every change to Odoo's files is explained
+        run: python3 tools/webdoo/check_patches.py --upstream "odoo/$SERIES"
+      - name: Pruned modules stay pruned
+        run: python3 tools/webdoo/prune.py --check
+      - name: Every Webdoo module declares the releases it supports
+        run: python3 tools/webdoo/check_compat.py
+      - name: Install requirements
+        run: |
+          sed -e 's/^psycopg2\b/psycopg2-binary/' -e '/python-ldap/d' requirements.txt > /tmp/requirements.txt
+          python3 -m pip install -q -r /tmp/requirements.txt
+      - name: odoo-bin webdoo check (snapshots, migrations, MCP rule, versions)
+        run: |
+          status=0
+          for manifest in addons/*/__manifest__.py; do
+            grep -q 'Issen Software Group' "$manifest" || continue
+            module=$(dirname "$manifest")
+            python3 odoo-bin webdoo check "$module" || { echo "::error::$module fails 'odoo-bin webdoo check'"; status=1; }
+          done
+          exit $status
+      - name: Test groups
+        id: groups
+        run: echo "matrix=$(python3 tools/webdoo/ci_test_groups.py --upstream "odoo/$SERIES")" >> "$GITHUB_OUTPUT"
+
+  lint:
+    name: Odoo test_lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: webdoo
+          POSTGRES_PASSWORD: webdoo
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'   # the image's Python; 3.13 changes docstrings and fails test_docstring
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install requirements and linters
+        run: |
+          sed -e 's/^psycopg2\b/psycopg2-binary/' -e '/python-ldap/d' requirements.txt > /tmp/requirements.txt
+          python3 -m pip install -q -r /tmp/requirements.txt 'pylint<4' pygments
+          # ESLint 8 with the plugins of addons/web/tooling, installed above the
+          # checkout so that the linted tree has no node_modules folder.
+          npm install -q --no-save --no-package-lock --prefix "$GITHUB_WORKSPACE/.." \
+            eslint@8 eslint-plugin-prettier@4 eslint-config-prettier@8 prettier@2
+          echo "$GITHUB_WORKSPACE/../node_modules/.bin" >> "$GITHUB_PATH"
+      - name: test_lint
+        run: |
+          python3 odoo-bin $ODOO_ARGS -d lint -i test_lint --test-tags /test_lint --stop-after-init \
+            --log-level=test 2>&1 | tee /tmp/lint.log
+          ! grep -qE ' (ERROR|CRITICAL) ' /tmp/lint.log
+
+  tests:
+    name: Tests (${{ matrix.group }})
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.checks.outputs.matrix) }}
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: webdoo
+          POSTGRES_PASSWORD: webdoo
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install requirements
+        run: |
+          sed -e 's/^psycopg2\b/psycopg2-binary/' -e '/python-ldap/d' requirements.txt > /tmp/requirements.txt
+          python3 -m pip install -q -r /tmp/requirements.txt
+          google-chrome --version   # browser tests (tours, JS suites) use the runner's Chrome
+      - name: Install and test
+        env:
+          MODULES: ${{ matrix.modules }}
+          TAGS: ${{ matrix.tags }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          # Webdoo modules are tested as sites run them (no demo data); Odoo's
+          # modules with their demo data, as Odoo's runbot does.
+          demo=--with-demo
+          [ "$GROUP" = webdoo ] && demo=
+          python3 odoo-bin $ODOO_ARGS -d "test_$GROUP" $demo -i "$MODULES" --test-tags "$TAGS" \
+            --stop-after-init --log-level=test 2>&1 | tee /tmp/tests.log
+          ! grep -qE ' (ERROR|CRITICAL) ' /tmp/tests.log
+      - name: Failures
+        if: failure()
+        run: grep -E ' (ERROR|CRITICAL|FAIL) ' /tmp/tests.log | head -200
+
+  lifecycle:
+    name: Install, uninstall, reinstall
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: webdoo
+          POSTGRES_PASSWORD: webdoo
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install requirements
+        run: |
+          sed -e 's/^psycopg2\b/psycopg2-binary/' -e '/python-ldap/d' requirements.txt > /tmp/requirements.txt
+          python3 -m pip install -q -r /tmp/requirements.txt
+      - name: Uninstall and reinstall every Webdoo module
+        run: |
+          # Leaf modules first, so that uninstalling one never takes another of the list with it.
+          modules=$(python3 tools/webdoo/ci_test_groups.py --leaf-first)
+          python3 odoo-bin $ODOO_ARGS -d cycle -i "$modules" --stop-after-init
+          python3 odoo/tests/test_module_operations.py -d cycle -p addons,odoo/addons uninstall "$modules" 2>&1 \
+            | tee /tmp/cycle.log
+          ! grep -qE " (ERROR|CRITICAL) |Module '[a-z0-9_]+' is not installed" /tmp/cycle.log

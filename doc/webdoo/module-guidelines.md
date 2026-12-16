@@ -47,7 +47,10 @@ What changes on Webdoo:
     'depends': ['website', 'webdoo_mcp'],
     'data': ['security/ir.access.csv', 'views/my_module_views.xml'],
     'assets': {'web.assets_frontend': ['my_module/static/src/**/*']},
-    'webdoo': {'source': 'github:me/my_module'},
+    'webdoo': {
+        'source': 'github:me/my_module',
+        'versions': '>=20.0.1',         # Webdoo releases of the series it supports
+    },
     'license': 'LGPL-3',
 }
 ```
@@ -59,6 +62,23 @@ What changes on Webdoo:
 * **Source.** `'webdoo': {'source': ...}` says where releases are published:
   `github:owner/repo`, `gitlab:group/project`, `url:https://.../index.json` or
   `pypi:package`. See section 7.
+* **Compatibility.** `'webdoo': {'versions': ...}` is required: the releases
+  of the series that the module works with. The series (major version) comes
+  from the module version (`20.0.1.2.0` is for Webdoo 20.0); `versions` names
+  the intermediate releases (`20.0.N`) with comma-separated clauses that must
+  all hold: `>=20.0.1`, `>=20.0.3,<20.0.9`, `>=20.0.3,!=20.0.5`. It needs a
+  lower bound; a bare series means its release 0 (`<21.0`). Raise the lower
+  bound when the module starts using something added in a newer release, and
+  add an upper bound only when a known release breaks it. What Webdoo does
+  with it: an upload or download that does not accept the running release is
+  refused; the module sources pick the newest release of the module that
+  accepts it; the orchestrator refuses to update the site past the range
+  (the owner first uploads a compatible release of the module); a series
+  upgrade needs a release of the module for the new series. A package without
+  the key (a plain Odoo or OCA module) is taken as compatible with its whole
+  series, but `odoo-bin webdoo package`, `inspect` and `check` refuse a
+  Webdoo module without it, and this repository's CI checks every module
+  against the release being built (`tools/webdoo/check_compat.py`).
 * **Dependencies.** Direct ones only, never `base`. Python libraries go in
   `external_dependencies` and must be small, pure Python if possible, and
   installed in the Webdoo image or by the orchestrator's rebuild; prefer the
@@ -275,7 +295,7 @@ AI), the site owner configures their own account, as a module of its own
 ## Checklist
 
 - [ ] Depends only on modules Webdoo keeps; no Enterprise, IAP or outside service.
-- [ ] `version` starts at `1.0.0`; `webdoo.source` set; license set on purpose.
+- [ ] `version` starts at `1.0.0`; `webdoo.source` and `webdoo.versions` set; license set on purpose.
 - [ ] An MCP tool for every feature and setting, with gates; no MCP server of its own.
 - [ ] Access rights for the Webdoo roles; secrets never returned.
 - [ ] `upgrade/records/<version>.json` for every release; migration scripts where data changes.

@@ -175,7 +175,8 @@ Goals, in rough order of how often they decide a trade-off:
 
 - Rules for modules are in `doc/webdoo/module-guidelines.md` (also packaged
   as the skill `skills/webdoo-modules`). In short: depend only on kept
-  modules, version from `1.0.0`, declare a release `source`, ship
+  modules, version from `1.0.0`, declare a release `source` and the
+  releases they support (`'webdoo': {'versions': '>=20.0.1'}`), ship
   `upgrade/records/<version>.json` from the first release and migration
   scripts for data-losing changes, publish a zip plus `webdoo-manifest.json`
   in releases, ship a `.pot`, use the Webdoo roles, stay light.
@@ -224,7 +225,7 @@ Goals, in rough order of how often they decide a trade-off:
 | `tools/webdoo/` | Maintenance tooling: pruning, upstream sync, rebrand, themes and their QA (see its README) |
 | `doc/webdoo/` | Product and developer docs: `modules.md`, `module-guidelines.md`, `mcp.md`, `seo.md`, `deploy.md`, `releases.md`, `themes.md`, `motion.md`, `3d.md` |
 | `skills/` | Odoo's agent skills plus `webdoo-modules`; copy into `.agents/skills/` or `.claude/skills/` to use them |
-| `.github/workflows/` | `dco.yml`, `docker.yml` (build, compose smoke test, publish to ghcr), `install.yml`, `orchestrator.yml` (unit tests), `release.yml` (cut `v20.0.N`), `sync-upstream.yml` (Odoo fixes every two weeks) |
+| `.github/workflows/` | `dco.yml`, `docker.yml` (build, compose smoke test, publish to ghcr), `install.yml`, `orchestrator.yml` (unit tests), `release.yml` (cut `v20.0.N`), `sync-upstream.yml` (Odoo fixes every two weeks), `tests.yml` (check_patches, check_compat, `webdoo check`, Odoo's test_lint, tests of Webdoo modules and of the Odoo modules Webdoo changes, install/uninstall/reinstall) |
 
 ## 4. Working in the repository
 
@@ -289,7 +290,10 @@ after changing code.
 ### Before you finish a change
 
 - [ ] Hard rules in section 2 still hold.
-- [ ] Odoo files you touched are in PATCHES.md (or covered by a script).
+- [ ] Odoo files you touched are in PATCHES.md (or covered by a script):
+      `tools/webdoo/check_patches.py` reports nothing unexplained.
+- [ ] Webdoo modules declare the releases they support
+      (`tools/webdoo/check_compat.py`).
 - [ ] New or changed features have MCP tools, with gates, and tests that call
       them as a restricted user.
 - [ ] Module manifests, snapshots and migrations updated (`odoo-bin webdoo check`).

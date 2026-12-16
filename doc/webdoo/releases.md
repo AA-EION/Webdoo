@@ -47,8 +47,10 @@ which gets no updates from the orchestrator.
    opens a pull request (or an issue when there are real conflicts).
 2. Merge it (and any Webdoo fix) into the series branch.
 3. Run `Release` (`.github/workflows/release.yml`) on the series branch, with
-   `security` checked if it fixes a vulnerability. It computes the next number,
-   runs the orchestrator tests, **updates a database of the previous release
+   `security` checked if it fixes a vulnerability. It runs the checks and
+   tests of `tests.yml` (see below), computes the next number, checks that
+   every Webdoo module accepts it (`check_compat.py`), runs the orchestrator
+   tests, **updates a database of the previous release
    to this code** (`-u all`, then the site must answer), creates the annotated
    tag `v20.0.N` and calls `docker.yml`, which publishes:
    - `ghcr.io/aa-eion/webdoo:20.0.N` (and `webdoo-full`, `webdoo-upgrade`),
@@ -74,6 +76,43 @@ Pushing a tag `v20.0.N` by hand publishes the same way.
  "previous": "20.0.3", "changed": ["account"], "added": []
 }
 ```
+
+## Checks and tests (CI)
+
+`.github/workflows/tests.yml` runs on every pull request, on pushes to a
+series branch, every night and before each release. Modeled on Odoo's
+runbot, it checks:
+
+- **Every change to Odoo is explained** (`tools/webdoo/check_patches.py`):
+  each file of a kept Odoo module that differs from the Odoo commit last
+  merged comes from the re-runnable scripts, `removed_paths.txt` or a line of
+  `PATCHES.md`. `prune.py --check` keeps pruned modules out.
+- **Module compatibility** (`tools/webdoo/check_compat.py`): every Webdoo
+  module declares the releases of the series it supports and accepts the
+  release being built; `odoo-bin webdoo check` passes for each one
+  (snapshots, migrations, MCP rule).
+- **Odoo's `test_lint`** with pylint and ESLint 8 (gettext, icons, manifests,
+  docstrings, override signatures, translations, test holes...). Python 3.12,
+  like the image.
+- **Tests**: every Webdoo module (without demo data, as sites run), and every
+  Odoo module that Webdoo changes in code, with demo data, in groups
+  (`core`, `website`, `shop`, `l10n`) from `tools/webdoo/ci_test_groups.py`.
+- **Install, uninstall, reinstall** of every Webdoo module
+  (`odoo/tests/test_module_operations.py`, as Odoo's runbot does).
+
+`docker.yml` (image build and the whole compose stack), `install.yml` (the
+installers) and `orchestrator.yml` (orchestrator unit tests) run alongside.
+
+## Module compatibility
+
+Modules declare the releases they support in their manifest,
+`'webdoo': {'versions': '>=20.0.1'}` (see `doc/webdoo/module-guidelines.md`).
+The series is the major version; the spec names the intermediate releases.
+The orchestrator refuses a module package that does not accept the running
+release, and refuses to update the site to a release that an installed
+module does not accept, naming the modules: the owner uploads a compatible
+release of each one first. Module sources pick the newest release of a module
+that accepts the running release.
 
 ## Image tags
 

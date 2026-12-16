@@ -49,6 +49,7 @@ static URL, or as a PyPI wheel):
   "sha256": "<sha256 of the zip>",
   "depends": ["website"],
   "python": ["requests>=2"],
+  "versions": ">=20.0.1",
   "changelog": {"en": "…"}
 }
 ```
@@ -57,7 +58,7 @@ Build both with:
 
 ```
 odoo-bin webdoo package path/to/my_module -o dist
-odoo-bin webdoo inspect dist/my_module-20.0.1.2.0.zip --series 20.0
+odoo-bin webdoo inspect dist/my_module-20.0.1.2.0.zip --series 20.0 --webdoo-version 20.0.3
 ```
 
 A static URL may also serve an index: `{"releases": [<manifest>, …]}`; a

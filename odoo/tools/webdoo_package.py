@@ -156,8 +156,8 @@ def compat_problems(versions, series, webdoo_version=None, required=False):
         return []
     if not versions:
         if required:
-            return [f"the manifest must declare the Webdoo releases it supports, "
-                    f"e.g. 'webdoo': {{'versions': '>={series}.1'}}"]
+            example = f"'webdoo': {{'versions': '>={series}.1'}}"
+            return [f"the manifest must declare the Webdoo releases it supports, e.g. {example}"]
         return []
     webdoo_version_lib = _load_shared('webdoo_version')
     try:

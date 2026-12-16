@@ -1,8 +1,9 @@
 # Cuts a Webdoo release from the series branch: v<series>.<n> (20.0.1, 20.0.2...).
 #
 # Run it from Actions > Release > Run workflow, on the branch of the series
-# (20.0). It checks that the previous release's database updates cleanly to
-# this code, tags the commit, and publishes the release with docker.yml
+# (20.0). It runs the checks and tests (tests.yml), checks that every Webdoo
+# module supports the new release and that the previous release's database
+# updates cleanly to this code, tags the commit, and publishes the release with docker.yml
 # (image webdoo:20.0.N pinned by digest, release.json, source tarball, kit).
 # Every change that lands on the series branch ships as a release of the
 # series; a new series (21.0) is a major version. See doc/webdoo/releases.md.
@@ -28,8 +29,13 @@ permissions:
   contents: read
 
 jobs:
+  tests:
+    name: Checks and tests
+    uses: ./.github/workflows/tests.yml
+
   prepare:
     name: Next version and update test
+    needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -62,6 +68,9 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "previous=$last" >> "$GITHUB_OUTPUT"
           echo "Webdoo $version (previous: ${last:-none})"
+
+      - name: Every Webdoo module supports this release
+        run: python3 tools/webdoo/check_compat.py --version '${{ steps.v.outputs.version }}'
 
       - name: Orchestrator tests
         run: cd orchestrator && python3 -m unittest discover -s tests

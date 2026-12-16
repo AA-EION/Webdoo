@@ -161,6 +161,23 @@ class TestGuards(unittest.TestCase):
         self.assertEqual(guards.check_external_postgres('10.20.30.40', 5432), '10.20.30.40')
 
 
+class TestCompatibility(unittest.TestCase):
+    def test_specs(self):
+        from webdoo_orchestrator.shared import package, versions  # noqa: PLC0415
+        self.assertTrue(versions.matches('>=20.0.3,<20.0.9', '20.0.5', '20.0'))
+        self.assertFalse(versions.matches('>=20.0.3,!=20.0.5', '20.0.5'))
+        self.assertFalse(versions.matches('>=20.0.3', '21.0.1', '20.0'))  # another series never matches
+        self.assertTrue(versions.matches('>=20.0.3,<21.0', '20.0.40'))
+        self.assertEqual(versions.check_spec('>20.0.4', '20.0'), '20.0.5')
+        for bad in ('', '20.0.1', '<20.0.5', '>=20.0.5,<20.0.2', '>=20.0.x', '~20.0.1'):
+            with self.assertRaises(ValueError, msg=bad):
+                versions.check_spec(bad, '20.0')
+        self.assertEqual(package.compat_problems('', '20.0'), [])
+        self.assertTrue(package.compat_problems('', '20.0', required=True))
+        self.assertEqual(package.compat_problems('>=20.0.2', '20.0', '20.0.2'), [])
+        self.assertTrue(package.compat_problems('>=20.0.2', '20.0', '20.0.1'))
+
+
 class TestImageGuards(unittest.TestCase):
     def test_only_webdoo_images(self):
         repos = ('ghcr.io/aa-eion/webdoo', 'ghcr.io/aa-eion/webdoo-orchestrator')

@@ -66,10 +66,10 @@ def main(argv=None):
     failures = 0
     for module_dir in modules:
         for problem in package.module_dir_compat_problems(module_dir, webdoo_version=version, series=current):
-            print(f'{module_dir.name}: {problem}')
+            print(f'{module_dir.name}: {problem}')  # noqa: T201
             failures += 1
-    print(f'{len(modules)} modules checked against Webdoo {version}: '
-          + ('all declare it supported.' if not failures else f'{failures} problem(s).'))
+    summary = 'all declare it supported.' if not failures else f'{failures} problem(s).'
+    print(f'{len(modules)} modules checked against Webdoo {version}: {summary}')  # noqa: T201
     return 1 if failures else 0
 
 
