@@ -1,5 +1,6 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 import os
+import tempfile
 from unittest.mock import patch
 
 from odoo import release
@@ -54,7 +55,10 @@ class TestWebdooPackages(TransactionCase):
 
     def test_managed_instance_needs_orchestrator(self):
         package = self.env['webdoo.module.package']._store(make_zip(), origin='upload')
-        with patch.dict(os.environ, {'WEBDOO_RUNTIME': 'docker'}), \
+        # With webdoo_orchestrator installed the package goes to the outbox first:
+        # use a scratch one, the default (/var/lib/webdoo) is not writable here.
+        with tempfile.TemporaryDirectory() as outbox, \
+                patch.dict(os.environ, {'WEBDOO_RUNTIME': 'docker', 'WEBDOO_OUTBOX': outbox}), \
                 self.assertRaisesRegex(UserError, 'orchestrator'):
             package._webdoo_apply()
 

@@ -87,6 +87,7 @@ every merge, it has two parts:
 | `addons/mail/static/src/discuss/core/public/welcome_page.xml` | Empty call preview template (follows `strip_calls.py`) |
 | `odoo/addons/base/views/ir_actions_views.xml`, `res_company_views.xml`, `res_partner_views.xml` | Texts with Webdoo and sample URL `example.com` |
 | `addons/web/tests/test_action.py`, `test_router.py`, `test_webmanifest.py`, `addons/web/static/tests/` (`mock_server_utils.js`, `clickbot.test.js`, `error_dialogs.test.js`, `download.test.js`, calendar, form and list views, `client_action.test.js`) | Expect "Webdoo Server Error", the Webdoo name and the `webdoo-icon-*` icons |
+| `addons/mail/tests/discuss/test_discuss_channel.py` | The group avatar test recolors `#000000`, the glyph color after `rebrand.py` |
 
 ## Modules and updates
 
@@ -99,6 +100,9 @@ every merge, it has two parts:
 | `tools/webdoo/removed_paths.txt` | Deletes `debian/`, `setup/package.py`, `setup/docker/`, `setup/rpm/`, `setup/win32/` and `setup/iot_box_builder/` (Odoo S.A. packages); `sync_upstream.sh` resolves their conflicts by itself |
 | `odoo/tools/webdoo_version.py` (new), `.gitignore` | Webdoo release number (`<series>.<n>`) read from the `WEBDOO_VERSION` file that the release workflow writes; `.gitignore` ignores that file and `graphify-out/`. See `doc/webdoo/releases.md` |
 | `tools/webdoo/sync_upstream.sh` | In a shallow clone, fetches the needed history (`--shallow-since`) before merging |
+| `odoo/addons/test_lint/tests/test_manifests.py` | The `webdoo` manifest key (release `source` and supported `versions`) is a known key |
+| `addons/mail/tests/test_res_config_settings.py` | No check of the `mail.assets_odoo_sfu` asset paths (the bundle is removed with calls) |
+| `addons/mail/tests/test_discuss_tools.py` | The bot's name is read from its partner (`rebrand.py` renames it in data, not in tests) |
 | `addons/account/tests/__init__.py` | Without `test_account_journal` or `test_account_incoming_supplier_invoice` (they import `test_mail`, which is pruned); both files are deleted (`removed_paths.txt`) so Odoo's `test_lint` finds no test file left out. `prune.py --check` warns about these imports |
 | `base_import_module`, `base_install_request` (in `exclude.txt`) | Pruned: they were a second way to install modules by zip, outside `webdoo_modules` and the orchestrator. `odoo-bin deploy` has no server left to receive it |
 | `tools/webdoo/prune.py` | Also deletes `addons/` folders without `__manifest__.py` that upstream leaves behind (e.g. `mrp_subcontracting_repair`, translations only), and new upstream modules that the merge already staged (`git rm -f`) |

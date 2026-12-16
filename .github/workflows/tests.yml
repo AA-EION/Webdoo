@@ -63,16 +63,16 @@ jobs:
           git merge-base HEAD "odoo/$series" > /dev/null || {
             echo "::error::the last merge with Odoo $series is older than $since; deepen the fetch"; exit 1; }
           echo "SERIES=$series" >> "$GITHUB_ENV"
+      - name: Install requirements (Pillow is needed to reproduce monochrome.py)
+        run: |
+          sed -e 's/^psycopg2\b/psycopg2-binary/' -e '/python-ldap/d' requirements.txt > /tmp/requirements.txt
+          python3 -m pip install -q -r /tmp/requirements.txt
       - name: Every change to Odoo's files is explained
         run: python3 tools/webdoo/check_patches.py --upstream "odoo/$SERIES"
       - name: Pruned modules stay pruned
         run: python3 tools/webdoo/prune.py --check
       - name: Every Webdoo module declares the releases it supports
         run: python3 tools/webdoo/check_compat.py
-      - name: Install requirements
-        run: |
-          sed -e 's/^psycopg2\b/psycopg2-binary/' -e '/python-ldap/d' requirements.txt > /tmp/requirements.txt
-          python3 -m pip install -q -r /tmp/requirements.txt
       - name: odoo-bin webdoo check (snapshots, migrations, MCP rule, versions)
         run: |
           status=0
@@ -146,6 +146,11 @@ jobs:
         run: |
           sed -e 's/^psycopg2\b/psycopg2-binary/' -e '/python-ldap/d' requirements.txt > /tmp/requirements.txt
           python3 -m pip install -q -r /tmp/requirements.txt
+          # PDF reports (wkhtmltopdf) and barcodes (reportlab's cairo backend), which
+          # Odoo's report tests need. Note: the Webdoo image does not ship them yet.
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends \
+            wkhtmltopdf libcairo2-dev pkg-config
+          python3 -m pip install -q rlPyCairo
           google-chrome --version   # browser tests (tours, JS suites) use the runner's Chrome
       - name: Install and test
         env:
