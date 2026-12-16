@@ -113,6 +113,8 @@ def install_packages(gen, packages):
             shutil.rmtree(target)
         webdoo_package.safe_extract(zip_path, gen, module=info.module)
         meta['modules'][info.module] = {'version': info.version, 'sha256': info.sha256}
+        if info.versions:
+            meta['modules'][info.module]['versions'] = info.versions
         meta['python'] = sorted(set(meta['python']) | set(info.python))
     (gen / '.webdoo-generation.json').write_text(json.dumps(meta, indent=1, sort_keys=True))
     return meta

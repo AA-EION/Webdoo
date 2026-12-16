@@ -12,7 +12,6 @@ import {
     startServer,
     triggerEvents,
     MENU_ACTIVE_IDS,
-    mockGetMedia,
 } from "@mail/../tests/mail_test_helpers";
 import {
     MENU_TABS,

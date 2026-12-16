@@ -2,6 +2,8 @@
 {
     'name': 'Simple Analytics',
     'version': '1.0.0',
+    # Webdoo releases of the series this module supports (see module-guidelines.md).
+    'webdoo': {'versions': '>=20.0.1'},
     'category': 'Website/Website',
     'summary': 'Visits, pages, sources and devices without cookies or external services',
     'description': """

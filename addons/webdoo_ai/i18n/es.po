@@ -702,12 +702,6 @@ msgid "Ready: %s"
 msgstr "Listo: %s"
 
 #. module: webdoo_ai
-#. odoo-python
-#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
-msgid "Ready: %s, %s"
-msgstr "Listo: %s, %s"
-
-#. module: webdoo_ai
 #: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__refresh_token
 msgid "Refresh Token"
 msgstr "Token de actualización"
@@ -1080,3 +1074,9 @@ msgstr "http://localhost:11434/v1"
 #: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__xai
 msgid "xAI (Grok)"
 msgstr "xAI (Grok)"
+
+#. module: webdoo_ai
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py
+#, python-format
+msgid "Ready: %(provider)s, %(model)s"
+msgstr "Listo: %(provider)s, %(model)s"

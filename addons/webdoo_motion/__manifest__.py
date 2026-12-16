@@ -24,6 +24,8 @@ blocks keep their normal background and the texts and images show as usual,
 so sites stay portable.
 """,
     'version': '1.0.0',
+    # Webdoo releases of the series this module supports (see module-guidelines.md).
+    'webdoo': {'versions': '>=20.0.1'},
     'depends': ['website'],
     'data': [
         'views/snippets.xml',

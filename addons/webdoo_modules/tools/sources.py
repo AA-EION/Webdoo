@@ -173,8 +173,20 @@ def list_releases(kind, location, token=None):
     return sorted(releases, key=lambda r: webdoo_package.version_key(r.version), reverse=True)
 
 
-def best_release(releases, series):
-    return next((r for r in releases if r.series == series), None)
+def best_release(releases, series, webdoo_version=None):
+    """Newest release for ``series`` that declares itself compatible with ``webdoo_version``.
+
+    ``webdoo_version`` is the Webdoo release that will run the module (``None``
+    for a development build, or when the target release is not known yet).
+    """
+    for release in releases:
+        if release.series != series:
+            continue
+        spec = release.manifest.get('versions')
+        if webdoo_version and spec and webdoo_package.compat_problems(spec, series, webdoo_version):
+            continue
+        return release
+    return None
 
 
 def wheel_to_module_zip(wheel_bytes, module):

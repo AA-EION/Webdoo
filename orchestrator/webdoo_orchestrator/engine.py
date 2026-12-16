@@ -196,13 +196,16 @@ class Engine:
             path = guards.inside(self.config.outbox_dir, f'{sha}.zip')
             if not path.is_file():
                 raise guards.GuardError(f'package {sha[:12]} is not in the outbox')
-            info = webdoo_package.inspect_zip(path, series=series)
+            # Same series: the package must accept the release this site runs.
+            running = self.version() if series == self.series() else None
+            info = webdoo_package.inspect_zip(path, series=series, webdoo_version=running)
             if info.sha256 != sha:
                 raise guards.GuardError(f'package {sha[:12]} does not match its sha256')
             if info.module in modules or info.module in CORE_MODULES:
                 raise guards.GuardError(f'module {info.module} cannot be in this plan')
             modules.add(info.module)
-            items.append({'sha256': sha, 'module': info.module, 'version': info.version, 'python': info.python})
+            items.append({'sha256': sha, 'module': info.module, 'version': info.version, 'python': info.python,
+                          'versions': info.versions})
         plan = {'id': secrets.token_hex(8), 'series': series, 'packages': items,
                 'python': sorted({r for i in items for r in i['python']}), 'created': int(time.time())}
         (self.state_dir / 'plans' / f'{plan["id"]}.json').write_text(json.dumps(plan))
@@ -361,6 +364,11 @@ class Engine:
         missing = installed_extra - {p['module'] for p in (plan or {}).get('packages', [])}
         if missing:
             raise guards.GuardError(f'upload {target} packages for: {", ".join(sorted(missing))}')
+        if plan and target_version and (blocked := self._incompatible(
+                target_version, {p['module']: p for p in plan['packages']})):
+            raise guards.GuardError(
+                f'these modules do not support Webdoo {target_version}: {", ".join(blocked)}; '
+                'upload a compatible release of each one first')
 
         def job(step):
             self.postgres.check_owned(self.config.instance)
@@ -493,6 +501,14 @@ class Engine:
         installed = self.postgres.installed_modules()
         return sorted(m for m, v in installed.items() if m in shipped and shipped[m] != v)
 
+    def _incompatible(self, version, modules=None):
+        """Extra modules (``{name: {'versions': spec}}``) that do not accept release ``version``."""
+        modules = self.modules.read_meta()['modules'] if modules is None else modules
+        series = guards.series_of(version)
+        return sorted(
+            f"{name} ({info.get('versions')})" for name, info in modules.items()
+            if info.get('versions') and webdoo_package.compat_problems(info['versions'], series, version))
+
     def update(self, version=None):
         """Update menor dentro de la serie: 20.0.N -> 20.0.M (por defecto el más nuevo conocido)."""
         current = self.version()
@@ -509,6 +525,10 @@ class Engine:
             raise guards.GuardError(f'{version} is not newer than {current}')
         release = self._known_release(version)
         self._check_orchestrator(release)
+        if blocked := self._incompatible(version):
+            raise guards.GuardError(
+                f'these modules do not support Webdoo {version}: {", ".join(blocked)}; '
+                'upload a compatible release of each one first')
 
         def job(step):
             self.postgres.check_owned(self.config.instance)

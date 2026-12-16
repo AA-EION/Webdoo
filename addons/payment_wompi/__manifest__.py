@@ -2,6 +2,8 @@
 {
     'name': 'Payment Provider: Wompi',
     'version': '1.0.0',
+    # Webdoo releases of the series this module supports (see module-guidelines.md).
+    'webdoo': {'versions': '>=20.0.1'},
     'category': 'Accounting/Payment Providers',
     'sequence': 350,
     'summary': "Colombian payment provider (Bancolombia): cards, PSE, Nequi and Bancolombia transfers.",

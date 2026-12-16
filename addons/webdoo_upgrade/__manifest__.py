@@ -2,6 +2,8 @@
 {
     'name': 'Webdoo Upgrade',
     'version': '1.0.0',
+    # Webdoo releases of the series this module supports (see module-guidelines.md).
+    'webdoo': {'versions': '>=20.0.1'},
     'category': 'Hidden/Tools',
     'summary': 'Restore Webdoo backups and move to new Webdoo series with OpenUpgrade',
     'description': """

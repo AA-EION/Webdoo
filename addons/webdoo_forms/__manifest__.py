@@ -2,6 +2,8 @@
 {
     'name': 'Form Submissions',
     'version': '1.0.0',
+    # Webdoo releases of the series this module supports (see module-guidelines.md).
+    'webdoo': {'versions': '>=20.0.1'},
     'category': 'Website/Website',
     'summary': 'Inbox of the website forms, owner email, webhook and local antispam',
     'description': """

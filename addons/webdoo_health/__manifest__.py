@@ -2,6 +2,8 @@
 {
     'name': 'Site Health',
     'version': '1.0.0',
+    # Webdoo releases of the series this module supports (see module-guidelines.md).
+    'webdoo': {'versions': '>=20.0.1'},
     'category': 'Website/Website',
     'summary': 'Checks SEO, accessibility, weight, external services and setup of the website',
     'description': """

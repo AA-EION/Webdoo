@@ -503,3 +503,28 @@ msgstr "Las actualizaciones de la misma serie mantienen los datos del sitio y so
 #: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__version
 msgid "Webdoo version"
 msgstr "Versión de Webdoo"
+
+#. module: webdoo_orchestrator
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py
+msgid "Before a restore"
+msgstr "Antes de una restauración"
+
+#. module: webdoo_orchestrator
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py
+msgid "Before a series upgrade"
+msgstr "Antes de un cambio de serie"
+
+#. module: webdoo_orchestrator
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py
+msgid "Before an update"
+msgstr "Antes de una actualización"
+
+#. module: webdoo_orchestrator
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py
+msgid "By hand"
+msgstr "A mano"
+
+#. module: webdoo_orchestrator
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py
+msgid "Scheduled"
+msgstr "Programado"

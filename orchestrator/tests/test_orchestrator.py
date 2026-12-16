@@ -28,10 +28,12 @@ from webdoo_orchestrator.storage import Generations  # noqa: E402
 SECRET = 's' * 40
 
 
-def make_zip(module, version='20.0.1.0.0', python=()):
+def make_zip(module, version='20.0.1.0.0', python=(), versions=None):
     buffer = io.BytesIO()
     manifest = {'name': module, 'version': version, 'depends': ['website'], 'installable': True,
                 'external_dependencies': {'python': list(python)}}
+    if versions:
+        manifest['webdoo'] = {'versions': versions}
     with zipfile.ZipFile(buffer, 'w') as z:
         z.writestr(f'{module}/__manifest__.py', repr(manifest))
         z.writestr(f'{module}/__init__.py', '')
@@ -346,6 +348,24 @@ class TestVersions(OrchestratorCase):
         self.assertEqual(job['state'], 'failed')
         self.assertEqual(engine.version(), '20.0.1')
         self.assertIn(('switch_version', '20.0.1'), self.driver.calls)
+
+    def test_modules_declare_the_releases_they_support(self):
+        engine = self.engine()
+        Generations(self.config.modules_dir).activate(Generations(self.config.modules_dir).create().name)
+        # The package must accept the release that runs it (20.0.1).
+        too_new = self.stage('my_module', versions='>=20.0.2')
+        with self.assertRaisesRegex(Exception, 'supports Webdoo >=20.0.2, this instance runs 20.0.1'):
+            engine.plan([{'sha256': too_new}])
+        plan = engine.plan([{'sha256': self.stage('my_module', versions='>=20.0.1,<20.0.3')}])
+        self.assertEqual(plan['packages'][0]['versions'], '>=20.0.1,<20.0.3')
+        job = engine.apply(plan['id'])
+        self.assertEqual(job['state'], 'done', job['error'])
+        engine.check_updates(fetch=self.github())
+        # 20.0.3 is outside its range: no update until a compatible release is uploaded.
+        with self.assertRaisesRegex(guards.GuardError, r'my_module \(>=20.0.1,<20.0.3\)'):
+            engine.update('20.0.3')
+        job = engine.update('20.0.2')
+        self.assertEqual(job['state'], 'done', job['error'])
 
     def test_update_guards(self):
         engine = self.engine()

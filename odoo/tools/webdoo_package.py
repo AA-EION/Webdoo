@@ -18,6 +18,7 @@ Cada release de un módulo publica dos archivos:
       "sha256": "…64 hex…",
       "depends": ["website"],
       "python": ["requests>=2"],         # external_dependencies.python
+      "versions": ">=20.0.1",            # releases of the series it supports
       "changelog": {"es": "…", "en": "…"}   # opcional
     }
 
@@ -27,6 +28,8 @@ estándar, para que lo puedan usar la CLI, los módulos y el orquestador.
 """
 import ast
 import hashlib
+import importlib
+import importlib.util
 import io
 import json
 import re
@@ -67,6 +70,7 @@ class PackageInfo:
     name: str = ''
     license: str = ''
     webdoo: dict = field(default_factory=dict)
+    versions: str = ''
     files: int = 0
     size: int = 0
 
@@ -81,6 +85,8 @@ class PackageInfo:
             'depends': sorted(self.depends),
             'python': sorted(self.python),
         }
+        if self.versions:
+            data['versions'] = self.versions
         if changelog:
             data['changelog'] = changelog
         return data
@@ -125,22 +131,74 @@ def _check_member(info, errors):
         errors.append(f'symbolic links are not allowed: {info.filename}')
 
 
-def _mcp_policy():
-    """``webdoo_mcp_policy`` inside Webdoo, or the copy next to this file (orchestrator image)."""
+def _load_shared(name):
+    """``odoo.tools.<name>`` inside Webdoo, or the copy next to this file (orchestrator image)."""
     try:
-        from odoo.tools import webdoo_mcp_policy  # noqa: PLC0415
+        return importlib.import_module(f'odoo.tools.{name}')
     except ImportError:
-        import importlib.util  # noqa: PLC0415
-        path = Path(__file__).with_name('webdoo_mcp_policy.py')
-        spec = importlib.util.spec_from_file_location('webdoo_mcp_policy', path)
-        webdoo_mcp_policy = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(webdoo_mcp_policy)
-    return webdoo_mcp_policy
+        path = Path(__file__).with_name(f'{name}.py')
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+
+def compat_problems(versions, series, webdoo_version=None, required=False):
+    """Problems with a module's ``webdoo.versions`` spec (empty list if fine).
+
+    ``series`` is the module's series; ``webdoo_version`` the release that will
+    run it (``None`` for a development build: only the spec is checked). A
+    module without a spec (a plain Odoo or OCA module) is taken as compatible
+    with its whole series, unless ``required``: Webdoo modules must declare it,
+    and ``build_package`` and the CI refuse them without it.
+    """
+    if series is None:
+        return []
+    if not versions:
+        if required:
+            return [f"the manifest must declare the Webdoo releases it supports, "
+                    f"e.g. 'webdoo': {{'versions': '>={series}.1'}}"]
+        return []
+    webdoo_version_lib = _load_shared('webdoo_version')
+    try:
+        webdoo_version_lib.check_spec(versions, series)
+    except ValueError as e:
+        return [str(e)]
+    if webdoo_version and not webdoo_version_lib.matches(versions, webdoo_version, series):
+        return [f'module supports Webdoo {versions}, this instance runs {webdoo_version}']
+    return []
+
+
+def module_dir_compat_problems(module_dir, webdoo_version=None, series=None):
+    """``compat_problems`` for a module folder (``odoo-bin webdoo check``, CI).
+
+    A module of this repository has a plain version (``1.0.0``) and takes the
+    series of the code it ships with (``series``, by default the running one).
+    """
+    module_dir = Path(module_dir)
+    try:
+        manifest = parse_manifest((module_dir / '__manifest__.py').read_text('utf-8'))
+    except (OSError, PackageError) as e:
+        return [str(e)]
+    webdoo = manifest.get('webdoo') or {}
+    versions = webdoo.get('versions', '') if isinstance(webdoo, dict) else ''
+    module_series = series_of(manifest.get('version', ''))
+    if not module_series:
+        if series is None:
+            try:
+                from odoo import release  # noqa: PLC0415
+                series = release.serie
+            except ImportError:
+                return [f"version {manifest.get('version')!r} must look like <series>.x.y.z"]
+        module_series = series
+    if not isinstance(versions, str):
+        return ["'versions' in the 'webdoo' key of the manifest must be a string"]
+    return compat_problems(versions, module_series, webdoo_version, required=True)
 
 
 def _mcp_problems(archive, root, python):
     """Un módulo no puede servir su propio servidor MCP (ver ``webdoo_mcp_policy``)."""
-    webdoo_mcp_policy = _mcp_policy()
+    webdoo_mcp_policy = _load_shared('webdoo_mcp_policy')
     files = []
     for name in archive.namelist():
         parts = PurePosixPath(name).parts
@@ -149,12 +207,15 @@ def _mcp_problems(archive, root, python):
     return webdoo_mcp_policy.check_requirements(python) + webdoo_mcp_policy.check_files(root, files)
 
 
-def inspect_zip(source, series=None, module=None):
+def inspect_zip(source, series=None, module=None, webdoo_version=None, require_versions=False):
     """Valida un zip de módulo y devuelve su ``PackageInfo``.
 
     :param source: ruta o bytes del zip.
     :param series: serie de Webdoo que debe declarar (``'20.0'``), o None.
     :param module: nombre de módulo esperado, o None.
+    :param webdoo_version: release de Webdoo que lo va a correr (``20.0.3``),
+        o None; el módulo debe declararlo compatible en ``webdoo.versions``.
+    :param require_versions: rechazar el paquete si no declara ``webdoo.versions``.
     """
     data = source if isinstance(source, (bytes, bytearray)) else Path(source).read_bytes()
     errors = []
@@ -209,12 +270,19 @@ def inspect_zip(source, series=None, module=None):
         if not isinstance(webdoo, dict):
             errors.append("the 'webdoo' key of the manifest must be a dict")
             webdoo = {}
+        versions = webdoo.get('versions', '')
+        if not isinstance(versions, str):
+            errors.append("'versions' in the 'webdoo' key of the manifest must be a string")
+            versions = ''
+        else:
+            errors += compat_problems(versions, pkg_series, webdoo_version, required=require_versions)
         if errors:
             raise PackageError(errors)
         return PackageInfo(
             module=root, version=version, series=pkg_series, sha256=sha256_of(data),
             depends=list(depends), python=list(python), name=manifest.get('name', root),
-            license=manifest.get('license', ''), webdoo=webdoo, files=len(members), size=len(data),
+            license=manifest.get('license', ''), webdoo=webdoo, versions=versions,
+            files=len(members), size=len(data),
         )
 
 
@@ -239,6 +307,8 @@ def validate_release_manifest(data):
     for key in ('depends', 'python'):
         if not isinstance(data.get(key, []), list):
             errors.append(f'{key} must be a list')
+    if series and 'versions' in data:
+        errors += compat_problems(data['versions'], series)
     if errors:
         raise PackageError(errors)
     return dict(data, series=series, depends=data.get('depends', []), python=data.get('python', []))
@@ -270,7 +340,7 @@ def build_package(module_dir, out_dir, changelog=None):
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, path.read_bytes())
     data = buffer.getvalue()
-    info = inspect_zip(data, module=module_dir.name)
+    info = inspect_zip(data, module=module_dir.name, require_versions=True)
     zip_name = f'{module_dir.name}-{version}.zip'
     zip_path = out_dir / zip_name
     zip_path.write_bytes(data)

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Webdoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 12:10+0000\n"
-"PO-Revision-Date: 2026-12-16 12:10+0000\n"
+"POT-Creation-Date: 2026-12-16 13:01+0000\n"
+"PO-Revision-Date: 2026-12-16 13:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -80,6 +80,30 @@ msgstr ""
 #: model:ir.ui.menu,name:webdoo_orchestrator.menu_webdoo_backup
 #: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_backup_view_list
 msgid "Backups"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py:0
+msgid "Before a restore"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py:0
+msgid "Before a series upgrade"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py:0
+msgid "Before an update"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py:0
+msgid "By hand"
 msgstr ""
 
 #. module: webdoo_orchestrator
@@ -322,6 +346,12 @@ msgstr ""
 #. module: webdoo_orchestrator
 #: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__runtime
 msgid "Runtime"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py:0
+msgid "Scheduled"
 msgstr ""
 
 #. module: webdoo_orchestrator

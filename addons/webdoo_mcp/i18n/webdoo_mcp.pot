@@ -1,13 +1,13 @@
-# Translation of Odoo Server.
+# Translation of Webdoo Server.
 # This file contains the translation of the following modules:
 # 	* webdoo_mcp
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0\n"
+"Project-Id-Version: Webdoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:36+0000\n"
-"PO-Revision-Date: 2026-12-15 23:36+0000\n"
+"POT-Creation-Date: 2026-12-16 13:01+0000\n"
+"PO-Revision-Date: 2026-12-16 13:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -449,6 +449,12 @@ msgid "Software"
 msgstr ""
 
 #. module: webdoo_mcp
+#. odoo-python
+#: code:addons/webdoo_mcp/models/webdoo_mcp.py:0
+msgid "The tool %s is not allowed for this user."
+msgstr ""
+
+#. module: webdoo_mcp
 #: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_tool__readonly
 msgid "The tool only reads data"
 msgstr ""
@@ -456,6 +462,12 @@ msgstr ""
 #. module: webdoo_mcp
 #: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__user_ids
 msgid "These users get this policy"
+msgstr ""
+
+#. module: webdoo_mcp
+#. odoo-python
+#: code:addons/webdoo_mcp/models/webdoo_mcp.py:0
+msgid "This call needs the permission(s): %s"
 msgstr ""
 
 #. module: webdoo_mcp

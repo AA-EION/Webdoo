@@ -37,6 +37,10 @@ from . import controllers, mcp_tools, models
         # Where Webdoo looks for new releases: github:owner/repo, gitlab:group/project,
         # url:https://.../index.json or pypi:package. Without a source, updates are uploaded as a zip.
         'source': {source!r},
+        # Webdoo releases of the series (20.0) this module works with: '>=20.0.1',
+        # '>=20.0.3,<20.0.9'... Raise the lower bound when the module needs a newer
+        # release; Webdoo refuses to install it, or to update past the range, otherwise.
+        'versions': '>=20.0.1',
     }},
     'license': {license!r},
 }}

@@ -3,7 +3,7 @@ import logging
 
 from odoo import _, api, fields, models, release
 from odoo.exceptions import UserError
-from odoo.tools import webdoo_package
+from odoo.tools import webdoo_package, webdoo_version
 
 from ..tools import sources
 
@@ -91,7 +91,7 @@ class WebdooModuleSource(models.Model):
             except sources.SourceError as e:
                 source.write({'last_check': fields.Datetime.now(), 'last_error': str(e)[:500]})
                 continue
-            current = sources.best_release(releases, self.current_series())
+            current = sources.best_release(releases, self.current_series(), webdoo_version.version())
             nxt = sources.best_release(releases, self.next_series())
             source.write({
                 'last_check': fields.Datetime.now(),
@@ -107,10 +107,11 @@ class WebdooModuleSource(models.Model):
         Package = self.env['webdoo.module.package']
         packages = Package
         for source in self:
-            release_ = sources.best_release(source._releases(), series)
+            running = webdoo_version.version() if series == self.current_series() else None
+            release_ = sources.best_release(source._releases(), series, running)
             if not release_:
                 raise UserError(_("%(module)s has no release for Webdoo %(series)s. Upload its zip instead.",
-                                  module=source.module, series=series))
+                                  module=source.module, series=running or series))
             existing = Package.search([('module', '=', source.module), ('version', '=', release_.version),
                                        ('state', 'in', ('staged', 'scheduled'))], limit=1)
             if existing:

@@ -582,3 +582,15 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:webdoo_mcp.oauth_consent
 msgid "to Webdoo?"
 msgstr "a Webdoo?"
+
+#. module: webdoo_mcp
+#: code:addons/webdoo_mcp/models/webdoo_mcp.py
+#, python-format
+msgid "The tool %s is not allowed for this user."
+msgstr "Este usuario no tiene permitida la herramienta %s."
+
+#. module: webdoo_mcp
+#: code:addons/webdoo_mcp/models/webdoo_mcp.py
+#, python-format
+msgid "This call needs the permission(s): %s"
+msgstr "Esta llamada necesita el o los permisos: %s"

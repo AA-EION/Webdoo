@@ -5,7 +5,7 @@ import secrets
 import uuid
 from datetime import timedelta
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessDenied
 
 from odoo.addons.webdoo_mcp.tools import GATES, installed_tools
@@ -141,11 +141,11 @@ class WebdooMcpPolicy(models.Model):
         """Lanza ``AccessDenied`` si ``user`` no puede llamar ``tool`` con ``arguments``."""
         grants = [(names, gates) for names, gates in self._grants(user) if names is None or tool.name in names]
         if not grants:
-            raise AccessDenied(f"the tool {tool.name} is not allowed for this user")
+            raise AccessDenied(_("The tool %s is not allowed for this user.", tool.name))
         required = tool.required_gates(self.env(user=user), arguments)
         if not any(required <= gates for _names, gates in grants):
             best = min((required - gates for _names, gates in grants), key=len)
-            raise AccessDenied(f"this call needs the permission(s): {', '.join(sorted(best))}")
+            raise AccessDenied(_("This call needs the permission(s): %s", ', '.join(sorted(best))))
 
     @api.model
     def _allowed_tools(self, user):

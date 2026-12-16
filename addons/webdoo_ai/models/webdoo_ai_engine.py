@@ -146,7 +146,7 @@ class WebdooAiEngine(models.Model):
                 spec = P.PROVIDERS.get(engine.provider) or {}
                 ok = bool(sudo.api_key or spec.get('key_optional')) and bool(engine.model_id)
                 engine.connected = ok
-                engine.status = _("Ready: %s, %s", spec.get('label'), engine.model_id.name) if ok \
+                engine.status = _("Ready: %(provider)s, %(model)s", provider=spec.get('label'), model=engine.model_id.name) if ok \
                     else _("Add the API key and choose a model.")
             elif engine.mode == 'oauth':
                 ok = bool(sudo.access_token or (engine.provider == 'openrouter' and sudo.api_key)) and bool(engine.model_id)

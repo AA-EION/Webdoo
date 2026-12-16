@@ -5,7 +5,6 @@ import { registry } from "@web/core/registry";
 
 import {
     Action,
-    ACTION_TAGS,
     IS_ACTION_DEFINITION_SYM,
     IS_ACTION_GROUP_DESCRIPTION_SYM,
     useAction,

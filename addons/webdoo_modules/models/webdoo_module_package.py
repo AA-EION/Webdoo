@@ -7,7 +7,7 @@ import re
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import config, webdoo_package, webdoo_runtime
+from odoo.tools import config, webdoo_package, webdoo_runtime, webdoo_version
 
 from .webdoo_module_source import parse_source
 
@@ -78,9 +78,12 @@ class WebdooModulePackage(models.Model):
         """Valida ``data`` (bytes de un zip) y lo deja preparado. Nunca ejecuta nada del paquete."""
         if not self.env.is_admin():
             raise UserError(_("Only administrators can add modules."))
-        series = series or self.env['webdoo.module.source'].current_series()
+        current = self.env['webdoo.module.source'].current_series()
+        series = series or current
+        # A package for the running series must accept the running release.
+        running = webdoo_version.version() if series == current else None
         try:
-            info = webdoo_package.inspect_zip(data, series=series)
+            info = webdoo_package.inspect_zip(data, series=series, webdoo_version=running)
         except webdoo_package.PackageError as e:
             raise UserError(_("This module package is not valid:\n%s", '\n'.join(f'- {err}' for err in e.errors))) from e
         existing = self.search([('sha256', '=', info.sha256), ('series', '=', series)], limit=1)

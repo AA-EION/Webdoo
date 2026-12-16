@@ -6,6 +6,8 @@
                    "does not need `digest`, `resource` and their data unless both are installed.",
     'category': 'Website/Website',
     'version': '1.0.0',
+    # Webdoo releases of the series this module supports (see module-guidelines.md).
+    'webdoo': {'versions': '>=20.0.1'},
     'depends': ['website', 'digest'],
     'data': [
         'data/digest_data.xml',

@@ -52,3 +52,60 @@ def version(root=ROOT):
     except OSError:
         return None
     return value if is_version(value) else None
+
+
+# -- Compatibility of modules ------------------------------------------------
+#
+# Every Webdoo module says which releases it works with in its manifest:
+#
+#     'webdoo': {'source': '...', 'versions': '>=20.0.1'}
+#
+# The series (major version) comes from the module version (``20.0.1.2.0``);
+# ``versions`` names the releases of that series (the intermediate versions)
+# that the module supports. A spec is a comma-separated list of clauses that
+# must all hold: ``>=20.0.3``, ``>=20.0.3,<20.0.9``, ``!=20.0.5``. A bare series
+# in a clause means its release 0 (``<21.0`` is ``<21.0.0``). Releases of
+# another series never match, whatever the spec says: moving series needs a
+# release of the module for the new series.
+
+SPEC_CLAUSE_RE = re.compile(r'^(>=|<=|==|!=|>|<)\s*(\d{2}\.\d)(?:\.(\d{1,4}))?$')
+_OPS = {
+    '>=': lambda a, b: a >= b, '>': lambda a, b: a > b,
+    '<=': lambda a, b: a <= b, '<': lambda a, b: a < b,
+    '==': lambda a, b: a == b, '!=': lambda a, b: a != b,
+}
+
+
+def parse_spec(spec):
+    """``[(op, (major, minor, n)), ...]`` of a compatibility spec, or ValueError."""
+    if not isinstance(spec, str) or not spec.strip():
+        raise ValueError('compatibility spec must be a non-empty string such as ">=20.0.1"')
+    clauses = []
+    for raw in spec.split(','):
+        match = SPEC_CLAUSE_RE.match(raw.strip())
+        if not match:
+            raise ValueError(f'invalid clause {raw.strip()!r} in compatibility spec {spec!r}')
+        op, series, number = match.groups()
+        clauses.append((op, key(f'{series}.{number or 0}')))
+    if not any(op in ('>=', '>', '==') for op, _v in clauses):
+        raise ValueError(f'compatibility spec {spec!r} needs a lower bound (">=<series>.<n>")')
+    return clauses
+
+
+def matches(spec, version, series=None):
+    """Whether release ``version`` satisfies ``spec`` (and is of ``series``, if given)."""
+    if series and series_of(version) != series:
+        return False
+    target = key(version)
+    return all(_OPS[op](target, bound) for op, bound in parse_spec(spec))
+
+
+def check_spec(spec, series):
+    """Validate a module's spec for ``series``; return the first release it accepts."""
+    clauses = parse_spec(spec)
+    major, minor = (int(x) for x in series.split('.'))
+    # The smallest release of the series that satisfies every clause, if any.
+    for number in range(0, 10000):
+        if all(_OPS[op]((major, minor, number), bound) for op, bound in clauses):
+            return f'{series}.{number}'
+    raise ValueError(f'compatibility spec {spec!r} accepts no release of Webdoo {series}')

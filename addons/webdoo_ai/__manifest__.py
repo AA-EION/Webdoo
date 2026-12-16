@@ -2,6 +2,8 @@
 {
     'name': 'Webdoo AI',
     'version': '1.0.0',
+    # Webdoo releases of the series this module supports (see module-guidelines.md).
+    'webdoo': {'versions': '>=20.0.1'},
     'category': 'Website/Website',
     'summary': 'AI engine of the website: your own agent (MCP), an AI account (OAuth) or an API key',
     'description': """

@@ -3,10 +3,10 @@
 
     odoo-bin webdoo new NOMBRE [-d CARPETA]           # módulo nuevo listo para publicar
     odoo-bin webdoo package RUTA_MODULO [-o dist]     # zip + webdoo-manifest.json
-    odoo-bin webdoo inspect PAQUETE.zip [--series 20.0]
+    odoo-bin webdoo inspect PAQUETE.zip [--series 20.0] [--webdoo-version 20.0.3]
     odoo-bin webdoo snapshot -d BD -m MODULO [--out RUTA]
     odoo-bin webdoo diff VIEJA.json NUEVA.json
-    odoo-bin webdoo check RUTA_MODULO                 # instantáneas + migraciones
+    odoo-bin webdoo check RUTA_MODULO                 # instantáneas, migraciones, MCP, versiones
     odoo-bin webdoo runtime                           # docker / local / dev
 """
 import json
@@ -43,6 +43,7 @@ class Webdoo(Command):
         p = sub.add_parser('inspect', help="Validate a module zip against the release contract")
         p.add_argument('zip')
         p.add_argument('--series')
+        p.add_argument('--webdoo-version', help="Webdoo release that must be supported, e.g. 20.0.3")
         p.set_defaults(func=self._inspect)
 
         p = sub.add_parser('snapshot', help="Write upgrade/records/<version>.json for an installed module")
@@ -98,7 +99,8 @@ class Webdoo(Command):
     def _inspect(self, args):
         from odoo.tools.webdoo_package import PackageError, inspect_zip  # noqa: PLC0415
         try:
-            info = inspect_zip(Path(args.zip), series=args.series)
+            info = inspect_zip(Path(args.zip), series=args.series, webdoo_version=args.webdoo_version,
+                               require_versions=True)
         except PackageError as e:
             for error in e.errors:
                 print(f"error: {error}", file=sys.stderr)  # noqa: T201
@@ -137,8 +139,9 @@ class Webdoo(Command):
         return 0
 
     def _check(self, args):
-        from odoo.tools import webdoo_mcp_policy, webdoo_records  # noqa: PLC0415
+        from odoo.tools import webdoo_mcp_policy, webdoo_package, webdoo_records  # noqa: PLC0415
         problems = webdoo_records.check_chain(args.module_dir) + webdoo_mcp_policy.check_module_dir(args.module_dir)
+        problems += webdoo_package.module_dir_compat_problems(args.module_dir)
         for problem in problems:
             print(f"error: {problem}", file=sys.stderr)  # noqa: T201
         return 2 if problems else 0
