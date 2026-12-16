@@ -148,8 +148,12 @@ jobs:
           python3 -m pip install -q -r /tmp/requirements.txt
           # PDF reports (wkhtmltopdf) and barcodes (reportlab's cairo backend), which
           # Odoo's report tests need. Note: the Webdoo image does not ship them yet.
+          # Ubuntu 24.04 has no wkhtmltopdf package: use the patched build Odoo recommends.
           sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends \
-            wkhtmltopdf libcairo2-dev pkg-config
+            libcairo2-dev pkg-config xfonts-75dpi xfonts-base
+          curl -fsSL -o /tmp/wkhtmltox.deb \
+            https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_amd64.deb
+          sudo apt-get install -y -q /tmp/wkhtmltox.deb
           python3 -m pip install -q rlPyCairo
           google-chrome --version   # browser tests (tours, JS suites) use the runner's Chrome
       - name: Install and test
