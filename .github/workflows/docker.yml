@@ -90,6 +90,10 @@ jobs:
           curl -fsS http://127.0.0.1:8069/web/health
           curl -fsS -o /dev/null -w 'home %{http_code}\n' http://127.0.0.1:8069/
           curl -fsS -o /dev/null -w 'login %{http_code}\n' http://127.0.0.1:8069/web/login
+          # PDF reports and barcodes work in the image.
+          docker exec webdoo-acme-web wkhtmltopdf --version
+          docker exec webdoo-acme-web python3 -c "from reportlab.graphics.barcode import createBarcodeDrawing; \
+            assert createBarcodeDrawing('Code128', value='WEBDOO', format='png').asString('png')[:4] == b'\\x89PNG'"
           for c in webdoo-acme-web webdoo-acme-orchestrator webdoo-acme-db; do
             echo "$c $(docker inspect -f '{{.State.Health.Status}}' "$c")"
             [ "$(docker inspect -f '{{.State.Health.Status}}' "$c")" = healthy ]

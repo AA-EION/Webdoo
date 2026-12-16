@@ -176,7 +176,7 @@ Goals, in rough order of how often they decide a trade-off:
 - Rules for modules are in `doc/webdoo/module-guidelines.md` (also packaged
   as the skill `skills/webdoo-modules`). In short: depend only on kept
   modules, version from `1.0.0`, declare a release `source` and the
-  releases they support (`'webdoo': {'versions': '>=20.0.1'}`), ship
+  releases they support (`'webdoo': {'versions': '>=20.0.0'}`), ship
   `upgrade/records/<version>.json` from the first release and migration
   scripts for data-losing changes, publish a zip plus `webdoo-manifest.json`
   in releases, ship a `.pot`, use the Webdoo roles, stay light.

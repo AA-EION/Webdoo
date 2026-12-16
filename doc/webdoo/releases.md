@@ -110,7 +110,7 @@ installers) and `orchestrator.yml` (orchestrator unit tests) run alongside.
 ## Module compatibility
 
 Modules declare the releases they support in their manifest,
-`'webdoo': {'versions': '>=20.0.1'}` (see `doc/webdoo/module-guidelines.md`).
+`'webdoo': {'versions': '>=20.0.0'}` (see `doc/webdoo/module-guidelines.md`).
 The series is the major version; the spec names the intermediate releases.
 The orchestrator refuses a module package that does not accept the running
 release, and refuses to update the site to a release that an installed

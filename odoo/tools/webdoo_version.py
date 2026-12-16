@@ -58,7 +58,7 @@ def version(root=ROOT):
 #
 # Every Webdoo module says which releases it works with in its manifest:
 #
-#     'webdoo': {'source': '...', 'versions': '>=20.0.1'}
+#     'webdoo': {'source': '...', 'versions': '>=20.0.0'}
 #
 # The series (major version) comes from the module version (``20.0.1.2.0``);
 # ``versions`` names the releases of that series (the intermediate versions)
@@ -79,7 +79,7 @@ _OPS = {
 def parse_spec(spec):
     """``[(op, (major, minor, n)), ...]`` of a compatibility spec, or ValueError."""
     if not isinstance(spec, str) or not spec.strip():
-        raise ValueError('compatibility spec must be a non-empty string such as ">=20.0.1"')
+        raise ValueError('compatibility spec must be a non-empty string such as ">=20.0.0"')
     clauses = []
     for raw in spec.split(','):
         match = SPEC_CLAUSE_RE.match(raw.strip())
