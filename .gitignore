@@ -300,3 +300,4 @@ deploy/docker/secrets/
 /themes/theme_vitral/static/src/img/set_2_square_md_7.webp
 /themes/theme_vitral/static/src/img/ultrawide_lg_3.webp
 /themes/theme_vitral/static/src/img/ultrawide_lg_4.webp
+WEBDOO_VERSION

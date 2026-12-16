@@ -1,6 +1,6 @@
 # Webdoo Orchestrator. Mismo Python base que Webdoo, para que las dependencias
 # que instala (pip --target) sirvan dentro del contenedor de Webdoo.
-#   docker build -f orchestrator/Dockerfile -t webdoo-orchestrator:20.0 .
+#   docker build -f orchestrator/Dockerfile -t webdoo-orchestrator:dev .
 ARG PYTHON_IMAGE=python:3.12-slim-bookworm
 FROM ${PYTHON_IMAGE}
 # pg_dump debe ser de la misma versión mayor que el servidor (o más nueva): cliente de PGDG.
@@ -16,7 +16,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
         /var/lib/webdoo/pydeps /var/lib/webdoo/outbox \
     && chown -R webdoo:webdoo /var/lib/webdoo-orchestrator /var/lib/webdoo
 COPY orchestrator/webdoo_orchestrator /opt/orchestrator/webdoo_orchestrator
-COPY odoo/tools/webdoo_package.py odoo/tools/webdoo_signing.py /opt/orchestrator/webdoo_orchestrator/_shared/
+COPY odoo/tools/webdoo_package.py odoo/tools/webdoo_signing.py odoo/tools/webdoo_mcp_policy.py \
+    odoo/tools/webdoo_version.py /opt/orchestrator/webdoo_orchestrator/_shared/
 ENV PYTHONPATH=/opt/orchestrator PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 USER webdoo
 EXPOSE 8070

@@ -24,7 +24,7 @@ from .shared import signing
 
 _logger = logging.getLogger(__name__)
 MAX_BODY = 1024 * 1024
-SCHEDULER_SECONDS = 600
+SCHEDULER_SECONDS = 60   # reconcile each minute; backups and update checks gate themselves
 
 
 class NonceCache:
@@ -108,7 +108,11 @@ def make_handler(engine, secret):
             if path == '/v1/apply':
                 return engine.apply(data.get('plan_id'))
             if path == '/v1/upgrade':
-                return engine.upgrade(data.get('series'), data.get('plan_id'))
+                return engine.upgrade(data.get('version') or data.get('series'), data.get('plan_id'))
+            if path == '/v1/check':
+                return engine.check_updates()
+            if path == '/v1/update':
+                return engine.update(data.get('version'))
             if path == '/v1/backup':
                 return engine.backup()
             if path == '/v1/rollback':
@@ -136,9 +140,9 @@ def serve(engine, secret, listen):
     def scheduler():
         while True:
             try:
-                engine.scheduled_backup()
-            except Exception:  # noqa: BLE001  el servidor sigue aunque falle un respaldo
-                _logger.exception('scheduled backup failed')
+                engine.scheduled_tasks()
+            except Exception:  # noqa: BLE001  el servidor sigue aunque falle una tarea
+                _logger.exception('scheduled tasks failed')
             time.sleep(SCHEDULER_SECONDS)
     threading.Thread(target=scheduler, name='scheduler', daemon=True).start()
     server.serve_forever()

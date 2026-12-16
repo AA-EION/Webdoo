@@ -3,7 +3,10 @@
 
     serve       API firmada (lo que usa la interfaz de Webdoo)
     autotune    escribe la configuración ajustada a CPU/RAM (arranque)
-    status | backup | rollback ID | plan SHA… | apply PLAN | upgrade SERIE [PLAN]
+    status | backup | rollback ID | plan SHA… | apply PLAN
+    check            busca versiones nuevas de Webdoo
+    update [VERSIÓN] update menor dentro de la serie (20.0.N -> 20.0.M)
+    upgrade SERIE|VERSIÓN [PLAN]   migración a otra serie
 """
 import argparse
 import json
@@ -39,6 +42,9 @@ def main(argv=None):
     p.add_argument('--series')
     p = sub.add_parser('apply')
     p.add_argument('plan_id')
+    sub.add_parser('check')
+    p = sub.add_parser('update')
+    p.add_argument('version', nargs='?')
     p = sub.add_parser('upgrade')
     p.add_argument('series')
     p.add_argument('plan_id', nargs='?')
@@ -75,6 +81,8 @@ def main(argv=None):
         'plan': lambda: engine.plan([{'sha256': s} for s in args.sha256], args.series),
         'apply': lambda: engine.apply(args.plan_id),
         'upgrade': lambda: engine.upgrade(args.series, args.plan_id),
+        'check': lambda: engine.check_updates(),
+        'update': lambda: engine.update(args.version),
     }
     result = actions[args.command]()
     print(json.dumps(result, indent=1, default=str))  # noqa: T201

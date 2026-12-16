@@ -5,7 +5,7 @@
         <field name="model">webdoo.orchestrator.status</field>
         <field name="arch" type="xml">
             <form string="Deployment" create="0">
-                <div class="alert alert-info" invisible="managed">
+                <div class="alert alert-info" role="status" invisible="managed">
                     This Webdoo runs in development mode: modules are applied in place and there is no orchestrator.
                 </div>
                 <group>
@@ -13,6 +13,8 @@
                         <field name="runtime"/>
                         <field name="instance" invisible="not managed"/>
                         <field name="series" invisible="not managed"/>
+                        <field name="version" invisible="not managed"/>
+                        <field name="orchestrator_version" invisible="not managed"/>
                     </group>
                     <group invisible="not managed">
                         <field name="postgres"/>
@@ -20,6 +22,21 @@
                     </group>
                 </group>
                 <field name="managed" invisible="1"/>
+                <field name="security_update" invisible="1"/>
+                <div class="alert alert-warning" role="status" invisible="not latest_version or not security_update">
+                    A security update is available. Apply it soon.
+                </div>
+                <group invisible="not managed" string="Updates">
+                    <group>
+                        <field name="latest_version" invisible="not latest_version"/>
+                        <field name="major_version" invisible="not major_version"/>
+                        <field name="updates_checked"/>
+                    </group>
+                    <div class="text-muted" colspan="2">
+                        Updates of the same series keep the site's data as it is and only update the modules that
+                        changed. The orchestrator backs up first and goes back to the current version if anything fails.
+                    </div>
+                </group>
                 <div invisible="not managed">
                     <field name="backups_html" nolabel="1"/>
                     <group>
@@ -27,7 +44,11 @@
                     </group>
                 </div>
                 <footer>
-                    <button name="action_backup" type="object" string="Back up now" class="btn-primary" invisible="not managed"/>
+                    <button name="action_update" type="object" string="Update Webdoo" class="btn-primary"
+                            invisible="not managed or not latest_version"
+                            confirm="The site stops for a few minutes while Webdoo is updated. A backup is made first. Continue?"/>
+                    <button name="action_check_updates" type="object" string="Check for updates" invisible="not managed"/>
+                    <button name="action_backup" type="object" string="Back up now" invisible="not managed"/>
                     <button name="action_rollback" type="object" string="Restore backup" invisible="not managed"
                             confirm="The site will stop, the database and files will be replaced by the backup. Continue?"/>
                     <button string="Close" special="cancel"/>

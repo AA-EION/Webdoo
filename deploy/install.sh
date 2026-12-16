@@ -1,7 +1,7 @@
 #!/bin/sh
 # Instalación directa de Webdoo (sin Docker), una instancia por ejecución.
 #
-#   sudo deploy/install.sh --instance acme [--series 20.0] [--port 8069]
+#   sudo deploy/install.sh --instance acme [--version 20.0.N | --series 20.0] [--port 8069]
 #                          [--external-db HOST:PORT:USER:DBNAME]
 #
 # Crea:
@@ -19,6 +19,7 @@ set -eu
 
 INSTANCE=""
 SERIES="20.0"
+VERSION=""
 PORT="8069"
 EXTERNAL_DB=""
 PG_BIN="/usr/lib/postgresql/16/bin"
@@ -28,6 +29,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --instance) INSTANCE="$2"; shift 2 ;;
         --series) SERIES="$2"; shift 2 ;;
+        --version) VERSION="$2"; shift 2 ;;
         --port) PORT="$2"; shift 2 ;;
         --external-db) EXTERNAL_DB="$2"; shift 2 ;;
         --pg-bin) PG_BIN="$2"; shift 2 ;;
@@ -38,13 +40,18 @@ done
 die() { echo "error: $*" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || die "run as root"
 echo "$INSTANCE" | grep -Eq '^[a-z][a-z0-9-]{1,30}[a-z0-9]$' || die "--instance: lowercase letters, digits and dashes"
+if [ -n "$VERSION" ]; then
+    # A release (20.0.N): the orchestrator pins it and updates it inside its series.
+    echo "$VERSION" | grep -Eq '^[0-9]{2}\.[0-9]\.[0-9]+$' || die "--version like 20.0.3"
+    SERIES="${VERSION%.*}"
+fi
 echo "$SERIES" | grep -Eq '^[0-9]{2}\.[0-9]$' || die "--series like 20.0"
 command -v systemctl >/dev/null || die "systemd is required"
 [ -x "$PG_BIN/initdb" ] || [ -n "$EXTERNAL_DB" ] || die "PostgreSQL 16 binaries not found in $PG_BIN (or use --external-db)"
 
 USER_NAME="webdoo-$INSTANCE"
 ROOT="/opt/webdoo/$INSTANCE"
-RELEASE="$ROOT/releases/$SERIES"
+RELEASE="$ROOT/releases/${VERSION:-$SERIES}"
 DATA="/var/lib/webdoo/$INSTANCE"
 ETC="/etc/webdoo/$INSTANCE"
 STATE="/var/lib/webdoo-orchestrator/$INSTANCE"
@@ -58,6 +65,7 @@ mkdir -p "$ROOT/releases"
 if [ ! -d "$RELEASE" ]; then
     mkdir -p "$RELEASE"
     (cd "$SOURCE" && tar --exclude=.git --exclude=graphify-out --exclude='__pycache__' -cf - .) | tar -xf - -C "$RELEASE"
+    [ -n "$VERSION" ] && echo "$VERSION" > "$RELEASE/WEBDOO_VERSION"
     python3 -m venv "$RELEASE/venv"
     "$RELEASE/venv/bin/pip" install --no-cache-dir --upgrade pip wheel
     "$RELEASE/venv/bin/pip" install --no-cache-dir -r "$RELEASE/requirements.txt"
@@ -68,7 +76,7 @@ fi
     $([ "${WEBDOO_THEMES:-webdoo}" = "all" ] && echo --odoo-themes)
 chown -R root:root "$ROOT"
 chmod -R go-w "$ROOT"
-[ -e "$ROOT/current" ] || ln -s "releases/$SERIES" "$ROOT/current"
+[ -e "$ROOT/current" ] || ln -s "releases/${VERSION:-$SERIES}" "$ROOT/current"
 
 echo "== data"
 mkdir -p "$DATA/data" "$DATA/outbox" "$DATA/modules" "$DATA/pydeps" "$STATE" "$ETC"
@@ -131,6 +139,7 @@ cat > "$ETC/orchestrator.toml" <<CONF
 instance = "$INSTANCE"
 mode = "systemd"
 series = "$SERIES"
+version = "$VERSION"
 listen = "127.0.0.1:$ORCH_PORT"
 secret_file = "$ETC/orchestrator_secret"
 state_dir = "$STATE"

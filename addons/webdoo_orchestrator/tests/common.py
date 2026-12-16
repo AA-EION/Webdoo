@@ -49,8 +49,20 @@ class ManagedInstanceCase(TransactionCase):
 
             calls = []
 
-            def run_odoo(self, args, series=None, upgrade=False, timeout=None):
-                self.calls.append(('run_odoo', tuple(args), series, upgrade))
+            def run_odoo(self, args, series=None, upgrade=False, timeout=None, version=None, release=None):
+                self.calls.append(('run_odoo', tuple(args), series or version, upgrade))
+                return ''
+
+            def has_version(self, version, release=None):
+                return True
+
+            def prepare_version(self, version, release=None):
+                self.calls.append(('prepare', version))
+
+            def switch_version(self, version, release=None):
+                self.calls.append(('switch_version', version))
+
+            def web_image(self):
                 return ''
 
             def has_series(self, series, upgrade=False):
@@ -62,7 +74,8 @@ class ManagedInstanceCase(TransactionCase):
         cls.tmp = Path(tempfile.mkdtemp())
         config = Config(instance='acme', state_dir=str(cls.tmp / 'state'), modules_dir=str(cls.tmp / 'modules'),
                         pydeps_dir=str(cls.tmp / 'pydeps'), outbox_dir=str(cls.tmp / 'outbox'),
-                        filestore_dir=str(cls.tmp / 'filestore'), backups_dir=str(cls.tmp / 'backups'))
+                        filestore_dir=str(cls.tmp / 'filestore'), backups_dir=str(cls.tmp / 'backups'),
+                        version='20.0.1', mode='systemd')
         cls.driver = Driverless(config)
         cls.engine = Engine(config, cls.driver, runner=_fake_runner('base|20.0.1.3\n'))
         cls.engine.smoke = lambda timeout=0: True

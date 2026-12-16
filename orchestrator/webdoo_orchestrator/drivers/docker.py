@@ -2,10 +2,11 @@
 """Driver de Docker: habla con la API de Docker Engine a través de un proxy.
 
 El orquestador no monta ``/var/run/docker.sock``. Habla con un proxy del
-socket (``docker-socket-proxy``) que solo deja pasar contenedores, imágenes
-y redes. Encima de eso, este driver:
+socket (``docker-socket-proxy``) que solo deja pasar contenedores e imágenes
+(sin exec, volúmenes, redes ni builds). Encima de eso, este driver:
 
 * solo opera sobre contenedores con ``webdoo.instance=<instancia>``;
+* solo baja imágenes de los repositorios de Webdoo (``guards.check_image``);
 * solo monta volúmenes ``webdoo_<instancia>_*`` (copiados del contenedor web);
 * crea los contenedores de trabajo sin privilegios: ``CapDrop: ALL``,
   ``no-new-privileges``, raíz de solo lectura, el mismo usuario sin root.
@@ -110,14 +111,26 @@ class DockerDriver(Driver):
     # -- contenedores de trabajo ---------------------------------------
     def _image(self, series, upgrade=False):
         images = self.config.docker.upgrade_images if upgrade else self.config.docker.images
-        image = images.get(series)
+        image = images.get(guards.check_series(series))
+        if not image and upgrade and self.config.docker.upgrade_repo:
+            image = f'{self.config.docker.upgrade_repo}:{series}'
         if not image:
             raise guards.GuardError(f'no {"upgrade " if upgrade else ""}image configured for series {series}')
         return image
 
     def has_series(self, series, upgrade=False):
         images = self.config.docker.upgrade_images if upgrade else self.config.docker.images
-        return series in images
+        if series in images:
+            return True
+        if upgrade and self.config.docker.upgrade_repo:
+            ref = self._image(series, upgrade=True)
+            if not self._image_exists(ref) and self.config.docker.allow_pull:
+                try:
+                    self.pull(ref)
+                except RuntimeError:
+                    return False
+            return self._image_exists(ref)
+        return False
 
     def _job_spec(self, web, image, cmd, env_extra=()):
         mounts = []
@@ -146,9 +159,12 @@ class DockerDriver(Driver):
             },
         }
 
-    def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600):
+    def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600, version=None, release=None):
         web = self._web()
-        image = self._image(series, upgrade) if (series or upgrade) else web['Config']['Image']
+        if version and not upgrade:
+            image = self.image_for(version, release)
+        else:
+            image = self._image(series, upgrade) if (series or upgrade) else web['Config']['Image']
         spec = self._job_spec(web, image, [*args, '--stop-after-init', '--no-http'],
                               ['WEBDOO_OPENUPGRADE=1'] if upgrade else [])
         name = f'webdoo-{self.instance}-job-{int(time.time())}'
@@ -167,25 +183,160 @@ class DockerDriver(Driver):
         return logs
 
     def switch_series(self, series):
-        """Recrea el contenedor web con la imagen de ``series``; el anterior queda como ``<nombre>-prev``."""
+        """Recrea el contenedor web con la imagen de ``series`` (builds de desarrollo)."""
+        self._recreate_web(self._image(series))
+
+    # -- versiones (20.0.N) ------------------------------------------------
+    def _repos(self):
+        d = self.config.docker
+        return (d.image_repo, d.upgrade_repo, d.orchestrator_repo)
+
+    def image_for(self, version, release=None):
+        """Imagen de una versión: ``repo:versión@digest`` si el release trae el digest."""
+        guards.check_version(version)
+        ref = f'{self.config.docker.image_repo}:{version}'
+        pinned = (release or {}).get('image') or ''
+        if '@' in pinned:
+            digest = pinned.rsplit('@', 1)[1]
+            if pinned.split('@', 1)[0] != self.config.docker.image_repo:
+                raise guards.GuardError('the release image is not from the Webdoo repository')
+            ref = f'{ref}@{digest}'
+        return guards.check_image(ref, self._repos())
+
+    def _image_exists(self, ref):
+        try:
+            self.api.request('GET', f'/images/{quote(ref, safe="")}/json')
+            return True
+        except RuntimeError:
+            return False
+
+    def pull(self, ref):
+        """Baja una imagen de Webdoo (y nada más: ``guards.check_image``)."""
+        guards.check_image(ref, self._repos())
+        if not self.config.docker.allow_pull:
+            raise guards.GuardError('pulling images is turned off (docker.allow_pull)')
+        name, sep, digest = ref.partition('@')
+        repo, _colon, tag = name.rpartition(':') if ':' in name.rsplit('/', 1)[-1] else (name, '', 'latest')
+        query = f'fromImage={quote(repo, safe="")}&tag={quote(digest if sep else tag, safe="")}'
+        data = self.api.request('POST', f'/images/create?{query}', timeout=1800, raw=True)
+        for line in data.decode(errors='replace').splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if event.get('error'):
+                raise RuntimeError(f'pull {ref}: {event["error"]}')
+        if sep:
+            # Se bajó por digest: se le pone también su etiqueta para que se lea en `docker ps`.
+            by_digest = quote(f'{repo}@{digest}', safe='')
+            self.api.request('POST', f'/images/{by_digest}/tag?repo={quote(repo, safe="")}&tag={quote(tag, safe="")}',
+                             ok=(200, 201))
+        return ref
+
+    def has_version(self, version, release=None):
+        return self._image_exists(self.image_for(version, release))
+
+    def prepare_version(self, version, release=None):
+        ref = self.image_for(version, release)
+        if not self._image_exists(ref):
+            self.pull(ref)
+        return ref
+
+    def switch_version(self, version, release=None):
+        self._recreate_web(self.image_for(version, release))
+
+    def web_image(self):
+        return self._web()['Config']['Image']
+
+    # -- recrear contenedores ------------------------------------------------
+    @staticmethod
+    def _clone_spec(container, image):
+        config = {k: container['Config'].get(k) for k in ('Env', 'Cmd', 'Entrypoint', 'User', 'Labels',
+                                                           'ExposedPorts', 'WorkingDir', 'Healthcheck')}
+        config['Image'] = image
+        config['HostConfig'] = container['HostConfig']
+        config['NetworkingConfig'] = {'EndpointsConfig': {
+            net: {'Aliases': (data or {}).get('Aliases') or []}
+            for net, data in ((container.get('NetworkSettings') or {}).get('Networks') or {}).items()}}
+        return config
+
+    def _drop_prev(self, role, name):
+        for old in self._labelled(role):
+            if f'/{name}-prev' in old.get('Names', []):
+                self.api.request('DELETE', f'/containers/{old["Id"]}?force=1', ok=(204, 404))
+
+    def _recreate_web(self, image):
+        """Recrea el contenedor web con ``image``; el anterior queda como ``<nombre>-prev``."""
         web = self._web()
-        image = self._image(series)
         if web['Config']['Image'] == image:
             return
         name = self.config.docker.web_container
-        for old in self._labelled('web'):
-            if f'/{name}-prev' in old.get('Names', []):
-                self.api.request('DELETE', f'/containers/{old["Id"]}?force=1', ok=(204, 404))
+        self._drop_prev('web', name)
         self.api.request('POST', f'/containers/{web["Id"]}/rename?name={name}-prev')
-        config = {k: web['Config'].get(k) for k in ('Env', 'Cmd', 'Entrypoint', 'User', 'Labels',
-                                                     'ExposedPorts', 'WorkingDir', 'Healthcheck')}
-        config['Image'] = image
-        config['HostConfig'] = web['HostConfig']
-        config['NetworkingConfig'] = {'EndpointsConfig': {
-            net: {'Aliases': (data or {}).get('Aliases') or []}
-            for net, data in ((web.get('NetworkSettings') or {}).get('Networks') or {}).items()}}
         try:
-            self.api.request('POST', f'/containers/create?name={name}', config)
+            self.api.request('POST', f'/containers/create?name={name}', self._clone_spec(web, image))
         except Exception:
             self.api.request('POST', f'/containers/{web["Id"]}/rename?name={name}')
             raise
+
+    # -- el propio orquestador -----------------------------------------------
+    def _self(self):
+        name = self.config.docker.orchestrator_container
+        if not name:
+            raise guards.GuardError('docker.orchestrator_container is not set')
+        matches = [c for c in self._labelled('orchestrator') if f'/{name}' in c.get('Names', [])]
+        if len(matches) != 1:
+            raise guards.GuardError(f'expected one orchestrator container named {name!r}')
+        inspect = self.api.request('GET', f'/containers/{matches[0]["Id"]}/json')
+        guards.check_labels(self.instance, inspect['Config'].get('Labels'), 'orchestrator')
+        return inspect
+
+    def cleanup_self(self):
+        """Al arrancar: borra el orquestador anterior que dejó una autoactualización."""
+        if self.config.docker.orchestrator_container:
+            self._drop_prev('orchestrator', self.config.docker.orchestrator_container)
+
+    def self_update(self, wait=90):
+        """Baja ``<repo>:latest`` y, si cambió, se recrea con esa imagen.
+
+        El contenedor nuevo arranca antes de que este se detenga; si no queda
+        corriendo en ``wait`` segundos, se borra y este sigue como estaba.
+        Devuelve ``True`` si se reemplazó (este proceso se detendrá).
+        """
+        if not self.config.docker.self_update:
+            return False
+        current = self._self()
+        ref = f'{self.config.docker.orchestrator_repo}:latest'
+        self.pull(ref)
+        image = self.api.request('GET', f'/images/{quote(ref, safe="")}/json')
+        if image['Id'] == current['Image']:
+            return False
+        name = self.config.docker.orchestrator_container
+        self._drop_prev('orchestrator', name)
+        self.api.request('POST', f'/containers/{current["Id"]}/rename?name={name}-prev')
+        try:
+            created = self.api.request('POST', f'/containers/create?name={name}', self._clone_spec(current, ref))
+            self.api.request('POST', f'/containers/{created["Id"]}/start')
+            deadline = time.time() + wait
+            healthy = False
+            while time.time() < deadline:
+                state = self.api.request('GET', f'/containers/{created["Id"]}/json')['State']
+                status = (state.get('Health') or {}).get('Status')
+                if state.get('Running') and status in (None, 'healthy'):
+                    healthy = True
+                    break
+                if not state.get('Running') and state.get('Status') in ('exited', 'dead'):
+                    break
+                time.sleep(3)
+            if not healthy:
+                raise RuntimeError('the new orchestrator did not become healthy')
+        except Exception:
+            try:
+                if 'created' in locals():
+                    self.api.request('DELETE', f'/containers/{created["Id"]}?force=1', ok=(204, 404))
+            finally:
+                self.api.request('POST', f'/containers/{current["Id"]}/rename?name={name}')
+            raise
+        # El nuevo borra a este (``cleanup_self``) en su próximo arranque o vuelta del programador.
+        self.api.request('POST', f'/containers/{current["Id"]}/stop?t=10', timeout=60)
+        return True

@@ -54,3 +54,29 @@ class TestManagedInstance(ManagedInstanceCase):
         # a backup that is gone from the orchestrator leaves the list
         Backup._sync([])
         self.assertFalse(Backup.search([]))
+
+    def test_check_and_update_webdoo(self):
+        from webdoo_orchestrator.engine import Engine  # noqa: PLC0415
+        release = {'format': 'webdoo-release', 'version': '20.0.2', 'series': '20.0', 'security': True,
+                   'min_orchestrator': '1.0.0', 'modules': {'base': '20.0.1.4'}, 'source': {}}
+
+        def fetch(url, timeout=30):
+            if url.endswith('release.json'):
+                return release
+            return [{'tag_name': 'v20.0.2', 'assets': [
+                {'name': 'release.json', 'browser_download_url': 'https://example.com/v20.0.2/release.json'}]}]
+
+        engine = self.engine
+        with patch.object(engine, 'check_updates', lambda: Engine.check_updates(engine, fetch=fetch)):
+            status = self.env['webdoo.orchestrator.status'].create({})
+            self.assertEqual(status.version, '20.0.1')
+            status.action_check_updates()
+        status = self.env['webdoo.orchestrator.status'].create({})
+        self.assertEqual(status.latest_version, '20.0.2')
+        self.assertTrue(status.security_update)
+        job = self.env['webdoo.orchestrator.job'].browse(status.action_update()['res_id'])
+        self.assertEqual(job.kind, 'update')
+        self._wait(job)
+        self.assertEqual(job.state, 'done', job.error)
+        self.assertIn(('run_odoo', ('-d', 'webdoo', '-u', 'base'), '20.0.2', False), self.driver.calls)
+        self.assertEqual(self.env['webdoo.orchestrator.status'].create({}).version, '20.0.2')

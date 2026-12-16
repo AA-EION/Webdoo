@@ -20,20 +20,21 @@ The images are public on GitHub Container Registry, for `linux/amd64` and
 
 | Image | Contents |
 | --- | --- |
-| `ghcr.io/aa-eion/webdoo:20.0` | Webdoo |
-| `ghcr.io/aa-eion/webdoo-orchestrator:latest` | Webdoo Orchestrator (always the latest release) |
+| `ghcr.io/aa-eion/webdoo:20.0.N` | Webdoo, one image per release (never moves) |
+| `ghcr.io/aa-eion/webdoo-orchestrator:latest` | Webdoo Orchestrator (always its latest release) |
 | `ghcr.io/aa-eion/webdoo-upgrade:20.0` | Webdoo with OpenUpgrade, used by the orchestrator to migrate to this series |
 
-Tags: the series (`20.0`, follows the series branch), each release (`20.0.1`),
-`latest` (the last release) and the commit (`sha-…`). Every image carries a
-signed build provenance and an SBOM:
-`gh attestation verify oci://ghcr.io/aa-eion/webdoo:20.0 --owner aa-eion`.
+`webdoo:20.0` follows the series branch and is only for development; there is
+no `webdoo:latest`. Every image carries a signed build provenance and an SBOM:
+`gh attestation verify oci://ghcr.io/aa-eion/webdoo:20.0.1 --owner aa-eion`.
 
-Versions: Webdoo always runs a fixed version (a release such as `20.0.1`, or
-the series tag), never `latest`, because moving to a new version means
-checking versions and running migrations. The orchestrator always runs
-`latest` and is the one that moves Webdoo to a new version, from
-Settings > Webdoo, after a backup and with an automatic rollback.
+Versions: Webdoo always runs a fixed release (`20.0.N`), because moving to a
+new one means checking versions and running migrations. The orchestrator
+always runs `latest`, updates itself once a day, and is the one that moves
+Webdoo: within the series from Settings > Webdoo > Deployment (Update Webdoo),
+to a new series with Upgrade Webdoo, always after a backup and with an
+automatic rollback. Branches, tags and the update flow are in
+[releases.md](releases.md).
 
 ### One-line installer
 
@@ -142,15 +143,17 @@ and three services:
 - `webdoo-orchestrator@acme`: the orchestrator, listening on 127.0.0.1.
 
 Use `--external-db HOST:PORT:USER:DBNAME` for a dedicated PostgreSQL. New
-series are installed side by side in `/opt/webdoo/<instance>/releases/<series>`
-(and OpenUpgrade in `upgrade/<series>`); the orchestrator switches to them.
+versions are installed side by side in `/opt/webdoo/<instance>/releases/<version>`
+(`--version 20.0.N`; the orchestrator downloads newer ones from the release's
+source tarball and builds their venv) and OpenUpgrade in `upgrade/<series>`;
+the orchestrator switches the `current` link.
 
 ## Orchestrator API
 
 `python -m webdoo_orchestrator` (`serve`, `status`, `backup`, `rollback`,
-`plan`, `apply`, `upgrade`, `autotune`). The HTTP API is a closed set of signed
-actions: `status`, `jobs/<id>`, `plan`, `apply`, `upgrade`, `backup`,
-`rollback`, `import` and `autotune`. In Webdoo, administrators use Settings >
+`plan`, `apply`, `check`, `update`, `upgrade`, `autotune`). The HTTP API is a
+closed set of signed actions: `status`, `jobs/<id>`, `plan`, `apply`, `check`,
+`update`, `upgrade`, `backup`, `rollback`, `import` and `autotune`. In Webdoo, administrators use Settings >
 Webdoo > Deployment and Deployment jobs.
 
 ## Backups

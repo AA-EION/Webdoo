@@ -79,7 +79,7 @@ services:
       ALLOW_STOP: 1
       ALLOW_RESTARTS: 0
       EXEC: 0
-      IMAGES: 0
+      IMAGES: 1      # pulls of Webdoo images only (checked by the orchestrator)
       VOLUMES: 0
       NETWORKS: 0
       INFO: 0

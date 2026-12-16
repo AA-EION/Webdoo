@@ -60,7 +60,7 @@ class WebdooOrchestratorJob(models.Model):
 
     job_id = fields.Char(required=True, readonly=True, index=True)
     kind = fields.Selection([
-        ('apply', 'Install or update modules'), ('upgrade', 'Upgrade to a new series'),
+        ('apply', 'Install or update modules'), ('update', 'Update Webdoo'), ('upgrade', 'Upgrade to a new series'),
         ('backup', 'Backup'), ('rollback', 'Restore a backup'),
     ], required=True, readonly=True)
     state = fields.Selection([('running', 'Running'), ('done', 'Done'), ('failed', 'Failed')],

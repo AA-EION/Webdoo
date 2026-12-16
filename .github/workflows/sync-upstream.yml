@@ -1,0 +1,101 @@
+# Brings Odoo's fixes of the series into Webdoo every two weeks, as a pull
+# request towards the series branch (the pace of Odoo's own dated builds).
+#
+# Runs tools/webdoo/sync_upstream.sh <series>; if only automatic conflicts
+# appear (pruned modules, translations), it commits the merge, runs the smoke
+# test and opens the pull request. Real conflicts open an issue with the list
+# of files to fix by hand. Once merged, cut a release with release.yml.
+#
+# Pull requests opened with the default token do not start other workflows.
+# Set the secret WEBDOO_SYNC_TOKEN (a fine-grained token with contents and
+# pull requests write on this repository) so the Docker and install checks run
+# on the sync pull request.
+name: Sync from Odoo
+
+on:
+  schedule:
+    - cron: '17 6 1,15 * *'
+  workflow_dispatch:
+    inputs:
+      series:
+        description: Odoo branch to merge (default the series of the default branch)
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 50
+          token: ${{ secrets.WEBDOO_SYNC_TOKEN || github.token }}
+
+      - name: Merge Odoo
+        id: merge
+        env:
+          GH_TOKEN: ${{ secrets.WEBDOO_SYNC_TOKEN || github.token }}
+          SERIES_INPUT: ${{ inputs.series }}
+        run: |
+          set -u
+          series=${SERIES_INPUT:-$(python3 -c "import runpy; print(runpy.run_path('odoo/release.py')['series'])")}
+          branch="sync/odoo-$series-$(date -u +%Y%m%d)"
+          echo "series=$series" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$branch"
+          python3 -m pip install -q Pillow
+          set +e
+          tools/webdoo/sync_upstream.sh "$series" 2>&1 | tee /tmp/sync.log
+          code=${PIPESTATUS[0]}
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 3 ]; then
+            {
+              echo "The sync of odoo/$series has conflicts to fix by hand (compare with tools/webdoo/PATCHES.md):"
+              echo; echo '```'; sed -n '/Conflictos por revisar/,$p' /tmp/sync.log; echo '```'
+              echo; echo "Reproduce with: \`tools/webdoo/sync_upstream.sh $series\`"
+            } > /tmp/issue.md
+            gh issue create --title "Sync from odoo/$series needs manual merge ($(date -u +%F))" --body-file /tmp/issue.md
+            exit 0
+          fi
+          [ "$code" = 0 ] || exit "$code"
+          if git diff --cached --quiet && git diff --quiet; then
+            echo "Nothing new in odoo/$series"; echo "empty=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git add -A
+          upstream=$(git rev-parse --short "odoo/$series")
+          git commit -q -s -m "[MERGE] odoo/$series en Webdoo (hasta $upstream)"
+
+      - name: Smoke test
+        if: steps.merge.outputs.code == '0' && steps.merge.outputs.empty != '1'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libpq-dev libldap2-dev libsasl2-dev
+          python3 -m pip install -q -r requirements.txt
+          tools/webdoo/smoke_test.sh --db_host localhost --db_port 5432 --db_user odoo --db_password odoo
+
+      - name: Pull request
+        if: steps.merge.outputs.code == '0' && steps.merge.outputs.empty != '1'
+        env:
+          GH_TOKEN: ${{ secrets.WEBDOO_SYNC_TOKEN || github.token }}
+          SERIES: ${{ steps.merge.outputs.series }}
+          BRANCH: ${{ steps.merge.outputs.branch }}
+        run: |
+          git push -u origin "$BRANCH"
+          gh pr create --base "$SERIES" --head "$BRANCH" --title "Sync from odoo/$SERIES ($(date -u +%F))" \
+            --body "Odoo's fixes of $SERIES, merged by tools/webdoo/sync_upstream.sh (pruned, rebranded). The smoke test passed. After merging, cut a release with the Release workflow."

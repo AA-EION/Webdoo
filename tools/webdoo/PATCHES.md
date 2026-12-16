@@ -96,6 +96,7 @@ every merge, it has two parts:
 | `odoo/tools/webdoo_package.py`, `odoo/tools/webdoo_records.py`, `odoo/tools/webdoo_runtime.py`, `odoo/cli/webdoo.py` (new) | Release contract, per-version snapshots, deployment mode and the `odoo-bin webdoo` CLI |
 | `odoo/release.py`, `setup.py` | Webdoo `description`, `long_desc` and `url`; `maintainer = 'Issen Software Group'` as package author. `product_name` and `author` do not change: the default data folders (`~/.local/share/Odoo`) come from them |
 | `tools/webdoo/removed_paths.txt` | Deletes `debian/`, `setup/package.py`, `setup/docker/`, `setup/rpm/`, `setup/win32/` and `setup/iot_box_builder/` (Odoo S.A. packages); `sync_upstream.sh` resolves their conflicts by itself |
+| `odoo/tools/webdoo_version.py` (new), `.gitignore` | Webdoo release number (`<series>.<n>`) read from the `WEBDOO_VERSION` file that the release workflow writes; `.gitignore` ignores that file and `graphify-out/`. See `doc/webdoo/releases.md` |
 | `tools/webdoo/sync_upstream.sh` | In a shallow clone, fetches the needed history (`--shallow-since`) before merging |
 | `addons/account/tests/__init__.py` | Without `test_account_journal` or `test_account_incoming_supplier_invoice` (they import `test_mail`, which is pruned). `prune.py --check` warns about these imports |
 | `base_import_module`, `base_install_request` (in `exclude.txt`) | Pruned: they were a second way to install modules by zip, outside `webdoo_modules` and the orchestrator. `odoo-bin deploy` has no server left to receive it |

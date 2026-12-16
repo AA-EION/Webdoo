@@ -30,9 +30,17 @@ class Postgres:
 class Docker:
     host: str = 'tcp://socket-proxy:2375'
     web_container: str = ''
-    images: dict = field(default_factory=dict)          # serie -> imagen de Webdoo
+    images: dict = field(default_factory=dict)          # serie -> imagen (solo builds de desarrollo sin versión)
     upgrade_images: dict = field(default_factory=dict)  # serie -> imagen con OpenUpgrade
     pip_image: str = ''                                  # imagen para instalar dependencias de Python
+    # Repositorios de imágenes: Webdoo <repo>:<versión> (fijada por digest al bajarla),
+    # OpenUpgrade <repo>:<serie> y el propio orquestador <repo>:latest.
+    image_repo: str = 'ghcr.io/aa-eion/webdoo'
+    upgrade_repo: str = 'ghcr.io/aa-eion/webdoo-upgrade'
+    orchestrator_repo: str = 'ghcr.io/aa-eion/webdoo-orchestrator'
+    orchestrator_container: str = ''     # su propio contenedor, para actualizarse a sí mismo
+    allow_pull: bool = True              # bajar solo imágenes de los tres repositorios de arriba
+    self_update: bool = True             # seguir siempre la última versión del orquestador
 
 
 @dataclass
@@ -49,6 +57,10 @@ class Config:
     instance: str
     mode: str = 'docker'                 # docker | systemd
     series: str = '20.0'
+    version: str = ''                    # versión instalada al desplegar (20.0.N); el estado manda después
+    releases_url: str = 'https://api.github.com/repos/AA-EION/Webdoo/releases?per_page=50'
+    check_updates_hours: int = 24        # buscar versiones nuevas (0 = nunca)
+    auto_update: str = 'off'             # off | security | minor: aplicar solas las de la serie
     listen: str = '0.0.0.0:8070'
     secret_file: str = '/run/secrets/webdoo_orchestrator_secret'
     state_dir: str = '/var/lib/webdoo-orchestrator'
@@ -75,6 +87,14 @@ class Config:
     def validate(self):
         guards.check_instance(self.instance)
         guards.check_series(self.series)
+        if self.version:
+            guards.check_version(self.version)
+            if guards.series_of(self.version) != self.series:
+                raise ValueError(f'version {self.version} is not of series {self.series}')
+        if self.auto_update not in ('off', 'security', 'minor'):
+            raise ValueError(f'unknown auto_update {self.auto_update!r}')
+        if self.releases_url and not self.releases_url.startswith('https://'):
+            raise ValueError('releases_url must use https')
         if self.mode not in ('docker', 'systemd'):
             raise ValueError(f'unknown mode {self.mode!r}')
         if self.postgres.mode not in ('bundled', 'external'):

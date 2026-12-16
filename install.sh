@@ -117,6 +117,10 @@ if [ -z "$VERSION" ]; then
 fi
 echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+(\.[0-9]+)*$' || die "--version: like 20.0 or 20.0.1"
 if [ "$VERSION" = "$SERIES" ] || [ "$(echo "$VERSION" | cut -d. -f1-2)" = "$VERSION" ]; then REF="$VERSION"; else REF="v$VERSION"; fi
+case "$VERSION" in
+    *.*.*) ;;
+    *) info "Webdoo $VERSION is a development build (the moving image of the series): it gets no updates from the orchestrator. Use --version 20.0.N for a site." ;;
+esac
 
 # -- choose the mode -------------------------------------------------------
 step "Checking this $PLATFORM system${IN_CONTAINER:+ (inside a container)}"
@@ -229,7 +233,11 @@ install_native() {
     step "Downloading Webdoo $VERSION"
     git clone --quiet --depth 1 --branch "$REF" "https://github.com/$REPO.git" "$SRC" || die "could not download $REF"
     step "Installing (user webdoo-$INSTANCE, systemd services)"
-    $SUDO sh "$SRC/deploy/install.sh" --instance "$INSTANCE" --port "$PORT" --series "$(echo "$VERSION" | cut -d. -f1-2)"
+    case "$VERSION" in
+        *.*.*) release_opt="--version $VERSION" ;;
+        *) release_opt="--series $VERSION" ;;
+    esac
+    $SUDO sh "$SRC/deploy/install.sh" --instance "$INSTANCE" --port "$PORT" $release_opt
     done_msg "http://127.0.0.1:$PORT" \
         "Services:         webdoo@$INSTANCE, webdoo-db@$INSTANCE, webdoo-orchestrator@$INSTANCE" \
         "Master password:  sudo cat /etc/webdoo/$INSTANCE/admin_password"

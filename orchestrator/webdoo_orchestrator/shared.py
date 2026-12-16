@@ -24,3 +24,4 @@ def _load(name):
 
 package = _load('webdoo_package')
 signing = _load('webdoo_signing')
+versions = _load('webdoo_version')

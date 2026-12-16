@@ -12,13 +12,35 @@ import traceback
 import urllib.request
 from pathlib import Path
 
-from . import guards
+from . import __version__, guards
 from .shared import package as webdoo_package
+from .shared import versions
 from .storage import Backups, Generations, Postgres, install_packages, run
 
 _logger = logging.getLogger(__name__)
 PLAN_TTL = 3600
 CORE_MODULES = {'base', 'web'}
+PIN_FILE = 'webdoo-version'          # en modules_dir: la versión que debe correr el contenedor web
+MAX_RELEASES = 20                    # releases.json que se leen en una búsqueda de versiones
+MAX_JSON_BYTES = 4 * 1024 * 1024
+
+
+def _fetch_json(url, timeout=30):
+    """GET de JSON por https (API de releases de GitHub y sus ``release.json``)."""
+    if not url.startswith('https://'):
+        raise guards.GuardError(f'refusing a non-https URL: {url}')
+    request = urllib.request.Request(url, headers={
+        'Accept': 'application/vnd.github+json, application/json, application/octet-stream',
+        'User-Agent': f'webdoo-orchestrator/{__version__}'})
+    with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
+        data = response.read(MAX_JSON_BYTES + 1)
+    if len(data) > MAX_JSON_BYTES:
+        raise guards.GuardError(f'{url} is too large')
+    return json.loads(data)
+
+
+def _orchestrator_key(value):
+    return tuple(int(x) for x in str(value).split('.')[:3] if x.isdigit())
 
 
 class JobStore:
@@ -102,11 +124,28 @@ class Engine:
                 gen = gens.create(copy_current=False)
                 gens.write_meta(gen, {'modules': {}, 'python': []})
                 gens.activate(gen.name)
+        state = self._state()
+        if not (self.state_dir / 'state.json').exists():
+            self._save_state(state)
+        if state.get('version'):
+            self._write_pin(state['version'])
+            if self.config.version and self.config.version != state['version']:
+                _logger.warning('the deployment asks for Webdoo %s but this site runs %s: versions only '
+                                'change through the orchestrator (update from Settings > Webdoo)',
+                                self.config.version, state['version'])
+        try:
+            self.driver.cleanup_self()
+        except Exception:  # noqa: BLE001
+            _logger.exception('could not remove the previous orchestrator container')
 
     # -- estado ----------------------------------------------------------
     def _state(self):
         path = self.state_dir / 'state.json'
-        return json.loads(path.read_text()) if path.exists() else {'series': self.config.series}
+        state = json.loads(path.read_text()) if path.exists() else {'series': self.config.series}
+        if not state.get('version') and self.config.version and \
+                guards.series_of(self.config.version) == state['series']:
+            state['version'] = self.config.version
+        return state
 
     def _save_state(self, state):
         path = self.state_dir / 'state.json'
@@ -115,9 +154,27 @@ class Engine:
     def series(self):
         return self._state()['series']
 
+    def version(self):
+        """Versión que corre (20.0.N), o ``None`` en un build de desarrollo sin versión."""
+        return self._state().get('version') or None
+
+    def _set_version(self, version):
+        state = dict(self._state(), version=version, series=guards.series_of(version))
+        self._save_state(state)
+        self._write_pin(version)
+
+    def _write_pin(self, version):
+        """El contenedor web solo arranca si su versión es esta (ver ``deploy/docker/entrypoint.sh``)."""
+        path = Path(self.config.modules_dir) / PIN_FILE
+        tmp = path.with_suffix('.tmp')
+        tmp.write_text(version + '\n')
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, path)
+
     def status(self):
         return {
             'instance': self.config.instance, 'mode': self.config.mode, 'series': self.series(),
+            'version': self.version(), 'orchestrator': __version__, 'updates': self.updates(),
             'postgres': self.config.postgres.mode,
             'modules_generation': self.modules.current_name(),
             'pydeps_generation': self.pydeps.current_name(),
@@ -203,13 +260,16 @@ class Engine:
             time.sleep(3)
         raise RuntimeError(f'Webdoo did not become healthy: {last}')
 
-    def _rollback(self, step, backup, generations, series=None):
+    def _rollback(self, step, backup, generations, series=None, version=None):
         step('rollback')
         try:
             self.driver.stop_web()
         except Exception:  # noqa: BLE001
             _logger.exception('could not stop web during rollback')
-        if series:
+        if version:
+            self.driver.switch_version(version)
+            self._set_version(version)
+        elif series:
             self.driver.switch_series(series)
             self._save_state(dict(self._state(), series=series))
         if generations.get('modules'):
@@ -272,16 +332,28 @@ class Engine:
 
         return self.jobs.start('apply', job, {'plan': plan_id}, self.background)
 
-    def upgrade(self, target_series, plan_id=None):
-        """Cambio de serie (p. ej. 20.0 -> 22.0), saltando de una en una con OpenUpgrade."""
-        current = self.series()
-        target = guards.check_series(target_series)
+    def upgrade(self, target, plan_id=None):
+        """Cambio de serie (p. ej. 20.0 -> 22.0), saltando de una en una con OpenUpgrade.
+
+        ``target`` es una serie (se usa su release más nuevo conocido) o una
+        versión exacta (``21.0.2``).
+        """
+        current, current_version = self.series(), self.version()
+        target_version = target if versions.is_version(target) else None
+        target = guards.series_of(target_version) if target_version else guards.check_series(target)
         hops = self._hops(current, target)
         if not hops:
             raise guards.GuardError(f'{target} is not newer than {current}')
+        if not target_version:
+            target_version = (self.updates().get('major') or {}).get(target)
+        release = self._known_release(target_version) if target_version else None
         for series in hops:
-            if not self.driver.has_series(series, upgrade=True) or not self.driver.has_series(series):
-                raise guards.GuardError(f'series {series} (and its OpenUpgrade) is not available on this server')
+            if not self.driver.has_series(series, upgrade=True):
+                raise guards.GuardError(f'OpenUpgrade for {series} is not available on this server')
+        if not target_version and not self.driver.has_series(target):
+            raise guards.GuardError(f'no Webdoo release of {target} is known yet; check for updates first')
+        if release:
+            self._check_orchestrator(release)
         plan = self._load_plan(plan_id) if plan_id else None
         if plan and plan['series'] != target:
             raise guards.GuardError('the plan is not for the target series')
@@ -292,9 +364,12 @@ class Engine:
 
         def job(step):
             self.postgres.check_owned(self.config.instance)
+            if target_version:
+                step(f'download {target_version}')
+                self.driver.prepare_version(target_version, release)
             step('backup')
             previous = self._generations()
-            backup = self.backups.create(f'before-{target}', current, previous)
+            backup = self.backups.create(f'before-{target_version or target}', current, previous)
             new_modules = new_pydeps = None
             if plan:
                 step('prepare modules')
@@ -310,18 +385,206 @@ class Engine:
                     step(f'openupgrade {series}')
                     self.driver.run_odoo(['-d', self.config.postgres.database, '-u', 'all'], series=series, upgrade=True)
                 step('switch code')
-                self.driver.switch_series(target)
-                self._save_state(dict(self._state(), series=target))
+                if target_version:
+                    self.driver.switch_version(target_version, release)
+                    self._set_version(target_version)
+                else:
+                    self.driver.switch_series(target)
+                    self._save_state(dict(self._state(), series=target, version=None))
                 step('start')
                 self.driver.start_web()
                 step('smoke test')
                 self.smoke()
             except Exception:
-                self._rollback(step, backup, previous, series=current)
+                self._rollback(step, backup, previous, series=current, version=current_version)
                 raise
-            return {'from': current, 'to': target, 'backup': backup['id']}
+            return {'from': current_version or current, 'to': target_version or target, 'backup': backup['id']}
 
-        return self.jobs.start('upgrade', job, {'target': target, 'plan': plan_id}, self.background)
+        return self.jobs.start('upgrade', job, {'target': target_version or target, 'plan': plan_id}, self.background)
+
+    # -- versiones nuevas ------------------------------------------------
+    def updates(self):
+        """Lo que encontró la última búsqueda de versiones (``check_updates``)."""
+        path = self.state_dir / 'updates.json'
+        return json.loads(path.read_text()) if path.exists() else {}
+
+    def _known_release(self, version):
+        for item in self.updates().get('releases', []):
+            if item.get('version') == version:
+                return item
+        raise guards.GuardError(f'Webdoo {version} is not a known release; check for updates first')
+
+    @staticmethod
+    def _check_orchestrator(release):
+        needed = release.get('min_orchestrator') or '0'
+        if _orchestrator_key(needed) > _orchestrator_key(__version__):
+            raise guards.GuardError(f'Webdoo {release["version"]} needs orchestrator {needed} '
+                                    f'(this one is {__version__}); it updates itself first')
+
+    def check_updates(self, fetch=_fetch_json):
+        """Busca releases nuevos en ``releases_url`` y guarda el resultado en ``updates.json``.
+
+        * misma serie y más nuevo: update menor (``update``);
+        * serie más nueva: migración mayor (``upgrade``), nunca automática.
+        """
+        if not self.config.releases_url:
+            raise guards.GuardError('looking for releases is turned off (releases_url is empty)')
+        current = self.version()
+        series = self.series()
+        found = []
+        for item in fetch(self.config.releases_url):
+            tag = item.get('tag_name') or ''
+            if item.get('draft') or item.get('prerelease') or not versions.is_version(tag[1:]) or tag[0] != 'v':
+                continue
+            assets = {a.get('name'): a.get('browser_download_url') or '' for a in item.get('assets') or []}
+            found.append((tag[1:], assets))
+        found.sort(key=lambda f: versions.key(f[0]), reverse=True)
+
+        def newer(v):
+            return current is None or versions.key(v) > versions.key(current)
+
+        releases, major = [], {}
+        for version, assets in found:
+            if not newer(version) or len(releases) >= MAX_RELEASES:
+                continue
+            v_series = versions.series_of(version)
+            if v_series != series:
+                if versions.key(f'{v_series}.0') > versions.key(f'{series}.0'):
+                    major.setdefault(v_series, version)
+                else:
+                    continue
+            url = assets.get('release.json')
+            if not url:
+                continue
+            try:
+                info = fetch(url)
+            except Exception as e:  # noqa: BLE001
+                _logger.warning('could not read release.json of %s: %s', version, e)
+                continue
+            if info.get('format') != 'webdoo-release' or info.get('version') != version:
+                _logger.warning('ignoring release %s: its release.json does not match', version)
+                continue
+            source = info.get('source') or {}
+            if source.get('asset') in assets:
+                source['url'] = assets[source['asset']]
+            info['source'] = source
+            releases.append(info)
+        minor = [r for r in releases if r['series'] == series]
+        latest = minor[0]['version'] if minor else None
+        result = {
+            'checked': int(time.time()), 'current': current, 'series': series,
+            'latest': latest, 'security': any(r.get('security') for r in minor),
+            'major': major, 'releases': releases,
+        }
+        tmp = self.state_dir / 'updates.tmp'
+        tmp.write_text(json.dumps(result, indent=1))
+        os.replace(tmp, self.state_dir / 'updates.json')
+        return result
+
+    def _changed_modules(self, release):
+        """Módulos instalados cuya versión en la base difiere de la del release.
+
+        Así se puede saltar de 20.0.3 a 20.0.7 de una vez: ``-u`` corre los
+        scripts de migración de cada versión intermedia de cada módulo.
+        """
+        shipped = release.get('modules') or {}
+        if not shipped:
+            return ['all']
+        installed = self.postgres.installed_modules()
+        return sorted(m for m, v in installed.items() if m in shipped and shipped[m] != v)
+
+    def update(self, version=None):
+        """Update menor dentro de la serie: 20.0.N -> 20.0.M (por defecto el más nuevo conocido)."""
+        current = self.version()
+        if not current:
+            raise guards.GuardError('this site runs a development build without a version; '
+                                    'reinstall from a release to get updates')
+        version = version or self.updates().get('latest')
+        if not version:
+            raise guards.GuardError('no newer Webdoo release is known; check for updates first')
+        guards.check_version(version)
+        if guards.series_of(version) != self.series():
+            raise guards.GuardError(f'{version} is another series: that is an upgrade, not an update')
+        if not versions.is_minor_update(current, version):
+            raise guards.GuardError(f'{version} is not newer than {current}')
+        release = self._known_release(version)
+        self._check_orchestrator(release)
+
+        def job(step):
+            self.postgres.check_owned(self.config.instance)
+            step(f'download {version}')
+            self.driver.prepare_version(version, release)
+            step('backup')
+            previous = self._generations()
+            backup = self.backups.create(f'before-{version}', self.series(), previous)
+            to_update = self._changed_modules(release)
+            try:
+                step('stop')
+                self.driver.stop_web()
+                if to_update:
+                    step('update database')
+                    self.driver.run_odoo(['-d', self.config.postgres.database, '-u', ','.join(to_update)],
+                                         version=version, release=release)
+                step('switch code')
+                self.driver.switch_version(version, release)
+                self._set_version(version)
+                step('start')
+                self.driver.start_web()
+                step('smoke test')
+                self.smoke()
+            except Exception:
+                self._rollback(step, backup, previous, version=current)
+                raise
+            return {'from': current, 'to': version, 'updated': to_update, 'backup': backup['id']}
+
+        return self.jobs.start('update', job, {'version': version}, self.background)
+
+    def scheduled_tasks(self, now=None):
+        """Lo que corre el programador de ``serve`` cada pocos minutos."""
+        now = now or time.time()
+        for task in (self.scheduled_backup, self.scheduled_check, self.reconcile):
+            try:
+                task(now)
+            except Exception:  # noqa: BLE001  un fallo no detiene a los demás
+                _logger.exception('scheduled task %s failed', task.__name__)
+
+    def scheduled_check(self, now=None):
+        hours = self.config.check_updates_hours
+        if hours <= 0 or not self.config.releases_url:
+            return None
+        now = now or time.time()
+        if now - (self.updates().get('checked') or 0) < hours * 3600:
+            return None
+        if self.driver.self_update():
+            return 'replaced'          # el orquestador nuevo sigue desde aquí
+        result = self.check_updates()
+        policy = self.config.auto_update
+        if result.get('latest') and (policy == 'minor' or (policy == 'security' and result.get('security'))):
+            try:
+                return self.update(result['latest'])
+            except guards.GuardError as e:
+                _logger.info('automatic update skipped: %s', e)
+        return result
+
+    def reconcile(self, now=None):
+        """Si el contenedor web no corre la versión fijada (p. ej. tras un ``docker compose up``
+        con una versión vieja en el .env), lo vuelve a poner en ella."""
+        version = self.version()
+        if not version or self.config.mode != 'docker' or self.jobs.running.locked():
+            return None
+        release = next((r for r in self.updates().get('releases', []) if r.get('version') == version), None)
+        try:
+            expected = self.driver.image_for(version, release)
+        except guards.GuardError:
+            return None
+        if self.driver.web_image() in (expected, expected.split('@')[0]):
+            return None
+        _logger.warning('the web container does not run Webdoo %s: putting it back', version)
+        self.driver.prepare_version(version, release)
+        self.driver.stop_web()
+        self.driver.switch_version(version, release)
+        self.driver.start_web()
+        return version
 
     def backup(self, label='manual'):
         def job(step):
@@ -329,7 +592,7 @@ class Engine:
             return self.backups.create(label, self.series(), self._generations())
         return self.jobs.start('backup', job, {'label': label}, self.background)
 
-    def scheduled_backup(self, now=None):
+    def scheduled_backup(self, now=None):  # noqa: D401
         """Respaldo programado si el último tiene más de ``backup_every_hours``.
 
         Lo llama el bucle de ``serve`` cada pocos minutos; si otro trabajo está

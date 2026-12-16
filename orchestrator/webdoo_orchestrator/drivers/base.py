@@ -13,10 +13,11 @@ class Driver:
     def start_web(self):
         raise NotImplementedError
 
-    def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600):
+    def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600, version=None, release=None):
         """Corre ``odoo-bin <args> --stop-after-init`` con el código de ``series``.
 
-        ``upgrade=True`` usa el código con OpenUpgrade de esa serie.
+        ``upgrade=True`` usa el código con OpenUpgrade de esa serie;
+        ``version`` (20.0.N) usa el código de esa versión.
         Devuelve la salida (texto); lanza ``RuntimeError`` si falla.
         """
         raise NotImplementedError
@@ -27,3 +28,25 @@ class Driver:
     def switch_series(self, series):
         """Hace que el servicio web use el código de ``series`` (sin arrancarlo)."""
         raise NotImplementedError
+
+    # Versiones dentro de una serie (20.0.N).
+    def has_version(self, version, release=None):
+        raise NotImplementedError
+
+    def prepare_version(self, version, release=None):
+        """Deja disponible el código de ``version`` (bajar la imagen o el tarball)."""
+        raise NotImplementedError
+
+    def switch_version(self, version, release=None):
+        """Hace que el servicio web use ``version`` (sin arrancarlo)."""
+        raise NotImplementedError
+
+    def web_image(self):
+        """Lo que corre ahora el servicio web (imagen o carpeta de versión)."""
+        raise NotImplementedError
+
+    def self_update(self, wait=90):
+        return False
+
+    def cleanup_self(self):
+        return None

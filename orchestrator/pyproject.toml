@@ -1,6 +1,6 @@
 [project]
 name = "webdoo-orchestrator"
-version = "20.0.1.0.0"
+version = "1.0.0"
 description = "Deploys, updates and backs up one Webdoo instance (Docker or systemd)"
 license = {text = "LGPL-3.0-only"}
 authors = [{name = "Issen Software Group"}]

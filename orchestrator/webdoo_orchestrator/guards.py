@@ -5,6 +5,8 @@ import re
 import socket
 from pathlib import Path
 
+from .shared import versions
+
 INSTANCE_RE = re.compile(r'^[a-z][a-z0-9-]{1,30}[a-z0-9]$')
 SERIES_RE = re.compile(r'^\d{2}\.\d$')
 SHA256_RE = re.compile(r'^[0-9a-f]{64}$')
@@ -26,6 +28,36 @@ def check_series(series):
     if not SERIES_RE.match(series or ''):
         raise GuardError(f'invalid series {series!r}')
     return series
+
+
+def check_version(version):
+    if not versions.is_version(version):
+        raise GuardError(f'invalid Webdoo version {version!r}')
+    return version
+
+
+def series_of(version):
+    return versions.series_of(check_version(version))
+
+
+IMAGE_TAG_RE = re.compile(r'^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$')
+DIGEST_RE = re.compile(r'^sha256:[0-9a-f]{64}$')
+
+
+def check_image(ref, repos):
+    """``repo:tag`` or ``repo@sha256:…`` of one of ``repos``; nothing else may be pulled."""
+    repo, sep, rest = ref.partition('@')
+    if sep:
+        if not DIGEST_RE.match(rest):
+            raise GuardError(f'invalid image digest in {ref!r}')
+        repo = repo.rsplit(':', 1)[0] if ':' in repo.rsplit('/', 1)[-1] else repo
+    else:
+        repo, _colon, tag = ref.rpartition(':')
+        if not repo or '/' in tag or not IMAGE_TAG_RE.match(tag):
+            raise GuardError(f'invalid image reference {ref!r}')
+    if repo not in {r for r in repos if r}:
+        raise GuardError(f'image {ref!r} is not a Webdoo image')
+    return ref
 
 
 def check_sha(sha):

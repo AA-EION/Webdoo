@@ -1,13 +1,13 @@
-# Translation of Odoo Server.
+# Translation of Webdoo Server.
 # This file contains the translation of the following modules:
 # 	* webdoo_orchestrator
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0\n"
+"Project-Id-Version: Webdoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:36+0000\n"
-"PO-Revision-Date: 2026-12-15 23:36+0000\n"
+"POT-Creation-Date: 2026-12-16 12:10+0000\n"
+"PO-Revision-Date: 2026-12-16 12:10+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -33,6 +33,21 @@ msgstr ""
 #. module: webdoo_orchestrator
 #: model:ir.model.constraint,message:webdoo_orchestrator.constraint_webdoo_backup_backup_id_uniq
 msgid "A backup is listed once."
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,help:webdoo_orchestrator.field_webdoo_orchestrator_status__major_version
+msgid "A newer series is a major upgrade (OpenUpgrade): use Upgrade Webdoo."
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,help:webdoo_orchestrator.field_webdoo_orchestrator_status__security_update
+msgid "A pending release of this series fixes a vulnerability."
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "A security update is available. Apply it soon."
 msgstr ""
 
 #. module: webdoo_orchestrator
@@ -69,6 +84,11 @@ msgstr ""
 
 #. module: webdoo_orchestrator
 #: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "Check for updates"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
 msgid "Close"
 msgstr ""
 
@@ -97,6 +117,8 @@ msgid "Date"
 msgstr ""
 
 #. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/wizard/webdoo_orchestrator_status.py:0
 #: model:ir.actions.act_window,name:webdoo_orchestrator.action_webdoo_orchestrator_status
 #: model:ir.ui.menu,name:webdoo_orchestrator.menu_webdoo_deployment
 #: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
@@ -188,6 +210,11 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__updates_checked
+msgid "Last check"
+msgstr ""
+
+#. module: webdoo_orchestrator
 #: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__managed
 msgid "Managed"
 msgstr ""
@@ -195,6 +222,18 @@ msgstr ""
 #. module: webdoo_orchestrator
 #: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__modules_generation
 msgid "Modules Generation"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__major_version
+msgid "New series available"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,help:webdoo_orchestrator.field_webdoo_orchestrator_status__latest_version
+msgid ""
+"Newest release of the same series: a minor update, with a backup first and "
+"an automatic rollback if it fails."
 msgstr ""
 
 #. module: webdoo_orchestrator
@@ -212,6 +251,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/webdoo_orchestrator/models/webdoo_orchestrator.py:0
 msgid "Only administrators can talk to the orchestrator."
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__orchestrator_version
+msgid "Orchestrator Version"
 msgstr ""
 
 #. module: webdoo_orchestrator
@@ -244,6 +288,13 @@ msgid "Refresh"
 msgstr ""
 
 #. module: webdoo_orchestrator
+#: model:ir.model.fields,help:webdoo_orchestrator.field_webdoo_orchestrator_status__version
+msgid ""
+"Release this site runs. Empty for a development build, which gets no "
+"updates."
+msgstr ""
+
+#. module: webdoo_orchestrator
 #: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_backup_view_list
 msgid "Restore"
 msgstr ""
@@ -271,6 +322,11 @@ msgstr ""
 #. module: webdoo_orchestrator
 #: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__runtime
 msgid "Runtime"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__security_update
+msgid "Security Update"
 msgstr ""
 
 #. module: webdoo_orchestrator
@@ -311,6 +367,13 @@ msgid "The orchestrator refused the request: %s"
 msgstr ""
 
 #. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid ""
+"The site stops for a few minutes while Webdoo is updated. A backup is made "
+"first. Continue?"
+msgstr ""
+
+#. module: webdoo_orchestrator
 #: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_backup_view_list
 msgid ""
 "The site stops for a moment, goes back to this backup (database, files and "
@@ -325,6 +388,13 @@ msgid ""
 msgstr ""
 
 #. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/wizard/webdoo_orchestrator_status.py:0
+msgid ""
+"There is no newer Webdoo release of this series. Check for updates first."
+msgstr ""
+
+#. module: webdoo_orchestrator
 #: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
 msgid ""
 "This Webdoo runs in development mode: modules are applied in place and there"
@@ -336,6 +406,29 @@ msgstr ""
 #: code:addons/webdoo_orchestrator/models/webdoo_orchestrator.py:0
 msgid ""
 "This instance has no orchestrator configured (WEBDOO_ORCHESTRATOR_URL)."
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields.selection,name:webdoo_orchestrator.selection__webdoo_orchestrator_job__kind__update
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "Update Webdoo"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__latest_version
+msgid "Update available"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "Updates"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid ""
+"Updates of the same series keep the site's data as it is and only update the modules that\n"
+"                        changed. The orchestrator backs up first and goes back to the current version if anything fails."
 msgstr ""
 
 #. module: webdoo_orchestrator
@@ -371,6 +464,11 @@ msgstr ""
 #. module: webdoo_orchestrator
 #: model:ir.model,name:webdoo_orchestrator.model_webdoo_module_package
 msgid "Webdoo module package"
+msgstr ""
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__version
+msgid "Webdoo version"
 msgstr ""
 
 #. module: webdoo_orchestrator

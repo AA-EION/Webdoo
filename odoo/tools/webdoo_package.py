@@ -125,9 +125,22 @@ def _check_member(info, errors):
         errors.append(f'symbolic links are not allowed: {info.filename}')
 
 
+def _mcp_policy():
+    """``webdoo_mcp_policy`` inside Webdoo, or the copy next to this file (orchestrator image)."""
+    try:
+        from odoo.tools import webdoo_mcp_policy  # noqa: PLC0415
+    except ImportError:
+        import importlib.util  # noqa: PLC0415
+        path = Path(__file__).with_name('webdoo_mcp_policy.py')
+        spec = importlib.util.spec_from_file_location('webdoo_mcp_policy', path)
+        webdoo_mcp_policy = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(webdoo_mcp_policy)
+    return webdoo_mcp_policy
+
+
 def _mcp_problems(archive, root, python):
     """Un módulo no puede servir su propio servidor MCP (ver ``webdoo_mcp_policy``)."""
-    from odoo.tools import webdoo_mcp_policy  # noqa: PLC0415
+    webdoo_mcp_policy = _mcp_policy()
     files = []
     for name in archive.namelist():
         parts = PurePosixPath(name).parts

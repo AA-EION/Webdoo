@@ -12,4 +12,6 @@ Principios de seguridad:
   módulos solo lo cambia el orquestador, con respaldo previo y vuelta atrás
   automática si la prueba de humo falla.
 """
-__version__ = '20.0.1.0.0'
+# Versioned on its own (tags ``orchestrator-v<version>``): one orchestrator
+# serves every Webdoo series, so a release of an old series never moves it back.
+__version__ = '1.0.0'

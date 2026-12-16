@@ -2,6 +2,10 @@
 instance = "acme"              # igual que WEBDOO_INSTANCE
 mode = "docker"
 series = "20.0"
+version = ""                   # release installed (20.0.N); set in the kit of each release.
+                               # From then on the orchestrator keeps its own pinned version.
+check_updates_hours = 24       # look for new releases (0 = never)
+auto_update = "off"            # off | security | minor (same series only)
 listen = "0.0.0.0:8070"        # solo accesible en la red interna del compose
 secret_file = "/run/secrets/orchestrator_secret"
 health_url = "http://web:8069/web/health"
@@ -19,10 +23,15 @@ password_file = "/run/secrets/db_password"
 [docker]
 host = "tcp://socket-proxy:2375"
 web_container = "webdoo-acme-web"
+orchestrator_container = "webdoo-acme-orchestrator"
+# Only these repositories are ever pulled:
+# image_repo = "ghcr.io/aa-eion/webdoo"
+# upgrade_repo = "ghcr.io/aa-eion/webdoo-upgrade"
+# orchestrator_repo = "ghcr.io/aa-eion/webdoo-orchestrator"
 
+# Development builds without a version only: series -> image.
 [docker.images]
 "20.0" = "ghcr.io/aa-eion/webdoo:20.0"
-# "21.0" = "ghcr.io/aa-eion/webdoo:21.0"
 
+# OpenUpgrade images; by default <upgrade_repo>:<series>.
 [docker.upgrade_images]
-# "21.0" = "ghcr.io/aa-eion/webdoo-upgrade:21.0"

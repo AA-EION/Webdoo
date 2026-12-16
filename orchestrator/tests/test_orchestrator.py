@@ -56,8 +56,8 @@ class FakeDriver(Driver):
     def start_web(self):
         self._do('start')
 
-    def run_odoo(self, args, series=None, upgrade=False, timeout=None):
-        self._do('run_odoo', tuple(args), series, upgrade)
+    def run_odoo(self, args, series=None, upgrade=False, timeout=None, version=None, release=None):
+        self._do('run_odoo', tuple(args), series or version, upgrade)
         return ''
 
     def has_series(self, series, upgrade=False):
@@ -65,6 +65,25 @@ class FakeDriver(Driver):
 
     def switch_series(self, series):
         self._do('switch', series)
+
+    # versiones
+    web = 'ghcr.io/aa-eion/webdoo:20.0.1'
+
+    def image_for(self, version, release=None):
+        return f'ghcr.io/aa-eion/webdoo:{version}'
+
+    def has_version(self, version, release=None):
+        return True
+
+    def prepare_version(self, version, release=None):
+        self._do('prepare', version)
+
+    def switch_version(self, version, release=None):
+        self._do('switch_version', version)
+        self.web = self.image_for(version)
+
+    def web_image(self):
+        return self.web
 
 
 class FakeRunner:
@@ -138,6 +157,24 @@ class TestGuards(unittest.TestCase):
                 guards.check_external_postgres(host, 5432)
         self.assertEqual(guards.check_external_postgres('db', 5432, allowed_hosts=('db',)), 'db')
         self.assertEqual(guards.check_external_postgres('10.20.30.40', 5432), '10.20.30.40')
+
+
+class TestImageGuards(unittest.TestCase):
+    def test_only_webdoo_images(self):
+        repos = ('ghcr.io/aa-eion/webdoo', 'ghcr.io/aa-eion/webdoo-orchestrator')
+        guards.check_image('ghcr.io/aa-eion/webdoo:20.0.3', repos)
+        guards.check_image('ghcr.io/aa-eion/webdoo:20.0.3@sha256:' + 'a' * 64, repos)
+        guards.check_image('ghcr.io/aa-eion/webdoo-orchestrator:latest', repos)
+        for ref in ('docker.io/library/alpine:3', 'ghcr.io/aa-eion/webdoo-evil:1', 'ghcr.io/aa-eion/webdoo',
+                    'ghcr.io/aa-eion/webdoo@sha256:abc', 'ghcr.io/aa-eion/webdoo:../x'):
+            with self.assertRaises(guards.GuardError, msg=ref):
+                guards.check_image(ref, repos)
+
+    def test_versions(self):
+        self.assertEqual(guards.series_of('20.0.12'), '20.0')
+        for bad in ('20.0', 'latest', '20.0.1.2', 'v20.0.1'):
+            with self.assertRaises(guards.GuardError):
+                guards.check_version(bad)
 
 
 class TestAutotune(unittest.TestCase):
@@ -242,6 +279,122 @@ class TestEngine(OrchestratorCase):
         self.assertFalse([c for c in self.driver.calls if c[0] == 'stop'])
 
 
+def release(version, security=False, modules=None, min_orchestrator='1.0.0'):
+    return {'format': 'webdoo-release', 'version': version, 'series': version.rsplit('.', 1)[0],
+            'security': security, 'min_orchestrator': min_orchestrator,
+            'modules': modules if modules is not None else {'base': '20.0.1.3', 'website': '20.0.1.2'},
+            'source': {'asset': f'webdoo-{version}.tar.gz', 'sha256': 'a' * 64}}
+
+
+class FakeGitHub:
+    def __init__(self, infos, extra=()):
+        self.infos = {i['version']: i for i in infos}
+        self.extra = list(extra)
+
+    def __call__(self, url, timeout=30):
+        if url.startswith('https://api.github.com/'):
+            items = [{'tag_name': f'v{v}', 'draft': False, 'prerelease': False, 'assets': [
+                {'name': 'release.json', 'browser_download_url': f'https://github.com/r/{v}/release.json'},
+                {'name': f'webdoo-{v}.tar.gz', 'browser_download_url': f'https://github.com/r/{v}/src.tgz'}]}
+                for v in self.infos]
+            return items + self.extra
+        version = url.split('/')[-2]
+        return self.infos[version]
+
+
+class TestVersions(OrchestratorCase):
+    def setUp(self):
+        super().setUp()
+        self.config.version = '20.0.1'
+
+    def github(self):
+        return FakeGitHub([release('20.0.2', security=True), release('20.0.3'), release('21.0.0'),
+                           release('19.0.9')],
+                          extra=[{'tag_name': 'v20.0.9', 'draft': True, 'assets': []},
+                                 {'tag_name': 'orchestrator-v1.2.0', 'assets': []}])
+
+    def test_check_finds_minor_security_and_major(self):
+        engine = self.engine()
+        result = engine.check_updates(fetch=self.github())
+        self.assertEqual(result['current'], '20.0.1')
+        self.assertEqual(result['latest'], '20.0.3')
+        self.assertTrue(result['security'])
+        self.assertEqual(result['major'], {'21.0': '21.0.0'})
+        self.assertEqual([r['version'] for r in result['releases']], ['21.0.0', '20.0.3', '20.0.2'])
+        self.assertEqual(engine._known_release('20.0.3')['source']['url'], 'https://github.com/r/20.0.3/src.tgz')
+
+    def test_update_runs_only_changed_modules_and_pins(self):
+        engine = self.engine()
+        engine.ensure_initialized()
+        self.assertEqual((self.tmp / 'modules' / 'webdoo-version').read_text().strip(), '20.0.1')
+        engine.check_updates(fetch=self.github())
+        job = engine.update()
+        self.assertEqual(job['state'], 'done', job['error'])
+        self.assertEqual(job['result']['updated'], ['website'])
+        names = [c[0] for c in self.driver.calls]
+        self.assertEqual(names, ['prepare', 'stop', 'run_odoo', 'switch_version', 'start'])
+        self.assertIn(('run_odoo', ('-d', 'webdoo', '-u', 'website'), '20.0.3', False), self.driver.calls)
+        self.assertEqual(engine.version(), '20.0.3')
+        self.assertEqual((self.tmp / 'modules' / 'webdoo-version').read_text().strip(), '20.0.3')
+        self.assertEqual(engine.backups.list()[0]['label'], 'before-20.0.3')
+
+    def test_failed_update_goes_back_to_the_pinned_version(self):
+        engine = self.engine(fail_on='run_odoo')
+        engine.ensure_initialized()
+        engine.check_updates(fetch=self.github())
+        job = engine.update('20.0.2')
+        self.assertEqual(job['state'], 'failed')
+        self.assertEqual(engine.version(), '20.0.1')
+        self.assertIn(('switch_version', '20.0.1'), self.driver.calls)
+
+    def test_update_guards(self):
+        engine = self.engine()
+        engine.check_updates(fetch=FakeGitHub([release('20.0.2', min_orchestrator='9.0.0'), release('21.0.0')]))
+        for version, message in (('21.0.0', 'another series'), ('20.0.1', 'not newer'),
+                                 ('20.0.7', 'not a known release'), ('20.0.2', 'needs orchestrator')):
+            with self.assertRaisesRegex(guards.GuardError, message):
+                engine.update(version)
+        self.config.version = ''
+        with self.assertRaisesRegex(guards.GuardError, 'development build'):
+            self.engine().update('20.0.2')
+
+    def test_major_upgrade_uses_the_known_release(self):
+        engine = self.engine()
+        engine.check_updates(fetch=self.github())
+        job = engine.upgrade('21.0')
+        self.assertEqual(job['state'], 'done', job['error'])
+        self.assertEqual(engine.version(), '21.0.0')
+        self.assertIn(('run_odoo', ('-d', 'webdoo', '-u', 'all'), '21.0', True), self.driver.calls)
+        self.assertIn(('switch_version', '21.0.0'), self.driver.calls)
+
+    def test_automatic_updates_follow_the_policy(self):
+        self.config.auto_update = 'security'
+        engine = self.engine()
+        engine.check_updates = lambda fetch=None: TestVersions.check(engine, self.github())
+        self.assertEqual(engine.scheduled_check(now=10 ** 10)['kind'], 'update')
+        self.assertEqual(engine.version(), '20.0.3')
+        self.config.auto_update = 'off'
+        self.config.version = '20.0.1'
+        (self.tmp / 'state' / 'state.json').unlink()
+        (self.tmp / 'state' / 'updates.json').unlink()
+        engine = self.engine()
+        engine.check_updates = lambda fetch=None: TestVersions.check(engine, self.github())
+        self.assertEqual(engine.scheduled_check(now=10 ** 10)['latest'], '20.0.3')
+        self.assertEqual(engine.version(), '20.0.1')
+
+    @staticmethod
+    def check(engine, fetch):
+        return Engine.check_updates(engine, fetch=fetch)
+
+    def test_reconcile_puts_the_web_back_on_the_pinned_version(self):
+        engine = self.engine()
+        self.driver.web = 'ghcr.io/aa-eion/webdoo:20.0.0'
+        self.config.mode = 'docker'
+        self.assertEqual(engine.reconcile(), '20.0.1')
+        self.assertEqual(self.driver.web, 'ghcr.io/aa-eion/webdoo:20.0.1')
+        self.assertIsNone(engine.reconcile())
+
+
 class TestApi(OrchestratorCase):
     def test_signed_requests_only(self):
         from http.server import ThreadingHTTPServer  # noqa: PLC0415
@@ -314,6 +467,37 @@ class TestDockerDriver(OrchestratorCase):
         self.assertEqual(spec['HostConfig']['Mounts'][0]['Source'], 'webdoo_acme_modules')
         self.assertTrue(spec['HostConfig']['Mounts'][0]['ReadOnly'])
         self.assertNotIn('Binds', spec['HostConfig'])
+
+
+class TestDockerPull(OrchestratorCase):
+    class API:
+        def __init__(self):
+            self.calls = []
+
+        def request(self, method, path, body=None, raw=False, **kw):
+            self.calls.append((method, path))
+            if path.startswith('/images/create'):
+                return b'{"status":"Pulling"}\n{"status":"Digest: sha256:x"}\n'
+            if path.startswith('/images/') and path.endswith('/json'):
+                raise RuntimeError('404')
+            return None
+
+    def test_pull_is_limited_to_webdoo(self):
+        api = self.API()
+        driver = DockerDriver(self.config, api=api)
+        digest = 'sha256:' + 'b' * 64
+        ref = driver.image_for('20.0.4', {'image': f'ghcr.io/aa-eion/webdoo@{digest}'})
+        self.assertEqual(ref, f'ghcr.io/aa-eion/webdoo:20.0.4@{digest}')
+        driver.prepare_version('20.0.4', {'image': f'ghcr.io/aa-eion/webdoo@{digest}'})
+        pulls = [p for m, p in api.calls if p.startswith('/images/create')]
+        self.assertEqual(pulls, [f'/images/create?fromImage=ghcr.io%2Faa-eion%2Fwebdoo&tag=sha256%3A{"b" * 64}'])
+        with self.assertRaises(guards.GuardError):
+            driver.image_for('20.0.4', {'image': f'docker.io/evil/webdoo@{digest}'})
+        with self.assertRaises(guards.GuardError):
+            driver.pull('docker.io/library/alpine:3')
+        self.config.docker.allow_pull = False
+        with self.assertRaisesRegex(guards.GuardError, 'turned off'):
+            driver.pull('ghcr.io/aa-eion/webdoo:20.0.4')
 
 
 if __name__ == '__main__':

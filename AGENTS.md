@@ -57,6 +57,10 @@ Goals, in rough order of how often they decide a trade-off:
 
 ### 2.1 Repository, git and contributions
 
+- **Branches follow Odoo: one per series** (`20.0`, later `21.0`), no
+  `main`. Every change on a series branch ships as a release `v<series>.<n>`
+  (Release workflow); only a new Odoo series is a major version. Never merge
+  `odoo/master` into a series branch. See `doc/webdoo/releases.md`.
 - **Never open pull requests, issues or pushes against `odoo/odoo`** or any
   other upstream. Work goes to `AA-EION/Webdoo` only. `sync_upstream.sh`
   adds the `odoo` remote with pushing disabled; keep it that way.
@@ -192,9 +196,11 @@ Goals, in rough order of how often they decide a trade-off:
   privileges** possible.
 - **Webdoo detects how it runs** and never updates its own code when managed
   (Docker or the systemd install); the orchestrator does it.
-- **Versions**: the orchestrator image always runs `latest`; Webdoo always
-  runs a **fixed** version (never `latest`), because moving it means checking
-  versions and running migrations.
+- **Versions**: the orchestrator image always runs `latest` (it has its own
+  version and `orchestrator-v*` tags, and updates itself); Webdoo always runs
+  a **fixed** release `20.0.N` (never `latest` or the moving series tag),
+  because moving it means checking versions and running migrations. The
+  orchestrator pins it and is the only one that changes it.
 - **Install paths, in this order in docs**: one-line script (Linux, macOS,
   Windows; Docker is required on macOS and Windows and is detected), a single
   compose file pulling images from ghcr.io (works in Portainer), then the
@@ -216,9 +222,9 @@ Goals, in rough order of how often they decide a trade-off:
 | `install.sh`, `install.ps1`, `Dockerfile` | One-line installers and the Webdoo image |
 | `themes/` | Webdoo themes (generated) and the list of Odoo theme photos to download |
 | `tools/webdoo/` | Maintenance tooling: pruning, upstream sync, rebrand, themes and their QA (see its README) |
-| `doc/webdoo/` | Product and developer docs: `modules.md`, `module-guidelines.md`, `mcp.md`, `seo.md`, `deploy.md`, `themes.md`, `motion.md`, `3d.md` |
+| `doc/webdoo/` | Product and developer docs: `modules.md`, `module-guidelines.md`, `mcp.md`, `seo.md`, `deploy.md`, `releases.md`, `themes.md`, `motion.md`, `3d.md` |
 | `skills/` | Odoo's agent skills plus `webdoo-modules`; copy into `.agents/skills/` or `.claude/skills/` to use them |
-| `.github/workflows/` | `dco.yml`, `docker.yml` (build, compose smoke test, publish to ghcr), `install.yml` |
+| `.github/workflows/` | `dco.yml`, `docker.yml` (build, compose smoke test, publish to ghcr), `install.yml`, `orchestrator.yml` (unit tests), `release.yml` (cut `v20.0.N`), `sync-upstream.yml` (Odoo fixes every two weeks) |
 
 ## 4. Working in the repository
 
@@ -391,8 +397,18 @@ welcome; bring evidence.
 - **Orchestrator** with a closed set of signed actions, backups before every
   change and automatic rollback on a failed smoke test; on Docker it reaches
   the engine through a docker-socket-proxy and filters by labels.
-  *Known residual risk:* the proxy still allows container creation (POST),
-  so a compromised orchestrator is powerful; look for a narrower design.
+  *Known residual risk:* the proxy still allows container creation (POST)
+  and image pulls, so a compromised orchestrator is powerful; look for a
+  narrower design.
+- **Releases and minor updates**: a release is a tag `v20.0.N` with a
+  `release.json` listing every module version; the orchestrator runs `-u`
+  only for installed modules whose version differs, which lets a site skip
+  releases. *Weak spots:* a new auto-install module added by a sync is not
+  installed by `-u`; a fix that changes data without raising the module
+  version is not picked up (Odoo raises it when it ships a migration). The
+  orchestrator needs the socket proxy's `IMAGES` permission (pull; the proxy
+  cannot limit it to one repository, the orchestrator's code does), and it
+  recreates its own container to update itself.
 - **Autotuning** of Odoo workers, memory limits and PostgreSQL on every
   start from CPU and RAM, including container and systemd limits.
 - **Backups** in `webdoo-backup` v1 format (`db.dump`, `filestore.tar.gz`,

@@ -40,6 +40,20 @@ export WEBDOO_ORCHESTRATOR_TOKEN="$(secret orchestrator_secret "${WEBDOO_ORCHEST
 export PYTHONPATH="/var/lib/webdoo/pydeps/current:${PYTHONPATH:-}"
 
 if [ -z "${WEBDOO_JOB:-}" ]; then
+    # The orchestrator pins the version this site runs. A container of another
+    # version (for example after "docker compose up" with an old WEBDOO_VERSION
+    # in .env) must not open a database migrated by a newer one: it waits until
+    # the orchestrator recreates it with the pinned image.
+    PIN=/var/lib/webdoo/modules/webdoo-version
+    if [ -f "$PIN" ] && [ -f /opt/webdoo/WEBDOO_VERSION ]; then
+        pinned="$(cat "$PIN")"; mine="$(cat /opt/webdoo/WEBDOO_VERSION)"
+        if [ "$pinned" != "$mine" ]; then
+            echo "This container has Webdoo $mine, but the site runs Webdoo $pinned." >&2
+            echo "Versions change only through the orchestrator; it will put the web container back on $pinned." >&2
+            sleep 30
+            exit 1
+        fi
+    fi
     python3 /opt/webdoo/deploy/docker/init_db.py "$CONF"
 fi
 if [ "${WEBDOO_OPENUPGRADE:-0}" = "1" ]; then
