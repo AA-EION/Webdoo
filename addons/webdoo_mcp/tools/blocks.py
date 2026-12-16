@@ -19,6 +19,7 @@ from lxml import etree
 from odoo.tools.translate import html_translate
 
 from . import mcp_tool
+from .editor_options import CLASS_FAMILIES, check_option_values, vocabulary
 from .page_html import (
     EditableArea,
     describe_block,
@@ -75,7 +76,7 @@ def catalog(env, website):
     """
     view = env.ref('website.snippets').with_context(website_id=website.id)
     arch = view._get_combined_arch()
-    result, seen = [], set()
+    result, seen, kinds = [], set(), {}
     for container in arch.xpath('//snippets'):
         kind = {'snippet_structure': 'section', 'snippet_content': 'inner',
                 'snippet_custom': 'custom'}.get(container.get('id'))
@@ -83,10 +84,13 @@ def catalog(env, website):
             continue
         for el in container.xpath('.//t[@t-snippet]'):
             key = el.get('t-snippet')
-            if key in seen or key == 'website.s_snippet_group' or el.get('t-install'):
+            if key == 'website.s_snippet_group' or el.get('t-install'):
                 continue
+            kinds.setdefault(key, set()).add(kind)
             groups = el.get('groups')
             if groups and not any(env.user.has_group(g.strip()) for g in groups.split(',')):
+                continue
+            if key in seen:
                 continue
             seen.add(key)
             entry = {'key': key, 'name': el.get('string') or key, 'group': el.get('group') or '',
@@ -98,12 +102,21 @@ def catalog(env, website):
                 entry.update(name=view.name or key, group='custom', view_id=view.id,
                              kind='section' if root is not None and root.tag == 'section' else 'inner')
             result.append(entry)
+    for entry in result:
+        if entry['group'] != 'custom':
+            entry['kind'] = 'section' if 'section' in kinds[entry['key']] else 'inner'
+            entry['inner'] = 'inner' in kinds[entry['key']]
+        else:
+            entry['inner'] = entry['kind'] == 'inner'
     return result
 
 
 def render_block(env, website, key, name=None):
     """El HTML de un bloque del catálogo, renderizado como lo suelta el editor."""
-    markup = env['ir.qweb'].with_context(website_id=website.id, lang=env.lang)._render(key, {'website': website})
+    # Los mismos valores con que el editor renderiza su catálogo de bloques.
+    values = {'website': website, 'user_id': env.user, 'res_company': website.company_id.sudo(),
+              'test_mode_enabled': False, 'debug': False}
+    markup = env['ir.qweb'].with_context(website_id=website.id, lang=env.lang)._render(key, values)
     elements = parse_block_markup(str(markup))
     if len(elements) == 1:
         root = elements[0]
@@ -190,15 +203,15 @@ def website_insert_block(env, block_type, position=None, index=None, selector=No
     if entry['forbid_sanitize'] and doc.sanitized:
         raise ValueError(f"{entry['name']} cannot go in this field: its content is sanitized")
     elements = render_block(env, doc.website, block_type, entry['name'])
-    if entry['kind'] == 'section':
-        if index is not None or selector or xpath:
-            raise ValueError(f"{entry['name']} is a section block: it goes in the area, not inside a block")
+    if index is None and entry['kind'] == 'section':
         container = doc.area
         children = doc.blocks()
+    elif index is None:
+        raise ValueError(f"{entry['name']} is an inner block: give index (and selector) of the element "
+                         f"to drop it in, e.g. a column")
+    elif not entry['inner']:
+        raise ValueError(f"{entry['name']} is a section block: it goes in the area, not inside a block")
     else:
-        if index is None:
-            raise ValueError(f"{entry['name']} is an inner block: give index (and selector) of the element "
-                             f"to drop it in, e.g. a column")
         container = doc.element(index, selector, xpath, match)
         ensure_editable(container)
         if container.tag in ('p', 'a', 'span', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'img', 'button', 'li'):
@@ -386,10 +399,27 @@ def website_set_block_options(env, index, selector=None, xpath=None, match=0,
     el = doc.element(index, selector, xpath, match)
     set_classes(el, add_classes, remove_classes, protect=True)
     set_attributes(el, attributes, protect=True)
+    check_option_values(env, doc.block(index), add_classes, remove_classes, attributes, style)
     if style:
         set_style(el, style)
     doc.save()
     return describe_element(el)
+
+
+@mcp_tool('website_list_option_values', readonly=True, title="Values of the editor's options",
+          description="What the options of the editor's side panel can set, which website_set_block_options "
+                      "accepts: classes, data-* and other attributes and CSS properties of the options of the "
+                      "installed modules, plus the families the editor computes (theme colors o_cc1..5, spacing "
+                      "pt/pb, columns, visibility, borders, shadows, backgrounds), and the classes a block ships "
+                      "with (its variants).",
+          schema={'type': 'object', 'properties': {'search': {'type': 'string'}}})
+def website_list_option_values(env, search=None):
+    vocab = vocabulary(env)
+
+    def keep(values):
+        return sorted(v for v in values if not search or search.lower() in v.lower())
+    return {'classes': keep(vocab['classes']), 'class_patterns': CLASS_FAMILIES, 'data_attributes': keep(vocab['data']),
+            'attributes': keep(vocab['attributes']), 'styles': keep(vocab['styles'])}
 
 
 # -- Bloques guardados («Save» en las opciones de un bloque) -----------------------------

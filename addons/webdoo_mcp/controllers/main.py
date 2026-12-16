@@ -348,8 +348,9 @@ class WebdooMcp(http.Controller):
                     "website_list_areas and website_list_blocks to see what can be edited, website_list_block_types "
                     "and website_insert_block to add blocks from the catalog, website_set_text, "
                     "website_set_rich_text, website_set_image, website_set_link, website_set_animation and "
-                    "website_set_block_options to change them, and website_set_embed_code for own HTML in an "
-                    "Embed Code block. There is no tool to write a page's HTML directly. Use website_get_design "
+                    "website_set_block_options to change them (website_list_option_values), website_set_video, "
+                    "website_set_map and the website_*_form tools for videos, maps and forms, and "
+                    "website_set_embed_code for own HTML in an Embed Code block. There is no tool to write a page's HTML directly. Use website_get_design "
                     "and website_set_design for colors, fonts, header and footer, website_list_themes for themes, "
                     "settings_get for every setting. Use server_info, list_models and the generic record tools "
                     "only for data that no specific tool covers; they cannot change editor content."),

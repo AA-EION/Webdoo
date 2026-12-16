@@ -59,7 +59,8 @@ tools, so new modules cannot be added without them.
 | --- | --- |
 | Records of any model | `server_info`, `list_models`, `describe_model`, `search_read`, `read_records`, `create_record`, `update_records`, `delete_records`, `call_method` |
 | Pages | `website_list_pages`, `website_get_page`, `website_create_page` (with catalog blocks), `website_set_page_properties` (URL, publication, SEO), `website_delete_page` |
-| Blocks | `website_list_areas` (shared areas and record HTML fields), `website_list_block_types` (catalog), `website_list_blocks`, `website_get_block`, `website_insert_block` (sections and inner blocks), `website_move_block`, `website_duplicate_block`, `website_remove_block`, `website_set_text`, `website_set_rich_text`, `website_set_image`, `website_set_link`, `website_set_block_options` (classes, data attributes, style), `website_set_animation`, `website_set_embed_code` (`code`), `website_save_custom_block`, `website_rename_custom_block`, `website_delete_custom_block` |
+| Blocks | `website_list_areas` (shared areas and record HTML fields), `website_list_block_types` (catalog), `website_list_blocks`, `website_get_block`, `website_insert_block` (sections and inner blocks), `website_move_block`, `website_duplicate_block`, `website_remove_block`, `website_set_text`, `website_set_rich_text`, `website_set_image`, `website_set_link`, `website_set_block_options` (classes, data attributes, style), `website_set_animation`, `website_set_embed_code` (`code`), `website_save_custom_block`, `website_rename_custom_block`, `website_delete_custom_block`, `website_list_option_values` |
+| Media and forms | `website_set_video` (media dialog, Videos tab), `website_set_map` (Map options), `website_list_form_models`, `website_get_form`, `website_set_form` (action, after sending, recipient, marks), `website_add_form_field`, `website_set_form_field`, `website_remove_form_field`, `website_move_form_field` |
 | Effects | `website_set_3d_background` (webdoo_3d), `website_set_motion_background`, `website_set_image_effect` and the Blur, Wipe, Decode and Typewriter animations (webdoo_motion) |
 | Design | `website_list_themes`, `website_apply_theme`, `website_get_design`, `website_set_design` (palette, fonts, sizes, buttons, header and footer templates), `website_reset_design`, `website_set_header_footer_options`, `website_set_logo` (logo, favicon, social image) |
 | Site | `website_get_settings`, `website_set_settings` (domain, cookie bar, third-party embeds, analytics, CDN, search...), `website_list_menus`, `website_save_menu`, `website_upload_image`, `website_list_media`, `website_set_media_details`, `website_delete_media`, `website_list_languages`, `website_add_language`, `website_remove_language`, `website_get_translations`, `website_set_translations`, `website_list_redirects`, `website_save_redirect`, `website_delete_redirect`, `website_get_robots`, `website_set_robots` (robots.txt, llms.txt), `website_get_custom_code`, `website_set_custom_code` |
@@ -101,6 +102,23 @@ code the editor calls, and nothing the editor would not let them do:
   replaced as with the media and link dialogs. Own HTML, scripts or widgets go
   in an **Embed Code** block (`website_set_embed_code`, needs `code`), never
   QWeb.
+- **Option values.** `website_set_block_options` only sets what the options
+  of the side panel offer: the classes, `data-*` and other attributes and CSS
+  properties declared by the option templates of the installed modules
+  (`classAction`, `dataAttributeAction`, `attributeAction`, `styleAction`,
+  `setClassRange` lists), the families the editor computes in JavaScript
+  (theme colors, spacing, columns and grid, device visibility, borders,
+  shadows, backgrounds) and the classes the block ships with (its variants).
+  `website_list_option_values` lists them.
+- **Dialogs ported, not bypassed.** Video, map and form fields are built by
+  the editor in the browser; their code is ported to Python
+  (`tools/media.py`: the providers of the video dialog and
+  `generateGMapLink`; `tools/forms.py`: `renderField` and the templates of
+  `form.edit.xml`, `setActiveProperties`, `setLabelsMark`), and forms use the
+  same server methods as the editor (`get_compatible_form_models`,
+  `get_authorized_fields`, `formbuilder_whitelist` on save). Changing a
+  form's action adds the fields its model requires; the extra default fields
+  that some actions add in the browser registry are not added.
 - **Protected parts.** Elements the editor does not let users write
   (`o_not_editable`, `contenteditable="false"`, `data-oe-protected`) cannot be
   changed, and options cannot touch what the editor manages itself

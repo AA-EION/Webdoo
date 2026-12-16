@@ -41,10 +41,10 @@ class TestWebdooMcpBuilderTools(TransactionCase):
         self.assertIn('o_anim_slide_in', h2['attributes']['class'])
         self.assertIn('o_animate_on_scroll', h2['attributes']['class'])
         self.call('website_set_block_options', page_id=self.page_id, index=1, add_classes=['o_cc', 'o_cc2'],
-                  attributes={'data-x': '1'}, style={'min-height': '40vh'})
+                  attributes={'data-scroll-background-ratio': '1'}, style={'min-height': '40vh'})
         block = self.call('website_get_block', page_id=self.page_id, index=1)
         self.assertIn('o_cc2', block['attributes']['class'])
-        self.assertEqual(block['attributes']['data-x'], '1')
+        self.assertEqual(block['attributes']['data-scroll-background-ratio'], '1')
         self.call('website_move_block', page_id=self.page_id, index=1, to=0)
         self.call('website_remove_block', page_id=self.page_id, index=1)
         self.assertEqual(len(self.call('website_list_blocks', page_id=self.page_id)['blocks']), 1)

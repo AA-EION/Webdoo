@@ -185,3 +185,93 @@ class TestPolicyGrants(TransactionCase):
         with self.assertRaisesRegex(AccessDenied, 'code'):
             Policy._check(user, update, {'model': 'website', 'ids': [1], 'values': {'custom_code_head': 'x'}})
         self.assertNotIn('website_set_custom_code', Policy._allowed_tools(user))
+
+
+@tagged('post_install', '-at_install')
+class TestEditorDialogs(TransactionCase):
+    """Opciones, video, mapa y formularios, como sus opciones y diálogos en el editor."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.website = cls.env['website'].search([], limit=1)
+        cls.env = cls.env(context=dict(cls.env.context, website_id=cls.website.id))
+        cls.page_id = TOOLS['website_create_page'].func(cls.env, name='MCP dialogs')['page_id']
+
+    def call(self, tool, /, **kwargs):
+        return TOOLS[tool].func(self.env, page_id=self.page_id, **kwargs)
+
+    def insert(self, key):
+        self.call('website_insert_block', block_type=key)
+        return len(self.call('website_list_blocks')['blocks']) - 1
+
+    def test_option_values(self):
+        index = self.insert('website.s_text_image')
+        values = TOOLS['website_list_option_values'].func(self.env)
+        self.assertIn('data-scroll-background-ratio', values['data_attributes'])
+        self.assertIn('--GoogleMap-height', values['styles'])
+        self.call('website_set_block_options', index=index, add_classes=['o_cc', 'o_cc3', 'pt64', 'text-center'],
+                  style={'border-radius': '8px', '--box-border-top-width': '1px'})
+        for kwargs in ({'add_classes': ['my-own-class']}, {'attributes': {'data-made-up': '1'}},
+                       {'attributes': {'srcset': 'x'}}, {'style': {'position': 'fixed'}}):
+            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(ValueError, 'no option of the editor'):
+                self.call('website_set_block_options', index=index, **kwargs)
+
+    def test_video(self):
+        from odoo.addons.webdoo_mcp.tools.media import video_element  # noqa: PLC0415
+        _el, data = video_element('https://www.youtube.com/watch?v=jar2eqeMNjc&t=62', self.website,
+                                 autoplay=True, loop=True)
+        self.assertEqual(data['platform'], 'youtube')
+        self.assertEqual(data['embed_url'], 'https://www.youtube.com/embed/jar2eqeMNjc?autoplay=1&enablejsapi=1'
+                                            '&loop=1&mute=1&playlist=jar2eqeMNjc&rel=0&start=62')
+        _el, vimeo = video_element('vimeo.com/395399735?autoplay=1#t=62', self.website)
+        self.assertEqual(vimeo['embed_url'], 'https://player.vimeo.com/video/395399735?autoplay=1&muted=1&dnt=1'
+                                             '&autopause=0#t=62')
+        with self.assertRaises(ValueError):
+            video_element('https://example.com/page', self.website)
+        index = self.insert('website.s_text_image')
+        self.call('website_set_video', index=index, url='https://youtu.be/xCvFZrrQq7k', hide_controls=True)
+        block = self.call('website_get_block', index=index, selector='.media_iframe_video')
+        self.assertIn('controls=0', block['html'])
+        self.assertIn('data-platform="youtube"', block['html'])
+        self.assertIn('<iframe', block['html'])
+
+    def test_map(self):
+        index = self.insert('website.s_map')
+        result = self.call('website_set_map', index=index, address='Grand Place, Brussels', map_type='satellite',
+                           zoom=16)
+        self.assertEqual(result['src'], 'https://maps.google.com/maps?q=Grand%20Place%2C%20Brussels&t=k&z=16'
+                                        '&ie=UTF8&iwloc=&output=embed')
+        result = self.call('website_set_map', index=index, address='')
+        self.assertEqual(result['src'], 'about:blank')
+
+    def test_forms(self):
+        index = self.insert('website.s_text_image')
+        self.call('website_insert_block', block_type='website.s_website_form', index=index, selector='div.row > div')
+        form = self.call('website_get_form', index=index)
+        self.assertEqual(form['model'], 'mail.mail')
+        labels = [f['label'] for f in form['fields']]
+        self.assertIn('Your Email', labels)
+        form = self.call('website_add_form_field', index=index, type='selection', label='Plan',
+                         options=['Basic', 'Pro'], required=True, position=0)
+        plan = form['fields'][0]
+        self.assertEqual((plan['label'], plan['type'], plan['options'], plan['required']),
+                         ('Plan', 'selection', ['Basic', 'Pro'], True))
+        form = self.call('website_set_form_field', index=index, position=0, type='many2one', label='Your plan',
+                         width='col-lg-6')
+        self.assertEqual((form['fields'][0]['type'], form['fields'][0]['width']), ('many2one', 'col-lg-6'))
+        html = self.call('website_get_block', index=index, selector='select')['html']
+        self.assertIn('form-select s_website_form_input', html)
+        form = self.call('website_set_form', index=index, success_mode='message', email_to='team@example.com',
+                         mark='*', mark_fields='required')
+        self.assertEqual(form['hidden_values'].get('email_to'), 'team@example.com')
+        self.assertEqual(form['success_mode'], 'message')
+        email = next(f for f in form['fields'] if f['label'] == 'Your Email')
+        with self.assertRaisesRegex(ValueError, 'requires'):
+            self.call('website_remove_form_field', index=index, position=email['position'])
+        self.call('website_move_form_field', index=index, position=0, to=2)
+        form = self.call('website_remove_form_field', index=index, position=2)
+        self.assertNotIn('Your plan', [f['label'] for f in form['fields']])
+        models = TOOLS['website_list_form_models'].func(self.env, model='mail.mail')
+        self.assertIn('mail.mail', [m['model'] for m in models['actions']])
+        self.assertTrue(models['fields'])

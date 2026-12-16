@@ -118,6 +118,8 @@ from . import (
     blocks,  # noqa: E402
     core,  # noqa: E402
     design,  # noqa: E402
+    forms,  # noqa: E402
+    media,  # noqa: E402
     modules,  # noqa: E402
     settings,  # noqa: E402
     site,  # noqa: E402
