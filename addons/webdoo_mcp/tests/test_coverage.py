@@ -40,7 +40,8 @@ class TestWebdooMcpCoverage(TransactionCase):
             # bloques
             'website_list_block_types', 'website_list_blocks', 'website_insert_block', 'website_move_block',
             'website_remove_block', 'website_set_text', 'website_set_image', 'website_set_link',
-            'website_set_block_options', 'website_set_animation',
+            'website_set_block_options', 'website_set_animation', 'website_list_areas', 'website_set_rich_text',
+            'website_set_embed_code', 'website_save_custom_block',
             # sitio
             'website_add_language', 'website_set_translations', 'website_save_redirect', 'website_list_media',
             'website_set_robots', 'website_set_settings',

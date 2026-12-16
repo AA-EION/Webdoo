@@ -104,10 +104,18 @@ Rules:
   arguments, and `readonly=True` when the tool only reads.
 * **Secrets out.** Never return a key, token or password; return whether it
   is set.
-* **Builder changes.** Tools that edit pages use the helpers of
-  `webdoo_mcp.tools.blocks` (`_doc`, `set_attributes`, `set_classes`...),
-  which refuse QWeb, scripts and event handlers. A module that adds an
-  animation effect registers it with `register_animation_effect`.
+* **Builder changes: like the user, never around the editor.** A tool does
+  what the user does in the UI, through the same server code the UI calls,
+  and writes the database directly only when there is no other way. Tools
+  that edit pages, shared areas or HTML fields of records take the area
+  arguments `**AREA` and use the helpers of `webdoo_mcp.tools.blocks`
+  (`_doc`, `set_attributes`, `set_classes`...): they save with
+  `ir.ui.view.save`, as the editor's Save button, respect protected parts
+  (`o_not_editable`) and the classes and attributes the editor manages, and
+  refuse QWeb, scripts and event handlers. Never take free HTML for a page or
+  write `arch` or an editor HTML field (`html_translate`) yourself: blocks come
+  from the catalog and own HTML goes in the Embed Code block. A module that
+  adds an animation effect registers it with `register_animation_effect`.
 * **Wiring.** Import `mcp_tools` from the module's `__init__.py`, with
   `webdoo_mcp` in `depends`; or, if the module must also work without it,
   inside `try: ... except ImportError: pass`.

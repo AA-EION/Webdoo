@@ -41,7 +41,11 @@ choose, per group or per user:
   - `files`: uploading or downloading files;
   - `users`: users, groups and access rights.
 
-A user gets the union of the active policies that name them or their groups.
+A user gets the active policies that name them or their groups. Each
+policy counts on its own: a call is allowed when one policy gives both the
+tool and every sensitive capability it needs, so the capabilities of one
+policy never extend the tools of another. `tools/list` shows only the tools
+some policy gives with their fixed capabilities.
 Defaults: administrators get everything; internal users get read-only tools;
 the portal (external users) policy exists but is off.
 
@@ -54,8 +58,8 @@ tools, so new modules cannot be added without them.
 | Area | Tools |
 | --- | --- |
 | Records of any model | `server_info`, `list_models`, `describe_model`, `search_read`, `read_records`, `create_record`, `update_records`, `delete_records`, `call_method` |
-| Pages | `website_list_pages`, `website_get_page`, `website_create_page`, `website_set_page_properties` (URL, publication, SEO), `website_set_page_content` (QWeb, `code`), `website_delete_page` |
-| Blocks | `website_list_block_types` (catalog), `website_list_blocks`, `website_get_block`, `website_insert_block`, `website_move_block`, `website_duplicate_block`, `website_remove_block`, `website_replace_block`, `website_set_text`, `website_set_image`, `website_set_link`, `website_set_block_options` (classes, data attributes, style), `website_set_animation` |
+| Pages | `website_list_pages`, `website_get_page`, `website_create_page` (with catalog blocks), `website_set_page_properties` (URL, publication, SEO), `website_delete_page` |
+| Blocks | `website_list_areas` (shared areas and record HTML fields), `website_list_block_types` (catalog), `website_list_blocks`, `website_get_block`, `website_insert_block` (sections and inner blocks), `website_move_block`, `website_duplicate_block`, `website_remove_block`, `website_set_text`, `website_set_rich_text`, `website_set_image`, `website_set_link`, `website_set_block_options` (classes, data attributes, style), `website_set_animation`, `website_set_embed_code` (`code`), `website_save_custom_block`, `website_rename_custom_block`, `website_delete_custom_block` |
 | Effects | `website_set_3d_background` (webdoo_3d), `website_set_motion_background`, `website_set_image_effect` and the Blur, Wipe, Decode and Typewriter animations (webdoo_motion) |
 | Design | `website_list_themes`, `website_apply_theme`, `website_get_design`, `website_set_design` (palette, fonts, sizes, buttons, header and footer templates), `website_reset_design`, `website_set_header_footer_options`, `website_set_logo` (logo, favicon, social image) |
 | Site | `website_get_settings`, `website_set_settings` (domain, cookie bar, third-party embeds, analytics, CDN, search...), `website_list_menus`, `website_save_menu`, `website_upload_image`, `website_list_media`, `website_set_media_details`, `website_delete_media`, `website_list_languages`, `website_add_language`, `website_remove_language`, `website_get_translations`, `website_set_translations`, `website_list_redirects`, `website_save_redirect`, `website_delete_redirect`, `website_get_robots`, `website_set_robots` (robots.txt, llms.txt), `website_get_custom_code`, `website_set_custom_code` |
@@ -69,13 +73,48 @@ tools, so new modules cannot be added without them.
 | Modules and updates | `modules_list`, `modules_check_updates`, `modules_save_source`, `modules_upload`, `modules_apply`, `modules_discard`, `modules_install`, `modules_uninstall` |
 | Deployment | `deploy_status`, `deploy_get_job`, `backup_now`, `backup_restore`, `backup_restore_upload`, `upgrade_plan`, `upgrade_start` |
 
-Block tools address a block by its position on the page (`index`, from 0,
-see `website_list_blocks`) and an element inside it with a simple CSS
-selector (`h2`, `.btn`, `img`, `div > p`, `[data-snippet=s_banner]`) or an
-XPath. They write static HTML only: QWeb (`t-*`), event handlers (`on*`),
-`<script>`, `<iframe>` and `javascript:` URLs are refused, so, like the visual
-editor, they do not need the `code` permission. Every change goes through the
-page history of `webdoo_page_versions`.
+### Working like the user, never around the editor
+
+The MCP does what a user does in the visual editor, through the same server
+code the editor calls, and nothing the editor would not let them do:
+
+- **Areas.** Block tools work on what the editor edits: a page (`page_id`),
+  a shared area of every page such as the footer (`area`), or an HTML field
+  of a record edited on the website, such as a blog post body or a product
+  description (`model` + `record_id` + `field`). `website_list_areas` lists
+  them. A block is addressed by its position in the area (`index`, from 0, see
+  `website_list_blocks`) and an element inside it with a simple CSS selector
+  (`h2`, `.btn`, `img`, `div > p`, `[data-snippet=s_banner]`) or an XPath.
+- **Same save.** Every change is saved with `ir.ui.view.save`, the method of
+  the editor's Save button, with the website and its default language in the
+  context and delayed translations: the per-website copy of shared views,
+  `oe_structure` areas, HTML sanitizing of fields and translations behave as
+  in the editor. An area that holds QWeb (the default footer, for instance)
+  is rendered first and saved as the rendered HTML, as the editor does.
+- **Blocks from the catalog.** Blocks are dropped from the editor's catalog as
+  the user sees it (their groups, installed modules, saved custom blocks):
+  section blocks in the area, inner blocks inside a column or container of a
+  block. Blocks marked `t-forbid-sanitize` are refused in sanitized fields.
+- **No free HTML.** There is no tool that writes a page's HTML or QWeb. Text
+  is typed into titles, paragraphs, links and buttons (`website_set_text`,
+  `website_set_rich_text` with text formatting only); images and links are
+  replaced as with the media and link dialogs. Own HTML, scripts or widgets go
+  in an **Embed Code** block (`website_set_embed_code`, needs `code`), never
+  QWeb.
+- **Protected parts.** Elements the editor does not let users write
+  (`o_not_editable`, `contenteditable="false"`, `data-oe-protected`) cannot be
+  changed, and options cannot touch what the editor manages itself
+  (`oe_structure`, the block's own class, `data-snippet`, `data-name`,
+  `data-oe-*`, `contenteditable`). QWeb (`t-*`), event handlers (`on*`) and
+  `javascript:` URLs are refused everywhere.
+- **Generic tools cannot go around it.** `create_record`, `update_records`
+  and `call_method` refuse view architecture fields (`arch`, `arch_db`...) of
+  views and pages, HTML fields that the editor edits (`html_translate`), and
+  the editor's own save methods of `ir.ui.view`; the blog, shop and event
+  tools leave the page body to the block tools. Values passed to
+  `call_method` by position are checked and gated like named ones.
+
+Every change goes through the page history of `webdoo_page_versions`.
 
 ## Declaring tools in a module
 
