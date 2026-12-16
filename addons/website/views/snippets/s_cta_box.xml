@@ -9,7 +9,7 @@
                     <img class="o_card_img rounded-end" src="/web/image/website.set_2_square_md_3" alt=""/>
                 </figure>
                 <div class="card-body">
-                    <h2 class="card-title">50,000+ companies run Odoo<br/>to grow their businesses.</h2>
+                    <h2 class="card-title">Join the companies that<br/>grow their business with us.</h2>
                     <p class="card-text">Join us and make your company a better place.</p>
                     <p><br/></p>
                     <a t-att-href="cta_btn_href" class="btn btn-lg btn-secondary">Contact Us</a>

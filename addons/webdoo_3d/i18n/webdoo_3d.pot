@@ -1,0 +1,142 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_3d
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_3d
+#: model:ir.module.module,description:base.module_webdoo_3d
+msgid ""
+"\n"
+"3D backgrounds for the website builder\n"
+"======================================\n"
+"\n"
+"Adds a \"3D background\" option to every section of the website builder, and a\n"
+"\"3D Hero\" block. Scenes: glass panes, terrain, particles, blob, silk, contour\n"
+"lines and orbits, all painted with the colors of the theme.\n"
+"\n"
+"three.js (MIT) is shipped inside the module and is only downloaded by the\n"
+"pages that use a 3D background; nothing is loaded from another server. The\n"
+"animation stops while the block is off screen, keeps still for visitors who\n"
+"ask for reduced motion, and the block keeps its normal background when the\n"
+"browser has no WebGL. Without this module a block just shows its normal\n"
+"background, so sites stay portable.\n"
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "3D Background"
+msgstr ""
+
+#. module: webdoo_3d
+#: model:ir.module.module,shortdesc:base.module_webdoo_3d
+msgid "3D Backgrounds"
+msgstr ""
+
+#. module: webdoo_3d
+#: model_terms:ir.ui.view,arch_db:webdoo_3d.snippets
+msgid "3D Hero"
+msgstr ""
+
+#. module: webdoo_3d
+#: model_terms:ir.ui.view,arch_db:webdoo_3d.snippets
+msgid ""
+"3d, three, animated, background, glass, particles, hero, intro, motion, "
+"webgl"
+msgstr ""
+
+#. module: webdoo_3d
+#: model_terms:ir.ui.view,arch_db:webdoo_3d.s_webdoo_3d_hero
+msgid ""
+"<a href=\"/contactus\" class=\"btn btn-secondary btn-lg "
+"o_translate_inline\">Contact us</a>"
+msgstr ""
+
+#. module: webdoo_3d
+#: model:ir.module.module,summary:base.module_webdoo_3d
+msgid "Animated 3D backgrounds for any block of the website"
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "Blob"
+msgstr ""
+
+#. module: webdoo_3d
+#: model_terms:ir.ui.view,arch_db:webdoo_3d.s_webdoo_3d_hero
+msgid "Build something that lasts"
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "Contour lines"
+msgstr ""
+
+#. module: webdoo_3d
+#: model_terms:ir.ui.view,arch_db:webdoo_3d.s_webdoo_3d_hero
+msgid ""
+"Describe in one or two sentences what you do and for whom. The background "
+"moves with the colors of your theme."
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "Glass panes"
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "Ignore the pointer"
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "None"
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "Orbits"
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "Particles"
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "Silk"
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "Speed"
+msgstr ""
+
+#. module: webdoo_3d
+#. odoo-javascript
+#: code:addons/webdoo_3d/static/src/builder/webdoo_3d_option.xml:0
+msgid "Terrain"
+msgstr ""

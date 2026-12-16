@@ -81,10 +81,10 @@ msgstr "错误: 未知 Unsplash 通知URL!"
 #: model:ir.module.module,description:base.module_web_unsplash
 msgid ""
 "Explore the free high-resolution image library of Unsplash.com and find "
-"images to use in Odoo. An Unsplash search bar is added to the image library "
+"images to use in Webdoo. An Unsplash search bar is added to the image library "
 "modal."
 msgstr ""
-"探索 Unsplash.com 的免费高分辨率图库，查找可在 Odoo 中使用的图片。图片库弹窗"
+"探索 Unsplash.com 的免费高分辨率图库，查找可在 Webdoo 中使用的图片。图片库弹窗"
 "中会新增 Unsplash 搜索栏。"
 
 #. module: web_unsplash

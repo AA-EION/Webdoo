@@ -1,0 +1,14 @@
+[project]
+name = "webdoo-orchestrator"
+version = "1.0.0"
+description = "Deploys, updates and backs up one Webdoo instance (Docker or systemd)"
+license = {text = "LGPL-3.0-only"}
+authors = [{name = "Issen Software Group"}]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+webdoo-orchestrator = "webdoo_orchestrator.__main__:main"
+
+[tool.setuptools]
+packages = ["webdoo_orchestrator", "webdoo_orchestrator.drivers"]

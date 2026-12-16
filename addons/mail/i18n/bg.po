@@ -28,8 +28,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-11-28 22:42+0000\n"
+"POT-Creation-Date: 2026-12-11 17:37+0000\n"
+"PO-Revision-Date: 2026-12-07 01:15+0000\n"
 "Last-Translator: Toma Tomov <toma.tomov@gmail.com>\n"
 "Language-Team: Bulgarian <https://translate.odoo.com/projects/odoo-20/mail/"
 "bg/>\n"
@@ -48,7 +48,7 @@ msgid ""
 "Chat, mail gateway and private channel.\n"
 "=======================================\n"
 "\n"
-"Communicate with your colleagues/customers/guest within Odoo.\n"
+"Communicate with your colleagues/customers/guest within Webdoo.\n"
 "\n"
 "Discuss/Chat\n"
 "------------\n"
@@ -60,7 +60,7 @@ msgid ""
 "Mail gateway\n"
 "------------\n"
 "Sending information and documents made simplified. You can send emails\n"
-"from Odoo itself, and that too with great possibilities. For example,\n"
+"from Webdoo itself, and that too with great possibilities. For example,\n"
 "design a beautiful email template for the invoices, and use the same\n"
 "for all your customers, no need to do the same exercise every time.\n"
 "\n"
@@ -77,11 +77,11 @@ msgid ""
 "============================================\n"
 "Enter the parameters of your POP/IMAP account(s), and any incoming emails "
 "on\n"
-"these accounts will be automatically downloaded into your Odoo system. All\n"
+"these accounts will be automatically downloaded into your Webdoo system. All\n"
 "POP3/IMAP-compatible servers are supported, included those that require an\n"
 "encrypted SSL/TLS connection.\n"
 "This can be used to easily create email-based workflows for many email-"
-"enabled Odoo documents, such as:\n"
+"enabled Webdoo documents, such as:\n"
 "\n"
 "* CRM Leads/Opportunities\n"
 "* CRM Claims\n"
@@ -95,9 +95,9 @@ msgid ""
 "will\n"
 "automatically spawn new documents of the chosen type, so it's a snap to "
 "create a\n"
-"mailbox-to-Odoo integration. Even better: these documents directly act as "
+"mailbox-to-Webdoo integration. Even better: these documents directly act as "
 "mini\n"
-"conversations synchronized by email. You can reply from within Odoo, and "
+"conversations synchronized by email. You can reply from within Webdoo, and "
 "the\n"
 "answers will automatically be collected when they come back, and attached to "
 "the\n"
@@ -132,13 +132,13 @@ msgid ""
 "            <p class=\"o_view_nocontent_smiling_face\">\n"
 "                Add addresses to the Allowed List\n"
 "            </p><p>\n"
-"                To protect you from spam and reply loops, Odoo automatically "
+"                To protect you from spam and reply loops, Webdoo automatically "
 "blocks emails\n"
 "                coming to your gateway past a threshold of <b>%(threshold)i</"
 "b> emails every <b>%(minutes)i</b>\n"
 "                minutes. If there are some addresses from which you need to "
 "receive very frequent\n"
-"                updates, you can however add them below and Odoo will let "
+"                updates, you can however add them below and Webdoo will let "
 "them go through.\n"
 "            </p>"
 msgstr ""
@@ -146,13 +146,13 @@ msgstr ""
 "            <p class=\"o_view_nocontent_smiling_face\">\n"
 "                Добавете адреси към Списъка с разрешени\n"
 "            </p><p>\n"
-"                За да ви предпази от спам и цикли с отговори, Odoo "
+"                За да ви предпази от спам и цикли с отговори, Webdoo "
 "автоматично блокира имейли,\n"
 "                идващи към вашия шлюз над праг от <b>%(threshold)i</b> "
 "имейла на всеки <b>%(minutes)i</b>\n"
 "                минути. Ако има адреси, от които трябва да получавате много "
 "чести\n"
-"                актуализации, можете да ги добавите по-долу и Odoo ще ги "
+"                актуализации, можете да ги добавите по-долу и Webdoo ще ги "
 "пропусне.\n"
 "            </p>"
 
@@ -2370,6 +2370,12 @@ msgstr "Броячът на прикачени файлове се зарежд�
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__attachment_links
 msgid "Attachment links"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/store_service.js:0
+msgid "Attachment not found"
 msgstr ""
 
 #. module: mail
@@ -6697,7 +6703,7 @@ msgstr ""
 msgid ""
 "How notifications for document messages and system updates are delivered:\n"
 "- By email: Notifications are sent to your email address.\n"
-"- In Odoo: Notifications appear in your Odoo inbox."
+"- In Webdoo: Notifications appear in your Webdoo inbox."
 msgstr ""
 
 #. module: mail
@@ -7031,11 +7037,11 @@ msgstr ""
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_config_settings__alias_domain_id
 msgid ""
-"If you have setup a catch-all email domain redirected to the Odoo server, "
+"If you have setup a catch-all email domain redirected to the Webdoo server, "
 "enter the domain name here."
 msgstr ""
 "Ако сте настроили улавящ всички имейли домейн, пренасочен към сървъра на "
-"Odoo, въведете тук името на домейна."
+"Webdoo, въведете тук името на домейна."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_config_settings__use_sfu_server
@@ -7136,8 +7142,8 @@ msgstr "В %(country)s"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__res_users__notification_type__inbox
-msgid "In Odoo"
-msgstr "В Odoo"
+msgid "In Webdoo"
+msgstr "В Webdoo"
 
 #. module: mail
 #. odoo-javascript
@@ -7694,7 +7700,7 @@ msgid ""
 "browser will \n"
 "          keep the private key secret and use it for decrypting the payload\n"
 "- auth: The auth value should be treated as a secret and not shared outside "
-"of Odoo"
+"of Webdoo"
 msgstr ""
 "Това се отнася за ключовете на браузъра, използвани от известието: \n"
 "- p256dh: Това е публичният ключ на абонамента, генериран от браузъра. "
@@ -7702,7 +7708,7 @@ msgstr ""
 "          пази частния ключ в тайна и ще го използва за декриптиране на "
 "полезния товар\n"
 "- auth: Стойността auth трябва да се третира като тайна и да не се споделя "
-"извън Odoo"
+"извън Webdoo"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_tracking_duration_mixin__duration_tracking
@@ -8568,6 +8574,12 @@ msgstr "Маркирайте като готово"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
+msgid "Mark as read"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "Marked as unread"
 msgstr ""
@@ -8765,6 +8777,7 @@ msgstr "Съобщение %(thread name)s…"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_item.js:0
 msgid "Message Actions"
 msgstr ""
@@ -9942,20 +9955,20 @@ msgstr "ОС"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_notification_layout
 #: model_terms:ir.ui.view,arch_db:mail.mail_notification_light
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/notification_permission_service.js:0
-msgid "Odoo will not send notifications on this device."
-msgstr "Odoo няма да изпраща известия на това устройство."
+msgid "Webdoo will not send notifications on this device."
+msgstr "Webdoo няма да изпраща известия на това устройство."
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/notification_permission_service.js:0
-msgid "Odoo will send notifications on this device!"
-msgstr "Odoo ще изпраща известия на това устройство!"
+msgid "Webdoo will send notifications on this device!"
+msgstr "Webdoo ще изпраща известия на това устройство!"
 
 #. module: mail
 #. odoo-javascript
@@ -10083,8 +10096,8 @@ msgstr ""
 
 #. module: mail
 #: model:ir.model.constraint,message:mail.constraint_res_users_notification_type
-msgid "Only internal user can receive notifications in Odoo"
-msgstr "Само вътрешен потребител може да получава известия в Odoo"
+msgid "Only internal user can receive notifications in Webdoo"
+msgstr "Само вътрешен потребител може да получава известия в Webdoo"
 
 #. module: mail
 #. odoo-python
@@ -10229,6 +10242,12 @@ msgstr "Отвори собственика"
 #: code:addons/mail/static/src/core/web/message_patch.js:0
 msgid "Open card"
 msgstr "Отваряне на карта"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
+msgid "Open document"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -11375,8 +11394,8 @@ msgstr "Причина"
 
 #. module: mail
 #: model:res.groups,name:mail.group_mail_notification_type_inbox
-msgid "Receive notifications in Odoo"
-msgstr "Получаване на известия в Odoo"
+msgid "Receive notifications in Webdoo"
+msgstr "Получаване на известия в Webdoo"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_mail__state__received
@@ -13810,11 +13829,11 @@ msgstr "Съобщението, от което е създаден каналъ
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_alias__alias_model_id
 msgid ""
-"The model (Odoo Document Kind) to which this alias corresponds. Any incoming "
+"The model (Webdoo Document Kind) to which this alias corresponds. Any incoming "
 "email that does not reply to an existing record will cause the creation of a "
 "new record of this model (e.g. a Project Task)"
 msgstr ""
-"Моделът (Odoo Document Kind), към който съответства този псевдоним. Всеки "
+"Моделът (Webdoo Document Kind), към който съответства този псевдоним. Всеки "
 "входящ имейл, който не отговаря на съществуващ запис, ще доведе до "
 "създаването на нов запис на този модел (например задача за проекта)"
 
@@ -14148,11 +14167,11 @@ msgstr "Това съобщение е премахнато"
 msgid ""
 "This option permanently removes any track of email after it's been sent, "
 "including from the Technical menu in the Settings, in order to preserve "
-"storage space of your Odoo database."
+"storage space of your Webdoo database."
 msgstr ""
 "Тази опция трайно премахва всяка следа от имейла след изпращането му, "
 "включително от менюто „Технически“ в „Настройки“, с цел да се запази мястото "
-"за съхранение на вашата Odoo база данни."
+"за съхранение на вашата Webdoo база данни."
 
 #. module: mail
 #. odoo-javascript
@@ -16001,6 +16020,12 @@ msgstr "Нямате право да създавате личен пощенс�
 
 #. module: mail
 #. odoo-python
+#: code:addons/mail/controllers/attachment.py:0
+msgid "You are not allowed to delete this attachment."
+msgstr ""
+
+#. module: mail
+#. odoo-python
 #: code:addons/mail/models/mail_scheduled_message.py:0
 msgid "You are not allowed to send this scheduled message"
 msgstr "Нямате право да изпращате това планирано съобщение"
@@ -16364,7 +16389,7 @@ msgstr ""
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_call_artifact.py:0
-msgid "Your meeting recording is available in Odoo."
+msgid "Your meeting recording is available in Webdoo."
 msgstr ""
 
 #. module: mail

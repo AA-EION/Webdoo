@@ -1,0 +1,17 @@
+// Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+[data-webdoo3d] {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    > .o_webdoo_3d_canvas {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+
+        canvas {
+            display: block;
+        }
+    }
+}

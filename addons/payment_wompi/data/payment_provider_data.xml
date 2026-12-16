@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="payment_provider_wompi" model="payment.provider">
+        <field name="name">Wompi</field>
+        <field name="code">wompi</field>
+        <field name="image_128" type="bytes" file="payment_wompi/static/description/icon.png"/>
+        <field name="module_id" ref="base.module_payment_wompi"/>
+        <field name="redirect_form_view_id" ref="payment.generic_redirect_form"/>
+    </record>
+</odoo>

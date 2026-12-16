@@ -109,7 +109,7 @@ class AdyenController(http.Controller):
             },
             "applicationInfo": {
                 "externalPlatform": {
-                    "name": "Odoo",
+                    "name": "Webdoo",
                     "version": release.version,
                     "integrator": "Odoo SA",
                 }

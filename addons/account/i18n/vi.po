@@ -18,8 +18,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-10-21 09:15+0000\n"
-"Last-Translator: daniel nguyen <dangu@odoo.com>\n"
+"PO-Revision-Date: 2026-12-06 23:05+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Vietnamese <https://translate.odoo.com/projects/odoo-20/"
 "account/vi/>\n"
 "Language: vi\n"
@@ -27,7 +27,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__type
@@ -80,7 +80,7 @@ msgid ""
 "\n"
 "Invoicing & Payments\n"
 "====================\n"
-"The specific and easy-to-use Invoicing system in Odoo allows you to keep "
+"The specific and easy-to-use Invoicing system in Webdoo allows you to keep "
 "track of your accounting, even when you are not an accountant. It provides "
 "an easy way to follow up on your vendors and customers.\n"
 "\n"
@@ -345,9 +345,9 @@ msgstr ""
 "- Nên áp dụng làm tròn theo từng khoản thuế nếu giá của bạn không bao gồm "
 "thuế. Điều này giúp giảm thiểu sai số làm tròn tích lũy vì nó tính tổng tất "
 "cả các khoản thuế chưa làm tròn trước tiên và chỉ làm tròn tổng thuế cuối "
-"cùng một lần."
-"\\n                                                                                                                                                                                "
-"- Nên áp dụng làm tròn theo từng dòng nếu giá của bạn đã bao gồm thuế. Như "
+"cùng một lần.\\n"
+"                                                                                                                                                                                - "
+"Nên áp dụng làm tròn theo từng dòng nếu giá của bạn đã bao gồm thuế. Như "
 "vậy, tổng của các dòng phụ sẽ bằng tổng bao gồm thuế."
 
 #. module: account
@@ -381,10 +381,10 @@ msgstr ""
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid ""
-". The journal entries need to be computed by Odoo before being posted in "
+". The journal entries need to be computed by Webdoo before being posted in "
 "your company's currency."
 msgstr ""
-". Bút toán cần được Odoo tính toán trước khi thực hiện việc vào sổ theo tiền "
+". Bút toán cần được Webdoo tính toán trước khi thực hiện việc vào sổ theo tiền "
 "tệ của công ty."
 
 #. module: account
@@ -769,8 +769,8 @@ msgid ""
 msgstr ""
 "<i class=\"oi oi-filled text-danger\" data-icon=\"delete\"/>\n"
 "                            <span class=\"text-danger\" "
-"invisible=\"duplicated_ref_ids.length == 1\">Xóa tất cả bản trùng lặp</"
-"span>\n"
+"invisible=\"duplicated_ref_ids.length == 1\">Xóa tất cả bản trùng lặp</span>"
+"\n"
 "                            <span class=\"text-danger\" "
 "invisible=\"duplicated_ref_ids.length &gt; 1\">Xóa bản trùng lặp</span>"
 
@@ -935,8 +935,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
 "'fixed'\">%</span>"
 msgstr ""
-"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
-"'fixed'\">%</span>"
+"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == 'fixed'\">"
+"%</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_form
@@ -1207,8 +1207,8 @@ msgstr "<span>5.00</span>"
 #: model_terms:web_tour.tour,rainbow_man_message:account.account_tour
 msgid "<span><b>Good job!</b> You went through all steps of this tour.</span>"
 msgstr ""
-"<span><b>Tốt lắm!</b> Bạn đã xem qua tất cả các bước của tour hướng dẫn này."
-"</span>"
+"<span><b>Tốt lắm!</b> Bạn đã xem qua tất cả các bước của tour hướng dẫn "
+"này.</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_payment_receipt_document
@@ -1450,7 +1450,7 @@ msgid ""
 "                    <tr>\n"
 "                        <td align=\"center\">\n"
 "                            <table width=\"100%\" cellpadding=\"0\" "
-"cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+"cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 "                                <tr>\n"
 "                                    <td align=\"left\" style=\"padding-left: "
@@ -1461,7 +1461,7 @@ msgid ""
 "                                    </td>\n"
 "                                    <td align=\"right\" style=\"padding-"
 "right: 16px;\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height: 2em; object-fit: contain;"
 "\" class=\"align-baseline w-auto\">\n"
 "                                    </td>\n"
@@ -1589,7 +1589,7 @@ msgid ""
 "0.12);\">\n"
 "                    <tr>\n"
 "                        <td colspan=\"2\" style=\"background:linear-"
-"gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+"gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 "padding:38px;\">\n"
 "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 "border=\"0\" style=\"width:100%;\">\n"
@@ -1601,7 +1601,7 @@ msgid ""
 "                                        <t t-else=\"\">Incoming Bill</t>\n"
 "                                    </td>\n"
 "                                    <td align=\"right\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height:30px; width:92px; object-"
 "fit:contain;\">\n"
 "                                    </td>\n"
@@ -1774,7 +1774,7 @@ msgid ""
 "                                <a t-if=\"portal_url\" t-attf-"
 "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px 14px; "
 "padding:13px 30px; min-width:210px; background:linear-"
-"gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+"gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 "target=\"_blank\">\n"
 "                                    View on Portal\n"
@@ -3732,8 +3732,7 @@ msgstr "Áp dụng"
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid "Apply VAT of the EU country to which goods and services are delivered."
-msgstr ""
-"Áp dụng thuế GTGT của quốc gia EU mà hàng hóa và dịch vụ được giao đến."
+msgstr "Áp dụng thuế GTGT của quốc gia EU mà hàng hóa và dịch vụ được giao đến."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_fiscal_position__country_group_id
@@ -5884,8 +5883,7 @@ msgstr "Chứa tên phần hoặc thông báo lỗi, tùy vào loại dòng."
 #. odoo-python
 #: code:addons/account/wizard/account_merge_wizard.py:0
 msgid "Contains hashed entries, but %s also has hashed entries."
-msgstr ""
-"Bao gồm các bút toán đã được hash, mà %s cũng có bút toán đã được hash."
+msgstr "Bao gồm các bút toán đã được hash, mà %s cũng có bút toán đã được hash."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_move_send_wizard__body
@@ -5962,8 +5960,7 @@ msgstr "Chi phí doanh thu"
 #. module: account
 #: model:account.account,description:account.22_account_account_us_equipment
 msgid "Cost of office furniture, fixtures, and business equipment"
-msgstr ""
-"Chi phí cho nội thất văn phòng, thiết bị cố định và thiết bị kinh doanh"
+msgstr "Chi phí cho nội thất văn phòng, thiết bị cố định và thiết bị kinh doanh"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_search
@@ -6990,10 +6987,10 @@ msgstr "Ví dụ ngày"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_financial_year_op__opening_date
 msgid ""
-"Date from which the accounting is managed in Odoo. It is the date of the "
+"Date from which the accounting is managed in Webdoo. It is the date of the "
 "opening entry."
 msgstr ""
-"Ngày mà từ đó kế toán được quản lý bằng Odoo. Nó là ngày của bút toán đầu kỳ."
+"Ngày mà từ đó kế toán được quản lý bằng Webdoo. Nó là ngày của bút toán đầu kỳ."
 
 #. module: account
 #. odoo-javascript
@@ -8258,8 +8255,8 @@ msgstr "Chiết khấu thanh toán sớm của"
 msgid ""
 "Early Payment Discount: <b>%(amount)s</b> if paid before <b>%(date)s</b>"
 msgstr ""
-"Chiết khấu thanh toán sớm: <b>%(amount)s</b> nếu thanh toán trước <b>%"
-"(date)s</b>"
+"Chiết khấu thanh toán sớm: <b>%(amount)s</b> nếu thanh toán trước <b>%(date)"
+"s</b>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
@@ -10370,8 +10367,8 @@ msgid ""
 "(label)s',\n"
 "Failed to parse the cross report id or xml_id.\n"
 msgstr ""
-"Trong báo cáo '%(report_name)s', ở dòng '%(line_name)s', có nhãn '%"
-"(label)s',\n"
+"Trong báo cáo '%(report_name)s', ở dòng '%(line_name)s', có nhãn '%(label)"
+"s',\n"
 "Không thể phân tích ID báo cáo chéo hoặc xml_id.\n"
 
 #. module: account
@@ -10384,8 +10381,8 @@ msgid ""
 "Expected: cross_report(<report_id>|<xml_id>[,force_date_sope])Example:  "
 "cross_report(my_module.my_report) or cross_report(123)"
 msgstr ""
-"Trong báo cáo '%(report_name)s', tại dòng '%(line_name)s', với nhãn '%"
-"(label)s',\n"
+"Trong báo cáo '%(report_name)s', tại dòng '%(line_name)s', với nhãn '%(label)"
+"s',\n"
 "Định dạng của biểu thức báo cáo chéo không hợp lệ. \n"
 "Định dạng mong đợi: cross_report(<report_id>|<xml_id>[,force_date_sope])Ví "
 "dụ: cross_report(my_module.my_report) hoặc cross_report(123)"
@@ -10491,8 +10488,8 @@ msgid ""
 "Incorrect fiscal year date: day is out of range for month. Month: %(month)s; "
 "Day: %(day)s"
 msgstr ""
-"Năm tài chính không chính xác: ngày này không có trong tháng. Tháng: %"
-"(month)s; Ngày: %(day)s"
+"Năm tài chính không chính xác: ngày này không có trong tháng. Tháng: %(month)"
+"s; Ngày: %(day)s"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_bank_statement_line__invoice_incoterm_id
@@ -10706,8 +10703,7 @@ msgstr "Trường nội bộ để rút ngắn việc tạo expression_ids cho c
 #. module: account
 #: model:ir.model.fields,help:account.field_account_report_line__domain_formula
 msgid "Internal field to shorten expression_ids creation for the domain engine"
-msgstr ""
-"Trường nội bộ để rút ngắn quá trình tạo expression_ids cho công cụ miền"
+msgstr "Trường nội bộ để rút ngắn quá trình tạo expression_ids cho công cụ miền"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_report_line__external_formula
@@ -12378,7 +12374,7 @@ msgstr "Bút toán thủ công"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__inbound_payment_method_line_ids
 msgid ""
-"Manual: Get paid by any method outside of Odoo.\n"
+"Manual: Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
@@ -12388,7 +12384,7 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Thủ công: Nhận thanh toán bằng bất kỳ phương thức nào bên ngoài Odoo.\n"
+"Thủ công: Nhận thanh toán bằng bất kỳ phương thức nào bên ngoài Webdoo.\n"
 "Nhà cung cấp dịch vụ thanh toán: Mỗi Nhà cung cấp dịch vụ thanh toán có "
 "phương thức thanh toán riêng. Yêu cầu giao dịch trên/vào thẻ nhờ token thanh "
 "toán do đối tác lưu khi mua hoặc đăng ký online.\n"
@@ -12400,13 +12396,13 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__outbound_payment_method_line_ids
 msgid ""
-"Manual: Pay by any method outside of Odoo.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Manual: Pay by any method outside of Webdoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit "
 "Transfer file to your bank. Module account_sepa is necessary.\n"
 msgstr ""
-"Thủ công: Thanh toán bằng bất kỳ phương thức nào bên ngoài Odoo.\n"
-"Séc: Thanh toán hóa đơn bằng séc và in từ Odoo.\n"
+"Thủ công: Thanh toán bằng bất kỳ phương thức nào bên ngoài Webdoo.\n"
+"Séc: Thanh toán hóa đơn bằng séc và in từ Webdoo.\n"
 "Chuyển khoản tín dụng SEPA: Thanh toán trong khu vực SEPA bằng cách gửi tệp "
 "Chuyển khoản tín dụng SEPA cho ngân hàng của bạn. Cần có phân hệ "
 "account_sepa.\n"
@@ -12414,11 +12410,11 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12430,11 +12426,11 @@ msgid ""
 "Module account_iso20022 is necessary.\n"
 msgstr ""
 "Thủ công: Thanh toán hoặc Nhận thanh toán bằng bất kỳ phương thức nào bên "
-"ngoài Odoo.\n"
+"ngoài Webdoo.\n"
 "Nhà cung cấp dịch vụ thanh toán: Mỗi nhà cung cấp dịch vụ thanh toán có "
 "Phương thức thanh toán riêng. Yêu cầu giao dịch trên/vào thẻ nhờ token thanh "
 "toán do đối tác lưu khi mua hoặc đăng ký online.\n"
-"Séc: Thanh toán hóa đơn bằng séc và in từ Odoo.\n"
+"Séc: Thanh toán hóa đơn bằng séc và in từ Webdoo.\n"
 "Gửi tiền theo lô: Thu thập nhiều séc của khách hàng cùng một lúc để tạo và "
 "gửi tiền theo lô tới ngân hàng. Cần có phân hệ account_batch_payment.\n"
 "Chuyển tín dụng SEPA: Thanh toán trong khu vực SEPA bằng cách gửi tệp Chuyển "
@@ -12447,11 +12443,11 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment_register__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12461,11 +12457,11 @@ msgid ""
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
 "Thủ công: Thanh toán hoặc nhận thanh toán bằng bất kỳ phương thức nào bên "
-"ngoài Odoo.\n"
+"ngoài Webdoo.\n"
 "Nhà cung cấp dịch vụ thanh toán: Mỗi nhà cung cấp dịch vụ thanh toán có "
 "phương thức thanh toán riêng. Yêu cầu giao dịch trên/vào thẻ nhờ token thanh "
 "toán do đối tác lưu khi mua hoặc đăng ký online.\n"
-"Séc: Thanh toán hóa đơn bằng séc và in từ Odoo.\n"
+"Séc: Thanh toán hóa đơn bằng séc và in từ Webdoo.\n"
 "Gửi tiền theo lô: Thu thập nhiều séc của khách hàng cùng một lúc để tạo và "
 "gửi tiền theo lô tới ngân hàng. Cần có phân hệ account_batch_payment.\n"
 "Chuyển khoản tín dụng SEPA: Thanh toán trong khu vực SEPA bằng cách gửi tệp "
@@ -13556,28 +13552,28 @@ msgstr "Tháng 10"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_report_expression__engine__domain
-msgid "Odoo Domain"
-msgstr "Miền Odoo"
+msgid "Webdoo Domain"
+msgstr "Miền Webdoo"
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
 #: model_terms:ir.actions.act_window,help:account.action_credit_statement_tree
 msgid ""
-"Odoo allows you to reconcile a transaction directly with\n"
+"Webdoo allows you to reconcile a transaction directly with\n"
 "                the related sale or purchase invoices."
 msgstr ""
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_customer
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"Odoo giúp bạn dễ dàng theo dõi tất cả hoạt động liên quan đến nhà khách hàng."
+"Webdoo giúp bạn dễ dàng theo dõi tất cả hoạt động liên quan đến nhà khách hàng."
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier
-msgid "Odoo helps you easily track all activities related to a supplier."
+msgid "Webdoo helps you easily track all activities related to a supplier."
 msgstr ""
-"Odoo giúp bạn dễ dàng theo dõi tất cả hoạt động liên quan đến nhà cung cấp."
+"Webdoo giúp bạn dễ dàng theo dõi tất cả hoạt động liên quan đến nhà cung cấp."
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_account__internal_group__off
@@ -13899,8 +13895,8 @@ msgid ""
 msgstr ""
 "Ngôn ngữ dịch thuật tùy chọn (mã ISO) cần chọn khi gửi email. Nếu không được "
 "thiết lập, ngôn ngữ của đối tác chính sẽ được sử dụng. Đây thường là một "
-"biểu thức giữ chỗ cung cấp ngôn ngữ phù hợp, ví dụ: "
-"{{ object.partner_id.lang }}."
+"biểu thức giữ chỗ cung cấp ngôn ngữ phù hợp, ví dụ: {{ "
+"object.partner_id.lang }}."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_resequence_wizard__ordering
@@ -16942,11 +16938,11 @@ msgstr ""
 msgid ""
 "Send one separate email for each invoice.\n"
 "Any file extension will be accepted.\n"
-"Only PDF and XML files will be interpreted by Odoo"
+"Only PDF and XML files will be interpreted by Webdoo"
 msgstr ""
 "Gửi một email riêng cho mỗi hóa đơn.\n"
 "Mọi phần mở rộng tệp đều sẽ được chấp nhận.\n"
-"Odoo sẽ chỉ phiên dịch các tệp PDF và XML"
+"Webdoo sẽ chỉ phiên dịch các tệp PDF và XML"
 
 #. module: account
 #: model:ir.actions.act_window,name:account.account_send_payment_receipt_by_email_action
@@ -18461,8 +18457,8 @@ msgstr ""
 "month, prefix3, seq, suffix.\n"
 "Các nhóm prefix* là các dấu phân cách giữa năm, tháng và số thứ tự tăng dần "
 "thực tế (seq).\n"
-"VD: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})(?"
-"P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
+"VD: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})"
+"(?P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
 
 #. module: account
 #: model:account.account,description:account.22_account_account_us_technology
@@ -20195,8 +20191,8 @@ msgid ""
 "context,\n"
 "                such as for sending by email or reviewing a batch of records."
 msgstr ""
-"Chế độ xem này chỉ hiển thị các bút toán đã được chọn từ một ngữ cảnh "
-"khác, \n"
+"Chế độ xem này chỉ hiển thị các bút toán đã được chọn từ một ngữ cảnh khác, "
+"\n"
 "chẳng hạn như để gửi qua email hoặc để xem xét một loạt bản ghi."
 
 #. module: account
@@ -20451,8 +20447,8 @@ msgstr "Tổng đã ký"
 msgid ""
 "Total amount due (including sales orders and this document): %(total_credit)s"
 msgstr ""
-"Tổng số tiền phải trả (bao gồm đơn bán hàng và chứng từ này): %"
-"(total_credit)s"
+"Tổng số tiền phải trả (bao gồm đơn bán hàng và chứng từ này): %(total_credit)"
+"s"
 
 #. module: account
 #. odoo-python
@@ -21401,13 +21397,13 @@ msgid ""
 "Vendors bills can be pre-generated based on purchase\n"
 "                orders or receipts. This allows you to control bills\n"
 "                you receive from your vendor according to the draft\n"
-"                document in Odoo."
+"                document in Webdoo."
 msgstr ""
 "Hoá đơn mua hàng có thể được tạo trước dựa trên đơn mua hàng\n"
 "                    hay phiếu nhập kho. Điều này cho phép bạn kiểm soát hoá "
 "đơn\n"
 "                    bạn nhận được từ nhà cung cấp theo chứng từ nháp\n"
-"                    trong Odoo."
+"                    trong Webdoo."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_config_settings__vat_check_vies
@@ -21700,10 +21696,10 @@ msgstr "Bạn đang cố đối chiếu một số bút toán đã được đ�
 #: model:ir.model.fields,help:account.field_account_journal__invoice_reference_model
 msgid ""
 "You can choose different models for each type of reference. The default one "
-"is the Odoo reference."
+"is the Webdoo reference."
 msgstr ""
 "Bạn có thể chọn các mẫu khác nhau cho từng loại nội dung. Loại mặc định là "
-"mẫu của Odoo."
+"mẫu của Webdoo."
 
 #. module: account
 #. odoo-python
@@ -22047,8 +22043,7 @@ msgstr "Bạn không thể xóa dòng thuế vì nó sẽ ảnh hưởng đến 
 #. odoo-python
 #: code:addons/account/models/account_move_line.py:0
 msgid "You cannot delete journal items belonging to a locked journal entry."
-msgstr ""
-"Bạn không thể xóa các bút toán thuộc về một sổ nhật ký đã được khoá sổ."
+msgstr "Bạn không thể xóa các bút toán thuộc về một sổ nhật ký đã được khoá sổ."
 
 #. module: account
 #. odoo-python
@@ -23129,8 +23124,8 @@ msgid ""
 "{{ object.company_id.name }} - New invoice in "
 "{{ object.journal_id.display_name or 'Invoices' }} journal"
 msgstr ""
-"{{ object.company_id.name }} - Hoá đơn mới trong sổ nhật ký "
-"{{ object.journal_id.display_name or 'Invoices' }}"
+"{{ object.company_id.name }} - Hoá đơn mới trong sổ nhật ký {{ "
+"object.journal_id.display_name or 'Invoices' }}"
 
 #. module: account
 #: model:mail.template,subject:account.email_template_edi_credit_note
@@ -23378,7 +23373,7 @@ msgstr ""
 #~ "                    <tr>\n"
 #~ "                        <td align=\"center\">\n"
 #~ "                            <table width=\"100%\" cellpadding=\"0\" "
-#~ "cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+#~ "cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 #~ "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 #~ "                                <tr>\n"
 #~ "                                    <td align=\"left\" style=\"padding-"
@@ -23518,7 +23513,7 @@ msgstr ""
 #~ "                    <tr>\n"
 #~ "                        <td align=\"center\">\n"
 #~ "                            <table width=\"100%\" cellpadding=\"0\" "
-#~ "cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+#~ "cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 #~ "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 #~ "                                <tr>\n"
 #~ "                                    <td align=\"left\" style=\"padding-"
@@ -23655,7 +23650,7 @@ msgstr ""
 #~ "60, 0.12);\">\n"
 #~ "                    <tr>\n"
 #~ "                        <td colspan=\"2\" style=\"background:linear-"
-#~ "gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+#~ "gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 #~ "padding:38px;\">\n"
 #~ "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 #~ "border=\"0\" style=\"width:100%;\">\n"
@@ -23849,7 +23844,7 @@ msgstr ""
 #~ "                                <a t-if=\"portal_url\" t-attf-"
 #~ "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px "
 #~ "14px; padding:13px 30px; min-width:210px; background:linear-"
-#~ "gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+#~ "gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 #~ "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 #~ "target=\"_blank\">\n"
 #~ "                                    View on Portal\n"
@@ -23894,7 +23889,7 @@ msgstr ""
 #~ "60, 0.12);\">\n"
 #~ "                    <tr> \n"
 #~ "                       <td colspan=\"2\" style=\"background:linear-"
-#~ "gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+#~ "gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 #~ "padding:38px;\">\n"
 #~ "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 #~ "border=\"0\" style=\"width:100%;\"> \n"
@@ -24080,7 +24075,7 @@ msgstr ""
 #~ "                               <a t-if=\"portal_url\" t-attf-"
 #~ "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px "
 #~ "14px; padding:13px 30px; min-width:210px; background:linear-"
-#~ "gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+#~ "gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 #~ "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 #~ "target=\"_blank\"> \n"
 #~ "                                    Xem trên Portal\n"

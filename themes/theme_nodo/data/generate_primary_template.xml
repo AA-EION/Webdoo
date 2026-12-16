@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <!-- Configurator templates of the homepage snippets (standard website snippets) -->
+    <function model="ir.module.module" name="_generate_primary_snippet_templates">
+        <value eval="[ref('base.module_theme_nodo')]"/>
+    </function>
+</odoo>

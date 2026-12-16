@@ -333,7 +333,7 @@ msgstr ""
 
 #. module: l10n_din5008
 #: model:ir.module.module,description:base.module_l10n_din5008
-msgid "This is the base module that defines the DIN 5008 standard in Odoo."
+msgid "This is the base module that defines the DIN 5008 standard in Webdoo."
 msgstr ""
 
 #. module: l10n_din5008

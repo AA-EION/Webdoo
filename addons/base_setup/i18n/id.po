@@ -153,10 +153,10 @@ msgstr "API Keys"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"API Keys allow your users to access Odoo with external tools when multi-"
+"API Keys allow your users to access Webdoo with external tools when multi-"
 "factor authentication is enabled."
 msgstr ""
-"API Key memungkinkan user untuk mengakses Odoo dengan tool eksternal saat "
+"API Key memungkinkan user untuk mengakses Webdoo dengan tool eksternal saat "
 "autentikasi multi-faktor diaktifkan."
 
 #. module: base_setup
@@ -493,8 +493,8 @@ msgstr "Otentikasi OAuth"
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_partner_autocomplete
@@ -589,10 +589,10 @@ msgstr ""
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"This name will be used for the application when Odoo is installed through "
+"This name will be used for the application when Webdoo is installed through "
 "the browser."
 msgstr ""
-"Nama ini akan digunakan untuk aplikasi saat Odoo diinstal melalui browser."
+"Nama ini akan digunakan untuk aplikasi saat Webdoo diinstal melalui browser."
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_web_unsplash
@@ -638,11 +638,11 @@ msgstr "PPN"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"When populating your address book, Odoo provides a list of matching "
+"When populating your address book, Webdoo provides a list of matching "
 "companies. When selecting one item, the company data and logo are auto-"
 "filled."
 msgstr ""
-"Saat mengisi buku alamat, Odoo menyediakan daftar perusahaan yang cocok. "
+"Saat mengisi buku alamat, Webdoo menyediakan daftar perusahaan yang cocok. "
 "Saat memilih satu item, data perusahaan dan logo akan diisi otomatis."
 
 #. module: base_setup

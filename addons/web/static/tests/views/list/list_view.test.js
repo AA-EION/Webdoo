@@ -6375,7 +6375,7 @@ test(`custom delete confirmation dialog`, async () => {
 
 test(`deleting record which throws UserError should close confirmation dialog`, async () => {
     onRpc("web_unlink", () => {
-        throw makeServerError({ message: "Odoo Server Error" });
+        throw makeServerError({ message: "Webdoo Server Error" });
     });
 
     await mountView({
@@ -6396,7 +6396,7 @@ test(`deleting record which throws UserError should close confirmation dialog`, 
     await contains(`.modal footer button.btn-danger`).click();
     await waitFor(".modal .modal-title:contains(Invalid Operation)");
 
-    expect.verifyErrors(["Odoo Server Error"]);
+    expect.verifyErrors(["Webdoo Server Error"]);
 });
 
 test(`deleting a record blocked by a foreign key: the view reloads once archived`, async () => {
@@ -6440,7 +6440,7 @@ test(`deleting a record blocked by a foreign key: the view reloads once archived
     expect.errors(1);
     await contains(`.modal footer button.btn-danger`).click();
     await waitFor(`.modal .modal-title:contains(Oops)`);
-    expect.verifyErrors(["Odoo Server Error"]);
+    expect.verifyErrors(["Webdoo Server Error"]);
 
     await contains(`.modal-footer .btn-primary`).click();
     expect(`.modal`).toHaveCount(0);

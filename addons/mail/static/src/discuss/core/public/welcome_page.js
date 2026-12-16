@@ -1,6 +1,5 @@
 import { Component, proxy, signal, types, useProps } from "@odoo/owl";
 
-import { CallPreview } from "@mail/discuss/call/common/call_preview";
 import { AvatarStack } from "@mail/discuss/core/common/avatar_stack";
 
 import { browser } from "@web/core/browser/browser";
@@ -9,7 +8,7 @@ import { useLayoutEffect, useSubEnv } from "@web/owl2/utils";
 
 export class WelcomePage extends Component {
     static template = "mail.WelcomePage";
-    static components = { AvatarStack, CallPreview };
+    static components = { AvatarStack };
 
     isMediaPermissionsChecked = false;
 
@@ -19,7 +18,6 @@ export class WelcomePage extends Component {
         this.description = signal();
         this.store = useService("mail.store");
         this.ui = useService("ui");
-        this.rtc = useService("discuss.rtc");
         useSubEnv({ inWelcomePage: true });
         this.state = proxy({
             userName: this.store.discuss.thread.getPersonaName(this.store.self) ?? "",
@@ -30,24 +28,6 @@ export class WelcomePage extends Component {
             isDescriptionLong: false,
             isDescriptionUnfolded: false,
         });
-        useLayoutEffect(
-            (showCallPreview, cameraPermission, microphonePermission) => {
-                if (!showCallPreview) {
-                    return;
-                }
-                if (!this.isMediaPermissionsChecked) {
-                    this.isMediaPermissionsChecked = true;
-                    this.rtc.showMeetingMediaPermissionDialog();
-                }
-                if (cameraPermission === "granted") {
-                    this.state.activateCamera++;
-                }
-                if (microphonePermission === "granted") {
-                    this.state.activateMicrophone++;
-                }
-            },
-            () => [this.showCallPreview, this.rtc.cameraPermission, this.rtc.microphonePermission]
-        );
         useLayoutEffect(
             (isDescriptionUnfolded, description) => {
                 const descriptionEl = this.description();
@@ -96,7 +76,7 @@ export class WelcomePage extends Component {
     }
 
     get showCallPreview() {
-        return this.channel.default_display_mode === "video_full_screen";
+        return false; // Webdoo: sin llamadas
     }
 
     get shouldShowMoreDescription() {

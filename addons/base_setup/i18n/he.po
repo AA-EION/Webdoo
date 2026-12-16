@@ -24,9 +24,9 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-18 17:39+0000\n"
-"PO-Revision-Date: 2026-08-31 16:27+0000\n"
+"PO-Revision-Date: 2026-12-06 21:18+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Hebrew <https://translate.odoo.com/projects/odoo-s19-4/"
+"Language-Team: Hebrew <https://translate.odoo.com/projects/odoo-20/"
 "base_setup/he/>\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
@@ -34,7 +34,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_setup
 #: model:ir.module.module,description:base.module_base_setup
@@ -102,8 +102,7 @@ msgstr ""
 msgid ""
 "<strong>Save</strong> this page and come back here to choose your Geo "
 "Provider."
-msgstr ""
-"<strong>שמור</strong> דף זה וחזור לכאן כדי לבחור את הספק הגיאוגרפי שלך."
+msgstr "<strong>שמור</strong> דף זה וחזור לכאן כדי לבחור את הספק הגיאוגרפי שלך."
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
@@ -138,7 +137,7 @@ msgstr "מפתח API"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"API Keys allow your users to access Odoo with external tools when multi-"
+"API Keys allow your users to access Webdoo with external tools when multi-"
 "factor authentication is enabled."
 msgstr ""
 
@@ -468,8 +467,8 @@ msgstr "אימות OAuth"
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_partner_autocomplete
@@ -564,9 +563,9 @@ msgstr ""
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"This name will be used for the application when Odoo is installed through "
+"This name will be used for the application when Webdoo is installed through "
 "the browser."
-msgstr "שם זה ישמש עבור היישום כאשר Odoo מותקן דרך הדפדפן."
+msgstr "שם זה ישמש עבור היישום כאשר Webdoo מותקן דרך הדפדפן."
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_web_unsplash
@@ -612,11 +611,11 @@ msgstr "מע\"מ"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"When populating your address book, Odoo provides a list of matching "
+"When populating your address book, Webdoo provides a list of matching "
 "companies. When selecting one item, the company data and logo are auto-"
 "filled."
 msgstr ""
-"בעת מילוי פנקס הכתובות שלך, Odoo מספק רשימה של חברות תואמות. בעת בחירת פריט "
+"בעת מילוי פנקס הכתובות שלך, Webdoo מספק רשימה של חברות תואמות. בעת בחירת פריט "
 "אחד, נתוני החברה והלוגו מתמלאים אוטומטית."
 
 #. module: base_setup

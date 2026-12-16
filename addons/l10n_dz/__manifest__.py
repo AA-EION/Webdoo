@@ -6,7 +6,7 @@
     'countries': ['dz'],
     'category': 'Accounting/Localizations/Account Charts',
     'description': """
-This is the module to manage the accounting chart for Algeria in Odoo.
+This is the module to manage the accounting chart for Algeria in Webdoo.
 ======================================================================
 This module applies to companies based in Algeria.
 """,

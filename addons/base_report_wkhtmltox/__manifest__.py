@@ -5,7 +5,7 @@
     'summary': "wkhtmltopdf rendering engine",
     'description': """
 This module is the implementation of the wkhtmltopdf and
-wlhtmltoimage rendering engine for Odoo.
+wlhtmltoimage rendering engine for Webdoo.
 
 learn more about it here:
 https://wkhtmltopdf.org/

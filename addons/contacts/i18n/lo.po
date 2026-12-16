@@ -144,8 +144,8 @@ msgstr "ການປັບຕາມທ້ອງຖິ່ນ"
 
 #. module: contacts
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
-msgid "Odoo helps you track all activities related to your contacts."
-msgstr "Odoo ຊ່ວຍໃຫ້ທ່ານຕິດຕາມທຸກການເຄື່ອນໄຫວທີ່ກ່ຽວຂ້ອງກັບຜູ້ຕິດຕໍ່ຂອງທ່ານ."
+msgid "Webdoo helps you track all activities related to your contacts."
+msgstr "Webdoo ຊ່ວຍໃຫ້ທ່ານຕິດຕາມທຸກການເຄື່ອນໄຫວທີ່ກ່ຽວຂ້ອງກັບຜູ້ຕິດຕໍ່ຂອງທ່ານ."
 
 #. module: contacts
 #: model:ir.model,name:contacts.model_res_users

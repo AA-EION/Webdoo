@@ -17,11 +17,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 17:36+0000\n"
-"PO-Revision-Date: 2026-12-04 07:33+0000\n"
+"POT-Creation-Date: 2026-12-11 17:36+0000\n"
+"PO-Revision-Date: 2026-12-08 09:29+0000\n"
 "Last-Translator: Mads Søndergaard <msn@edora.dk>\n"
-"Language-Team: Danish <https://translate.odoo.com/projects/odoo-20/stock/da/>"
-"\n"
+"Language-Team: Danish <https://translate.odoo.com/projects/odoo-20/stock/da/"
+">\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -156,7 +156,6 @@ msgstr " - Produkt: %(product)s, parti/serienummer: %(lot)s"
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_location__cyclic_inventory_frequency
 #: model:ir.model.fields,help:stock.field_stock_quant__cyclic_inventory_frequency
-#, fuzzy
 msgid ""
 " When different than 0, inventory count date for products stored at this "
 "location will be automatically set at the defined frequency."
@@ -438,7 +437,7 @@ msgstr "+ %d dage"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_stock_rule
 msgid ", max:"
-msgstr ", maks;"
+msgstr ", maks:"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.message_body
@@ -524,8 +523,8 @@ msgid ""
 "<br>The products will be moved towards <b>%(destination)s</b>, <br/> as "
 "specified from <b>%(operation)s</b> destination."
 msgstr ""
-"<br>Produkterne flyttes mod <b>%(destination)s</b>, <br/> som angivet fra <b>"
-"%(operation)s</b> destination."
+"<br>Produkterne flyttes mod <b>%(destination)s</b>, <br/> som angivet fra "
+"<b>%(operation)s</b> destination."
 
 #. module: stock
 #: model:mail.template,body_html:stock.mail_template_data_stock_picking_recall
@@ -554,19 +553,19 @@ msgid ""
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
 "                <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
-"                    Hej <t t-out=\"object.partner_id.display_name or ''\">"
-"Marc Demo</t><br><br>\n"
+"                    Hej <t t-out=\"object.partner_id.display_name or "
+"''\">Marc Demo</t><br><br>\n"
 "                    Vi ønsker at tilbagekalde følgende varer fra din "
 "levering\n"
 "                    <strong><t t-out=\"object.name\">WH/OUT/EXAMPLE</t></"
 "strong>:<br><br>\n"
 "\n"
 "                    <strong>Produkt(er):</strong><br>\n"
-"                    <t t-out=\"ctx.get('recalled_products_dict', {}).get(str"
-"(object.id))\">[EKSEMPEL] Skuffe</t><br><br>\n"
+"                    <t t-out=\"ctx.get('recalled_products_dict', "
+"{}).get(str(object.id))\">[EKSEMPEL] Skuffe</t><br><br>\n"
 "                    <strong>Parti-/serienumre:</strong><br>\n"
-"                    <t t-out=\"ctx.get('recalled_lots_dict', {}).get(str"
-"(object.id))\">0000000000029</t><br><br>\n"
+"                    <t t-out=\"ctx.get('recalled_lots_dict', "
+"{}).get(str(object.id))\">0000000000029</t><br><br>\n"
 "\n"
 "                    Vi beklager ulejligheden.<br><br>\n"
 "                    Med venlig hilsen\n"
@@ -626,8 +625,8 @@ msgid ""
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
 "    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
-"        Hej <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>"
-",<br><br>\n"
+"        Hej <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>,"
+"<br><br>\n"
 "        <t t-if=\"hasattr(object, 'delivery_type') and object.delivery_type "
 "== 'in_store'\">\n"
 "            Din ordre er afhentet.\n"
@@ -643,8 +642,8 @@ msgstr ""
 "                <t t-set=\"multiple_carrier_tracking\" t-"
 "value=\"object.get_multiple_carrier_tracking()\"></t>\n"
 "                <t t-if=\"multiple_carrier_tracking\">\n"
-"                    <t t-foreach=\"multiple_carrier_tracking\" t-as=\"line\">"
-"\n"
+"                    <t t-foreach=\"multiple_carrier_tracking\" t-"
+"as=\"line\">\n"
 "                        <br><a t-att-href=\"line[1]\" target=\"_blank\" t-"
 "out=\"line[0] or ''\"></a>\n"
 "                    </t>\n"
@@ -2191,8 +2190,8 @@ msgstr "Løs vægt"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.ir_module_module_action_delivery_provider_modules
-msgid "Buy Odoo Enterprise now to get more providers."
-msgstr "Køb Odoo Enterprise nu for at få flere udbydere."
+msgid "Install a delivery module to get more providers."
+msgstr ""
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__product_template__store_by__lot
@@ -3106,7 +3105,7 @@ msgstr "Den dato, de resulterende flytninger dateres."
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking__date_done
 msgid "Date at which the transfer has been processed or cancelled."
-msgstr "Dato hvor overførslen er blevet behandlet eller annulleret"
+msgstr "Dato hvor overførslen er blevet behandlet eller annulleret."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_warehouse_orderpoint__deadline_date
@@ -3283,10 +3282,10 @@ msgstr "Standard ruter gennem lageret"
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_orderpoint
 msgid ""
-"Define a minimum stock rule so that Odoo automatically creates requests for "
+"Define a minimum stock rule so that Webdoo automatically creates requests for "
 "quotations or confirmed manufacturing orders to resupply your stock."
 msgstr ""
-"Definér en minimumslagerregel, så Odoo automatisk opretter "
+"Definér en minimumslagerregel, så Webdoo automatisk opretter "
 "tilbudsanmodninger eller bekræftede produktionsordrer for at genopfylde dit "
 "lager."
 
@@ -3299,14 +3298,14 @@ msgstr "Definér et nyt varehus"
 #: model_terms:ir.actions.act_window,help:stock.action_location_form
 msgid ""
 "Define your locations to reflect your warehouse structure and\n"
-"            organization. Odoo is able to manage physical locations\n"
+"            organization. Webdoo is able to manage physical locations\n"
 "            (warehouses, shelves, bin, etc), partner locations (customers,\n"
 "            vendors) and virtual locations which are the counterpart of\n"
 "            the stock operations like the manufacturing orders\n"
 "            consumptions, inventories, etc."
 msgstr ""
 "Definér dine lokationer til at afspejle din varehus struktur og "
-"organisering. Odoo kan administrere fysiske lokationer\n"
+"organisering. Webdoo kan administrere fysiske lokationer\n"
 "(varehuse, hylder, kasser, osv), partner lokationer (kunder, \n"
 "forhandlere) og virtuelle lokationer, som er modparten af lager operationer "
 "så som produktionsordre, forbrug, inventarer, osv."
@@ -3689,7 +3688,7 @@ msgstr "Detaljeret operationer"
 #: model_terms:ir.ui.view,arch_db:stock.stock_move_view_list_from_batch
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
 msgid "Details"
-msgstr "Detaljer:"
+msgstr "Detaljer"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move__show_details_visible
@@ -3974,12 +3973,12 @@ msgstr "Aktivér batch-, bølge- og klyngeoverførsler"
 #. module: stock
 #: model_terms:digest.tip,tip_description:stock.digest_tip_stock_0
 msgid ""
-"Enjoy a quick-paced experience with the Odoo barcode app. It is blazing fast "
+"Enjoy a quick-paced experience with the Webdoo barcode app. It is blazing fast "
 "and works even without a stable internet connection. It supports all flows: "
 "inventory adjustments, batch picking, moving lots or pallets, low inventory "
 "checks, etc. Go to the \"Apps\" menu to activate the barcode interface."
 msgstr ""
-"Nyd en hurtig oplevelse med Odoo stregkode applikationen. Den er lynende "
+"Nyd en hurtig oplevelse med Webdoo stregkode applikationen. Den er lynende "
 "hurtig, og virker selv uden en stabil internet forbindelse. Den understøtter "
 "alle flows: Lagerjusteringer, parti pluk, lot og palle flyt, lav lager tjek, "
 "osv. Gå til \"Apps\" menuen for at aktivere stregkode interfacet."
@@ -4010,15 +4009,15 @@ msgstr ""
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_location_form
 msgid ""
-"Every stock operation in Odoo moves the products from one\n"
+"Every stock operation in Webdoo moves the products from one\n"
 "            location to another one.  For instance, if you receive products\n"
-"            from a vendor, Odoo will move products from the Vendor\n"
+"            from a vendor, Webdoo will move products from the Vendor\n"
 "            location to the Stock location. Each report can be performed on\n"
 "            physical, partner or virtual locations."
 msgstr ""
-"Alle lager operationer i Odoo flytter produkterne fra en\n"
+"Alle lager operationer i Webdoo flytter produkterne fra en\n"
 "            lokation til en anden. For eksempel hvis du modtager produkter\n"
-"            fra en forhandler, vil Odoo flytte produkterne fra "
+"            fra en forhandler, vil Webdoo flytte produkterne fra "
 "forhandlerens \n"
 "            lokation til en lager lokation. Hver rapport kan udføres på "
 "fysiske, \n"
@@ -4471,7 +4470,8 @@ msgstr "Gujarat"
 #. odoo-javascript
 #: code:addons/stock/static/src/client_actions/multi_print.js:0
 msgid "HTML reports cannot be auto-printed, skipping report: %s"
-msgstr "HTML-rapporter kan ikke udskrives automatisk; springer rapport over: %s"
+msgstr ""
+"HTML-rapporter kan ikke udskrives automatisk; springer rapport over: %s"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
@@ -4694,7 +4694,7 @@ msgstr ""
 msgid "If checked, when this move is cancelled, cancel the linked move too"
 msgstr ""
 "Hvis afkrydset, når denne flytning annulleres, skal den forbundne flytning "
-"også."
+"også annulleres"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move_line__result_package_id
@@ -4756,82 +4756,82 @@ msgstr "Om brugeren kan se det forventede antal eller ej"
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_delivery_slip
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the delivery slip "
+"If this checkbox is ticked, Webdoo will automatically print the delivery slip "
 "of a picking when it is validated."
 msgstr ""
-"Hvis dette felt er markeret, udskriver Odoo automatisk en pluknings "
+"Hvis dette felt er markeret, udskriver Webdoo automatisk en pluknings "
 "følgeseddel, når den er afsluttet."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_lot_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the lot/SN labels "
+"If this checkbox is ticked, Webdoo will automatically print the lot/SN labels "
 "of a picking when it is validated."
 msgstr ""
-"Når dette felt er markeret, udskiver Odoo automatisk parti- og "
+"Når dette felt er markeret, udskiver Webdoo automatisk parti- og "
 "serienummeretiketter for en plukning, når den er godkendt."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_package_label
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the package label "
+"If this checkbox is ticked, Webdoo will automatically print the package label "
 "when \"Put in Pack\" button is used."
 msgstr ""
-"Når dette felt er markeret, udskiver Odoo automatisk pakkeetiketten for en "
+"Når dette felt er markeret, udskiver Webdoo automatisk pakkeetiketten for en "
 "plukning, når du trykker på \"Læg i pakke\"."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_packages
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the packages and "
+"If this checkbox is ticked, Webdoo will automatically print the packages and "
 "their contents of a picking when it is validated."
 msgstr ""
-"Når dette felt er markeret, udskriver Odoo automatisk pakkerne og deres "
+"Når dette felt er markeret, udskriver Webdoo automatisk pakkerne og deres "
 "indhold for en plukning, når den godkendes."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_product_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the product labels "
+"If this checkbox is ticked, Webdoo will automatically print the product labels "
 "of a picking when it is validated."
 msgstr ""
-"Når dette felt er markeret, udskriver Odoo automatisk pakkeetiketterne for "
+"Når dette felt er markeret, udskriver Webdoo automatisk pakkeetiketterne for "
 "en plukning, når den er godkendt."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_reception_report_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the reception "
+"If this checkbox is ticked, Webdoo will automatically print the reception "
 "report labels of a picking when it is validated."
 msgstr ""
-"Når dette felt er markeret, udskriver Odoo automatisk modtagelsesrapportens "
+"Når dette felt er markeret, udskriver Webdoo automatisk modtagelsesrapportens "
 "etiketter for en plukning, når den er godkendt."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_reception_report
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the reception "
+"If this checkbox is ticked, Webdoo will automatically print the reception "
 "report of a picking when it is validated and has assigned moves."
 msgstr ""
-"Når dette felt er markeret, udskriver Odoo automatisk modtagelsesrapporten "
+"Når dette felt er markeret, udskriver Webdoo automatisk modtagelsesrapporten "
 "for en plukning, når den er godkendt og har tildelte bevægelser."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_return_slip
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the return slip of "
+"If this checkbox is ticked, Webdoo will automatically print the return slip of "
 "a picking when it is validated."
 msgstr ""
-"Når dette felt er markeret, udskriver Odoo automatisk returneringssedlen for "
+"Når dette felt er markeret, udskriver Webdoo automatisk returneringssedlen for "
 "en plukning, når den er godkendt."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_show_allocation_report
 msgid ""
-"If this checkbox is ticked, Odoo will automatically show the allocation "
+"If this checkbox is ticked, Webdoo will automatically show the allocation "
 "report (if there are moves to allocate to) when validating."
 msgstr ""
-"Hvis dette felt er markeret, viser Odoo automatisk allokeringsrapporten "
+"Hvis dette felt er markeret, viser Webdoo automatisk allokeringsrapporten "
 "(hvis der er flytninger at allokere til) ved validering."
 
 #. module: stock
@@ -6825,14 +6825,14 @@ msgstr "Oktober"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
 msgid ""
-"Odoo opens a PDF preview by default. If you (Enterprise users only) want to "
+"Webdoo opens a PDF preview by default. If you (Enterprise users only) want to "
 "print instantly,\n"
 "                                        install the IoT App on a computer "
 "that is on the same local network as the\n"
 "                                        barcode operator and configure the "
 "routing of the reports."
 msgstr ""
-"Odoo åbner som standard en PDF-forhåndsvisning. Hvis du (kun Enterprise-"
+"Webdoo åbner som standard en PDF-forhåndsvisning. Hvis du (kun Enterprise-"
 "brugere) vil udskrive med det samme,\n"
 "                                        skal du installere IoT-appen på en "
 "computer, der er på samme lokale netværk som\n"
@@ -8566,7 +8566,7 @@ msgstr "Modtag, kvalitetskontrollér og opbevar derefter (3 trin)"
 #. odoo-python
 #: code:addons/stock/models/product.py:0
 msgid "Received Qty"
-msgstr "Modtaget ant."
+msgstr "Modtaget antal"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
@@ -10331,8 +10331,8 @@ msgid ""
 "Store and retrieve information regarding every Lot/Serial Number (condition, "
 "product info, ...)."
 msgstr ""
-"Gem og hent oplysninger om hvert parti/serienummer (tilstand, produktinfo "
-"...)."
+"Gem og hent oplysninger om hvert parti/serienummer (tilstand, "
+"produktinfo ...)."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_res_config_settings__group_stock_multi_locations
@@ -10369,7 +10369,7 @@ msgstr "Foreslå"
 #: model:ir.actions.act_window,name:stock.action_orderpoint_suggest
 #: model_terms:ir.ui.view,arch_db:stock.stock_orderpoint_suggest_form
 msgid "Suggest Min-Max"
-msgstr "Foreslå min./maks."
+msgstr "Foreslå min./maks"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_picking_batch
@@ -11943,6 +11943,7 @@ msgstr "Afventer overførsler"
 #: model:ir.model.fields,field_description:stock.field_stock_rule__warehouse_id
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse__name
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__warehouse_id
+#: model_terms:ir.ui.view,arch_db:stock.quant_search_view
 #: model_terms:ir.ui.view,arch_db:stock.replenishment_option_tree_view
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:stock.stock_reorder_report_search
@@ -12166,9 +12167,9 @@ msgid ""
 "b> are created from <b>%(source_location)s</b> to fulfill the need. %"
 "(suffix)s"
 msgstr ""
-"Når der er brug for produkter på <b>%(destination)s</b>, <br> <b>%(operation)"
-"s</b> oprettes fra <b>%(source_location)s</b> for at dække behovet. %(suffix)"
-"s"
+"Når der er brug for produkter på <b>%(destination)s</b>, <br> <b>%"
+"(operation)s</b> oprettes fra <b>%(source_location)s</b> for at dække "
+"behovet. %(suffix)s"
 
 #. module: stock
 #. odoo-python
@@ -12177,8 +12178,8 @@ msgid ""
 "When products arrive in <b>%(source_location)s</b>, <br> <b>%(operation)s</"
 "b> are created to send them to <b>%(destination)s</b>."
 msgstr ""
-"Når produkter ankommer til <b>%(source_location)s</b>, <br> <b>%(operation)"
-"s</b> oprettes for at sende dem til <b>%(destination)s</b>."
+"Når produkter ankommer til <b>%(source_location)s</b>, <br> <b>%"
+"(operation)s</b> oprettes for at sende dem til <b>%(destination)s</b>."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_rule__location_dest_from_rule

@@ -5,10 +5,10 @@
     'name': 'Website',
     'category': 'Website/Website',
     'sequence': 20,
+    'version': '1.1',  # Webdoo: migrations/1.1 mueve digest a website_digest
     'summary': 'Enterprise website builder',
     'website': 'https://www.odoo.com/app/website',
     'depends': [
-        'digest',
         'web',
         'html_editor',
         'http_routing',
@@ -35,7 +35,6 @@
         'data/mail_mail_data.xml',
         'data/website_data.xml',
         'data/website_visitor_cron.xml',
-        'data/digest_data.xml',
         'views/website_technical_views.xml',
         'views/website_templates.xml',
         'views/theme_colors_preview.xml',
@@ -256,7 +255,6 @@
         'views/ir_model_views.xml',
         'views/res_partner_views.xml',
         'views/neutralize_views.xml',
-        'views/digest_digest_views.xml',
         'wizard/base_language_install_views.xml',
         'wizard/blocked_third_party_domains.xml',
         'wizard/website_robots.xml',

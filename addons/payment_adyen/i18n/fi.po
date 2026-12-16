@@ -521,7 +521,7 @@ msgstr "Maksutapahtuman %s tallentaminen epäonnistui."
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "Tapahtuman lukeminen tai mitätöinti saattaa kestää muutaman hetken\n"
 "                    ennen kuin Adyen on käsitellyt sen. Tämän jälkeen "

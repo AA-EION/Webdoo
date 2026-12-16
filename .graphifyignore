@@ -1,0 +1,15 @@
+# Webdoo: grafo del código que queda tras la poda (tools/webdoo/prune.py)
+**/i18n/
+**/tests/
+**/static/lib/
+**/static/tests/
+**/*.po
+**/*.pot
+addons/l10n_*/
+odoo/addons/test_*/
+addons/test_*/
+doc/
+debian/
+setup/
+skills/
+graphify-out/

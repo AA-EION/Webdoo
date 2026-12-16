@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_webdoo_usage_system,webdoo.usage system,webdoo.usage,base.group_system,r,
+access_webdoo_usage_limit_system,webdoo.usage.limit system,webdoo.usage.limit,base.group_system,crud,

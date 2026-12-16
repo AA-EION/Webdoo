@@ -516,10 +516,10 @@ msgstr "Capturarea tranzacției %s a eșuat."
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "Capturarea sau anularea tranzacției poate dura câteva minute pentru a fi "
-"procesată de Adyen și reflectată în Odoo."
+"procesată de Adyen și reflectată în Webdoo."
 
 #. module: payment_adyen
 #. odoo-python

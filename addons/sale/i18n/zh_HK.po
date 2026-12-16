@@ -97,7 +97,7 @@ msgstr ""
 #: model:mail.template,body_html:sale.mail_template_sale_confirmation
 msgid ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
-"                    <t t-set=\"color\" t-value=\"object.company_id.email_secondary_color or '#875A7B'\"></t>\n"
+"                    <t t-set=\"color\" t-value=\"object.company_id.email_secondary_color or '#000000'\"></t>\n"
 "                    <t t-if=\"'website_id' in object and object.website_id\" t-set=\"logo_src\" t-value=\"object.website_id.image_url(object.website_id, 'logo')\"></t>\n"
 "                    <t t-else=\"\" t-set=\"logo_src\" t-valuef=\"/logo.png?company=#{object.company_id.id}\"></t>\n"
 "                    <img t-att-src=\"logo_src\" style=\"display: block; height: 50px; margin: 0 0 16px;\" alt=\"Logo\">\n"

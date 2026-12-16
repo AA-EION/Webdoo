@@ -22,7 +22,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-11-20 10:10+0000\n"
+"PO-Revision-Date: 2026-12-07 07:47+0000\n"
 "Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
 "Language-Team: German <https://translate.odoo.com/projects/odoo-20/website/"
 "de/>\n"
@@ -763,30 +763,27 @@ msgstr "50 m"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_card
 msgid ""
-"50,000+ companies run Odoo <br class=\"d-none d-lg-inline\"/>to grow their "
-"businesses."
+"Join the companies that <br class=\"d-none d-lg-inline\"/>grow their "
+"business with us."
 msgstr ""
-"Mehr als 50.000 Unternehmen nutzen Odoo,<br class=\"d-none d-lg-inline\"/> "
-"um ihr Geschäft auszubauen."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_call_to_action
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
-msgid "50,000+ companies run Odoo to grow their businesses."
-msgstr "Mehr als 50.000 Unternehmen nutzen Odoo, um ihr Geschäft auszubauen."
+msgid "Join the companies that grow their business with us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_box
 #: model_terms:ir.ui.view,arch_db:website.s_cta_centered
-msgid "50,000+ companies run Odoo<br/>to grow their businesses."
+msgid "Join the companies that<br/>grow their business with us."
 msgstr ""
-"Mehr als 50.000 Unternehmen nutzen Odoo,<br/>um ihr Geschäft auszubauen."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mobile
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mockups
-msgid "50,000+ companies trust Odoo."
-msgstr "Mehr als 50.000 Unternehmen vertrauen Odoo."
+msgid "Companies trust us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -876,8 +873,8 @@ msgid ""
 "email\">info@yourcompany.example.com</a>"
 msgstr ""
 "<a class=\"o_translate_inline\" href=\"mail-"
-"to:info@ihrunternehmen.beispiel.com\" title=\"Send an "
-"email\">info@ihrunternehmen.beispiel.com</a>"
+"to:info@ihrunternehmen.beispiel.com\" title=\"Send an email\">"
+"info@ihrunternehmen.beispiel.com</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
@@ -885,9 +882,8 @@ msgid ""
 "<a class=\"o_translate_inline\" "
 "href=\"mailto:info@yourcompany.example.com\">info@yourcompany.example.com</a>"
 msgstr ""
-"<a class=\"o_translate_inline\" "
-"href=\"mailto:info@yourcompany.example.com\">info@ihrunternehmen.beispiel.com</"
-"a>"
+"<a class=\"o_translate_inline\" href=\"mailto:info@yourcompany.example.com\">"
+"info@ihrunternehmen.beispiel.com</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_contact_info
@@ -915,8 +911,8 @@ msgid ""
 "                        <a href=\"#\" class=\"btn btn-secondary mb-2 "
 "o_translate_inline\">Learn more</a>"
 msgstr ""
-"<a href=\"#\" class=\"btn btn-primary mb-2 o_translate_inline\">Loslegen</"
-"a>\n"
+"<a href=\"#\" class=\"btn btn-primary mb-2 o_translate_inline\">Loslegen</a>"
+"\n"
 "                        <a href=\"#\" class=\"btn btn-secondary mb-2 "
 "o_translate_inline\">Mehr erfahren</a>"
 
@@ -926,15 +922,14 @@ msgid ""
 "<a href=\"#\" class=\"btn btn-primary o_translate_inline\" "
 "role=\"button\">More details</a>"
 msgstr ""
-"<a href=\"#\" class=\"btn btn-primary o_translate_inline\" "
-"role=\"button\">Weitere Infos</a>"
+"<a href=\"#\" class=\"btn btn-primary o_translate_inline\" role=\"button\">"
+"Weitere Infos</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_image_text_full
 msgid ""
 "<a href=\"#\" class=\"btn btn-primary o_translate_inline\">Get started</a>"
-msgstr ""
-"<a href=\"#\" class=\"btn btn-primary o_translate_inline\">Loslegen</a>"
+msgstr "<a href=\"#\" class=\"btn btn-primary o_translate_inline\">Loslegen</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_image_text_box
@@ -976,8 +971,7 @@ msgstr "<a href=\"#\" class=\"o_translate_inline btn btn-primary\">Kontakt</a>"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_banner_categories
 msgid "<a href=\"#\" class=\"o_translate_inline text-reset\">Shop all →</a>"
-msgstr ""
-"<a href=\"#\" class=\"o_translate_inline text-reset\">Alle kaufen →</a>"
+msgstr "<a href=\"#\" class=\"o_translate_inline text-reset\">Alle kaufen →</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_ecomm_categories_showcase
@@ -985,8 +979,8 @@ msgid ""
 "<a href=\"#\" role=\"button\" class=\"btn btn-secondary "
 "o_translate_inline\">View All</a>"
 msgstr ""
-"<a href=\"#\" role=\"button\" class=\"btn btn-secondary "
-"o_translate_inline\">Alle anzeigen</a>"
+"<a href=\"#\" role=\"button\" class=\"btn btn-secondary o_translate_inline\">"
+"Alle anzeigen</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_table_of_content
@@ -1024,8 +1018,8 @@ msgstr ""
 "halten, was wir versprechen</a>\n"
 "                        <a href=\"#table_of_content_heading_1_3\" "
 "class=\"o_translate_inline table_of_content_link list-group-item list-group-"
-"item-action py-2 border-0 rounded-0 "
-"table_of_content_link_depth_1\">Anpassungstool</a>\n"
+"item-action py-2 border-0 rounded-0 table_of_content_link_depth_1\">"
+"Anpassungstool</a>\n"
 "                        <a href=\"#table_of_content_heading_1_4\" "
 "class=\"o_translate_inline table_of_content_link list-group-item list-group-"
 "item-action py-2 border-0 rounded-0 table_of_content_link_depth_0\">Design-"
@@ -1036,8 +1030,8 @@ msgstr ""
 "System</a>\n"
 "                        <a href=\"#table_of_content_heading_1_6\" "
 "class=\"o_translate_inline table_of_content_link list-group-item list-group-"
-"item-action py-2 border-0 rounded-0 "
-"table_of_content_link_depth_1\">Bootstrap-basierte Vorlagen</a>"
+"item-action py-2 border-0 rounded-0 table_of_content_link_depth_1\">"
+"Bootstrap-basierte Vorlagen</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -1297,8 +1291,8 @@ msgid ""
 "<i class=\"oi oi-2x text-primary\" data-icon=\"arrow_forward\" title=\"URL\"/"
 ">"
 msgstr ""
-"<i class=\"oi oi-2x text-primary\" data-icon=\"arrow_forward\" title=\"URL\"/"
-">"
+"<i class=\"oi oi-2x text-primary\" data-icon=\"arrow_forward\" "
+"title=\"URL\"/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.protected_403
@@ -1576,8 +1570,8 @@ msgid ""
 ">\n"
 "                            <b>Guides</b>"
 msgstr ""
-"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-icon=\"map\"/"
-">\n"
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-icon=\"map\"/>"
+"\n"
 "                            <b>Leitfäden</b>"
 
 #. module: website
@@ -1598,8 +1592,8 @@ msgid ""
 ">\n"
 "                            <b>Products</b>"
 msgstr ""
-"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-icon=\"sell\"/"
-">\n"
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-icon=\"sell\"/>"
+"\n"
 "                            <b>Produkte</b>"
 
 #. module: website
@@ -1609,8 +1603,8 @@ msgid ""
 ">\n"
 "                            <b>Customers</b>"
 msgstr ""
-"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-icon=\"star\"/"
-">\n"
+"<i class=\"s_mega_menu_little_icons_icon oi oi-fw me-2\" data-icon=\"star\"/>"
+"\n"
 "                            <b>Kunden</b>"
 
 #. module: website
@@ -1652,8 +1646,8 @@ msgid ""
 "<i class=\"s_mega_menu_thumbnails_icon oi me-2\" data-icon=\"deployed_code\"/"
 "> Free returns"
 msgstr ""
-"<i class=\"s_mega_menu_thumbnails_icon oi me-2\" data-icon=\"deployed_code\"/"
-"> Kostenlose Retouren"
+"<i class=\"s_mega_menu_thumbnails_icon oi me-2\" data-"
+"icon=\"deployed_code\"/> Kostenlose Retouren"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_thumbnails
@@ -1971,9 +1965,9 @@ msgid ""
 "                            UI elements\n"
 "                        </span>"
 msgstr ""
-"<span class=\"badge o_website_theme_colors_preview_label align-self-start "
-"mb-2\" style=\"--badge-border-color: #cccccc; --badge-bg: white; --badge-"
-"color: black;\">\n"
+"<span class=\"badge o_website_theme_colors_preview_label align-self-start mb-"
+"2\" style=\"--badge-border-color: #cccccc; --badge-bg: white; --badge-color: "
+"black;\">\n"
 "                            UI-Elemente\n"
 "                       </span>"
 
@@ -1991,10 +1985,10 @@ msgstr ""
 "<span class=\"badge text-bg-success\">Erfolg</span>\n"
 "                                    <span class=\"badge text-bg-info\">Info</"
 "span>\n"
-"                                    <span class=\"badge text-bg-"
-"warning\">Warnung</span>\n"
-"                                    <span class=\"badge text-bg-"
-"danger\">Fehler</span>"
+"                                    <span class=\"badge text-bg-warning\">"
+"Warnung</span>\n"
+"                                    <span class=\"badge text-bg-danger\">"
+"Fehler</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_projects_list
@@ -2156,8 +2150,7 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_accordion
 msgid "<span class=\"flex-grow-1\">What is your return policy ?</span>"
-msgstr ""
-"<span class=\"flex-grow-1\">Wie lauten Ihre Rückgabebedingungen?</span>"
+msgstr "<span class=\"flex-grow-1\">Wie lauten Ihre Rückgabebedingungen?</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_accordion
@@ -2375,8 +2368,8 @@ msgid ""
 msgstr ""
 "<span class=\"o_dot o_not_editable position-absolute translate-middle-x "
 "rounded-circle pe-none\" contenteditable=\"false\"/>\n"
-"                        <small class=\"text-muted\">22. Dezember 2024</"
-"small>\n"
+"                        <small class=\"text-muted\">22. Dezember 2024</small>"
+"\n"
 "                        <strong>Erweiterte Analytics-Tools hinzugefügt</"
 "strong>"
 
@@ -2391,8 +2384,8 @@ msgid ""
 msgstr ""
 "<span class=\"o_dot o_not_editable position-absolute translate-middle-x "
 "rounded-circle pe-none\" contenteditable=\"false\"/>\n"
-"                        <small class=\"text-muted\">11. Februar 2024</"
-"small>\n"
+"                        <small class=\"text-muted\">11. Februar 2024</small>"
+"\n"
 "                        <strong>Verbesserte Benutzeroberfläche für eine "
 "optimierte Navigation</strong>"
 
@@ -2449,8 +2442,8 @@ msgid ""
 "\">Our company was founded ten years ago around a common dream made by our "
 "founders.</span>"
 msgstr ""
-"<span class=\"o_rfs\" style=\"font-size: clamp(8px, 1em + 0.4505vw, 400px);"
-"\">Unser Unternehmen wurde vor zehn Jahren aus einem gemeinsamen Traum "
+"<span class=\"o_rfs\" style=\"font-size: clamp(8px, 1em + 0.4505vw, 400px)"
+";\">Unser Unternehmen wurde vor zehn Jahren aus einem gemeinsamen Traum "
 "unserer Gründer heraus gegründet.</span>"
 
 #. module: website
@@ -2459,8 +2452,8 @@ msgid ""
 "<span class=\"o_rfs\" style=\"font-size: clamp(8px, 1em + 4.2272vw, 400px);"
 "\">PORTFOLIO</span>"
 msgstr ""
-"<span class=\"o_rfs\" style=\"font-size: clamp(8px, 1em + 4.2272vw, 400px);"
-"\">PORTFOLIO</span>"
+"<span class=\"o_rfs\" style=\"font-size: clamp(8px, 1em + 4.2272vw, 400px)"
+";\">PORTFOLIO</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_website_form_bold
@@ -2468,8 +2461,8 @@ msgid ""
 "<span class=\"o_rfs\" style=\"font-size: clamp(8px, 1em + 8.2563vw, 400px);"
 "\">Contact us.</span>"
 msgstr ""
-"<span class=\"o_rfs\" style=\"font-size: clamp(8px, 1em + 8.2563vw, 400px);"
-"\">Kontaktieren Sie uns.</span>"
+"<span class=\"o_rfs\" style=\"font-size: clamp(8px, 1em + 8.2563vw, 400px)"
+";\">Kontaktieren Sie uns.</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.website_search_box
@@ -2479,8 +2472,8 @@ msgid ""
 "                <span class=\"visually-hidden\">Loading...</span>\n"
 "            </span>"
 msgstr ""
-"<span class=\"o_search_spinner d-none spinner-border spinner-border-sm "
-"text-500\" style=\"--spinner-border-width: 0.1em;\" role=\"status\">\n"
+"<span class=\"o_search_spinner d-none spinner-border spinner-border-sm text-"
+"500\" style=\"--spinner-border-width: 0.1em;\" role=\"status\">\n"
 "                <span class=\"visually-hidden\">Wird geladen …</span>\n"
 "            </span>"
 
@@ -2495,8 +2488,8 @@ msgid ""
 msgstr ""
 "<span class=\"o_small-fs\">\n"
 "                                            <strong>Iris DOE</strong><br/>\n"
-"                                            <span class=\"text-"
-"muted\">Managerin bei MeinUnternehmen</span>\n"
+"                                            <span class=\"text-muted\">"
+"Managerin bei MeinUnternehmen</span>\n"
 "                                        </span>"
 
 #. module: website
@@ -2540,8 +2533,8 @@ msgid ""
 msgstr ""
 "<span class=\"o_small-fs\">\n"
 "                                        Spezialist für Möbeldesign\n"
-"                                        <br/><br/><br/><br/><br/><br/><br/"
-"><br/><br/><br/><br/>\n"
+"                                        <br/><br/><br/><br/><br/><br/><br/>"
+"<br/><br/><br/><br/>\n"
 "                                    </span>"
 
 #. module: website
@@ -2719,8 +2712,8 @@ msgid ""
 msgstr ""
 "<span class=\"s_badge badge text-bg-secondary o_animable\" data-"
 "name=\"Badge\" data-vxml=\"001\">\n"
-"        <i class=\"oi oi-fw oi-filled o_not-animable\" data-icon=\"folder\"/"
-">Kategorie\n"
+"        <i class=\"oi oi-fw oi-filled o_not-animable\" data-icon=\"folder\"/>"
+"Kategorie\n"
 "   </span>"
 
 #. module: website
@@ -2771,8 +2764,8 @@ msgid ""
 "<span class=\"s_website_form_field_description small form-text text-"
 "muted\">We typically respond within 1-2 business days.</span>"
 msgstr ""
-"<span class=\"s_website_form_field_description small form-text text-"
-"muted\">Wir antworten in der Regel innerhalb von 1–2 Werktagen.</span>"
+"<span class=\"s_website_form_field_description small form-text text-muted\">"
+"Wir antworten in der Regel innerhalb von 1–2 Werktagen.</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -2934,8 +2927,8 @@ msgid ""
 msgstr ""
 "<span style=\"font-size: 10.75rem;\">\n"
 "                        <font class=\"text-gradient\" style=\"background-"
-"image: linear-gradient(0deg, var(--o-color-4) 25%, var(--o-color-5) 90%);"
-"\">\n"
+"image: linear-gradient(0deg, var(--o-color-4) 25%, var(--o-color-5) 90%);\">"
+"\n"
 "                            87 %\n"
 "                        </font>\n"
 "                    </span>"
@@ -2954,8 +2947,8 @@ msgid ""
 "HEADLINE\n"
 "                        </span>"
 msgstr ""
-"<span style=\"font-size: clamp(8px, 1em + 1.657vw, 400px);\" "
-"class=\"o_rfs\">\n"
+"<span style=\"font-size: clamp(8px, 1em + 1.657vw, 400px);\" class=\"o_rfs\">"
+"\n"
 "                            <font class=\"bg-o-color-1\">EIN PRÄGNANTER</"
 "font> TITEL\n"
 "                        </span>"
@@ -3486,8 +3479,7 @@ msgstr "Eine Liste mit kommagetrennten Feldnamen"
 #. odoo-python
 #: code:addons/website/models/website_menu.py:0
 msgid "A mega menu cannot have a parent or child menu."
-msgstr ""
-"Ein Mega-Menü kann kein übergeordnetes oder untergeordnetes Menü haben."
+msgstr "Ein Mega-Menü kann kein übergeordnetes oder untergeordnetes Menü haben."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_product_catalog
@@ -3759,8 +3751,8 @@ msgid ""
 "Add 3rd-party service domains <em>(\"www.example.com\" or \"example.com\")</"
 "em>, one per line."
 msgstr ""
-"Fügen Sie Domains für Dienste von Drittanbietern hinzu "
-"<em>(„www.beispiel.com“ oder „beispiel.com“)</em>, eine pro Zeile."
+"Fügen Sie Domains für Dienste von Drittanbietern hinzu <em>(„www.beispiel.com"
+"“ oder „beispiel.com“)</em>, eine pro Zeile."
 
 #. module: website
 #. odoo-javascript
@@ -4505,8 +4497,8 @@ msgid ""
 "Analyzing the numbers behind our success: <br class=\"d-none d-xxl-inline\"/"
 ">an in-depth look at the key metrics driving our company's achievements"
 msgstr ""
-"Analyse der Zahlen hinter unserem Erfolg: <br class=\"d-none d-xxl-inline\"/"
-">ein genauerer Blick auf die wichtigsten Kennzahlen, die die Erfolge unseres "
+"Analyse der Zahlen hinter unserem Erfolg: <br class=\"d-none d-xxl-inline\"/>"
+"ein genauerer Blick auf die wichtigsten Kennzahlen, die die Erfolge unseres "
 "Unternehmens vorantreiben"
 
 #. module: website
@@ -5596,8 +5588,7 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.view_edit_third_party_domains
 msgid "By default, the domains of the following services are already blocked:"
-msgstr ""
-"Standardmäßig sind die Domains der folgenden Dienste bereits blockiert:"
+msgstr "Standardmäßig sind die Domains der folgenden Dienste bereits blockiert:"
 
 #. module: website
 #. odoo-javascript
@@ -6045,10 +6036,8 @@ msgstr "Diagrammdaten"
 #: model_terms:ir.ui.view,arch_db:website.s_form_aside
 msgid ""
 "Chat with us through or fill in this form to get information about anything "
-"related to Odoo apps, services, our company."
+"related to our products, services, our company."
 msgstr ""
-"Chatten Sie it uns oder füllen Sie dieses Formular aus, um weitere "
-"Informationen zu den Odoo-Apps sowie Services oder zu unserem Unternehmen."
 
 #. module: website
 #: model:website.configurator.feature,description:website.feature_module_live_chat
@@ -7607,8 +7596,8 @@ msgid ""
 "message. Click on the picture to change its <em>rounded corner</em> style."
 msgstr ""
 "Löschen Sie das obige Bild oder ersetzen Sie es durch ein Bild, das Ihre "
-"Botschaft veranschaulicht. Klicken Sie auf das Bild, um den Stil der "
-"<em>abgerundeten Ecken</em> zu ändern."
+"Botschaft veranschaulicht. Klicken Sie auf das Bild, um den Stil der <em>"
+"abgerundeten Ecken</em> zu ändern."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_pricelist_cafe
@@ -7718,12 +7707,12 @@ msgstr "Design"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_table_of_content
 msgid ""
-"Design Odoo templates easily with clean HTML and Bootstrap CSS. These "
+"Design Webdoo templates easily with clean HTML and Bootstrap CSS. These "
 "templates offer a responsive, mobile-first design, making them simple to "
 "customize and perfect for any web project, from corporate sites to personal "
 "blogs."
 msgstr ""
-"Entwerfen Sie Odoo-Vorlagen ganz einfach mit HTML und Bootstrap CSS. Diese "
+"Entwerfen Sie Webdoo-Vorlagen ganz einfach mit HTML und Bootstrap CSS. Diese "
 "Vorlagen bieten ein responsives, mobilorientiertes Design, wodurch sie sich "
 "leicht anpassen lassen und sich perfekt für jedes Webprojekt eignen, von "
 "Unternehmensseiten bis hin zu persönlichen Blogs."
@@ -7739,8 +7728,8 @@ msgid ""
 "Design is the intermediary between <strong>information</strong> and "
 "<strong>understanding</strong>"
 msgstr ""
-"Design ist der Vermittler zwischen <strong>Information</strong> und "
-"<strong>Verständnis</strong>"
+"Design ist der Vermittler zwischen <strong>Information</strong> und <strong>"
+"Verständnis</strong>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_services_pack
@@ -8014,8 +8003,8 @@ msgstr ""
 "Entdecken Sie Möbel aus verantwortungsvoller Herkunft, die aus langlebigen "
 "Materialien gefertigt sind und Ihrem Zuhause dauerhaften Komfort sowie "
 "natürliche Schönheit und Wärme verleihen.\n"
-"                       <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/"
-"><br/><br/><br/><br/>"
+"                       <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>"
+"<br/><br/><br/><br/><br/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons_horizontal
@@ -8434,8 +8423,7 @@ msgstr "Seite duplizieren"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_features_grid
 msgid "Duplicate blocks and columns to add more features."
-msgstr ""
-"Duplizieren Sie Blöcke und Spalten, um weitere Funktionen hinzuzufügen."
+msgstr "Duplizieren Sie Blöcke und Spalten, um weitere Funktionen hinzuzufügen."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_process_steps
@@ -10328,8 +10316,8 @@ msgstr "Zur Website"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.layout
-msgid "Go to your Odoo Apps"
-msgstr "Zu Ihren Odoo Apps"
+msgid "Go to your Webdoo Apps"
+msgstr "Zu Ihren Webdoo Apps"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -10413,8 +10401,7 @@ msgstr "Google Tag Manager/Google Analytics"
 #: model:ir.model.fields,help:website.field_res_config_settings__google_search_console
 #: model:ir.model.fields,help:website.field_website__google_search_console
 msgid "Google key, or Enable to access first reply"
-msgstr ""
-"Google-Schlüssel, oder Aktivieren, um auf die erste Antwort zuzugreifen"
+msgstr "Google-Schlüssel, oder Aktivieren, um auf die erste Antwort zuzugreifen"
 
 #. module: website
 #. odoo-javascript
@@ -10561,8 +10548,8 @@ msgstr "Handgefertigte Köstlichkeiten: Alles hausgemacht, nur für Sie."
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
-msgid "Happy Odoo Anniversary!"
-msgstr "Alles Gute zum Odoo-Jubiläum!"
+msgid "Happy Anniversary!"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_avatars
@@ -13874,16 +13861,8 @@ msgstr "Überwachen Sie Google-Suchergebnisse."
 #. module: website
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_0
 msgid ""
-"Monitor your visitors while they are browsing your website with the Odoo "
-"Social app. Engage with them in just a click using a live chat request or a "
-"push notification. If they have completed one of your forms, you can send "
-"them an SMS, or call them right away while they are browsing your website."
+"Monitor your visitors while they are browsing your website. If they have completed one of your forms, you can call them right away while they are browsing your website."
 msgstr ""
-"Überwachen Sie Ihre Besucher, während sie auf Ihrer Website surfen, mit Odoo "
-"Social. Nehmen Sie mit nur einem Klick Kontakt mit ihnen auf, indem Sie eine "
-"Livechat-Anfrage oder eine Push-Benachrichtigung senden. Wenn sie eines "
-"Ihrer Formulare ausgefüllt haben, können Sie ihnen eine SMS schicken oder "
-"sie gleich anrufen, während sie auf Ihrer Website surfen."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -14593,19 +14572,19 @@ msgstr "UNSERE GESCHICHTE"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/website_info_option.xml:0
-msgid "Odoo Information"
-msgstr "Odoo-Information"
+msgid "Webdoo Information"
+msgstr "Webdoo-Information"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/mega_menu_option.xml:0
-msgid "Odoo Menu"
-msgstr "Odoo-Menü"
+msgid "Store Menu"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
-msgid "Odoo Version"
-msgstr "Odoo-Version"
+msgid "Webdoo Version"
+msgstr "Webdoo-Version"
 
 #. module: website
 #: model:ir.module.module,description:base.module_website
@@ -15545,9 +15524,9 @@ msgid ""
 "experience<br/>using our services. We'll be back online soon with plenty of "
 "new features."
 msgstr ""
-"Unsere Website wird derzeit planmäßig gewartet, um Ihre Nutzererfahrung<br/"
-">bei der Nutzung unserer Dienste zu verbessern. Wir sind bald wieder online "
-"– mit vielen neuen Funktionen."
+"Unsere Website wird derzeit planmäßig gewartet, um Ihre Nutzererfahrung<br/>"
+"bei der Nutzung unserer Dienste zu verbessern. Wir sind bald wieder online – "
+"mit vielen neuen Funktionen."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -15823,8 +15802,8 @@ msgid ""
 "Paragraph with <strong>bold</strong>, <span class=\"text-muted\">muted</"
 "span> and <em>italic</em> texts"
 msgstr ""
-"Paragraph mit Text in <strong>fett</strong>, <span class=\"text-"
-"muted\">dezent</span> und <em>kursiv</em>"
+"Paragraph mit Text in <strong>fett</strong>, <span class=\"text-muted\">"
+"dezent</span> und <em>kursiv</em>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.color_combinations_debug_view
@@ -16104,7 +16083,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/snippets/s_website_form/form.js:0
 msgid "Please select at least one option."
-msgstr ""
+msgstr "Bitte wählen Sie mindestens eine Option aus."
 
 #. module: website
 #. odoo-javascript
@@ -17568,8 +17547,8 @@ msgid ""
 "Savor our fresh, local cuisine with a modern twist.<br/>Deliciously crafted "
 "for every taste!"
 msgstr ""
-"Genießen Sie unsere frische, regionale Küche mit modernem Touch.<br/"
-">Köstlich zubereitet für jeden Geschmack!"
+"Genießen Sie unsere frische, regionale Küche mit modernem Touch.<br/>"
+"Köstlich zubereitet für jeden Geschmack!"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_features
@@ -17712,12 +17691,12 @@ msgstr "Besucher suchen"
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_1
 msgid ""
 "Search in the media dialogue when you need photos to illustrate your "
-"website. Odoo's integration with Unsplash, featuring millions of royalty "
+"website. Webdoo's integration with Unsplash, featuring millions of royalty "
 "free and high quality photos, makes it possible for you to get the perfect "
 "picture, in just a few clicks."
 msgstr ""
 "Suchen Sie im Mediendialog, wenn Sie Fotos zur Illustration Ihrer Website "
-"benötigen. Die Integration von Odoo mit Unsplash, das Millionen von "
+"benötigen. Die Integration von Webdoo mit Unsplash, das Millionen von "
 "lizenzfreien und qualitativ hochwertigen Fotos bietet, ermöglicht es Ihnen, "
 "mit wenigen Klicks das perfekte Bild zu finden."
 
@@ -18205,8 +18184,7 @@ msgstr "Sofas kaufen"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_bento_grid
 msgid "Shop today and unlock an exclusive discount!"
-msgstr ""
-"Kaufen Sie noch heute ein und sichern Sie sich einen exklusiven Rabatt!"
+msgstr "Kaufen Sie noch heute ein und sichern Sie sich einen exklusiven Rabatt!"
 
 #. module: website
 #. odoo-javascript
@@ -20099,8 +20077,8 @@ msgid ""
 "to (soft) reset a broken view."
 msgstr ""
 "Dieses Feld wird die aktuelle „arch_db“ vor dem Schreiben darauf speichern.\n"
-"                                                                         Nützlich, "
-"um eine defekte Ansicht (weich) zurückzusetzen."
+"                                                                         "
+"Nützlich, um eine defekte Ansicht (weich) zurückzusetzen."
 
 #. module: website
 #. odoo-javascript
@@ -20232,8 +20210,7 @@ msgstr "Diese Weiterleitung hat keine Auswirkungen, da die URL „"
 #: model_terms:ir.ui.view,arch_db:website.s_numbers_boxed
 #: model_terms:ir.ui.view,arch_db:website.s_numbers_framed
 msgid "This section allows to highlight key statistics."
-msgstr ""
-"In diesem Abschnitt können Sie die wichtigsten Statistiken hervorheben."
+msgstr "In diesem Abschnitt können Sie die wichtigsten Statistiken hervorheben."
 
 #. module: website
 #. odoo-javascript
@@ -20502,13 +20479,13 @@ msgstr "Um sicherzustellen, dass Sie Ihre Änderungen nicht verlieren:"
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_2
 msgid ""
 "To get more visitors, you should target keywords that are often searched in "
-"Google. With the built-in SEO tool, once you define a few keywords, Odoo "
+"Google. With the built-in SEO tool, once you define a few keywords, Webdoo "
 "will recommend you the best keywords to target. Then adapt your title and "
 "description accordingly to boost your traffic."
 msgstr ""
 "Um mehr Besucher zu erhalten, sollten Sie auf Schlüsselwörter abzielen, die "
 "häufig in Google gesucht werden. Mit dem eingebauten SEO-Tool empfiehlt "
-"Ihnen Odoo, sobald Sie ein paar Schlagwörter definiert haben, die besten "
+"Ihnen Webdoo, sobald Sie ein paar Schlagwörter definiert haben, die besten "
 "Schlagwörter, auf die Sie abzielen sollten. Passen Sie dann Ihren Titel und "
 "Ihre Beschreibung entsprechend an, um Ihr Besucheraufkommen zu steigern."
 
@@ -20788,8 +20765,8 @@ msgid ""
 "Translation may differ from original content. Click on \"Edit/Translate\" to "
 "see most recent changes."
 msgstr ""
-"Die Übersetzung kann vom Originalinhalt abweichen. Klicken Sie auf "
-"„Bearbeiten/Übersetzen“, um die neuesten Änderungen anzuzeigen."
+"Die Übersetzung kann vom Originalinhalt abweichen. Klicken Sie auf „"
+"Bearbeiten/Übersetzen“, um die neuesten Änderungen anzuzeigen."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_bento_features
@@ -20813,8 +20790,8 @@ msgid ""
 "Trusted by<br/><font style=\"color: rgb(125, 125, 125);\">World leaders</"
 "font>"
 msgstr ""
-"Vertrauen von <br/><font style=\"color: rgb(125, 125, 125);"
-"\">Weltmarktführern</font>"
+"Vertrauen von <br/><font style=\"color: rgb(125, 125, 125);\">"
+"Weltmarktführern</font>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_references_grid
@@ -21701,8 +21678,8 @@ msgstr "Warteliste"
 #: code:addons/website/static/src/components/resource_editor/resource_editor_warning.xml:0
 msgid "Want to add code on this page? Use the “Embed Code” building block."
 msgstr ""
-"Möchten Sie Code auf dieser Seite hinzufügen? Verwenden Sie den Baustein "
-"„Code einbetten“."
+"Möchten Sie Code auf dieser Seite hinzufügen? Verwenden Sie den Baustein „"
+"Code einbetten“."
 
 #. module: website
 #. odoo-javascript
@@ -21955,8 +21932,8 @@ msgid ""
 "great together."
 msgstr ""
 "Wir wissen, dass jedes Projekt anders ist, aber hier ist eine Liste dessen, "
-"was Sie bei der Zusammenarbeit mit unserem Expertenteam erwarten können.<br/"
-">Wir versprechen Ihnen, dass wir gemeinsam etwas Großartiges schaffen werden."
+"was Sie bei der Zusammenarbeit mit unserem Expertenteam erwarten können.<br/>"
+"Wir versprechen Ihnen, dass wir gemeinsam etwas Großartiges schaffen werden."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cards_soft
@@ -23041,8 +23018,8 @@ msgid ""
 "because you did not provide enough options to retrieve its content.<br/>"
 msgstr ""
 "Ihr dynamisches Snippet wird hier angezeigt … Diese Meldung wird angezeigt, "
-"weil Sie nicht genügend Optionen zum Abrufen des Inhalts angegeben haben.<br/"
-">"
+"weil Sie nicht genügend Optionen zum Abrufen des Inhalts angegeben "
+"haben.<br/>"
 
 #. module: website
 #. odoo-javascript
@@ -23070,9 +23047,9 @@ msgstr "Ihr Instragram-Konto"
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/instagram_option.xml:0
 msgid ""
-"Your Instagram page must be public to be integrated into an Odoo website."
+"Your Instagram page must be public to be integrated into a Webdoo website."
 msgstr ""
-"Ihre Instagram-Seite muss öffentlich sein, um in eine Odoo-Website "
+"Ihre Instagram-Seite muss öffentlich sein, um in eine Webdoo-Website "
 "integriert werden zu können."
 
 #. module: website
@@ -23925,11 +23902,11 @@ msgstr "aus Ihrer Google-Cloud-Konsole."
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"frontend_lang (Odoo)<br/>\n"
-"                                            tz (Odoo)"
+"frontend_lang (Webdoo)<br/>\n"
+"                                            tz (Webdoo)"
 msgstr ""
-"frontend_lang (Odoo)<br/>\n"
-"                                            tz (Odoo)"
+"frontend_lang (Webdoo)<br/>\n"
+"                                            tz (Webdoo)"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -24323,15 +24300,15 @@ msgstr "iPhone"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"im_livechat_previous_operator (Odoo)<br/>\n"
-"                                            utm_campaign (Odoo)<br/>\n"
-"                                            utm_source (Odoo)<br/>\n"
-"                                            utm_medium (Odoo)"
+"im_livechat_previous_operator (Webdoo)<br/>\n"
+"                                            utm_campaign (Webdoo)<br/>\n"
+"                                            utm_source (Webdoo)<br/>\n"
+"                                            utm_medium (Webdoo)"
 msgstr ""
-"im_livechat_previous_operator (Odoo)<br/>\n"
-"                                            utm_campaign (Odoo)<br/>\n"
-"                                            utm_source (Odoo)<br/>\n"
-"                                            utm_medium (Odoo)"
+"im_livechat_previous_operator (Webdoo)<br/>\n"
+"                                            utm_campaign (Webdoo)<br/>\n"
+"                                            utm_source (Webdoo)<br/>\n"
+"                                            utm_medium (Webdoo)"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -24367,11 +24344,9 @@ msgstr "info@ihrunternehmen.beispiel.com"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 msgid ""
-"instance of Odoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://www.odoo.com\">Open Source ERP</a>."
+"instance of Webdoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
+"href=\"https://issensoftware.com\">open source website builder</a>."
 msgstr ""
-"-Instanz von Odoo, dem <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://www.odoo.com\">Open-Source-ERP</a>."
 
 #. module: website
 #. odoo-python
@@ -24792,8 +24767,8 @@ msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
-msgid "session_id (Odoo)<br/>"
-msgstr "session_id (Odoo)<br/>"
+msgid "session_id (Webdoo)<br/>"
+msgstr "session_id (Webdoo)<br/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets

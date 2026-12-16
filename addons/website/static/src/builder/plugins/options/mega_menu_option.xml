@@ -21,7 +21,7 @@
                 <Image class="'w-75 m-auto'" src="'/website/static/src/img/snippets_thumbs/s_mega_menu_menu_image_menu.svg'"/>
             </BuilderSelectItem>
             <BuilderSelectItem
-                title.translate="Odoo Menu"
+                title.translate="Store Menu"
                 actionParam="{
                     view: 'website.s_mega_menu_odoo_menu',
                     templateClass: 's_mega_menu_odoo_menu',

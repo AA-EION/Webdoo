@@ -16,22 +16,24 @@ version_info = (20, 0, 0, FINAL, 0, '')
 series = serie = major_version = '.'.join(str(s) for s in version_info[:2])
 version = series + RELEASE_LEVELS_DISPLAY[version_info[3]] + str(version_info[4] or '') + version_info[5]
 
+# Webdoo: product_name and author stay as in Odoo because the default data and
+# config folders are built from them (~/.local/share/Odoo, appdirs): changing
+# them would move the filestore of existing installs. The visible texts are Webdoo's.
 product_name = 'Odoo'
-description = 'Odoo Server'
-long_desc = '''Odoo is a complete ERP and CRM. The main features are accounting (analytic
-and financial), stock management, sales and purchases management, tasks
-automation, marketing campaigns, help desk, POS, etc. Technical features include
-a distributed server, an object database, a dynamic GUI,
-customizable reports, and XML-RPC interfaces.
+description = 'Webdoo Server'
+long_desc = '''Webdoo is a lightweight, self-hosted website builder based on Odoo
+Community: website editor, themes, optional shop, portal, mail and backend,
+with modules installed from releases and an MCP server for AI tools.
 '''
 classifiers = """Development Status :: 5 - Production/Stable
 License :: OSI Approved :: GNU Lesser General Public License v3
 
 Programming Language :: Python
 """
-url = 'https://www.odoo.com'
+url = 'https://issensoftware.com'
 author = 'OpenERP S.A.'
-author_email = 'info@odoo.com'
+maintainer = 'Issen Software Group'
+author_email = 'contactus@issensoftware.com'
 license = 'LGPL-3'
 
 nt_service_name = "odoo-server-" + series.replace('~','-')

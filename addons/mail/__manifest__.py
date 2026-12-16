@@ -10,7 +10,7 @@
 Chat, mail gateway and private channel.
 =======================================
 
-Communicate with your colleagues/customers/guest within Odoo.
+Communicate with your colleagues/customers/guest within Webdoo.
 
 Discuss/Chat
 ------------
@@ -37,10 +37,10 @@ subtypes),...
 Retrieve incoming email on POP/IMAP servers.
 ============================================
 Enter the parameters of your POP/IMAP account(s), and any incoming emails on
-these accounts will be automatically downloaded into your Odoo system. All
+these accounts will be automatically downloaded into your Webdoo system. All
 POP3/IMAP-compatible servers are supported, included those that require an
 encrypted SSL/TLS connection.
-This can be used to easily create email-based workflows for many email-enabled Odoo documents, such as:
+This can be used to easily create email-based workflows for many email-enabled Webdoo documents, such as:
 
 * CRM Leads/Opportunities
 * CRM Claims
@@ -51,8 +51,8 @@ This can be used to easily create email-based workflows for many email-enabled O
 Just install the relevant application, and you can assign any of these document
 types (Leads, Project Issues) to your incoming email accounts. New emails will
 automatically spawn new documents of the chosen type, so it's a snap to create a
-mailbox-to-Odoo integration. Even better: these documents directly act as mini
-conversations synchronized by email. You can reply from within Odoo, and the
+mailbox-to-Webdoo integration. Even better: these documents directly act as mini
+conversations synchronized by email. You can reply from within Webdoo, and the
 answers will automatically be collected when they come back, and attached to the
 same *conversation* document.
 For more specific needs, you may also assign custom-defined actions
@@ -186,7 +186,6 @@ For more specific needs, you may also assign custom-defined actions
             'mail/static/src/scss/variables/derived_variables.scss',
             'mail/static/src/scss/*.scss',
             'mail/static/lib/idb-keyval/idb-keyval.js',
-            'mail/static/lib/selfie_segmentation/selfie_segmentation.js',
             'mail/static/src/js/**/*',
             'mail/static/src/model/**/*',
             # ensure core.scss before any other style
@@ -233,10 +232,7 @@ For more specific needs, you may also assign custom-defined actions
             ('include', 'web_tour.assets'),
             'mail/static/tests/tours/discuss_channel_public_tour.js',
             'mail/static/tests/tours/discuss_channel_as_guest_tour.js',
-            'mail/static/tests/tours/discuss_channel_call_action.js',
-            'mail/static/tests/tours/discuss_channel_call_public_tour.js',
             'mail/static/tests/tours/discuss_sidebar_in_public_page_tour.js',
-            'mail/static/tests/tours/discuss_channel_meeting_view_tour.js',
             'mail/static/tests/tours/discuss_channel_welcome_page_tour.js',
         ],
         # Unit test files
@@ -246,12 +242,6 @@ For more specific needs, you may also assign custom-defined actions
         ],
         'web.assets_tests': [
             'mail/static/tests/tours/**/*',
-        ],
-        'mail.assets_odoo_sfu': [
-            'mail/static/lib/odoo_sfu/odoo_sfu.js',
-        ],
-        'mail.assets_lamejs': [
-            'mail/static/lib/lame/lame.js',
         ],
         "mail.assets_message_email": [
             ("include", "web.icons_fonts"),
@@ -289,7 +279,6 @@ For more specific needs, you may also assign custom-defined actions
             'mail/static/src/**/common/**/*',
             'mail/static/src/**/public_web/**/*',
             'mail/static/src/**/public/**/*',
-            'mail/static/lib/selfie_segmentation/selfie_segmentation.js',
             ('remove', 'mail/static/src/**/*.dark.scss'),
             # discuss (loaded last to fix dependencies)
             ('remove', 'mail/static/src/discuss/**/*'),

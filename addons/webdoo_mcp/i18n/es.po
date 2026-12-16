@@ -1,0 +1,596 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_mcp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: webdoo_mcp
+#: model:ir.module.module,description:base.module_webdoo_mcp
+msgid ""
+"\n"
+"Exposes Webdoo to AI agents through the Model Context Protocol (MCP).\n"
+"\n"
+"* Endpoint ``/mcp`` (streamable HTTP, JSON-RPC 2.0).\n"
+"* OAuth 2.1 with dynamic client registration and PKCE, rotating refresh\n"
+"  tokens, hashed tokens; Webdoo API keys with the ``mcp`` scope also work.\n"
+"* Generic ORM tools that run as the signed-in user, under their access rights,\n"
+"  so every model of every installed module is covered.\n"
+"* Website builder tools, and tools declared by modules (``@mcp_tool``).\n"
+"* Policies per group or user choose which tools internal and portal users may\n"
+"  use, and which sensitive capabilities (code, secrets, irreversible actions,\n"
+"  files, users) they may touch.\n"
+msgstr ""
+"\n"
+"Expone Webdoo a los agentes de IA mediante el Model Context Protocol (MCP).\n"
+"\n"
+"* Punto de acceso ``/mcp`` (HTTP transmitible, JSON-RPC 2.0).\n"
+"* OAuth 2.1 con registro dinámico de clientes y PKCE, tokens de actualización\n"
+"  rotativos, tokens guardados como hash; las claves de API de Webdoo con el alcance ``mcp`` también sirven.\n"
+"* Herramientas genéricas del ORM que se ejecutan como el usuario con sesión iniciada, con sus permisos,\n"
+"  así que se cubren todos los modelos de todos los módulos instalados.\n"
+"* Herramientas del constructor de sitios web y herramientas declaradas por los módulos (``@mcp_tool``).\n"
+"* Políticas por grupo o usuario eligen qué herramientas pueden usar los usuarios internos y del portal,\n"
+"  y qué capacidades sensibles (código, secretos, acciones irreversibles, archivos, usuarios)\n"
+"  pueden tocar.\n"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.oauth_consent
+msgid ""
+".\n"
+"                    Only continue if you started this connection yourself."
+msgstr ""
+".\n"
+"                    Continúa solo si tú mismo iniciaste esta conexión."
+
+#. module: webdoo_mcp
+#: model:ir.model.constraint,message:webdoo_mcp.constraint_webdoo_mcp_tool_name_unique
+msgid "A tool name must be unique."
+msgstr "El nombre de una herramienta debe ser único."
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.webdoo_mcp_policy_view_form
+msgid ""
+"A user gets the union of every active policy that names them or one of their groups.\n"
+"                        Tools always run with the user's own access rights."
+msgstr ""
+"Un usuario recibe la unión de todas las políticas activas que lo nombran a él o a uno de sus grupos.\n"
+"                        Las herramientas siempre se ejecutan con los permisos del propio usuario."
+
+#. module: webdoo_mcp
+#: model:ir.model.fields.selection,name:webdoo_mcp.selection__webdoo_mcp_token__kind__access
+msgid "Access"
+msgstr "Acceso"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__active
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__active
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__all_tools
+msgid "All Tools"
+msgstr "Todas las herramientas"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.oauth_consent
+msgid "Allow"
+msgstr "Permitir"
+
+#. module: webdoo_mcp
+#: model:ir.ui.menu,name:webdoo_mcp.menu_webdoo_mcp_call
+msgid "Call log"
+msgstr "Registro de llamadas"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__gate_code
+msgid "Change QWeb views, custom code, server actions, modules"
+msgstr ""
+"Cambiar vistas QWeb, código personalizado, acciones de servidor, módulos"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__gate_users
+msgid "Change users, groups and access rights"
+msgstr "Cambiar usuarios, grupos y permisos"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_call__client_id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__client_id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__client_id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__client_id
+msgid "Client"
+msgstr "Cliente"
+
+#. module: webdoo_mcp
+#: model:ir.model.constraint,message:webdoo_mcp.constraint_webdoo_mcp_oauth_client_client_id_unique
+msgid "Client ids are unique."
+msgstr "Los ids de cliente son únicos."
+
+#. module: webdoo_mcp
+#: model:ir.ui.menu,name:webdoo_mcp.menu_webdoo_mcp_oauth_client
+msgid "Clients"
+msgstr "Clientes"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__gate_code
+msgid "Code"
+msgstr "Código"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__code_challenge
+msgid "Code Challenge"
+msgstr "Desafío de código"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__code_hash
+msgid "Code Hash"
+msgstr "Hash del código"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.oauth_consent
+msgid "Connect"
+msgstr "Conectar"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__create_uid
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__create_uid
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__create_uid
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__create_uid
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__create_date
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__create_date
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__create_date
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__create_date
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_call__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__gate_irreversible
+msgid "Delete records, uninstall modules"
+msgstr "Eliminar registros, desinstalar módulos"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.oauth_consent
+msgid "Deny"
+msgstr "Denegar"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_ir_http__display_name
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_call__display_name
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__display_name
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__display_name
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__display_name
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__display_name
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_call__duration_ms
+msgid "Duration Ms"
+msgstr "Duración (ms)"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_call__error
+msgid "Error"
+msgstr "Error"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__all_tools
+msgid "Every installed tool, including tools of modules installed later"
+msgstr ""
+"Todas las herramientas instaladas, incluidas las de módulos que se instalen "
+"después"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__expires
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__expires
+msgid "Expires"
+msgstr "Vence"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__family
+msgid "Family"
+msgstr "Familia"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__gate_files
+msgid "Files"
+msgstr "Archivos"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__gates
+msgid "Gates"
+msgstr "Controles"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__group_ids
+msgid "Groups"
+msgstr "Grupos"
+
+#. module: webdoo_mcp
+#: model:ir.model,name:webdoo_mcp.model_ir_http
+msgid "HTTP Routing"
+msgstr "Enrutamiento HTTP"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_ir_http__id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_call__id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__id
+msgid "ID"
+msgstr "ID"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__gate_irreversible
+msgid "Irreversible actions"
+msgstr "Acciones irreversibles"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.oauth_consent
+msgid "It will act as"
+msgstr "Actuará como"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__write_uid
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__write_uid
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__write_uid
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__write_uid
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__write_date
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__write_date
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__write_date
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__write_date
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__last_used
+msgid "Last Used"
+msgstr "Último uso"
+
+#. module: webdoo_mcp
+#: model:ir.ui.menu,name:webdoo_mcp.menu_webdoo_mcp
+msgid "MCP"
+msgstr "MCP"
+
+#. module: webdoo_mcp
+#: model:ir.model,name:webdoo_mcp.model_webdoo_mcp_oauth_code
+msgid "MCP OAuth authorization code"
+msgstr "Código de autorización OAuth de MCP"
+
+#. module: webdoo_mcp
+#: model:ir.model,name:webdoo_mcp.model_webdoo_mcp_oauth_client
+msgid "MCP OAuth client"
+msgstr "Cliente OAuth de MCP"
+
+#. module: webdoo_mcp
+#: model:ir.model,name:webdoo_mcp.model_webdoo_mcp_policy
+msgid "MCP access policy"
+msgstr "Política de acceso MCP"
+
+#. module: webdoo_mcp
+#: model:ir.model,name:webdoo_mcp.model_webdoo_mcp_call
+msgid "MCP call"
+msgstr "Llamada MCP"
+
+#. module: webdoo_mcp
+#: model:ir.actions.act_window,name:webdoo_mcp.action_webdoo_mcp_call
+msgid "MCP calls"
+msgstr "Llamadas MCP"
+
+#. module: webdoo_mcp
+#: model:ir.actions.act_window,name:webdoo_mcp.action_webdoo_mcp_oauth_client
+msgid "MCP clients"
+msgstr "Clientes MCP"
+
+#. module: webdoo_mcp
+#: model:ir.actions.act_window,name:webdoo_mcp.action_webdoo_mcp_policy
+msgid "MCP policies"
+msgstr "Políticas MCP"
+
+#. module: webdoo_mcp
+#: model:ir.model,name:webdoo_mcp.model_webdoo_mcp_token
+msgid "MCP token"
+msgstr "Token MCP"
+
+#. module: webdoo_mcp
+#: model:ir.model,name:webdoo_mcp.model_webdoo_mcp_tool
+msgid "MCP tool"
+msgstr "Herramienta MCP"
+
+#. module: webdoo_mcp
+#: model:ir.actions.act_window,name:webdoo_mcp.action_webdoo_mcp_tool
+msgid "MCP tools"
+msgstr "Herramientas MCP"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__group_ids
+msgid "Members of any of these groups get this policy"
+msgstr "Los miembros de cualquiera de estos grupos reciben esta política"
+
+#. module: webdoo_mcp
+#: model:ir.module.module,summary:base.module_webdoo_mcp
+msgid ""
+"Model Context Protocol server with OAuth 2.1 and per-group tool permissions"
+msgstr ""
+"Servidor Model Context Protocol con OAuth 2.1 y permisos de herramientas por"
+" grupo"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__module
+msgid "Module"
+msgstr "Módulo"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__name
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__name
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_call__ok
+msgid "Ok"
+msgstr "Aceptar"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_oauth_client__redirect_uris
+msgid "One URI per line"
+msgstr "Una URI por línea"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__readonly_only
+msgid "Only tools that do not change data"
+msgstr "Solo herramientas que no cambian datos"
+
+#. module: webdoo_mcp
+#: model:ir.ui.menu,name:webdoo_mcp.menu_webdoo_mcp_policy
+msgid "Policies"
+msgstr "Políticas"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__gate_secrets
+msgid "Read or change tokens, passwords and system parameters"
+msgstr "Leer o cambiar tokens, contraseñas y parámetros del sistema"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__readonly_only
+msgid "Read-only"
+msgstr "Solo lectura"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__readonly
+msgid "Readonly"
+msgstr "Solo lectura"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__redirect_uri
+msgid "Redirect Uri"
+msgstr "URI de redirección"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__redirect_uris
+msgid "Redirect Uris"
+msgstr "URIs de redirección"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields.selection,name:webdoo_mcp.selection__webdoo_mcp_token__kind__refresh
+msgid "Refresh"
+msgstr "Actualizar"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_token__used
+msgid "Refresh token already exchanged"
+msgstr "El token de actualización ya fue intercambiado"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__registered_dynamically
+msgid "Registered Dynamically"
+msgstr "Registrado dinámicamente"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__resource
+msgid "Resource"
+msgstr "Recurso"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.webdoo_mcp_oauth_client_view_list
+msgid "Revoke tokens"
+msgstr "Revocar tokens"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__revoked
+msgid "Revoked"
+msgstr "Revocado"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__gate_secrets
+msgid "Secrets"
+msgstr "Secretos"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.webdoo_mcp_policy_view_form
+msgid "Sensitive capabilities"
+msgstr "Capacidades sensibles"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_tool__gates
+msgid "Sensitive capabilities this tool needs"
+msgstr "Capacidades sensibles que necesita esta herramienta"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__software
+msgid "Software"
+msgstr "Software"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_tool__readonly
+msgid "The tool only reads data"
+msgstr "La herramienta solo lee datos"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__user_ids
+msgid "These users get this policy"
+msgstr "Estos usuarios reciben esta política"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__title
+msgid "Title"
+msgstr "Título"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__token_ids
+msgid "Token"
+msgstr "Token"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__token_hash
+msgid "Token Hash"
+msgstr "Hash del token"
+
+#. module: webdoo_mcp
+#: model:ir.model.constraint,message:webdoo_mcp.constraint_webdoo_mcp_token_token_hash_unique
+msgid "Token hashes are unique."
+msgstr "Los hashes de token son únicos."
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_token__family
+msgid "Tokens issued from the same authorization share a family"
+msgstr "Los tokens emitidos desde la misma autorización comparten una familia"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_call__tool
+msgid "Tool"
+msgstr "Herramienta"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__tool_ids
+#: model:ir.ui.menu,name:webdoo_mcp.menu_webdoo_mcp_tool
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.webdoo_mcp_policy_view_form
+msgid "Tools"
+msgstr "Herramientas"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__gate_files
+msgid "Upload and download files"
+msgstr "Subir y descargar archivos"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__used
+msgid "Used"
+msgstr "Usado"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_call__user_id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_code__user_id
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_token__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__user_ids
+msgid "Users"
+msgstr "Usuarios"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__gate_users
+msgid "Users and permissions"
+msgstr "Usuarios y permisos"
+
+#. module: webdoo_mcp
+#: model:ir.module.module,shortdesc:base.module_webdoo_mcp
+msgid "Webdoo MCP"
+msgstr "MCP de Webdoo"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.webdoo_mcp_policy_view_form
+msgid "Who"
+msgstr "Quién"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.oauth_consent
+msgid "You will be sent back to"
+msgstr "Se te enviará de vuelta a"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.webdoo_mcp_policy_view_form
+msgid "e.g. Content editors"
+msgstr "ej.: Editores de contenido"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_oauth_client__software
+msgid "software_id / software_version sent at registration"
+msgstr "software_id / software_version enviados en el registro"
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.oauth_consent
+msgid ""
+"through the MCP tools that your\n"
+"                    administrator allows, with your access rights."
+msgstr ""
+"mediante las herramientas MCP que tu\n"
+"                    administrador permite, con tus permisos."
+
+#. module: webdoo_mcp
+#: model_terms:ir.ui.view,arch_db:webdoo_mcp.oauth_consent
+msgid "to Webdoo?"
+msgstr "a Webdoo?"
+
+#. module: webdoo_mcp
+#: code:addons/webdoo_mcp/models/webdoo_mcp.py
+#, python-format
+msgid "The tool %s is not allowed for this user."
+msgstr "Este usuario no tiene permitida la herramienta %s."
+
+#. module: webdoo_mcp
+#: code:addons/webdoo_mcp/models/webdoo_mcp.py
+#, python-format
+msgid "This call needs the permission(s): %s"
+msgstr "Esta llamada necesita el o los permisos: %s"

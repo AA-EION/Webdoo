@@ -142,10 +142,10 @@ msgstr "Khóa API"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"API Keys allow your users to access Odoo with external tools when multi-"
+"API Keys allow your users to access Webdoo with external tools when multi-"
 "factor authentication is enabled."
 msgstr ""
-"Mã khóa API cho phép người dùng của bạn truy cập Odoo bằng các công cụ bên "
+"Mã khóa API cho phép người dùng của bạn truy cập Webdoo bằng các công cụ bên "
 "ngoài khi đang bật xác thực đa yếu tố."
 
 #. module: base_setup
@@ -478,8 +478,8 @@ msgstr "Xác thực OAuth"
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_partner_autocomplete
@@ -574,10 +574,10 @@ msgstr ""
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"This name will be used for the application when Odoo is installed through "
+"This name will be used for the application when Webdoo is installed through "
 "the browser."
 msgstr ""
-"Tên này sẽ được sử dụng cho ứng dụng khi Odoo được cài đặt thông qua trình "
+"Tên này sẽ được sử dụng cho ứng dụng khi Webdoo được cài đặt thông qua trình "
 "duyệt."
 
 #. module: base_setup
@@ -624,7 +624,7 @@ msgstr "Mã số thuế"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"When populating your address book, Odoo provides a list of matching "
+"When populating your address book, Webdoo provides a list of matching "
 "companies. When selecting one item, the company data and logo are auto-"
 "filled."
 msgstr ""

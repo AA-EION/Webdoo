@@ -302,7 +302,7 @@
                                             <p>The website will not work properly if you reject or discard those cookies.</p>
                                         </td>
                                         <td>
-                                            session_id (Odoo)<br/>
+                                            session_id (Webdoo)<br/>
                                         </td>
                                     </tr>
                                     <tr>
@@ -314,8 +314,8 @@
                                             <p>Your experience may be degraded if you discard those cookies, but the website will still work.</p>
                                         </td>
                                         <td>
-                                            frontend_lang (Odoo)<br/>
-                                            tz (Odoo)
+                                            frontend_lang (Webdoo)<br/>
+                                            tz (Webdoo)
                                         </td>
                                     </tr>
                                     <tr>
@@ -328,10 +328,10 @@
                                             <p>We may not be able to provide the best service to you if you reject those cookies, but the website will work.</p>
                                         </td>
                                         <td>
-                                            im_livechat_previous_operator (Odoo)<br/>
-                                            utm_campaign (Odoo)<br/>
-                                            utm_source (Odoo)<br/>
-                                            utm_medium (Odoo)
+                                            im_livechat_previous_operator (Webdoo)<br/>
+                                            utm_campaign (Webdoo)<br/>
+                                            utm_source (Webdoo)<br/>
+                                            utm_medium (Webdoo)
                                         </td>
                                     </tr>
                                     <tr>
@@ -509,14 +509,6 @@
         <field name="menu_sequence">40</field>
         <field name="feature_url">/blog</field>
     </record>
-    <record id="feature_module_career" model="website.configurator.feature">
-        <field name="name">Career</field>
-        <field name="description">Publish job opportunities</field>
-        <field name="sequence">8</field>
-        <field name="module_id" ref="base.module_website_hr_recruitment"/>
-        <field name="icon">contact_mail</field>
-        <field name="icon_class">oi-filled</field>
-    </record>
     <record id="feature_module_shop" model="website.configurator.feature">
         <field name="name">Shop</field>
         <field name="description">Sell more with an eCommerce</field>
@@ -538,14 +530,6 @@
         <field name="icon_class"></field>
         <field name="menu_sequence">20</field>
         <field name="feature_url">/event</field>
-    </record>
-    <record id="feature_module_live_chat" model="website.configurator.feature">
-        <field name="name">Live Chat</field>
-        <field name="description">Chat with visitors to improve traction</field>
-        <field name="sequence">12</field>
-        <field name="module_id" ref="base.module_website_livechat"/>
-        <field name="icon">forum</field>
-        <field name="icon_class">oi-filled</field>
     </record>
     <record id="feature_module_elearning" model="website.configurator.feature">
         <field name="name">eLearning</field>

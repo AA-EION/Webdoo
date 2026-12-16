@@ -57,9 +57,9 @@ msgstr "Ein Fehler ist aufgetreten"
 
 #. module: payment_mercado_pago
 #: model_terms:ir.ui.view,arch_db:payment_mercado_pago.authorization_error
-msgid "An error occurred while linking your Mercado Pago account with Odoo."
+msgid "An error occurred while linking your Mercado Pago account with Webdoo."
 msgstr ""
-"Bei der Verknüpfung Ihres Mercado-Pago-Kontos mit Odoo ist ein Fehler "
+"Bei der Verknüpfung Ihres Mercado-Pago-Kontos mit Webdoo ist ein Fehler "
 "aufgetreten."
 
 #. module: payment_mercado_pago

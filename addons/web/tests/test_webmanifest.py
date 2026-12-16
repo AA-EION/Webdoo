@@ -20,16 +20,16 @@ class WebManifestRoutesTest(HttpCaseWithUserDemo):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.headers["Content-Type"], "application/manifest+json")
         data = response.json()
-        self.assertEqual(data["name"], "Odoo")
+        self.assertEqual(data["name"], "Webdoo")
         self.assertEqual(data["scope"], "/odoo")
         self.assertEqual(data["start_url"], "/odoo")
         self.assertEqual(data["display"], "standalone")
-        self.assertEqual(data["background_color"], "#714B67")
-        self.assertEqual(data["theme_color"], "#714B67")
+        self.assertEqual(data["background_color"], "#000000")
+        self.assertEqual(data["theme_color"], "#000000")
         self.assertEqual(data["prefer_related_applications"], False)
         self.assertCountEqual(data["icons"], [
-            {'src': '/web/static/img/odoo-icon-192x192.png', 'sizes': '192x192', 'type': 'image/png'},
-            {'src': '/web/static/img/odoo-icon-512x512.png', 'sizes': '512x512', 'type': 'image/png'}
+            {'src': '/web/static/img/webdoo-icon-192x192.png', 'sizes': '192x192', 'type': 'image/png'},
+            {'src': '/web/static/img/webdoo-icon-512x512.png', 'sizes': '512x512', 'type': 'image/png'}
         ])
         self.assertGreaterEqual(len(data["shortcuts"]), 0)
         for shortcut in data["shortcuts"]:
@@ -46,16 +46,16 @@ class WebManifestRoutesTest(HttpCaseWithUserDemo):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.headers["Content-Type"], "application/manifest+json")
         data = response.json()
-        self.assertEqual(data["name"], "Odoo")
+        self.assertEqual(data["name"], "Webdoo")
         self.assertEqual(data["scope"], "/odoo")
         self.assertEqual(data["start_url"], "/odoo")
         self.assertEqual(data["display"], "standalone")
-        self.assertEqual(data["background_color"], "#714B67")
-        self.assertEqual(data["theme_color"], "#714B67")
+        self.assertEqual(data["background_color"], "#000000")
+        self.assertEqual(data["theme_color"], "#000000")
         self.assertEqual(data["prefer_related_applications"], False)
         self.assertCountEqual(data["icons"], [
-            {'src': '/web/static/img/odoo-icon-192x192.png', 'sizes': '192x192', 'type': 'image/png'},
-            {'src': '/web/static/img/odoo-icon-512x512.png', 'sizes': '512x512', 'type': 'image/png'}
+            {'src': '/web/static/img/webdoo-icon-192x192.png', 'sizes': '192x192', 'type': 'image/png'},
+            {'src': '/web/static/img/webdoo-icon-512x512.png', 'sizes': '512x512', 'type': 'image/png'}
         ])
         self.assertEqual(len(data["shortcuts"]), 0)
 
@@ -68,11 +68,11 @@ class WebManifestRoutesTest(HttpCaseWithUserDemo):
         self.assertEqual(data["scope"], "/test")
         self.assertEqual(data["start_url"], "/test")
         self.assertEqual(data["display"], "standalone")
-        self.assertEqual(data["background_color"], "#714B67")
-        self.assertEqual(data["theme_color"], "#714B67")
+        self.assertEqual(data["background_color"], "#000000")
+        self.assertEqual(data["theme_color"], "#000000")
         self.assertEqual(data["prefer_related_applications"], False)
         self.assertCountEqual(data["icons"], [
-            {'src': "/web/static/img/odoo-icon-192x192.png", 'sizes': 'any', 'type': 'image/png'}
+            {'src': "/web/static/img/webdoo-icon-192x192.png", 'sizes': 'any', 'type': 'image/png'}
         ])
         self.assertEqual(len(data["shortcuts"]), 0)
 
@@ -99,11 +99,11 @@ class WebManifestRoutesTest(HttpCaseWithUserDemo):
         its presence from the head of the document.
         """
         self.authenticate("demo", "demo")
-        response = self.url_open("/web/static/img/odoo-icon-ios.png")
+        response = self.url_open("/web/static/img/webdoo-icon-ios.png")
         self.assertEqual(response.status_code, 200)
 
         document = self.url_open("/odoo")
         self.assertIn(
-            '<link rel="apple-touch-icon" href="/web/static/img/odoo-icon-ios.png"/>', document.text,
+            '<link rel="apple-touch-icon" href="/web/static/img/webdoo-icon-ios.png"/>', document.text,
             "Icon for iOS is present in the head of the document.",
         )

@@ -34,7 +34,7 @@ msgid ""
 "Generate short links with analytics trackers (UTM) to share your pages "
 "through marketing campaigns.\n"
 "Those trackers can be used in Google Analytics to track clicks and visitors, "
-"or in Odoo reports to analyze the efficiency of those campaigns in terms of "
+"or in Webdoo reports to analyze the efficiency of those campaigns in terms of "
 "lead generation, related revenues (sales orders), recruitment, etc.\n"
 msgstr ""
 
@@ -304,10 +304,10 @@ msgstr "קוד זה כבר בשימוש"
 #: model_terms:ir.ui.view,arch_db:website_links.create_shorten_url
 msgid ""
 "Those trackers can be used in Google Analytics to track clicks and visitors, "
-"or in Odoo reports to track opportunities and related revenues."
+"or in Webdoo reports to track opportunities and related revenues."
 msgstr ""
 "ניתן להשתמש באותם עוקבים ב- Google Analytics כדי לעקוב אחר לחיצות ומבקרים, "
-"או בדוחות Odoo למעקב אחר הזדמנויות והכנסות קשורות."
+"או בדוחות Webdoo למעקב אחר הזדמנויות והכנסות קשורות."
 
 #. module: website_links
 #: model_terms:ir.ui.view,arch_db:website_links.create_shorten_url

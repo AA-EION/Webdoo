@@ -26,13 +26,6 @@ export class DiscussCorePublicWeb {
                 if (action === "OPEN_CHANNEL") {
                     const channel = await this.store["discuss.channel"].getOrFetch(data.id);
                     channel?.open({ focus: true });
-                    if (!data.joinCall || !channel || this.store.rtc.localChannel?.eq(channel)) {
-                        return;
-                    }
-                    if (this.store.rtc.localChannel) {
-                        await this.store.rtc.leaveCall();
-                    }
-                    this.store.rtc.joinCall(channel);
                 } else if (action === "POST_RTC_LOGS") {
                     const logs = data || {};
                     logs.odooInfo = odoo.info;
@@ -52,7 +45,7 @@ export class DiscussCorePublicWeb {
 }
 
 export const discussCorePublicWeb = {
-    dependencies: ["bus_service", "discuss.rtc", "mail.store"],
+    dependencies: ["bus_service", "mail.store"],
     /**
      * @param {import("@web/env").OdooEnv} env
      * @param {import("services").ServiceFactories} services

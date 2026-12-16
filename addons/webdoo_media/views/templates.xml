@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Credits of the free photos and icons (CC BY and similar licenses ask
+         to name the author and the license) -->
+    <template id="media_credits" name="Media credits">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'media_credits'"/>
+            <div id="wrap" class="oe_structure">
+                <section class="container py-5">
+                    <h1 class="h2 mb-3">Image credits</h1>
+                    <p class="text-muted">Free photos and icons used on this website, with their authors and licenses.</p>
+                    <p t-if="not attachments" class="text-muted">There are no credits to show.</p>
+                    <ul t-else="" class="list-unstyled">
+                        <li t-foreach="attachments" t-as="attachment" class="mb-2">
+                            <a t-att-href="attachment.webdoo_media_source_url" target="_blank" rel="noopener nofollow"
+                               t-out="attachment.webdoo_media_title or attachment.name"/>
+                            <t t-if="attachment.webdoo_media_author">
+                                by <a t-if="attachment.webdoo_media_author_url" t-att-href="attachment.webdoo_media_author_url"
+                                      target="_blank" rel="noopener nofollow" t-out="attachment.webdoo_media_author"/>
+                                <span t-else="" t-out="attachment.webdoo_media_author"/>
+                            </t>
+                            <t t-if="attachment.webdoo_media_license">
+                                ·
+                                <a t-if="attachment.webdoo_media_license_url" t-att-href="attachment.webdoo_media_license_url"
+                                   target="_blank" rel="noopener nofollow license" t-out="attachment.webdoo_media_license"/>
+                                <span t-else="" t-out="attachment.webdoo_media_license"/>
+                            </t>
+                            <small class="text-muted">(<t t-out="attachment.webdoo_media_provider"/>)</small>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

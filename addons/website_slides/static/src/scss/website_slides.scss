@@ -30,7 +30,7 @@ $o-wslides-fs-side-width: 300px;
     object-fit: cover;
 
     @include media-breakpoint-up(md)  {
-        border: 1px solid darken(#875A7B, 10%);
+        border: 1px solid darken(#000000, 10%);
         border-bottom-width: 0;
     }
 }
@@ -603,7 +603,7 @@ li.o_wslides_fs_sidebar_list_item.active {
             animation: 0.8s ease 0s tooltip-level-complete, 0.9s ease 0.8s tooltip-level-up
         }
         .tooltip-inner {
-            background-color: #875A7B;
+            background-color: #000000;
             padding:5px 15px;
             font-weight:bold;
             @include font-size(13px);

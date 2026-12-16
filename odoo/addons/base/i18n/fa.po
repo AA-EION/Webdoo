@@ -28,16 +28,16 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-06 17:49+0000\n"
-"PO-Revision-Date: 2026-06-21 06:59+0000\n"
+"PO-Revision-Date: 2026-12-06 20:48+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Persian <https://translate.odoo.com/projects/odoo-master/base/"
-"fa/>\n"
+"Language-Team: Persian <https://translate.odoo.com/projects/odoo-20/base/fa/>"
+"\n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_users_apikeys_description__scope
@@ -69,7 +69,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base
 msgid ""
 "\n"
-"The kernel of Odoo, needed for all installation.\n"
+"The kernel of Webdoo, needed for all installation.\n"
 "===================================================\n"
 msgstr ""
 "\n"
@@ -620,8 +620,8 @@ msgid ""
 "<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
 "<code>timezone</code>: useful Python libraries"
 msgstr ""
-"<code>time</code>، <code>datetime</code>، <code>dateutil</code>، "
-"<code>timezone</code>: کتابخانه‌های کاربردی پایتون"
+"<code>time</code>، <code>datetime</code>، <code>dateutil</code>، <code>"
+"timezone</code>: کتابخانه‌های کاربردی پایتون"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
@@ -6244,10 +6244,10 @@ msgstr "ایجاد صنعت"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_res_company_form
 msgid ""
-"Create and manage the companies that will be managed by Odoo from here. "
+"Create and manage the companies that will be managed by Webdoo from here. "
 "Shops or subsidiaries can be created and maintained from here."
 msgstr ""
-"شرکت هایی را که توسط Odoo مدیریت می شوند از اینجا ایجاد و مدیریت کنید. "
+"شرکت هایی را که توسط Webdoo مدیریت می شوند از اینجا ایجاد و مدیریت کنید. "
 "فروشگاه ها یا شرکت های تابعه می توانند از اینجا ایجاد و نگهداری شوند."
 
 #. module: base
@@ -9297,9 +9297,8 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 msgid ""
-"For more details about translating Odoo in your language, please refer to the"
-msgstr ""
-"برای جزئیات بیشتر درباره ترجمه اودو به زبان خودتان، لطفا مراجعه کنید به"
+"For more details about translating Webdoo in your language, please refer to the"
+msgstr "برای جزئیات بیشتر درباره ترجمه اودو به زبان خودتان، لطفا مراجعه کنید به"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_model_fields__relation_field
@@ -10514,7 +10513,7 @@ msgstr ""
 #: model:ir.model.fields,help:base.field_ir_ui_menu__group_ids
 msgid ""
 "If you have groups, the visibility of this menu will be based on these "
-"groups. If this field is empty, Odoo will compute visibility based on the "
+"groups. If this field is empty, Webdoo will compute visibility based on the "
 "related object's read access."
 msgstr ""
 
@@ -12436,7 +12435,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.grant_menu_access
 msgid ""
-"Manage and customize the items available and displayed in your Odoo system "
+"Manage and customize the items available and displayed in your Webdoo system "
 "menu. You can delete an item by clicking on the box at the beginning of each "
 "line and then delete it through the button that appeared. Items can be "
 "assigned to specific groups in order to make them accessible to some users "
@@ -13318,7 +13317,7 @@ msgstr "نیکاراگوئه"
 #: model_terms:res.partner,website_description:base.res_partner_address_16
 msgid ""
 "Nicole is <b>author of several books</b>, including Amazon best seller\n"
-"                \"How Azure and Odoo will change the business world!\"."
+"                \"How Azure and Webdoo will change the business world!\"."
 msgstr ""
 
 #. module: base
@@ -13329,7 +13328,7 @@ msgid ""
 "                first company at 30 years old and manage to grow Azure "
 "Interior\n"
 "                from 1 to 55 employees mostly by reselling services on\n"
-"                Odoo."
+"                Webdoo."
 msgstr ""
 
 #. module: base
@@ -13571,7 +13570,7 @@ msgstr ""
 #: code:addons/base/models/ir_access.py:0
 msgid ""
 "Note: this might be a multi-company issue. Switching company may help - in "
-"Odoo, not in real life!"
+"Webdoo, not in real life!"
 msgstr ""
 
 #. module: base
@@ -13682,27 +13681,27 @@ msgstr "مجوز اختصاصی اودو نسخه ۱"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"Odoo به شما کمک می کند تا به راحتی تمام فعالیت های مربوط به یک مشتری را "
+"Webdoo به شما کمک می کند تا به راحتی تمام فعالیت های مربوط به یک مشتری را "
 "ردیابی کنید."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
-msgid "Odoo helps you easily track all activities related to a vendor."
+msgid "Webdoo helps you easily track all activities related to a vendor."
 msgstr ""
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_form
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr ""
-"Odoo به شما کمک می کند تمام فعالیت های مربوط به مخاطبین خود را ردیابی کنید."
+"Webdoo به شما کمک می کند تمام فعالیت های مربوط به مخاطبین خود را ردیابی کنید."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing a scheduled action.\n"
+"Webdoo is currently processing a scheduled action.\n"
 "Module operations are not possible at this time, please try again later or "
 "contact your system administrator."
 msgstr ""
@@ -13711,7 +13710,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing another module operation.\n"
+"Webdoo is currently processing another module operation.\n"
 "Please try again later or contact your system administrator."
 msgstr ""
 
@@ -13719,20 +13718,20 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
 msgid ""
-"Odoo is unable to merge the generated PDFs because of %(num_errors)s "
+"Webdoo is unable to merge the generated PDFs because of %(num_errors)s "
 "corrupted file(s)"
 msgstr ""
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
-msgid "Odoo is unable to merge the generated PDFs."
+msgid "Webdoo is unable to merge the generated PDFs."
 msgstr ""
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_sequence__padding
 msgid ""
-"Odoo will automatically adds some '0' on the left of the 'Next Number' to "
+"Webdoo will automatically adds some '0' on the left of the 'Next Number' to "
 "get the required padding size."
 msgstr ""
 
@@ -14884,7 +14883,7 @@ msgstr ""
 msgid ""
 "Portal members have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups."
+"                They usually do not belong to the usual Webdoo groups."
 msgstr ""
 
 #. module: base
@@ -15182,7 +15181,7 @@ msgstr ""
 msgid ""
 "Public users have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups.\n"
+"                They usually do not belong to the usual Webdoo groups.\n"
 "                This makes group restrictions more convenient."
 msgstr ""
 
@@ -16610,7 +16609,7 @@ msgid ""
 "Select the list of fields used to search for\n"
 "                            duplicated records. If you select several "
 "fields,\n"
-"                            Odoo will propose you to merge only those "
+"                            Webdoo will propose you to merge only those "
 "having\n"
 "                            all these fields in common. (not one of the "
 "fields)."
@@ -16693,11 +16692,10 @@ msgid ""
 "emails are compromised. Once verified, you can activate the ability to send "
 "money."
 msgstr ""
-"ارسال فاکتور با یک حساب جعلی، روشی متداول برای کلاهبرداری است. برای محافظت "
-"از خود، همواره شماره حساب‌های جدید را بررسی کنید، ترجیحاً این کار را از طریق "
-"تماس با فروشنده انجام دهید، زیرا کلاهبرداری معمولاً زمانی اتفاق می‌افتد که "
-"ایمیل‌ها در معرض خطر قرار بگیرند. پس از بررسی، می‌توانید قابلیت ارسال پول را "
-"فعال کنید."
+"ارسال فاکتور با یک حساب جعلی، روشی متداول برای کلاهبرداری است. برای محافظت از "
+"خود، همواره شماره حساب‌های جدید را بررسی کنید، ترجیحاً این کار را از طریق تماس "
+"با فروشنده انجام دهید، زیرا کلاهبرداری معمولاً زمانی اتفاق می‌افتد که ایمیل‌ها در "
+"معرض خطر قرار بگیرند. پس از بررسی، می‌توانید قابلیت ارسال پول را فعال کنید."
 
 #. module: base
 #: model:res.currency,currency_subunit_label:base.WST
@@ -17877,7 +17875,8 @@ msgstr "عملکرد \"%s\" نمی‌تواند به عنوان عمل پیش‌
 #. odoo-python
 #: code:addons/base/models/res_users.py:0
 msgid "The \"App Switcher\" action cannot be selected as home action."
-msgstr "عملکرد \"تغییر دهنده برنامه\" نمی‌تواند به عنوان عمل پیش‌فرض انتخاب شود."
+msgstr ""
+"عملکرد \"تغییر دهنده برنامه\" نمی‌تواند به عنوان عمل پیش‌فرض انتخاب شود."
 
 #. module: base
 #. odoo-python
@@ -18590,8 +18589,7 @@ msgstr ""
 msgid ""
 "The root node of a %(view_type)s view should be a <%(view_type)s>, not a <%"
 "(tag)s>"
-msgstr ""
-"گره ریشه یک%(view_type)s View باید یک <%(view_type)s> باشد نه <%(tag)s>"
+msgstr "گره ریشه یک%(view_type)s View باید یک <%(view_type)s> باشد نه <%(tag)s>"
 
 #. module: base
 #: model:ir.model.constraint,message:base.constraint_res_currency_rounding_gt_zero
@@ -20356,10 +20354,10 @@ msgstr "نماها"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_ui_view
 msgid ""
-"Views allows you to personalize each view of Odoo. You can add new fields, "
+"Views allows you to personalize each view of Webdoo. You can add new fields, "
 "move fields, rename them or delete the ones that you do not need."
 msgstr ""
-"Views به شما امکان می دهد تا هر نمای Odoo را شخصی کنید. می توانید فیلدهای "
+"Views به شما امکان می دهد تا هر نمای Webdoo را شخصی کنید. می توانید فیلدهای "
 "جدید اضافه کنید، فیلدها را جابجا کنید، نام آنها را تغییر دهید یا مواردی را "
 "که نیاز ندارید حذف کنید."
 
@@ -20688,10 +20686,10 @@ msgid ""
 "are deleted. The 'no gap' implementation is slower than the standard one."
 msgstr ""
 "در حالی که یک شماره دنباله را به یک رکورد اختصاص می دهیم، اجرای توالی \"بدون "
-"شکاف\" تضمین می کند که هر شماره دنباله قبلی قبلاً اختصاص داده شده است. در "
-"حالی که این پیاده سازی دنباله هیچ شماره دنباله ای را پس از تخصیص نادیده نمی "
-"گیرد، در صورت حذف رکوردها همچنان ممکن است شکاف هایی در دنباله وجود داشته "
-"باشد. اجرای \"بدون شکاف\" کندتر از استاندارد است."
+"شکاف\" تضمین می کند که هر شماره دنباله قبلی قبلاً اختصاص داده شده است. در حالی "
+"که این پیاده سازی دنباله هیچ شماره دنباله ای را پس از تخصیص نادیده نمی گیرد، "
+"در صورت حذف رکوردها همچنان ممکن است شکاف هایی در دنباله وجود داشته باشد. "
+"اجرای \"بدون شکاف\" کندتر از استاندارد است."
 
 #. module: base
 #: model:res.partner.industry,name:base.res_partner_industry_G
@@ -20892,10 +20890,10 @@ msgstr ""
 #: code:addons/base/models/res_users.py:0
 msgid ""
 "You can not remove the admin user as it is used internally for resources "
-"created by Odoo (updates, module installation, ...)"
+"created by Webdoo (updates, module installation, ...)"
 msgstr ""
 "شما نمی توانید کاربر ادمین را حذف کنید زیرا به صورت داخلی برای منابع ایجاد "
-"شده توسط Odoo استفاده می شود (بروز رسانی، نصب ماژول، ...)"
+"شده توسط Webdoo استفاده می شود (بروز رسانی، نصب ماژول، ...)"
 
 #. module: base
 #. odoo-python
@@ -20959,10 +20957,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_lang.py:0
 msgid ""
-"You cannot archive the language in which Odoo was setup as it is used by "
+"You cannot archive the language in which Webdoo was setup as it is used by "
 "automated processes."
 msgstr ""
-"شما نمی توانید زبانی را که Odoo با آن راه اندازی شده است، بایگانی کنید زیرا "
+"شما نمی توانید زبانی را که Webdoo با آن راه اندازی شده است، بایگانی کنید زیرا "
 "توسط فرآیندهای خودکار استفاده می شود."
 
 #. module: base
@@ -21123,8 +21121,8 @@ msgid ""
 "You cannot merge contacts linked to more than one user even if only one is "
 "active."
 msgstr ""
-"شما نمی توانید مخاطبینی را که به بیش از یک کاربر پیوند داده شده را ادغام "
-"کنید، حتی اگر تنها یک کاربر فعال باشد."
+"شما نمی توانید مخاطبینی را که به بیش از یک کاربر پیوند داده شده را ادغام کنید"
+"، حتی اگر تنها یک کاربر فعال باشد."
 
 #. module: base
 #. odoo-python
@@ -21204,8 +21202,8 @@ msgid ""
 "(dependency)s.\n"
 "But this module is not available in your system."
 msgstr ""
-"شما سعی می کنید ماژولی را ارتقا دهید%(module)s که به این ماژول بستگی دارد : ."
-"%(dependency)s\n"
+"شما سعی می کنید ماژولی را ارتقا دهید%(module)s که به این ماژول بستگی دارد : "
+".%(dependency)s\n"
 "اما این ماژول در سیستم شما موجود نیست."
 
 #. module: base
@@ -21540,8 +21538,8 @@ msgstr "e.g. https://maker.ifttt.com/use/..."
 #: model_terms:ir.ui.view,arch_db:base.view_company_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_address_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
-msgid "e.g. https://www.odoo.com"
-msgstr "مثلا https://www.odoo.com"
+msgid "e.g. https://www.example.com"
+msgstr "مثلا https://www.example.com"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view

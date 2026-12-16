@@ -518,7 +518,7 @@ msgstr "فشل تسجيل المعاملة %s."
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "قد يستغرق تحصيل أو إبطال المعاملة بضع دقائق لتتم معالجته\n"
 "                    بواسطة Adyen وحتى يظهر في أودو."

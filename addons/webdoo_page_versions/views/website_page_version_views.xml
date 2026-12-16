@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="website_page_version_view_list" model="ir.ui.view">
+        <field name="name">website.page.version.list</field>
+        <field name="model">website.page.version</field>
+        <field name="arch" type="xml">
+            <list string="Versions" create="0" edit="0">
+                <field name="create_date" string="Date"/>
+                <field name="name"/>
+                <field name="page_url"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="create_uid" string="Edited by" widget="many2one_avatar_user"/>
+                <field name="reason"/>
+                <button name="action_restore" type="object" string="Restore" icon="undo"
+                        confirm="The page goes back to this version. Its current state is kept as a new version."/>
+            </list>
+        </field>
+    </record>
+
+    <record id="website_page_version_view_form" model="ir.ui.view">
+        <field name="name">website.page.version.form</field>
+        <field name="model">website.page.version</field>
+        <field name="arch" type="xml">
+            <form string="Version" create="0" edit="0">
+                <header>
+                    <button name="action_restore" type="object" string="Restore this version" class="btn-primary"
+                            confirm="The page goes back to this version. Its current state is kept as a new version."/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="page_url"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Date"/>
+                            <field name="create_uid" string="Edited by"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">Changes from this version to the current page: removed text is struck
+                        through, added text is highlighted.</p>
+                    <field name="comparison" readonly="1" nolabel="1" class="o_webdoo_version_comparison"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="website_page_version_view_search" model="ir.ui.view">
+        <field name="name">website.page.version.search</field>
+        <field name="model">website.page.version</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="page_url"/>
+                <field name="view_key"/>
+                <field name="create_uid" string="Edited by"/>
+                <filter name="restores" string="Before a restore" domain="[('reason', '=', 'restore')]"/>
+                <group>
+                    <filter name="group_page" string="Page" context="{'group_by': 'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_website_page_version" model="ir.actions.act_window">
+        <field name="name">Page versions</field>
+        <field name="res_model">website.page.version</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No versions yet</p>
+            <p>Each time a page is edited, the state it had before is kept here.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_website_page_version" name="Page versions" action="action_website_page_version"
+              parent="website.menu_content" sequence="25" groups="website.group_website_designer"/>
+
+    <record id="website_pages_form_view_versions" model="ir.ui.view">
+        <field name="name">website.page.form.versions</field>
+        <field name="model">website.page</field>
+        <field name="inherit_id" ref="website.website_pages_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <field name="webdoo_is_draft" invisible="1"/>
+                    <button name="action_webdoo_edit_draft" type="object" string="Edit as draft" invisible="webdoo_is_draft"
+                        help="Prepare changes in a hidden copy of this page, and publish them when they are ready."/>
+                    <button name="action_webdoo_publish_draft" type="object" string="Publish draft" class="btn-primary"
+                        invisible="not webdoo_is_draft" confirm="The content of the page will be replaced by this draft. The current content is kept as a version."/>
+                    <button name="action_webdoo_versions" type="object" string="Versions" icon="history"/>
+                </header>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <div class="alert alert-info" role="status" invisible="not webdoo_is_draft">
+                    This is a draft of <field name="webdoo_draft_of_id" readonly="1" class="d-inline"/>. Visitors do not see it.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="website_pages_view_search_drafts" model="ir.ui.view">
+        <field name="name">website.page.search.drafts</field>
+        <field name="model">website.page</field>
+        <field name="inherit_id" ref="website.website_pages_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='not_published']" position="after">
+                <filter string="Drafts" name="webdoo_drafts" domain="[('webdoo_draft_of_id', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_publish_drafts" model="ir.actions.server">
+        <field name="name">Publish drafts</field>
+        <field name="model_id" ref="website.model_website_page"/>
+        <field name="binding_model_id" ref="website.model_website_page"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('website.group_website_designer'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.filtered('webdoo_draft_of_id').action_webdoo_publish_draft() if records.filtered('webdoo_draft_of_id') else env['website.page'].action_webdoo_publish_all_drafts()</field>
+    </record>
+</odoo>

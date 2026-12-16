@@ -1,0 +1,380 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_collections
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_collections
+#: model:ir.module.module,description:base.module_webdoo_collections
+msgid ""
+"\n"
+"Collections are lists of similar items, such as team members, projects,\n"
+"services, recipes or press articles. Each collection gets a page with all its\n"
+"items (grid or list, search and pages) and every item gets its own page, with\n"
+"its SEO settings. Items have a title, an image, a summary, a date, a text that\n"
+"is edited in the website editor and an optional button.\n"
+"\n"
+"Collections are built on the model pages of the website module (/model/...),\n"
+"so the listing and item pages can be edited, translated and extended with\n"
+"blocks like any other page.\n"
+msgstr ""
+
+#. module: webdoo_collections
+#. odoo-python
+#: code:addons/webdoo_collections/models/webdoo_collection.py:0
+msgid "%s item"
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.actions.act_window,help:webdoo_collections.action_webdoo_collection
+msgid ""
+"A collection is a list of similar items (team members, projects, services...). It gets a page with\n"
+"               all its items, and each item gets its own page."
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_view_form
+msgid "Add to menu"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__publish_on
+msgid "Auto publish on"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,help:webdoo_collections.field_webdoo_collection_item__publish_on
+msgid "Automatically publish the page on the chosen date and time."
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__link_url
+msgid "Button link"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__link_label
+msgid "Button text"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__can_publish
+msgid "Can Publish"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__collection_id
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_item_view_search
+msgid "Collection"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model,name:webdoo_collections.model_webdoo_collection_item
+msgid "Collection item"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.actions.act_window,name:webdoo_collections.action_webdoo_collection_item
+msgid "Collection items"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.actions.act_window,name:webdoo_collections.action_webdoo_collection
+#: model:ir.ui.menu,name:webdoo_collections.menu_webdoo_collections
+msgid "Collections"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__content
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_item_view_form
+msgid "Content"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.module.module,shortdesc:base.module_webdoo_collections
+msgid "Content Collections"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model,name:webdoo_collections.model_webdoo_collection
+msgid "Content collection"
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.actions.act_window,help:webdoo_collections.action_webdoo_collection
+msgid "Create a collection"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__create_uid
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__create_date
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__date
+msgid "Date"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__display_name
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_view_form
+msgid "E.g. Our team, Projects, Services"
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_view_form
+msgid "Go to website"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields.selection,name:webdoo_collections.selection__webdoo_collection__layout__grid
+msgid "Grid"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__id
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__id
+msgid "ID"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__image_1920
+msgid "Image"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__image_1024
+msgid "Image 1024"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__image_128
+msgid "Image 128"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__image_256
+msgid "Image 256"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__image_512
+msgid "Image 512"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__is_published
+msgid "Is Published"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__item_count
+msgid "Item Count"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__item_ids
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_view_form
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_view_list
+msgid "Items"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__write_uid
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__write_date
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__layout
+msgid "Layout"
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_item_view_form
+msgid "Learn more"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields.selection,name:webdoo_collections.selection__webdoo_collection__layout__list
+msgid "List"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.module.module,summary:base.module_webdoo_collections
+msgid ""
+"Lists of items with their own pages (team, portfolio, services...) without "
+"code"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__name
+msgid "Name"
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_item_view_search
+msgid "Not published"
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.listing_content
+msgid "Nothing here yet."
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_item_view_form
+msgid "One or two sentences shown in the list"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__is_published
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_item_view_search
+msgid "Published"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__published_date
+msgid "Published date"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__is_seo_optimized
+msgid "SEO optimized"
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.listing_content
+msgid "Search"
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.listing_content
+msgid "Search..."
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__seo_name
+msgid "Seo name"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__sequence
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__summary
+msgid "Summary"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__tags
+msgid "Tags"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,help:webdoo_collections.field_webdoo_collection_item__website_absolute_url
+msgid "The full absolute URL to access the document through the website."
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,help:webdoo_collections.field_webdoo_collection_item__website_url
+msgid "The full relative URL to access the document through the website."
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__name
+msgid "Title"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__url
+msgid "Url"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__website_published
+msgid "Visible on current website"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__website_id
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__website_id
+msgid "Website"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__website_absolute_url
+msgid "Website Absolute URL"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__website_url
+msgid "Website URL"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__website_meta_description
+msgid "Website meta description"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__website_meta_keywords
+msgid "Website meta keywords"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__website_meta_title
+msgid "Website meta title"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection_item__website_meta_og_img
+msgid "Website opengraph image"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,field_description:webdoo_collections.field_webdoo_collection__page_id
+msgid "Website page"
+msgstr ""
+
+#. module: webdoo_collections
+#: model:ir.model.fields,help:webdoo_collections.field_webdoo_collection_item__tags
+msgid "Words separated by commas, shown on the item page."
+msgstr ""
+
+#. module: webdoo_collections
+#: model_terms:ir.ui.view,arch_db:webdoo_collections.webdoo_collection_item_view_form
+msgid "design, branding"
+msgstr ""

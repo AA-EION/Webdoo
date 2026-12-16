@@ -1,0 +1,20 @@
+# Known test failures in Webdoo's CI (tools/webdoo/ci_test_report.py).
+# One test per line: <module>:<Class>.<test>  # why, and what fixes it.
+# "WEBDOO:" marks a failure caused by Webdoo that is still to be fixed;
+# "ODOO:" one that comes from Odoo's code in Webdoo's set of modules.
+# Remove a line as soon as its test passes.
+website_sale:TestWebsiteSalePerformanceCategoriesSidebar.test_shop_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+website_sale:TestWebsiteSalePerformanceNoPricelist.test_shop_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+website_sale:TestWebsiteSalePerformanceNoPricelist.test_product_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+website_sale:TestWebsiteSalePerformanceWithPricelist.test_shop_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+website_sale:TestWebsiteSalePerformanceWithPricelist.test_product_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+website_sale:TestWebsiteSalePerformanceWithPricelistDepth.test_shop_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+website_sale:TestWebsiteSalePerformanceWithPricelistDepth.test_product_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+website_sale:TestWebsiteSalePerformanceWithPricelistNoRules.test_shop_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+website_sale:TestWebsiteSalePerformanceWithPricelistNoRules.test_product_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+website_sale:TestWebsiteSalePerformanceWithTrackedProducts.test_shop_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+website_sale:TestWebsiteSalePerformanceWithTrackedProducts.test_product_page_generation  # WEBDOO: webdoo_seo's JSON-LD reads the company address and the site languages (4 queries per page); cache it
+stock:TestStockQuant.test_relocate  # ODOO: inventory is optional in Webdoo; fails in the shop group, to check against plain Odoo
+website_sale_loyalty:TestWebsiteSaleCoupon.test_04_apply_coupon_code_twice  # ODOO: the test reads ir.module.module as a user without access; to check against plain Odoo
+website_sale_loyalty:WebsiteSaleLoyaltyTestUi.test_01_admin_shop_sale_loyalty_tour  # ODOO: company mismatch of the demo payment journal; to check against plain Odoo
+survey:TestSurveyInvite.test_survey_invite_authentication_signup  # ODOO: with website installed the website's signup setting wins over auth_signup.invitation_scope

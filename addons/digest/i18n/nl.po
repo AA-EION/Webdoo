@@ -40,8 +40,8 @@ msgstr ""
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
-msgid "<span class=\"odoo_link_text\">Odoo</span>"
-msgstr "<span class=\"odoo_link_text\">Odoo</span>"
+msgid "<span class=\"odoo_link_text\">Webdoo</span>"
+msgstr "<span class=\"odoo_link_text\">Webdoo</span>"
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
@@ -502,8 +502,8 @@ msgstr "Tip omschrijving"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
-msgstr "Tip: een rekenmachine in Odoo"
+msgid "Tip: A calculator in Webdoo"
+msgstr "Tip: een rekenmachine in Webdoo"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_1
@@ -539,8 +539,8 @@ msgstr "Tip: Versnel je workflows met snelkoppelingen"
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
-msgstr "Tip: Een rekenmachine in Odoo"
+msgid "Tip: A calculator in Webdoo"
+msgstr "Tip: Een rekenmachine in Webdoo"
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_1
@@ -651,8 +651,8 @@ msgstr "Je bent succesvol afgemeld van:<br/>"
 
 #. module: digest
 #: model:digest.digest,name:digest.digest_digest_default
-msgid "Your Odoo Periodic Digest"
-msgstr "Je periodieke Odoo samenvatting"
+msgid "Your Webdoo Periodic Digest"
+msgstr "Je periodieke Webdoo samenvatting"
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_digest_view_form

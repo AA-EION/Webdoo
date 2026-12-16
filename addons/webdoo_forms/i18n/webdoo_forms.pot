@@ -1,0 +1,428 @@
+# Translation of Webdoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_forms
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webdoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 12:10+0000\n"
+"PO-Revision-Date: 2026-12-16 12:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_forms
+#: model:ir.module.module,description:base.module_webdoo_forms
+msgid ""
+"\n"
+"Every form sent from the website lands in an inbox, whatever the form does\n"
+"(send an email, create a contact...):\n"
+"\n"
+"* The owner gets an email with the answers (address in the settings).\n"
+"* A webhook can receive each submission as JSON, signed with HMAC-SHA256,\n"
+"  with retries.\n"
+"* Antispam without external services: hidden honeypot field, minimum fill time\n"
+"  and a limit per visitor. Cloudflare Turnstile stays available as an option.\n"
+"* Reply from the submission, export to CSV, MCP tools for agents.\n"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__active
+msgid "Active"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__data
+msgid "Answer data"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__answers_html
+msgid "Answers"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
+msgid "Antispam"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_form
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model,name:webdoo_forms.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__res_id
+msgid "Created record"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_form
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_list
+msgid "Date"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.actions.act_window,help:webdoo_forms.action_webdoo_form_submission
+msgid "Each form sent from your website lands here and in your email."
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,help:webdoo_forms.field_res_config_settings__webdoo_forms_webhook_secret
+msgid ""
+"Each request carries X-Webdoo-Signature: sha256=HMAC of the body with this "
+"secret."
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__email
+msgid "Email"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,help:webdoo_forms.field_res_config_settings__webdoo_forms_notify_email
+msgid ""
+"Email address that receives each form submission. Empty: the company email."
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
+msgid ""
+"Every form sent from the website is kept in the inbox and emailed to this "
+"address (empty: the company email)."
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields.selection,name:webdoo_forms.selection__webdoo_form_submission__webhook_state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.module.module,shortdesc:base.module_webdoo_forms
+msgid "Form Submissions"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__form_model
+msgid "Form action"
+msgstr ""
+
+#. module: webdoo_forms
+#. odoo-python
+#: code:addons/webdoo_forms/models/webdoo_form_submission.py:0
+msgid "Form on %s"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_form
+msgid "Form submission"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.actions.act_window,name:webdoo_forms.action_webdoo_form_submission
+#: model:ir.ui.menu,name:webdoo_forms.menu_webdoo_form_submission
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_list
+msgid "Form submissions"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_res_config_settings__webdoo_forms_webhook_url
+msgid "Form webhook URL"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
+msgid "Forms"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
+msgid ""
+"Forms reject bots without any external service: hidden trap field, minimum "
+"fill time and 10 submissions per visitor every 10 minutes. Cloudflare "
+"Turnstile can be added in the Security settings."
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_res_config_settings__id
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__id
+msgid "ID"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,help:webdoo_forms.field_webdoo_form_submission__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,help:webdoo_forms.field_webdoo_form_submission__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.module.module,summary:base.module_webdoo_forms
+msgid "Inbox of the website forms, owner email, webhook and local antispam"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,help:webdoo_forms.field_webdoo_form_submission__data
+msgid "List of {label, value}"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_form
+msgid "Mark as read"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,help:webdoo_forms.field_webdoo_form_submission__form_model
+msgid "Model the form created a record in"
+msgstr ""
+
+#. module: webdoo_forms
+#. odoo-python
+#: code:addons/webdoo_forms/models/webdoo_form_submission.py:0
+msgid "New form submission on %s"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.actions.act_window,help:webdoo_forms.action_webdoo_form_submission
+msgid "No form submissions yet"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields.selection,name:webdoo_forms.selection__webdoo_form_submission__webhook_state__none
+msgid "No webhook"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,help:webdoo_forms.field_webdoo_form_submission__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,help:webdoo_forms.field_webdoo_form_submission__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_form
+msgid "Open the created record"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
+msgid "Open the inbox"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__page_url
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_search
+msgid "Page"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__partner_id
+msgid "Partner"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields.selection,name:webdoo_forms.selection__webdoo_form_submission__webhook_state__pending
+msgid "Pending"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__is_read
+msgid "Read"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
+msgid ""
+"Send each submission as JSON to another app (CRM, Zapier, n8n...). Retried "
+"up to 5 times."
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_res_config_settings__webdoo_forms_notify_email
+msgid "Send form submissions to"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_form
+msgid "Send the webhook again"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields.selection,name:webdoo_forms.selection__webdoo_form_submission__webhook_state__sent
+msgid "Sent"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__name
+msgid "Subject"
+msgstr ""
+
+#. module: webdoo_forms
+#. odoo-python
+#: code:addons/webdoo_forms/controllers/form.py:0
+msgid "Too many messages sent. Please try again later."
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_search
+msgid "Unread"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.actions.server,name:webdoo_forms.ir_cron_retry_form_webhooks_ir_actions_server
+msgid "Webdoo: retry form webhooks"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
+msgid "Webhook"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__webhook_attempts
+msgid "Webhook Attempts"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__webhook_error
+msgid "Webhook Error"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__webhook_state
+msgid "Webhook State"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.webdoo_form_submission_view_search
+msgid "Webhook failed"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_res_config_settings__webdoo_forms_webhook_secret
+msgid "Webhook secret"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__website_id
+msgid "Website"
+msgstr ""
+
+#. module: webdoo_forms
+#: model:ir.model,name:webdoo_forms.model_webdoo_form_submission
+msgid "Website form submission"
+msgstr ""
+
+#. module: webdoo_forms
+#. odoo-python
+#: code:addons/webdoo_forms/models/webdoo_form_submission.py:0
+msgid "[%(site)s] %(subject)s"
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
+msgid "https://..."
+msgstr ""
+
+#. module: webdoo_forms
+#: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
+msgid "owner@example.com"
+msgstr ""

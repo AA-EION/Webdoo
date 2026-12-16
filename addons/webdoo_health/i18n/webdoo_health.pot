@@ -1,0 +1,496 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_health
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_health
+#: model:ir.module.module,description:base.module_webdoo_health
+msgid ""
+"\n"
+"A list of what to fix on the website, checked locally (nothing is sent out):\n"
+"\n"
+"* SEO: pages without description, titles too long, pages without one main heading.\n"
+"* Accessibility: images without alternative text.\n"
+"* Weight: heavy images.\n"
+"* Independence: pages and fonts that load from other servers (Google Fonts,\n"
+"  maps, videos, scripts).\n"
+"* Setup: outgoing email, owner email of the forms, domain, logo, favicon,\n"
+"  default admin password, AI engine, backups and pending updates.\n"
+"\n"
+"Every check links to where it is fixed. Also available to agents as an MCP tool.\n"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid ""
+"%(size)s MB. Images over 1 MB slow the site on phones; upload a smaller one "
+"or let the editor optimize it."
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "%s Heading 1 on the page; one is clearer for search engines."
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid ""
+"%s images have no alternative text, which blind visitors and search engines "
+"need. Double-click each image > Description."
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "%s module updates are waiting"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid ""
+"%s uses web fonts from Google: visitors' browsers contact Google on every "
+"page. Pick system fonts in the editor (Theme > Fonts) or a Webdoo theme to "
+"avoid it."
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,help:webdoo_health.field_webdoo_health__score
+msgid "100 when nothing is left to fix"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields.selection,name:webdoo_health.selection__webdoo_health_line__category__accessibility
+msgid "Accessibility"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__action_xmlid
+msgid "Action Xmlid"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Anyone can sign in as administrator. Change it now."
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Apply them in Webdoo > Modules."
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__category
+msgid "Category"
+msgstr ""
+
+#. module: webdoo_health
+#: model_terms:ir.ui.view,arch_db:webdoo_health.webdoo_health_view_form
+msgid "Check again"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.module.module,summary:base.module_webdoo_health
+msgid ""
+"Checks SEO, accessibility, weight, external services and setup of the "
+"website"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Choose one to write texts, translate and optimize pages."
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__create_uid
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__create_date
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__detail
+msgid "Detail"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__display_name
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__error_count
+msgid "Error Count"
+msgstr ""
+
+#. module: webdoo_health
+#: model_terms:ir.ui.view,arch_db:webdoo_health.webdoo_health_view_form
+msgid "Fix"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid ""
+"Form submissions, password resets and order emails cannot leave the server. "
+"Add an outgoing mail server in Settings."
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Give the page one Heading 1 with what it is about."
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields.selection,name:webdoo_health.selection__webdoo_health_line__level__info
+msgid "Good to know"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__health_id
+msgid "Health"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Heavy image: %s"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__id
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__id
+msgid "ID"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Images without description: %s"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields.selection,name:webdoo_health.selection__webdoo_health_line__category__independence
+msgid "Independence"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__info_count
+msgid "Info Count"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__write_uid
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__write_date
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__level
+msgid "Level"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Loads from other servers: %s"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Long description: %s"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Long title: %s"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Make one now in Webdoo > Backups."
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "No AI engine chosen"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "No backup yet"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "No description: %s"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "No email receives the forms"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "No main heading: %s"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Outgoing email is not set up"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__res_id
+msgid "Res"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__res_model
+msgid "Res Model"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields.selection,name:webdoo_health.selection__webdoo_health_line__category__seo
+msgid "SEO"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__score
+msgid "Score"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Search engines cut descriptions after about %s characters."
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid ""
+"Search engines show a description under the title. Write one in Site > "
+"Properties > SEO (up to %s characters)."
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields.selection,name:webdoo_health.selection__webdoo_health_line__category__security
+msgid "Security"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid ""
+"Set its domain in the website settings so links, the sitemap and shared "
+"previews use it."
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Set the company email or the forms address in the website settings."
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields.selection,name:webdoo_health.selection__webdoo_health_line__category__setup
+msgid "Setup"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Several main headings: %s"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.module.module,shortdesc:base.module_webdoo_health
+msgid "Site Health"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+#: model:ir.actions.server,name:webdoo_health.action_webdoo_health
+#: model:ir.ui.menu,name:webdoo_health.menu_webdoo_health
+#: model_terms:ir.ui.view,arch_db:webdoo_health.webdoo_health_view_form
+msgid "Site health"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model,name:webdoo_health.model_webdoo_health
+msgid "Site health check"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model,name:webdoo_health.model_webdoo_health_line
+msgid "Site health issue"
+msgstr ""
+
+#. module: webdoo_health
+#: model_terms:ir.ui.view,arch_db:webdoo_health.webdoo_health_view_form
+msgid "Site health:"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields.selection,name:webdoo_health.selection__webdoo_health_line__category__performance
+msgid "Speed"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "The administrator still has the password \"admin\""
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid ""
+"The page embeds content from %s. Visitors' browsers contact those servers, "
+"and the page breaks if they are down."
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "The theme loads its fonts from Google Fonts"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "The website has no domain"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "The website uses the default icon"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "The website uses the default logo"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__title
+msgid "Title"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Titles longer than %s characters are cut in search results."
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields.selection,name:webdoo_health.selection__webdoo_health_line__level__error
+msgid "To fix"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields.selection,name:webdoo_health.selection__webdoo_health_line__level__warning
+msgid "To improve"
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Upload a favicon in the website settings."
+msgstr ""
+
+#. module: webdoo_health
+#. odoo-python
+#: code:addons/webdoo_health/models/webdoo_health.py:0
+msgid "Upload your logo from the editor (click the logo in the header)."
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health_line__url
+msgid "Url"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__warning_count
+msgid "Warning Count"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.actions.server,name:webdoo_health.ir_cron_health_check_ir_actions_server
+msgid "Webdoo: site health check"
+msgstr ""
+
+#. module: webdoo_health
+#: model:ir.model.fields,field_description:webdoo_health.field_webdoo_health__website_id
+msgid "Website"
+msgstr ""
+
+#. module: webdoo_health
+#: model_terms:ir.ui.view,arch_db:webdoo_health.webdoo_health_view_form
+msgid "good to know. Checked on this server, nothing is sent out."
+msgstr ""
+
+#. module: webdoo_health
+#: model_terms:ir.ui.view,arch_db:webdoo_health.webdoo_health_view_form
+msgid "to fix,"
+msgstr ""
+
+#. module: webdoo_health
+#: model_terms:ir.ui.view,arch_db:webdoo_health.webdoo_health_view_form
+msgid "to improve,"
+msgstr ""

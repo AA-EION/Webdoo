@@ -42,8 +42,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-10-16 08:33+0000\n"
-"Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
+"PO-Revision-Date: 2026-12-06 23:01+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Catalan <https://translate.odoo.com/projects/odoo-20/account/"
 "ca/>\n"
 "Language: ca\n"
@@ -51,7 +51,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__type
@@ -106,7 +106,7 @@ msgid ""
 "\n"
 "Invoicing & Payments\n"
 "====================\n"
-"The specific and easy-to-use Invoicing system in Odoo allows you to keep "
+"The specific and easy-to-use Invoicing system in Webdoo allows you to keep "
 "track of your accounting, even when you are not an accountant. It provides "
 "an easy way to follow up on your vendors and customers.\n"
 "\n"
@@ -398,10 +398,10 @@ msgstr ""
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid ""
-". The journal entries need to be computed by Odoo before being posted in "
+". The journal entries need to be computed by Webdoo before being posted in "
 "your company's currency."
 msgstr ""
-". Odoo ha de calcular els assentaments abans de publicar-los en la moneda de "
+". Webdoo ha de calcular els assentaments abans de publicar-los en la moneda de "
 "l'empresa."
 
 #. module: account
@@ -938,8 +938,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
 "'fixed'\">%</span>"
 msgstr ""
-"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
-"'fixed'\">%</span>"
+"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == 'fixed'\">"
+"%</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_form
@@ -1053,8 +1053,8 @@ msgid ""
 "                            </span>"
 msgstr ""
 "<span class=\"text-muted ms-2\">\n"
-"                                <i>inclòs, perquè no es puguin modificar</"
-"i>\n"
+"                                <i>inclòs, perquè no es puguin modificar</i>"
+"\n"
 "                            </span>"
 
 #. module: account
@@ -1309,8 +1309,7 @@ msgstr ""
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_terms_conditions_setting_banner
 msgid "<span>This is a preview of your Terms &amp; Conditions.</span>"
-msgstr ""
-"<span>Això és una vista prèvia dels vostres Termes i Condicions.</span>"
+msgstr "<span>Això és una vista prèvia dels vostres Termes i Condicions.</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_form
@@ -1455,7 +1454,7 @@ msgid ""
 "                    <tr>\n"
 "                        <td align=\"center\">\n"
 "                            <table width=\"100%\" cellpadding=\"0\" "
-"cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+"cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 "                                <tr>\n"
 "                                    <td align=\"left\" style=\"padding-left: "
@@ -1466,7 +1465,7 @@ msgid ""
 "                                    </td>\n"
 "                                    <td align=\"right\" style=\"padding-"
 "right: 16px;\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height: 2em; object-fit: contain;"
 "\" class=\"align-baseline w-auto\">\n"
 "                                    </td>\n"
@@ -1594,7 +1593,7 @@ msgid ""
 "0.12);\">\n"
 "                    <tr>\n"
 "                        <td colspan=\"2\" style=\"background:linear-"
-"gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+"gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 "padding:38px;\">\n"
 "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 "border=\"0\" style=\"width:100%;\">\n"
@@ -1606,7 +1605,7 @@ msgid ""
 "                                        <t t-else=\"\">Incoming Bill</t>\n"
 "                                    </td>\n"
 "                                    <td align=\"right\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height:30px; width:92px; object-"
 "fit:contain;\">\n"
 "                                    </td>\n"
@@ -1779,7 +1778,7 @@ msgid ""
 "                                <a t-if=\"portal_url\" t-attf-"
 "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px 14px; "
 "padding:13px 30px; min-width:210px; background:linear-"
-"gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+"gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 "target=\"_blank\">\n"
 "                                    View on Portal\n"
@@ -5521,9 +5520,9 @@ msgid ""
 "Comma-separated list of fields from account.move.line (Journal Item). When "
 "set, this line will generate sublines grouped by those keys."
 msgstr ""
-"Llista separada per comes de camps de account.move.line (Element de la "
-"font). Quan s'estableix, aquesta línia generarà sublínies agrupades per "
-"aquestes claus."
+"Llista separada per comes de camps de account.move.line (Element de la font)"
+". Quan s'estableix, aquesta línia generarà sublínies agrupades per aquestes "
+"claus."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_bank_statement_line__commercial_partner_id
@@ -6952,10 +6951,10 @@ msgstr "Exemple de data"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_financial_year_op__opening_date
 msgid ""
-"Date from which the accounting is managed in Odoo. It is the date of the "
+"Date from which the accounting is managed in Webdoo. It is the date of the "
 "opening entry."
 msgstr ""
-"Data a partir de la qual es gestiona la comptabilitat a Odoo. És la data de "
+"Data a partir de la qual es gestiona la comptabilitat a Webdoo. És la data de "
 "l'entrada d'obertura."
 
 #. module: account
@@ -8213,8 +8212,7 @@ msgstr "Mode de descompte de pagament anticipat"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment_term__discount_percentage
 msgid "Early Payment Discount granted for this payment term"
-msgstr ""
-"Descompte per pagament anticipat atorgat per a aquest terme de pagament"
+msgstr "Descompte per pagament anticipat atorgat per a aquest terme de pagament"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_register_form
@@ -10025,8 +10023,7 @@ msgstr ""
 #: model:ir.model.fields,help:account.field_res_company__message_needaction
 #: model:ir.model.fields,help:account.field_res_partner_bank__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr ""
-"Si està marcat, hi ha nous missatges que requereixen la vostra atenció."
+msgstr "Si està marcat, hi ha nous missatges que requereixen la vostra atenció."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_account__message_has_error
@@ -12349,7 +12346,7 @@ msgstr "Entrada manual"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__inbound_payment_method_line_ids
 msgid ""
-"Manual: Get paid by any method outside of Odoo.\n"
+"Manual: Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
@@ -12359,7 +12356,7 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Manual: Es paga per qualsevol mètode fora d'Odoo.\n"
+"Manual: Es paga per qualsevol mètode fora d'Webdoo.\n"
 "Proveïdors de pagament: Cada proveïdor de pagament té el seu propi mètode de "
 "pagament. Sol·licita una transacció en/a una targeta gràcies a un testimoni "
 "de pagament desat pel company quan es compra o es subscriu en línia.\n"
@@ -12372,13 +12369,13 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__outbound_payment_method_line_ids
 msgid ""
-"Manual: Pay by any method outside of Odoo.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Manual: Pay by any method outside of Webdoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit "
 "Transfer file to your bank. Module account_sepa is necessary.\n"
 msgstr ""
-"Manual: Pagueu per qualsevol mètode fora d'Odoo.\n"
-"Xec: pagueu factures amb xec i imprimiu-lo des d'Odoo.\n"
+"Manual: Pagueu per qualsevol mètode fora d'Webdoo.\n"
+"Xec: pagueu factures amb xec i imprimiu-lo des d'Webdoo.\n"
 "Transferència de crèdit SEPA: pagueu a la zona SEPA enviant un fitxer de "
 "transferència de crèdit SEPA al vostre banc. Mòdul account_sepa és "
 "necessari.\n"
@@ -12386,11 +12383,11 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12405,11 +12402,11 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment_register__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12418,11 +12415,11 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Manual: Paga o rep un pagament per qualsevol mètode fora d'Odoo.\n"
+"Manual: Paga o rep un pagament per qualsevol mètode fora d'Webdoo.\n"
 "Proveïdors de pagament: Cada proveïdor de pagament té el seu propi mètode de "
 "pagament. Sol·licita una transacció en/a una targeta gràcies a un testimoni "
 "de pagament desat pel company quan es compra o es subscriu en línia.\n"
-"Comprovació: Paga factures per xec i imprimeix des d'Odoo.\n"
+"Comprovació: Paga factures per xec i imprimeix des d'Webdoo.\n"
 "Dipòsit per lots: Recolliu diverses comprovacions de client alhora generant "
 "i enviant un dipòsit per lots al vostre banc. El mòdul de pagament de "
 "comptes és necessari.\n"
@@ -13517,29 +13514,29 @@ msgstr "Octubre"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_report_expression__engine__domain
-msgid "Odoo Domain"
-msgstr "Domini Odoo"
+msgid "Webdoo Domain"
+msgstr "Domini Webdoo"
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
 #: model_terms:ir.actions.act_window,help:account.action_credit_statement_tree
 msgid ""
-"Odoo allows you to reconcile a transaction directly with\n"
+"Webdoo allows you to reconcile a transaction directly with\n"
 "                the related sale or purchase invoices."
 msgstr ""
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_customer
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"Odoo us ajuda fàcilment a seguir totes les activitats relacionades amb un "
+"Webdoo us ajuda fàcilment a seguir totes les activitats relacionades amb un "
 "client."
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier
-msgid "Odoo helps you easily track all activities related to a supplier."
+msgid "Webdoo helps you easily track all activities related to a supplier."
 msgstr ""
-"Odoo us ajuda fàcilment a seguir totes les activitats relacionades amb un "
+"Webdoo us ajuda fàcilment a seguir totes les activitats relacionades amb un "
 "proveïdor."
 
 #. module: account
@@ -16868,11 +16865,11 @@ msgstr ""
 msgid ""
 "Send one separate email for each invoice.\n"
 "Any file extension will be accepted.\n"
-"Only PDF and XML files will be interpreted by Odoo"
+"Only PDF and XML files will be interpreted by Webdoo"
 msgstr ""
 "Envia un correu electrònic individual per a cada factura.\n"
 "S'acceptarà qualsevol extensió de fitxer.\n"
-"Només els fitxers PDF i XML seran processats per Odoo"
+"Només els fitxers PDF i XML seran processats per Webdoo"
 
 #. module: account
 #: model:ir.actions.act_window,name:account.account_send_payment_receipt_by_email_action
@@ -18389,8 +18386,8 @@ msgstr ""
 "següents: prefix1, year, prefix2, month, prefix3, seq, suffix.\n"
 "Els grups de prefix* són els separadors entre l'any, el mes i el número de "
 "seqüència creixent real (seq).\n"
-"per exemple: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?"
-"P<month>\\d{2})(?P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
+"per exemple: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d"
+"{2})(?P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
 
 #. module: account
 #: model:account.account,description:account.22_account_account_us_technology
@@ -18791,8 +18788,8 @@ msgid ""
 msgstr ""
 "La freqüència de facturació per a %(partner_name)s no sembla habitual. "
 "Segons les teves dades històriques, la data esperada per a la pròxima "
-"factura és després del %(expected_date)s (cada %(mean)s (± %(wiggle)s) "
-"dies).\n"
+"factura és després del %(expected_date)s (cada %(mean)s (± %(wiggle)s) dies)"
+".\n"
 "Si us plau, verifica si aquesta data és correcta."
 
 #. module: account
@@ -19233,8 +19230,7 @@ msgstr "L' últim dia del mes s'utilitzarà si el dia escollit no existeix."
 #: code:addons/account/models/account_move.py:0
 msgid ""
 "The move could not be posted for the following reason: %(error_message)s"
-msgstr ""
-"El moviment no s'ha pogut publicar pel motiu següent: %(error_message)s"
+msgstr "El moviment no s'ha pogut publicar pel motiu següent: %(error_message)s"
 
 #. module: account
 #. odoo-python
@@ -20119,8 +20115,7 @@ msgstr "Aquesta entrada periòdica es va originar a partir de %s"
 #: model:ir.model.fields,help:account.field_account_bank_statement_line__auto_post_until
 #: model:ir.model.fields,help:account.field_account_move__auto_post_until
 msgid "This recurring move will be posted up to and including this date."
-msgstr ""
-"Aquest moviment periòdic es publicarà fins a aquesta data i s'inclourà."
+msgstr "Aquest moviment periòdic es publicarà fins a aquesta data i s'inclourà."
 
 #. module: account
 #. odoo-python
@@ -21321,12 +21316,12 @@ msgid ""
 "Vendors bills can be pre-generated based on purchase\n"
 "                orders or receipts. This allows you to control bills\n"
 "                you receive from your vendor according to the draft\n"
-"                document in Odoo."
+"                document in Webdoo."
 msgstr ""
 "Les factures de proveïdor es poden generar prèviament a partir de comandes\n"
 "                de compra o rebuts. Això et permet controlar les factures\n"
 "                que reps d'un proveïdor segons el document\n"
-"                provisional d'Odoo."
+"                provisional d'Webdoo."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_config_settings__vat_check_vies
@@ -21559,8 +21554,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account/static/src/js/tours/account.js:0
 msgid "Write a customer name to <b>create one</b> or <b>see suggestions</b>."
-msgstr ""
-"Escriviu un nom d'usuari a <b>crear un</b> o <b>veure suggeriments</b>."
+msgstr "Escriviu un nom d'usuari a <b>crear un</b> o <b>veure suggeriments</b>."
 
 #. module: account
 #. odoo-javascript
@@ -21618,10 +21612,10 @@ msgstr "Esteu intentant conciliar entrades que ja s'han conciliat."
 #: model:ir.model.fields,help:account.field_account_journal__invoice_reference_model
 msgid ""
 "You can choose different models for each type of reference. The default one "
-"is the Odoo reference."
+"is the Webdoo reference."
 msgstr ""
 "Podeu escollir diferents models per a cada tipus de referència. El per "
-"omissió és la referència Odoo."
+"omissió és la referència Webdoo."
 
 #. module: account
 #. odoo-python
@@ -21763,8 +21757,8 @@ msgid ""
 "in the %(journal)s journal."
 msgstr ""
 "No es pot crear un nou pagament sense un compte de pagaments/cobraments "
-"establert en l'empresa o en el mètode %(payment_method)s del diari %"
-"(journal)s."
+"establert en l'empresa o en el mètode %(payment_method)s del diari %(journal)"
+"s."
 
 #. module: account
 #. odoo-python
@@ -21852,8 +21846,7 @@ msgstr ""
 msgid ""
 "You can't register payments for both inbound and outbound moves at the same "
 "time."
-msgstr ""
-"No podeu enregistrar pagaments per ambdós ingressos i pagaments alhora."
+msgstr "No podeu enregistrar pagaments per ambdós ingressos i pagaments alhora."
 
 #. module: account
 #. odoo-python

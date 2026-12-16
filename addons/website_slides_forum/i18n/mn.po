@@ -14,16 +14,16 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-28 17:43+0000\n"
-"PO-Revision-Date: 2026-08-31 15:06+0000\n"
+"PO-Revision-Date: 2026-12-07 04:00+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Mongolian <https://translate.odoo.com/projects/odoo-s19-4/"
+"Language-Team: Mongolian <https://translate.odoo.com/projects/odoo-20/"
 "website_slides_forum/mn/>\n"
 "Language: mn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -378,7 +378,7 @@ msgstr ""
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
 
 #. module: website_slides_forum
@@ -456,8 +456,8 @@ msgstr "асуулт болгон зөв: \"Таны дуртай ______ юу в
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to configure or customize Odoo to specific business needs,"
-msgstr "Odoo - г хэрхэн өөрчилж тодорхой бизнес хэрэгцээнд тааруулах,"
+msgid "how to configure or customize Webdoo to specific business needs,"
+msgstr "Webdoo - г хэрхэн өөрчилж тодорхой бизнес хэрэгцээнд тааруулах,"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -468,21 +468,20 @@ msgstr "хэрхэн өөрийн хэрэгцээнд зориулж модул
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to install Odoo on a specific infrastructure,"
-msgstr "хэрхэн Odoo - г тодорхой дэд бүтэц дээр суулгах,"
+msgid "how to install Webdoo on a specific infrastructure,"
+msgstr "хэрхэн Webdoo - г тодорхой дэд бүтэц дээр суулгах,"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
 msgid "it is a rant disguised as a question: “______ sucks, am I right?”"
-msgstr ""
-"энэ бол асуултаар дүрээ хувилгасан дургүйцэл: “______ хөгийн, тийм ээ?”"
+msgstr "энэ бол асуултаар дүрээ хувилгасан дургүйцэл: “______ хөгийн, тийм ээ?”"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "specific questions about Odoo service offers, etc."
-msgstr "Odoo үйлчилгээний саналуудын тухай тодорхой асуултууд, г.м."
+msgid "specific questions about Webdoo service offers, etc."
+msgstr "Webdoo үйлчилгээний саналуудын тухай тодорхой асуултууд, г.м."
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -504,8 +503,8 @@ msgstr "бидэнд нээлттэй, таамагласан асуулт та�
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "what's the best way to use Odoo for a specific business need,"
-msgstr "Odoo - г тодорхой бизнес хэрэгцээнд ашиглах хамгийн сайн арга юу вэ,"
+msgid "what's the best way to use Webdoo for a specific business need,"
+msgstr "Webdoo - г тодорхой бизнес хэрэгцээнд ашиглах хамгийн сайн арга юу вэ,"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0

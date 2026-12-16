@@ -18,7 +18,7 @@
         <td align="center" style="min-width: 590px;">
             <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 590px; background-color: white; padding: 0px 0px 0px 0px; border-collapse:collapse;" role="presentation">
                 <tr><td valign="top" style="font-size: 14px;">
-                    <t t-set="color" t-value="object.company_id.email_secondary_color or '#875A7B'"/>
+                    <t t-set="color" t-value="object.company_id.email_secondary_color or '#000000'"/>
                     <t
                         t-if="'website_id' in object and object.website_id"
                         t-set="logo_src"
@@ -40,7 +40,7 @@
                         <div t-attf-style="margin-bottom: 22px; font-size: 14px;">
                             <a t-attf-href="{{ object.get_base_url() }}/shop/cart?id={{ object.id }}&amp;access_token={{ object.access_token }}"
                                 target="_blank"
-                                t-attf-style="background-color: {{object.company_id.email_secondary_color or '#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {{object.company_id.email_primary_color or '#fff'}}; border-radius: 5px; font-size:14px;">
+                                t-attf-style="background-color: {{object.company_id.email_secondary_color or '#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {{object.company_id.email_primary_color or '#fff'}}; border-radius: 5px; font-size:14px;">
                                 Resume order
                             </a>
                         </div>
@@ -228,7 +228,7 @@
             <field name="email_layout_xmlid">mail.mail_notification_light</field>
             <field name="body_html" type="html">
                 <div style="margin: 0px; padding: 0px;">
-                    <t t-set="secondary_color" t-value="object.company_id.email_secondary_color or '#875A7B'"/>
+                    <t t-set="secondary_color" t-value="object.company_id.email_secondary_color or '#000000'"/>
                     <t t-set="primary_color" t-value="object.company_id.email_primary_color or '#FFFFFF'"/>
                     <t
                         t-if="'website_id' in object and object.website_id"
@@ -322,7 +322,7 @@
                     <div t-attf-style="margin-bottom: 22px; font-size: 14px;">
                         <a
                             t-att-href="website.get_base_url() + object.website_url"
-                            t-attf-style="background-color: {{website.company_id.email_secondary_color or '#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {{website.company_id.email_primary_color or '#fff'}}; border-radius: 5px; font-size:14px;"
+                            t-attf-style="background-color: {{website.company_id.email_secondary_color or '#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {{website.company_id.email_primary_color or '#fff'}}; border-radius: 5px; font-size:14px;"
                         >
                             Order Now
                         </a>
@@ -345,7 +345,7 @@
                                     />
                                 </td>
                                 <td style="padding-bottom: 8px; vertical-align: top;">
-                                    <h2 t-att-style="'margin:0; font-size:14px; color:%s;' % ((website and website.company_id.email_secondary_color) or '#875A7B')">
+                                    <h2 t-att-style="'margin:0; font-size:14px; color:%s;' % ((website and website.company_id.email_secondary_color) or '#000000')">
                                         <strong t-out="object.name or ''">Desk Combination</strong>
                                     </h2>
                                     <p
@@ -405,7 +405,7 @@ A withdrawal request was submitted for order <t t-out="object.order_reference">S
 <div style="margin: 16px 0; text-align: center;">
     <a t-att-href="ctx.get('order_access_link')"
         target="_blank"
-        style="background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 14px; display: inline-block;">
+        style="background-color: #000000; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 14px; display: inline-block;">
         View Order
     </a>
 </div>

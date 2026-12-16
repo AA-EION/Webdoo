@@ -19,7 +19,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_l10n_mu_account
 msgid ""
 "\n"
-"This is the base module to manage the accounting chart for the Republic of Mauritius in Odoo.\n"
+"This is the base module to manage the accounting chart for the Republic of Mauritius in Webdoo.\n"
 "==============================================================================================\n"
 "    - Chart of accounts\n"
 "    - Taxes\n"

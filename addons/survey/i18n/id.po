@@ -15,8 +15,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-06 17:38+0000\n"
-"PO-Revision-Date: 2026-10-30 07:33+0000\n"
-"Last-Translator: \"Nurul Aini Akrima Sabila (nuaas)\" <nuaas@odoo.com>\n"
+"PO-Revision-Date: 2026-12-07 04:29+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Indonesian <https://translate.odoo.com/projects/odoo-20/"
 "survey/id/>\n"
 "Language: id\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: survey
 #: model:ir.module.module,description:base.module_survey
@@ -216,7 +216,7 @@ msgid ""
 "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 "style=\"background-color: {{user.company_id.email_secondary_color or "
-"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+"'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 "font-size:13px;\">\n"
 "                <t t-if=\"object.survey_id.certification\">\n"
@@ -270,8 +270,8 @@ msgstr ""
 msgid ""
 "<i class=\"oi oi-filled\" data-icon=\"share\" role=\"img\" title=\"Share\"/>"
 msgstr ""
-"<i class=\"oi oi-filled\" data-icon=\"share\" role=\"img\" title=\"Bagikan\"/"
-">"
+"<i class=\"oi oi-filled\" data-icon=\"share\" role=\"img\" "
+"title=\"Bagikan\"/>"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.survey_fill_form_done
@@ -279,8 +279,8 @@ msgid ""
 "<i class=\"oi oi-fw me-2\" data-icon=\"bar_chart\" aria-hidden=\"true\"/"
 ">Review answers"
 msgstr ""
-"<i class=\"oi oi-fw me-2\" data-icon=\"bar_chart\" aria-hidden=\"true\"/"
-">Tinjau jawaban"
+"<i class=\"oi oi-fw me-2\" data-icon=\"bar_chart\" aria-hidden=\"true\"/>"
+"Tinjau jawaban"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.question_multiple_choice
@@ -306,8 +306,8 @@ msgid ""
 "<i class=\"oi oi-fw oi-filled\" data-icon=\"trophy\" aria-hidden=\"true\"/"
 "><span class=\"d-none d-lg-inline ms-2\">Stats</span>"
 msgstr ""
-"<i class=\"oi oi-fw oi-filled\" data-icon=\"trophy\" aria-hidden=\"true\"/"
-"><span class=\"d-none d-lg-inline ms-2\">Statistik</span>"
+"<i class=\"oi oi-fw oi-filled\" data-icon=\"trophy\" aria-hidden=\"true\"/>"
+"<span class=\"d-none d-lg-inline ms-2\">Statistik</span>"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.survey_fill_form_done
@@ -315,8 +315,8 @@ msgid ""
 "<i class=\"oi oi-fw oi-filled\" data-icon=\"trophy\" aria-hidden=\"true\"/"
 ">Download certification"
 msgstr ""
-"<i class=\"oi oi-fw oi-filled\" data-icon=\"trophy\" aria-hidden=\"true\"/"
-">Unduh sertifikat"
+"<i class=\"oi oi-fw oi-filled\" data-icon=\"trophy\" aria-hidden=\"true\"/>"
+"Unduh sertifikat"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.survey_button_form_view
@@ -362,8 +362,8 @@ msgid ""
 "<small class=\"d-none d-md-inline ms-1 text-muted\" id=\"enter-tooltip\">or "
 "press CTRL+Enter</small>"
 msgstr ""
-"<small class=\"d-none d-md-inline ms-1 text-muted\" id=\"enter-"
-"tooltip\">atau tekan CTRL+Enter</small>"
+"<small class=\"d-none d-md-inline ms-1 text-muted\" id=\"enter-tooltip\">"
+"atau tekan CTRL+Enter</small>"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.survey_fill_form_in_progress
@@ -371,8 +371,8 @@ msgid ""
 "<small class=\"d-none d-md-inline ms-2 text-muted\" id=\"enter-tooltip\">or "
 "press Enter</small>"
 msgstr ""
-"<small class=\"d-none d-md-inline ms-2 text-muted\" id=\"enter-"
-"tooltip\">atau tekan Enter</small>"
+"<small class=\"d-none d-md-inline ms-2 text-muted\" id=\"enter-tooltip\">"
+"atau tekan Enter</small>"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.survey_fill_form_start
@@ -429,8 +429,8 @@ msgid ""
 "                        <span class=\"o_stat_text\" "
 "invisible=\"certifications_count &gt; 1\">Certification</span>"
 msgstr ""
-"<span class=\"o_stat_text\" invisible=\"certifications_count &lt; "
-"2\">Sertifikasi</span>\n"
+"<span class=\"o_stat_text\" invisible=\"certifications_count &lt; 2\">"
+"Sertifikasi</span>\n"
 "                        <span class=\"o_stat_text\" "
 "invisible=\"certifications_count &gt; 1\">Sertifikasi</span>"
 
@@ -1302,8 +1302,7 @@ msgstr ""
 #. module: survey
 #: model_terms:ir.actions.act_window,help:survey.action_survey_question_form
 msgid "Come back once you have added questions to your Surveys."
-msgstr ""
-"Kembali lagi setelah Anda menambahkan pertanyaan ke Survei-Survei Anda."
+msgstr "Kembali lagi setelah Anda menambahkan pertanyaan ke Survei-Survei Anda."
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.question_result_comments
@@ -1365,8 +1364,8 @@ msgstr "Kursi konferensi"
 #: model_terms:web_tour.tour,rainbow_man_message:survey.survey_tour
 msgid "Congratulations! You are now ready to collect feedback like a pro :-)"
 msgstr ""
-"Selamat! Anda sekarang siap untuk mengumpulkan feedback seperti "
-"profesional :-)"
+"Selamat! Anda sekarang siap untuk mengumpulkan feedback seperti profesional "
+":-)"
 
 #. module: survey
 #: model_terms:gamification.badge,description:survey.vendor_certification_badge
@@ -2392,8 +2391,7 @@ msgstr "Ini membantu peserta mengingat konten presentasi Anda"
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
 msgid "It is a small bit of text, displayed to help participants answer"
-msgstr ""
-"Ini adalah teks yang kecil, ditampilkan untuk membantu peserta menjawab"
+msgstr "Ini adalah teks yang kecil, ditampilkan untuk membantu peserta menjawab"
 
 #. module: survey
 #. odoo-python
@@ -3073,14 +3071,14 @@ msgstr "Occurrence"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.certification_report_view_general
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
-msgid "Odoo Certification"
-msgstr "Sertifikasi Odoo"
+msgid "Webdoo Certification"
+msgstr "Sertifikasi Webdoo"
 
 #. module: survey
 #: model:survey.question.answer,value:survey.vendor_certification_page_2_question_2_choice_5
@@ -5062,10 +5060,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
 msgid ""
-"Welcome to this Odoo certification. You will receive 2 random questions out "
+"Welcome to this Webdoo certification. You will receive 2 random questions out "
 "of a pool of 3."
 msgstr ""
-"Selamat datang ke sertifikasi Odoo ini. Anda akan menerima 2 pertanyaan acak "
+"Selamat datang ke sertifikasi Webdoo ini. Anda akan menerima 2 pertanyaan acak "
 "dari kumpulan 3 pertanyaan."
 
 #. module: survey
@@ -5105,8 +5103,8 @@ msgstr "Apa kepanjangan dari \"ODOO\"?"
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/templates/survey_survey.py:0
-msgid "What does one need to get to pass an Odoo Survey?"
-msgstr "Apa yang harus dilakukan untuk menyelesaikan Survei Odoo?"
+msgid "What does one need to get to pass an Webdoo Survey?"
+msgstr "Apa yang harus dilakukan untuk menyelesaikan Survei Webdoo?"
 
 #. module: survey
 #. odoo-python
@@ -5143,8 +5141,8 @@ msgstr "Kapan tanggal lahir Anda?"
 #. module: survey
 #. odoo-javascript
 #: code:addons/survey/static/src/js/tours/survey_tour.js:0
-msgid "Whenever you pick an answer, Odoo saves it for you."
-msgstr "Kapanpun Anda memilih jawaban, Odoo menyimpannya untuk Anda."
+msgid "Whenever you pick an answer, Webdoo saves it for you."
+msgstr "Kapanpun Anda memilih jawaban, Webdoo menyimpannya untuk Anda."
 
 #. module: survey
 #: model:survey.question,title:survey.survey_feedback_p1_q1
@@ -5468,8 +5466,7 @@ msgstr "diberikan kepada"
 msgid ""
 "send emails after that date. This date is considered as being in UTC "
 "timezone."
-msgstr ""
-"kirim email setelah tanggal tersebut. Tanggal ini dalam zona waktu UTC."
+msgstr "kirim email setelah tanggal tersebut. Tanggal ini dalam zona waktu UTC."
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.survey_closed_expired
@@ -5590,7 +5587,7 @@ msgstr ""
 #~ "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 #~ "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 #~ "style=\"background-color: {{user.company_id.email_secondary_color or "
-#~ "'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+#~ "'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 #~ "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 #~ "font-size:13px;\">\n"
 #~ "                <t t-if=\"object.survey_id.certification\">\n"
@@ -5629,7 +5626,7 @@ msgstr ""
 #~ "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
 #~ "            <a t-att-href=\"(object.get_start_url())\" t-attf-"
 #~ "style=\"background-color: {{user.company_id.email_secondary_color or "
-#~ "'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+#~ "'#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
 #~ "{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 #~ "font-size:13px;\">\n"
 #~ "                <t t-if=\"object.survey_id.certification\">\n"

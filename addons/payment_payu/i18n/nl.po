@@ -42,9 +42,9 @@ msgstr "Er is een fout opgetreden"
 
 #. module: payment_payu
 #: model_terms:ir.ui.view,arch_db:payment_payu.authorization_error
-msgid "An error occurred while linking your PayU account with Odoo."
+msgid "An error occurred while linking your PayU account with Webdoo."
 msgstr ""
-"Er is een fout opgetreden bij het koppelen van je PayU-rekening aan Odoo."
+"Er is een fout opgetreden bij het koppelen van je PayU-rekening aan Webdoo."
 
 #. module: payment_payu
 #: model_terms:ir.ui.view,arch_db:payment_payu.payment_provider_form

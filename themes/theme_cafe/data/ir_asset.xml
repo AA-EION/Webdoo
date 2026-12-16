@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <asset id="theme_cafe.primary_variables_scss" name="Primary variables SCSS">
+        <field name="key">theme_cafe.primary_variables_scss</field>
+        <bundle>web._assets_primary_variables</bundle>
+        <path>theme_cafe/static/src/scss/primary_variables.scss</path>
+    </asset>
+</odoo>

@@ -786,8 +786,8 @@ msgstr "תבנית דוא\"ל זו תישלח בעת האישור. השאר רי
 #. module: sale_management
 #: model:digest.tip,name:sale_management.digest_tip_sale1_management_0
 #: model_terms:digest.tip,tip_description:sale_management.digest_tip_sale1_management_0
-msgid "Tip: Odoo supports configurable products"
-msgstr "טיפ: Odoo תומך במוצרים הניתנים להגדרה"
+msgid "Tip: Webdoo supports configurable products"
+msgstr "טיפ: Webdoo תומך במוצרים הניתנים להגדרה"
 
 #. module: sale_management
 #: model:digest.tip,name:sale_management.digest_tip_sale_management_1

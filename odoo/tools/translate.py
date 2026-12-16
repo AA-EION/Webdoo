@@ -39,6 +39,7 @@ import odoo
 from odoo.exceptions import UserError, ValidationError
 from .config import config
 from .i18n import format_list
+from . import webdoo_i18n
 from .misc import file_open, file_path, frozendict, split_every, OrderedSet, SKIPPED_ELEMENT_TYPES
 from .sql import SQL
 from odoo.tools.constants import IN_MAX
@@ -1400,7 +1401,10 @@ class PoFileReader:
                 path = Path(source_name)
                 filename = path.parent.parent.name + '.pot'
                 pot_path = path.with_name(filename)
-                return pot_path.exists() and str(pot_path) or False
+                if not pot_path.exists():
+                    # Webdoo: a decompressed .po is outside its module folder
+                    return webdoo_i18n.module_pot(source_name)
+                return str(pot_path)
             return False
 
         # polib accepts a path or the file content as a string, not a fileobj
@@ -2450,7 +2454,8 @@ def get_po_paths(module_name: str, lang: str) -> Iterator[str]:
     )
     for path in po_paths:
         with suppress(FileNotFoundError):
-            yield file_path(path)
+            # Webdoo: the image ships <lang>.po.xz, decompressed on first use
+            yield webdoo_i18n.find_po(path)
 
 
 def get_datafile_translation_path(module_name: str) -> Iterator[str]:

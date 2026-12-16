@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="webdoo_ai_engine_view_form" model="ir.ui.view">
+        <field name="name">webdoo.ai.engine.form</field>
+        <field name="model">webdoo.ai.engine</field>
+        <field name="arch" type="xml">
+            <form string="AI engine" create="false" delete="false">
+                <field name="provider" invisible="1"/>
+                <field name="connected" invisible="1"/>
+                <field name="oauth_pending" invisible="1"/>
+                <field name="needs_base_url" invisible="1"/>
+                <field name="chatgpt_paste" invisible="1"/>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>AI engine</h1>
+                        <p class="text-muted">Webdoo uses AI to write, translate and optimize the content of your website.
+                            Choose how. Everything also works without AI, with the template texts.</p>
+                    </div>
+                    <div class="alert alert-info mb-3" role="status" invisible="not connected">
+                        <field name="status" readonly="1"/>
+                    </div>
+                    <div class="alert alert-warning mb-3" role="status" invisible="connected or mode == 'none'">
+                        <field name="status" readonly="1"/>
+                    </div>
+                    <div class="alert alert-danger mb-3" role="alert" invisible="not last_error">
+                        <field name="last_error" readonly="1"/>
+                    </div>
+                    <group>
+                        <field name="mode" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+
+                    <!-- MCP -->
+                    <div invisible="mode != 'mcp'" class="mb-3">
+                        <p>Connect your own AI agent (Claude, ChatGPT, Cursor, VS Code…) to this site through MCP.
+                            No API key is needed: Webdoo leaves the AI work as tasks and your agent does it with the
+                            website tools.</p>
+                        <group>
+                            <field name="mcp_url" widget="CopyClipboardChar" string="MCP server address"/>
+                            <label for="pending_task_count" string="Pending AI tasks"/>
+                            <div>
+                                <field name="pending_task_count" class="oe_inline"/>
+                                <button name="action_open_tasks" type="object" string="See tasks" class="btn-link"/>
+                            </div>
+                        </group>
+                        <p class="text-muted">In your agent, add a custom connector (remote MCP server) with this
+                            address and sign in with your Webdoo account. Then use the prompt
+                            "Do the pending Webdoo AI tasks" or ask it to optimize the site.</p>
+                    </div>
+
+                    <!-- OAuth -->
+                    <div invisible="mode != 'oauth'" class="mb-3">
+                        <group>
+                            <field name="oauth_provider" widget="radio" required="mode == 'oauth'"/>
+                            <field name="account" invisible="not account"/>
+                        </group>
+                        <div class="text-muted mb-2" invisible="oauth_provider != 'chatgpt'">
+                            Uses your ChatGPT Plus or Pro plan, with the weekly limit you set in ChatGPT.
+                        </div>
+                        <div class="text-muted mb-2" invisible="oauth_provider != 'openrouter'">
+                            Creates an OpenRouter key on your account; you choose any model OpenRouter offers.
+                        </div>
+                        <div class="text-muted mb-2" invisible="oauth_provider != 'huggingface'">
+                            Uses Hugging Face Inference Providers, billed to your Hugging Face account.
+                            This site must be reachable from the internet over HTTPS.
+                        </div>
+                        <button name="action_oauth_start" type="object" class="btn-primary" string="Sign in"
+                                invisible="oauth_pending"/>
+                        <button name="action_oauth_start" type="object" class="btn-secondary" string="Start again"
+                                invisible="not oauth_pending"/>
+                        <button name="action_sign_out" type="object" class="btn-link" string="Sign out"
+                                invisible="not account"/>
+                        <div invisible="not chatgpt_paste" class="mt-3">
+                            <p>After you allow Webdoo in ChatGPT, your browser opens an address that starts with
+                                <code>http://127.0.0.1:1455</code> and shows an error page. That is expected: copy the
+                                whole address from the address bar and paste it here.</p>
+                            <group>
+                                <field name="chatgpt_return_url" placeholder="http://127.0.0.1:1455/auth/callback?code=…"/>
+                            </group>
+                            <button name="action_chatgpt_finish" type="object" class="btn-primary" string="Finish sign-in"/>
+                        </div>
+                    </div>
+
+                    <!-- API key -->
+                    <div invisible="mode != 'api'" class="mb-3">
+                        <group>
+                            <field name="api_provider" required="mode == 'api'"/>
+                            <field name="base_url" invisible="not needs_base_url" placeholder="http://localhost:11434/v1"/>
+                            <field name="api_key" password="True"/>
+                            <field name="key_url" widget="url" string="Get a key" invisible="not key_url"/>
+                        </group>
+                        <div class="text-muted" invisible="api_provider != 'anthropic'">
+                            Claude Max, Ultra and Team plans include monthly Claude API credits: link a Claude Console
+                            organization in your Claude billing settings and create the key there.
+                        </div>
+                    </div>
+
+                    <group invisible="mode not in ('api', 'oauth')">
+                        <label for="model_id"/>
+                        <div class="o_row">
+                            <field name="model_id" options="{'no_create': True, 'no_open': True}"
+                                   placeholder="Refresh the list, then choose"/>
+                            <button name="action_refresh_models" type="object" string="Refresh models" icon="refresh"
+                                    class="btn-link"/>
+                        </div>
+                    </group>
+
+                    <group string="Image library">
+                        <field name="pexels_api_key" password="True"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_test" type="object" string="Test" class="btn-secondary"
+                            invisible="mode not in ('api', 'oauth') or not connected"/>
+                    <button string="Later" class="btn-link" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="webdoo_ai_engine_action" model="ir.actions.server">
+        <field name="name">AI engine</field>
+        <field name="model_id" ref="model_webdoo_ai_engine"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+    </record>
+
+    <record id="webdoo_ai_engine_setup_action" model="ir.actions.server">
+        <field name="name">Choose the AI engine</field>
+        <field name="model_id" ref="model_webdoo_ai_engine"/>
+        <field name="state">code</field>
+        <field name="code">action = model.with_context(dialog=True).action_open()</field>
+    </record>
+
+    <record id="webdoo_ai_task_view_list" model="ir.ui.view">
+        <field name="name">webdoo.ai.task.list</field>
+        <field name="model">webdoo.ai.task</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-muted="state != 'pending'">
+                <field name="create_date" string="Created"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="user_id" optional="hide"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="webdoo_ai_task_view_form" model="ir.ui.view">
+        <field name="name">webdoo.ai.task.form</field>
+        <field name="model">webdoo.ai.task</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_cancel" type="object" string="Cancel task" invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <h1><field name="name" readonly="1"/></h1>
+                    <group>
+                        <field name="kind" readonly="1"/>
+                        <field name="user_id"/>
+                        <field name="res_model" readonly="1" invisible="not res_model"/>
+                        <field name="res_id" readonly="1" invisible="not res_model"/>
+                        <field name="field_name" readonly="1" invisible="not res_model"/>
+                    </group>
+                    <group string="Request">
+                        <field name="prompt" readonly="1" nolabel="1" colspan="2"/>
+                        <field name="system" readonly="1" invisible="not system"/>
+                    </group>
+                    <group string="Result" invisible="not result">
+                        <field name="result" readonly="1" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="webdoo_ai_task_view_search" model="ir.ui.view">
+        <field name="name">webdoo.ai.task.search</field>
+        <field name="model">webdoo.ai.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="pending" string="Pending" domain="[('state', '=', 'pending')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="webdoo_ai_task_action" model="ir.actions.act_window">
+        <field name="name">AI tasks</field>
+        <field name="res_model">webdoo.ai.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No AI tasks</p>
+            <p>When the AI engine is your own agent (MCP), the AI work waits here until your agent does it.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_webdoo_ai" name="AI engine" parent="website.menu_website_global_configuration"
+              action="webdoo_ai_engine_action" sequence="5" groups="base.group_system"/>
+    <menuitem id="menu_webdoo_ai_tasks" name="AI tasks" parent="website.menu_website_global_configuration"
+              action="webdoo_ai_task_action" sequence="6" groups="base.group_system"/>
+
+    <template id="oauth_done" name="AI engine sign-in">
+        <t t-call="web.frontend_layout">
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <div class="container py-5 text-center">
+                <t t-if="error">
+                    <h1 class="h3">The sign-in did not work</h1>
+                    <p class="text-muted" t-out="error"/>
+                </t>
+                <t t-else="">
+                    <h1 class="h3">Signed in</h1>
+                    <p class="text-muted">The AI engine is connected. You can close this tab and go back to Webdoo.</p>
+                </t>
+                <a class="btn btn-primary" href="/odoo/action-webdoo_ai.webdoo_ai_engine_action">Open the AI engine</a>
+            </div>
+        </t>
+    </template>
+</odoo>

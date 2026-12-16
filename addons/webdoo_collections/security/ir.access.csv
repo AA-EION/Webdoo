@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_webdoo_collection_designer,webdoo.collection designer,webdoo.collection,website.group_website_designer,crud,
+access_webdoo_collection_item_designer,webdoo.collection.item designer,webdoo.collection.item,website.group_website_designer,crud,
+access_webdoo_collection_public,webdoo.collection public,webdoo.collection,base.group_everyone,r,
+access_webdoo_collection_item_public,webdoo.collection.item public: published,webdoo.collection.item,base.group_everyone,r,"[('website_published', '=', True)]"

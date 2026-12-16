@@ -1,0 +1,26 @@
+# Módulos auto_install que Webdoo no conserva aunque sus dependencias estén presentes.
+# Se aceptan comodines al final (prefijo*).
+spreadsheet*
+account_peppol*
+account_edi*
+sale_edi_ubl
+purchase_edi_ubl*
+certificate
+account_qr_code_*
+sms
+*_sms
+iap*
+*_iap*
+partner_autocomplete
+mail_bot*
+google_gmail
+microsoft_outlook
+privacy_lookup
+mysubscription
+api_doc
+snailmail*
+mail_plugin*
+sale_pdf_quote_builder
+# Los módulos solo se instalan por webdoo_modules y el orquestador; sin segunda vía.
+base_import_module
+base_install_request

@@ -153,14 +153,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
 "<font class=\"text-o-color-4\">From idea to implementation, build smarter "
-"and faster in Odoo.</font>"
+"and faster in Webdoo.</font>"
 msgstr ""
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
 "<font class=\"text-o-color-4\">Go beyond the basics and unlock the full "
-"power of Odoo's framework.</font>"
+"power of Webdoo's framework.</font>"
 msgstr ""
 
 #. module: mass_mailing_themes
@@ -222,10 +222,10 @@ msgstr ""
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
-"<font style=\"color: rgb(255, 255, 255);\">Zero, zilch, nada! Odoo "
+"<font style=\"color: rgb(255, 255, 255);\">Zero, zilch, nada! Webdoo "
 "Experience is free for everyone!</font>"
 msgstr ""
-"<font style=\"color: rgb(255, 255, 255);\">Нула, нищо, никакво! Odoo "
+"<font style=\"color: rgb(255, 255, 255);\">Нула, нищо, никакво! Webdoo "
 "Experience е безплатно за всички!</font>"
 
 #. module: mass_mailing_themes
@@ -262,7 +262,7 @@ msgid ""
 "font></span>\n"
 "                            <font class=\"text-white\"><br/></font>\n"
 "                            <span class=\"display-1-fs\"><font class=\"text-"
-"white\">Odoo Experience.</font></span>"
+"white\">Webdoo Experience.</font></span>"
 msgstr ""
 
 #. module: mass_mailing_themes
@@ -966,12 +966,12 @@ msgstr ""
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
 msgid ""
-"Discover Odoo, the all-in-one management platform, and its apps designed to "
+"Discover Webdoo, the all-in-one management platform, and its apps designed to "
 "improve employees' daily tasks. From sales and deliveries, to logistics, "
 "marketing and accounting ; learn what are the best available options to "
 "digitize your company."
 msgstr ""
-"Открийте Odoo, платформата за управление „всичко в едно\", и нейните "
+"Открийте Webdoo, платформата за управление „всичко в едно\", и нейните "
 "приложения, създадени да подобрят ежедневните задачи на служителите. От "
 "продажби и доставки до логистика, маркетинг и счетоводство; научете кои са "
 "най-добрите налични опции за дигитализиране на вашата компания."
@@ -993,8 +993,8 @@ msgstr "Желаете ли да станете партньор?"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
-msgid "Do you wish to use Odoo?"
-msgstr "Желаете ли да използвате Odoo?"
+msgid "Do you wish to use Webdoo?"
+msgstr "Желаете ли да използвате Webdoo?"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
@@ -1186,10 +1186,10 @@ msgstr ""
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
 msgid ""
-"If you wish to evaluate Odoo while taking into account your company's "
+"If you wish to evaluate Webdoo while taking into account your company's "
 "specific needs, you can book a free appointment with one of our"
 msgstr ""
-"Ако желаете да оцените Odoo, отчитайки специфичните нужди на вашата "
+"Ако желаете да оцените Webdoo, отчитайки специфичните нужди на вашата "
 "компания, можете да си запазите безплатна среща с някой от нашите"
 
 #. module: mass_mailing_themes
@@ -1221,8 +1221,8 @@ msgstr "През 2013 г. имахме 2 000 000 потребители по ц�
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
-msgid "In May 2014, we renamed the company and product to Odoo."
-msgstr "През май 2014 г. преименувахме компанията и продукта на Odoo."
+msgid "In May 2014, we renamed the company and product to Webdoo."
+msgstr "През май 2014 г. преименувахме компанията и продукта на Webdoo."
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_terms_update_template
@@ -1244,8 +1244,8 @@ msgstr "Instagram"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
-msgid "Interactive Odoo demo"
-msgstr "Интерактивно демо на Odoo"
+msgid "Interactive Webdoo demo"
+msgstr "Интерактивно демо на Webdoo"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_magazine_template
@@ -1279,11 +1279,11 @@ msgstr "Научете повече за нашите цени"
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
-"Learn through workshops, product demos, and inspiring talks from Odoo "
+"Learn through workshops, product demos, and inspiring talks from Webdoo "
 "Experts and Partners."
 msgstr ""
 "Учете чрез работилници, демонстрации на продукти и вдъхновяващи презентации "
-"от Odoo експерти и партньори."
+"от Webdoo експерти и партньори."
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
@@ -1404,18 +1404,18 @@ msgstr ""
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
-msgid "Odoo Experts"
-msgstr "Експерти по Odoo"
+msgid "Webdoo Experts"
+msgstr "Експерти по Webdoo"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
 msgid ""
-"Odoo invites you on <span class=\"font-weight: bolder\">[date]</span> at "
+"Webdoo invites you on <span class=\"font-weight: bolder\">[date]</span> at "
 "<span class=\"font-weight: bolder\">[time]</span> for their infamous "
 "roadshow in <span class=\"font-weight: bolder\">[city]</span>: an event that "
 "combines learning and networking in a casual afterwork-like atmosphere."
 msgstr ""
-"Odoo ви кани на <span class=\"font-weight: bolder\">[date]</span> в <span "
+"Webdoo ви кани на <span class=\"font-weight: bolder\">[date]</span> в <span "
 "class=\"font-weight: bolder\">[time]</span> на своя прочут роудшоу в <span "
 "class=\"font-weight: bolder\">[city]</span>: събитие, което съчетава "
 "обучение и създаване на контакти в непринудена, следработна атмосфера."
@@ -1654,8 +1654,8 @@ msgstr "Обратът"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
-msgid "The Rise of Odoo"
-msgstr "Възходът на Odoo"
+msgid "The Rise of Webdoo"
+msgstr "Възходът на Webdoo"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_blogging_template
@@ -1699,8 +1699,8 @@ msgstr ""
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
-msgid "The story of Odoo"
-msgstr "Историята на Odoo"
+msgid "The story of Webdoo"
+msgstr "Историята на Webdoo"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_terms_update_template
@@ -2010,22 +2010,22 @@ msgstr "Вчерашното събитие в [venue] в [city] беше нев
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
 msgid ""
-"You had the chance to discover Odoo during a full 3 hours, how great is "
+"You had the chance to discover Webdoo during a full 3 hours, how great is "
 "that?\n"
-"                    <br/>Now that you've seen Odoo in action and asked some "
+"                    <br/>Now that you've seen Webdoo in action and asked some "
 "questions, you likely need more information to move forward in your project "
 "and to work with us. You'll find additional points just below."
 msgstr ""
-"Имахте възможността да откривате Odoo цели 3 часа – колко страхотно е това?\n"
-"                    <br/>Сега, след като видяхте Odoo в действие и зададохте "
+"Имахте възможността да откривате Webdoo цели 3 часа – колко страхотно е това?\n"
+"                    <br/>Сега, след като видяхте Webdoo в действие и зададохте "
 "някои въпроси, вероятно се нуждаете от повече информация, за да продължите "
 "напред с проекта си и да работите с нас. Ще намерите допълнителни точки "
 "точно по-долу."
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
-msgid "You may test Odoo for free by clicking"
-msgstr "Можете да тествате Odoo безплатно, като кликнете"
+msgid "You may test Webdoo for free by clicking"
+msgstr "Можете да тествате Webdoo безплатно, като кликнете"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template

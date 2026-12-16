@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+<t t-name="webdoo_seo.SeoInsights">
+    <section class="mt-3 o_webdoo_seo_insights">
+        <h4 class="border-bottom pb-2 d-flex align-items-center gap-2">
+            <span class="flex-grow-1">Content analysis</span>
+            <span t-if="this.state.result" class="badge border text-reset fw-normal o_webdoo_seo_score"
+                  title="100 when nothing is left to improve">
+                <t t-out="this.state.result.score"/>/100
+            </span>
+            <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.analyze()"
+                    title="Analyze again with the first keyword as focus keyphrase">
+                <i class="oi" data-icon="refresh" aria-hidden="true"/> Analyze
+            </button>
+        </h4>
+        <p t-if="this.state.loading"><i class="oi oi-spin me-2" data-icon="autorenew"/>Analyzing the page...</p>
+        <p t-elif="this.state.error" class="text-muted">The analysis is not available for this page.</p>
+        <t t-else="">
+            <p class="text-muted small mb-2">
+                Focus keyphrase:
+                <strong t-if="this.state.result.keyphrase" t-out="this.state.result.keyphrase"/>
+                <t t-else="">none (the first keyword above becomes the focus keyphrase)</t>
+                · <t t-out="this.state.result.words"/> words
+            </p>
+            <div class="row">
+                <t t-foreach="this.groups" t-as="group" t-key="group.key">
+                    <div class="col-lg-6 col-sm-12 mb-2">
+                        <h6 class="mb-1" t-out="group.label"/>
+                        <ul class="list-unstyled mb-0">
+                            <li t-foreach="group.checks" t-as="check" t-key="check.key" class="d-flex gap-2 small mb-1">
+                                <i t-if="check.status == 'good'" class="oi text-success" data-icon="check" aria-hidden="true"/>
+                                <i t-elif="check.status == 'improve'" class="oi text-warning" data-icon="warning" aria-hidden="true"/>
+                                <i t-else="" class="oi text-danger" data-icon="close" aria-hidden="true"/>
+                                <span t-out="check.message"/>
+                            </li>
+                        </ul>
+                    </div>
+                </t>
+            </div>
+            <p t-if="this.state.result.structured_data.length" class="small mb-0">
+                <span class="text-muted">Described to search engines as:</span>
+                <t t-foreach="this.state.result.structured_data" t-as="type" t-key="type">
+                    <span class="badge border text-reset fw-normal ms-1" t-out="type"/>
+                </t>
+            </p>
+        </t>
+    </section>
+</t>
+
+<t t-inherit="website.OptimizeSEODialog" t-inherit-mode="extension">
+    <xpath expr="//SeoChecks" position="after">
+        <WebdooSeoInsights t-if="this.canEditSeo"/>
+    </xpath>
+</t>
+</templates>

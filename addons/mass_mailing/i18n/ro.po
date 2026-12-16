@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-06 17:38+0000\n"
-"PO-Revision-Date: 2026-12-03 18:33+0000\n"
-"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
+"PO-Revision-Date: 2026-12-07 01:58+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-20/"
 "mass_mailing/ro/>\n"
 "Language: ro\n"
@@ -472,8 +472,8 @@ msgid ""
 "span>"
 msgstr ""
 "<br/>\n"
-"                                    <span class=\"text-"
-"muted\">Corespondențe</span>"
+"                                    <span class=\"text-muted\">"
+"Corespondențe</span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_list_view_kanban
@@ -1514,8 +1514,8 @@ msgid ""
 "Blocklist request from unsubscribe link of mailing %(mailing_link)s (direct "
 "link usage)"
 msgstr ""
-"Cerere de blocare din linkul de dezabonare al corespondenței %"
-"(mailing_link)s (utilizare directă a linkului)"
+"Cerere de blocare din linkul de dezabonare al corespondenței %(mailing_link)"
+"s (utilizare directă a linkului)"
 
 #. module: mass_mailing
 #. odoo-python
@@ -1524,8 +1524,8 @@ msgid ""
 "Blocklist request from unsubscribe link of mailing %(mailing_link)s "
 "(document %(record_link)s)"
 msgstr ""
-"Cerere de blocare din linkul de dezabonare al corespondenței %"
-"(mailing_link)s (document %(record_link)s)"
+"Cerere de blocare din linkul de dezabonare al corespondenței %(mailing_link)"
+"s (document %(record_link)s)"
 
 #. module: mass_mailing
 #: model:ir.model.fields,field_description:mass_mailing.field_mailing_mailing__body_arch
@@ -3572,8 +3572,8 @@ msgstr "Integrați cu aplicațiile preferate."
 #. module: mass_mailing
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/snippets/mass_mailing_text_snippets.xml:0
-msgid "Interactive Odoo demo"
-msgstr "Demo interactiv Odoo"
+msgid "Interactive Webdoo demo"
+msgstr "Demo interactiv Webdoo"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_invalid
@@ -4425,8 +4425,8 @@ msgid ""
 "\">Customer Service</span>"
 msgstr ""
 "Michael Fletcher<br/>\n"
-"                   <span style=\"font-size: 12px; font-weight: bolder;"
-"\">Serviciul clienților</span>"
+"                   <span style=\"font-size: 12px; font-weight: bolder;\">"
+"Serviciul clienților</span>"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_missing
@@ -4701,10 +4701,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailing_lists
 msgid ""
 "No need to import mailing lists, you can send mailings to contacts saved in "
-"other Odoo apps."
+"other Webdoo apps."
 msgstr ""
 "Nu este necesar să importați liste de corespondență, puteți trimite mesaje "
-"corespondenței către contacte salvate în alte aplicații Odoo."
+"corespondenței către contacte salvate în alte aplicații Webdoo."
 
 #. module: mass_mailing
 #. odoo-javascript
@@ -7129,11 +7129,11 @@ msgstr "Folosește lista de excludere"
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__mass_mailing_outgoing_mail_server
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 msgid ""
-"Use a specific mail server in priority. Otherwise Odoo relies on the first "
+"Use a specific mail server in priority. Otherwise Webdoo relies on the first "
 "outgoing mail server available (based on their sequencing) as it does for "
 "normal mails."
 msgstr ""
-"Utilizați un server de e-mail specific cu prioritate. În caz contrar, Odoo "
+"Utilizați un server de e-mail specific cu prioritate. În caz contrar, Webdoo "
 "se bazează pe primul server de poștă de ieșire disponibil (bazat pe "
 "secvențierea lor), așa cum se întâmplă pentru e-mailurile normale."
 
@@ -7515,8 +7515,7 @@ msgstr "Nu mai faceți parte din lista/le noastre de corespondență."
 #. odoo-python
 #: code:addons/mass_mailing/controllers/main.py:0
 msgid "You are no longer part of our services and will not be contacted again."
-msgstr ""
-"Nu mai faceți parte din serviciile noastre și nu veți mai fi contactat."
+msgstr "Nu mai faceți parte din serviciile noastre și nu veți mai fi contactat."
 
 #. module: mass_mailing
 #. odoo-python
@@ -7578,10 +7577,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailings_from_campaign
 msgid ""
 "You don't need to import your mailing lists, you can easily\n"
-"                send emails<br> to any contact saved in other Odoo apps."
+"                send emails<br> to any contact saved in other Webdoo apps."
 msgstr ""
 "Nu este nevoie să importați listele dvs. de e-mail, puteți cu ușurință să\n"
-"trimiteți e-mailuri <br> către orice contact salvat în alte aplicații Odoo."
+"trimiteți e-mailuri <br> către orice contact salvat în alte aplicații Webdoo."
 
 #. module: mass_mailing
 #. odoo-python

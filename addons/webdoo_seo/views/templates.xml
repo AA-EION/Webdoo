@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Structured data of plain pages: WebPage, FAQPage and breadcrumb (see website.page._get_jsonld_dict) -->
+    <template id="layout" inherit_id="website.layout" name="Structured data of pages">
+        <xpath expr="//script[@type='application/ld+json']" position="before">
+            <t t-if="not structured_data and main_object and main_object._name == 'website.page'"
+               t-set="structured_data" t-value="main_object.sudo()._render_jsonld(is_detail_page=True)"/>
+        </xpath>
+    </template>
+</odoo>

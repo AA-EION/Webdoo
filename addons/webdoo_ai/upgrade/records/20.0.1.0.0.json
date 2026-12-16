@@ -1,0 +1,354 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_ai",
+ "version": "20.0.1.0.0",
+ "models": {
+  "webdoo.ai.engine": {
+   "fields": {
+    "access_token": {
+     "store": true,
+     "type": "char"
+    },
+    "account": {
+     "store": true,
+     "type": "char"
+    },
+    "api_key": {
+     "store": true,
+     "type": "char"
+    },
+    "api_provider": {
+     "store": true,
+     "type": "selection"
+    },
+    "base_url": {
+     "store": true,
+     "type": "char"
+    },
+    "chatgpt_paste": {
+     "store": false,
+     "type": "boolean"
+    },
+    "chatgpt_return_url": {
+     "store": true,
+     "type": "char"
+    },
+    "connected": {
+     "store": false,
+     "type": "boolean"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "key_url": {
+     "store": false,
+     "type": "char"
+    },
+    "last_error": {
+     "store": true,
+     "type": "char"
+    },
+    "mcp_url": {
+     "store": false,
+     "type": "char"
+    },
+    "mode": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "model_count": {
+     "store": false,
+     "type": "integer"
+    },
+    "model_id": {
+     "relation": "webdoo.ai.model",
+     "store": true,
+     "type": "many2one"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "needs_base_url": {
+     "store": false,
+     "type": "boolean"
+    },
+    "oauth_client_id": {
+     "store": true,
+     "type": "char"
+    },
+    "oauth_pending": {
+     "store": true,
+     "type": "boolean"
+    },
+    "oauth_provider": {
+     "store": true,
+     "type": "selection"
+    },
+    "oauth_state": {
+     "store": true,
+     "type": "char"
+    },
+    "oauth_verifier": {
+     "store": true,
+     "type": "char"
+    },
+    "pending_task_count": {
+     "store": false,
+     "type": "integer"
+    },
+    "pexels_api_key": {
+     "store": false,
+     "type": "char"
+    },
+    "provider": {
+     "store": true,
+     "type": "selection"
+    },
+    "refresh_token": {
+     "store": true,
+     "type": "char"
+    },
+    "status": {
+     "store": false,
+     "type": "char"
+    },
+    "token_expiry": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.ai.model": {
+   "fields": {
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "model": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "provider": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.ai.task": {
+   "fields": {
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "done_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "field_name": {
+     "store": true,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "kind": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "lang": {
+     "store": true,
+     "type": "char"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "prompt": {
+     "required": true,
+     "store": true,
+     "type": "text"
+    },
+    "res_id": {
+     "store": true,
+     "type": "integer"
+    },
+    "res_model": {
+     "store": true,
+     "type": "char"
+    },
+    "result": {
+     "store": true,
+     "type": "text"
+    },
+    "state": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "system": {
+     "store": true,
+     "type": "text"
+    },
+    "user_id": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "website": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "webdoo_ai.access_webdoo_ai_engine_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_ai.access_webdoo_ai_model_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_ai.access_webdoo_ai_model_user": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_ai.access_webdoo_ai_task_designer": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_ai.access_webdoo_ai_task_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_ai.menu_webdoo_ai": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_ai.menu_webdoo_ai_tasks": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_ai.oauth_done": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_ai.webdoo_ai_engine_action": {
+   "model": "ir.actions.server",
+   "noupdate": false
+  },
+  "webdoo_ai.webdoo_ai_engine_setup_action": {
+   "model": "ir.actions.server",
+   "noupdate": false
+  },
+  "webdoo_ai.webdoo_ai_engine_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_ai.webdoo_ai_task_action": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_ai.webdoo_ai_task_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_ai.webdoo_ai_task_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_ai.webdoo_ai_task_view_search": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

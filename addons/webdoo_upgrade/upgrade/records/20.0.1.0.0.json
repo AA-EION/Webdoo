@@ -1,0 +1,213 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_upgrade",
+ "version": "20.0.1.0.0",
+ "models": {
+  "webdoo.backup.restore": {
+   "fields": {
+    "confirm": {
+     "store": true,
+     "type": "boolean"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "file": {
+     "required": true,
+     "store": true,
+     "type": "binary"
+    },
+    "filename": {
+     "store": true,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "summary": {
+     "store": true,
+     "type": "text"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": true
+  },
+  "webdoo.upgrade.plan": {
+   "fields": {
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "current_series": {
+     "store": true,
+     "type": "char"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "line_ids": {
+     "relation": "webdoo.upgrade.plan.line",
+     "store": true,
+     "type": "one2many"
+    },
+    "managed": {
+     "store": true,
+     "type": "boolean"
+    },
+    "ready": {
+     "store": false,
+     "type": "boolean"
+    },
+    "target_series": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": true
+  },
+  "webdoo.upgrade.plan.line": {
+   "fields": {
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "has_records": {
+     "store": true,
+     "type": "boolean"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "installed_version": {
+     "store": true,
+     "type": "char"
+    },
+    "module": {
+     "store": true,
+     "type": "char"
+    },
+    "package_id": {
+     "relation": "webdoo.module.package",
+     "store": true,
+     "type": "many2one"
+    },
+    "plan_id": {
+     "relation": "webdoo.upgrade.plan",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "records_problems": {
+     "store": true,
+     "type": "text"
+    },
+    "source_id": {
+     "relation": "webdoo.module.source",
+     "store": true,
+     "type": "many2one"
+    },
+    "status": {
+     "store": false,
+     "type": "selection"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": true
+  }
+ },
+ "xmlids": {
+  "webdoo_upgrade.access_webdoo_backup_restore": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_upgrade.access_webdoo_upgrade_plan": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_upgrade.access_webdoo_upgrade_plan_line": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_upgrade.action_webdoo_backup_restore": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_upgrade.action_webdoo_upgrade_plan": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_upgrade.menu_webdoo_backup_restore": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_upgrade.menu_webdoo_upgrade_plan": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_upgrade.webdoo_backup_restore_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_upgrade.webdoo_upgrade_plan_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

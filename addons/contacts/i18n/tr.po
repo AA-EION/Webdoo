@@ -155,8 +155,8 @@ msgstr "Yerelleştirme"
 
 #. module: contacts
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
-msgid "Odoo helps you track all activities related to your contacts."
-msgstr "Odoo, kişilerinizle ilgili tüm etkinlikleri izlemenize yardımcı olur."
+msgid "Webdoo helps you track all activities related to your contacts."
+msgstr "Webdoo, kişilerinizle ilgili tüm etkinlikleri izlemenize yardımcı olur."
 
 #. module: contacts
 #: model:ir.model,name:contacts.model_res_users

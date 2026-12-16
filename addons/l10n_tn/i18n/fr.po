@@ -23,11 +23,11 @@ msgstr ""
 #: model:ir.module.module,description:base.module_l10n_tn
 msgid ""
 "\n"
-"This is the module to manage the accounting chart for Tunisia in Odoo.\n"
+"This is the module to manage the accounting chart for Tunisia in Webdoo.\n"
 "=======================================================================\n"
 msgstr ""
 "\n"
-"Ce module permet de gérer le plan comptable tunisien dans Odoo.\n"
+"Ce module permet de gérer le plan comptable tunisien dans Webdoo.\n"
 "=======================================================================\n"
 
 #. module: l10n_tn

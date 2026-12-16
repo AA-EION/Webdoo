@@ -19,8 +19,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 17:36+0000\n"
-"PO-Revision-Date: 2026-12-05 18:33+0000\n"
+"POT-Creation-Date: 2026-12-11 17:36+0000\n"
+"PO-Revision-Date: 2026-12-08 09:29+0000\n"
 "Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-20/stock/"
 "ro/>\n"
@@ -1546,8 +1546,8 @@ msgid ""
 "Allow Make to Order, or automate PO, when a product is sold and get direct "
 "links between documents."
 msgstr ""
-"Permiteți Fabricarea la comandă sau automatizați PO atunci când un produs "
-"este vândut și obțineți legături directe între documente."
+"Permiteți aprovizionarea la comandă sau automatizați emiterea comenzilor de "
+"achiziție la vânzarea unui produs și creați legături directe între documente."
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_storage_category__allow_new_product
@@ -1976,8 +1976,8 @@ msgstr ""
 "Într-un context cu un singur depozit, include bunurile depozitate în locația "
 "de stoc a depozitului respectiv sau în oricare dintre locațiile descendente "
 "ale acestuia.\n"
-"În caz contrar, include bunurile depozitate în orice locație de stoc de tip „"
-"intern”."
+"În caz contrar, include bunurile depozitate în orice locație de stoc de tip "
+"„intern”."
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking__backorder_id
@@ -2200,8 +2200,8 @@ msgstr "Masă brută"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.ir_module_module_action_delivery_provider_modules
-msgid "Buy Odoo Enterprise now to get more providers."
-msgstr "Cumpărați acum Odoo Enterprise pentru a avea mai mulți furnizori."
+msgid "Install a delivery module to get more providers."
+msgstr ""
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__product_template__store_by__lot
@@ -3001,8 +3001,8 @@ msgstr ""
 "ale acestuia.\n"
 "Aceasta include și produsele stocate în locația de stoc a depozitului "
 "aferent acestui magazin sau în oricare dintre locațiile sale descendente.\n"
-"În caz contrar, include produsele stocate în orice locație de stoc de tip „"
-"intern”."
+"În caz contrar, include produsele stocate în orice locație de stoc de tip "
+"„intern”."
 
 #. module: stock
 #. odoo-javascript
@@ -3302,10 +3302,10 @@ msgstr "Rute implicite prin depozit"
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_orderpoint
 msgid ""
-"Define a minimum stock rule so that Odoo automatically creates requests for "
+"Define a minimum stock rule so that Webdoo automatically creates requests for "
 "quotations or confirmed manufacturing orders to resupply your stock."
 msgstr ""
-"Definiți o regulă de stoc minim astfel încât Odoo să creeze automat cereri "
+"Definiți o regulă de stoc minim astfel încât Webdoo să creeze automat cereri "
 "de oferte sau comenzi de fabricație confirmate pentru a resupra stocul."
 
 #. module: stock
@@ -3317,14 +3317,14 @@ msgstr "Definiți un nou depozit"
 #: model_terms:ir.actions.act_window,help:stock.action_location_form
 msgid ""
 "Define your locations to reflect your warehouse structure and\n"
-"            organization. Odoo is able to manage physical locations\n"
+"            organization. Webdoo is able to manage physical locations\n"
 "            (warehouses, shelves, bin, etc), partner locations (customers,\n"
 "            vendors) and virtual locations which are the counterpart of\n"
 "            the stock operations like the manufacturing orders\n"
 "            consumptions, inventories, etc."
 msgstr ""
 "Definiți locațiile pentru a reflecta structura și organizația depozitului. "
-"Odoo este capabil să gestioneze locațiile fizice (depozite, rafturi, bin "
+"Webdoo este capabil să gestioneze locațiile fizice (depozite, rafturi, bin "
 "etc.), locații partenere (clienți, furnizori) și locații virtuale care sunt "
 "contrapartida operațiunilor de stoc cum ar fi consumul de comenzi de "
 "producție, stocurile etc."
@@ -3996,12 +3996,12 @@ msgstr "Activează transferurile batch, val și cluster"
 #. module: stock
 #: model_terms:digest.tip,tip_description:stock.digest_tip_stock_0
 msgid ""
-"Enjoy a quick-paced experience with the Odoo barcode app. It is blazing fast "
+"Enjoy a quick-paced experience with the Webdoo barcode app. It is blazing fast "
 "and works even without a stable internet connection. It supports all flows: "
 "inventory adjustments, batch picking, moving lots or pallets, low inventory "
 "checks, etc. Go to the \"Apps\" menu to activate the barcode interface."
 msgstr ""
-"Bucurați-vă imediat de aplicația cod de bare Odoo. Pornește rapid și "
+"Bucurați-vă imediat de aplicația cod de bare Webdoo. Pornește rapid și "
 "funcționează chiar și fără o conexiune stabilă la internet. Acceptă toate "
 "fluxurile: ajustări de inventar, preluarea loturilor, mutarea loturilor sau "
 "paletelor, verificări de inventar reduse etc. Accesați meniul „Aplicații” "
@@ -4034,14 +4034,14 @@ msgstr ""
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_location_form
 msgid ""
-"Every stock operation in Odoo moves the products from one\n"
+"Every stock operation in Webdoo moves the products from one\n"
 "            location to another one.  For instance, if you receive products\n"
-"            from a vendor, Odoo will move products from the Vendor\n"
+"            from a vendor, Webdoo will move products from the Vendor\n"
 "            location to the Stock location. Each report can be performed on\n"
 "            physical, partner or virtual locations."
 msgstr ""
-"Fiecare operațiune de stocare din Odoo mută produsele de la o locație la "
-"alta. De exemplu, dacă primiți produse de la un furnizor, Odoo va muta "
+"Fiecare operațiune de stocare din Webdoo mută produsele de la o locație la "
+"alta. De exemplu, dacă primiți produse de la un furnizor, Webdoo va muta "
 "produsele din locația furnizorului în locația Stoc. Fiecare raport poate fi "
 "efectuat pe locații fizice, partenere sau virtuale."
 
@@ -4217,8 +4217,8 @@ msgstr ""
 "Într-un context cu un singur depozit, include bunurile stocate în locația de "
 "stoc a depozitului respectiv sau în oricare dintre locațiile descendente ale "
 "acestuia.\n"
-"În caz contrar, include bunurile stocate în orice locație de stoc de tip „"
-"intern”."
+"În caz contrar, include bunurile stocate în orice locație de stoc de tip "
+"„intern”."
 
 #. module: stock
 #. odoo-javascript
@@ -4782,82 +4782,82 @@ msgstr "Dacă utilizatorul poate vedea cantitatea estimată sau nu"
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_delivery_slip
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the delivery slip "
+"If this checkbox is ticked, Webdoo will automatically print the delivery slip "
 "of a picking when it is validated."
 msgstr ""
-"Dacă această casetă este bifată, Odoo va tipări automat avizul de livrare al "
+"Dacă această casetă este bifată, Webdoo va tipări automat avizul de livrare al "
 "transferului la validarea acestuia."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_lot_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the lot/SN labels "
+"If this checkbox is ticked, Webdoo will automatically print the lot/SN labels "
 "of a picking when it is validated."
 msgstr ""
-"Dacă această casetă este bifată, Odoo va tipări automat etichetele de lot/"
+"Dacă această casetă este bifată, Webdoo va tipări automat etichetele de lot/"
 "număr de serie pentru transfer la validarea acestuia."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_package_label
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the package label "
+"If this checkbox is ticked, Webdoo will automatically print the package label "
 "when \"Put in Pack\" button is used."
 msgstr ""
-"Dacă această casetă este bifată, Odoo va tipări automat etichetele "
+"Dacă această casetă este bifată, Webdoo va tipări automat etichetele "
 "pachetului când butonul \"Puneți în Pachet\" este apăsat."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_packages
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the packages and "
+"If this checkbox is ticked, Webdoo will automatically print the packages and "
 "their contents of a picking when it is validated."
 msgstr ""
-"Dacă această casetă este bifată, Odoo va tipări automat coletele și "
+"Dacă această casetă este bifată, Webdoo va tipări automat coletele și "
 "conținutul acestora pentru transfer la validarea acestuia."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_product_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the product labels "
+"If this checkbox is ticked, Webdoo will automatically print the product labels "
 "of a picking when it is validated."
 msgstr ""
-"Dacă această casetă este bifată, Odoo va tipări automat etichetele "
+"Dacă această casetă este bifată, Webdoo va tipări automat etichetele "
 "produselor pentru transfer la validarea acestuia."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_reception_report_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the reception "
+"If this checkbox is ticked, Webdoo will automatically print the reception "
 "report labels of a picking when it is validated."
 msgstr ""
-"Dacă această casetă este bifată, Odoo va tipări automat etichetele "
+"Dacă această casetă este bifată, Webdoo va tipări automat etichetele "
 "raportului de recepție al transferului la validarea acestuia."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_reception_report
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the reception "
+"If this checkbox is ticked, Webdoo will automatically print the reception "
 "report of a picking when it is validated and has assigned moves."
 msgstr ""
-"Dacă această casetă este bifată, Odoo va tipări automat raportul de recepție "
+"Dacă această casetă este bifată, Webdoo va tipări automat raportul de recepție "
 "al transferului la validarea acestuia, dacă are mișcări alocate."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_return_slip
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the return slip of "
+"If this checkbox is ticked, Webdoo will automatically print the return slip of "
 "a picking when it is validated."
 msgstr ""
-"Dacă această casetă este bifată, Odoo va tipări automat avizul de retur al "
+"Dacă această casetă este bifată, Webdoo va tipări automat avizul de retur al "
 "transferului la validarea acestuia."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_show_allocation_report
 msgid ""
-"If this checkbox is ticked, Odoo will automatically show the allocation "
+"If this checkbox is ticked, Webdoo will automatically show the allocation "
 "report (if there are moves to allocate to) when validating."
 msgstr ""
-"Dacă această casetă este bifată, Odoo va afișa automat raportul de alocare "
+"Dacă această casetă este bifată, Webdoo va afișa automat raportul de alocare "
 "la validare (dacă există mișcări de alocat)."
 
 #. module: stock
@@ -6860,14 +6860,14 @@ msgstr "Octombrie"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
 msgid ""
-"Odoo opens a PDF preview by default. If you (Enterprise users only) want to "
+"Webdoo opens a PDF preview by default. If you (Enterprise users only) want to "
 "print instantly,\n"
 "                                        install the IoT App on a computer "
 "that is on the same local network as the\n"
 "                                        barcode operator and configure the "
 "routing of the reports."
 msgstr ""
-"Odoo deschide implicit o previzualizare PDF. Dacă doriți să imprimați direct "
+"Webdoo deschide implicit o previzualizare PDF. Dacă doriți să imprimați direct "
 "(opțiune disponibilă doar pentru utilizatorii Enterprise),\n"
 "                                        instalați aplicația IoT pe un "
 "computer din aceeași rețea locală cu operatorul de coduri de bare\n"
@@ -8456,8 +8456,8 @@ msgstr ""
 "Într-un context cu un singur depozit, include bunurile care părăsesc locația "
 "de stoc a depozitului respectiv sau oricare dintre locațiile descendente ale "
 "acestuia.\n"
-"În caz contrar, include bunurile care părăsesc orice locație de stoc de tip „"
-"intern”."
+"În caz contrar, include bunurile care părăsesc orice locație de stoc de tip "
+"„intern”."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_quant__quantity
@@ -10876,7 +10876,8 @@ msgstr "Transferurile selectate trebuie să aparțină unei singure companii."
 #. odoo-python
 #: code:addons/stock/wizard/stock_add_to_wave.py:0
 msgid "The selected transfers should belong to the same operation type"
-msgstr "Transferurile selectate trebuie să aparțină aceluiași tip de operațiune"
+msgstr ""
+"Transferurile selectate trebuie să aparțină aceluiași tip de operațiune"
 
 #. module: stock
 #. odoo-python
@@ -12017,6 +12018,7 @@ msgstr "Așteaptă transferuri"
 #: model:ir.model.fields,field_description:stock.field_stock_rule__warehouse_id
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse__name
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__warehouse_id
+#: model_terms:ir.ui.view,arch_db:stock.quant_search_view
 #: model_terms:ir.ui.view,arch_db:stock.replenishment_option_tree_view
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:stock.stock_reorder_report_search

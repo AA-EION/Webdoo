@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sin chat, canales ni llamadas: el menú de Discuss no aparece -->
+    <record id="mail.menu_root_discuss" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="action_webdoo_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">webdoo_dashboard</field>
+    </record>
+
+    <!-- Primera app del menú: el tablero del sitio es la primera pantalla -->
+    <menuitem id="menu_webdoo_dashboard" name="Dashboard" action="action_webdoo_dashboard"
+              web_icon="webdoo_backend,static/description/icon.png" sequence="-100"
+              groups="base.group_user"/>
+
+    <!-- No call home: the publisher warranty job of Odoo stays off
+         (publisher_warranty.py sends nothing anyway). A function, not a
+         record, because the cron is noupdate in mail. -->
+    <function model="ir.cron" name="write"
+              eval="[[ref('mail.ir_cron_module_update_notification')], {'active': False}]"/>
+
+    <!-- Bases que ya existían: el bot de sistema pasa a llamarse Webdoo Bot -->
+    <function model="webdoo.dashboard" name="_rename_system_bot"/>
+</odoo>

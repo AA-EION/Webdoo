@@ -869,8 +869,8 @@ msgstr "Athugasemd"
 
 #. module: portal
 #: model_terms:ir.ui.view,arch_db:portal.portal_record_sidebar
-msgid "Odoo Logo"
-msgstr "Odoo táknmynd"
+msgid "Webdoo Logo"
+msgstr "Webdoo táknmynd"
 
 #. module: portal
 #. odoo-python
