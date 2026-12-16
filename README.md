@@ -303,6 +303,8 @@ Webdoo keeps Odoo's website, editor, portal, mail and backend, and adds:
 | `webdoo_page_versions` | Version history, drafts and autosave of pages |
 | `webdoo_forms` | Form inbox, owner email, webhooks and local anti-spam |
 | `webdoo_health` | SEO, accessibility, weight, external services and setup checks |
+| `webdoo_seo` | Content analysis in Optimize SEO, structured data, automatic descriptions, pages not found, IndexNow |
+| `webdoo_aeo` | AI search and assistants: automatic llms.txt, Markdown pages, AI crawler control, answer checks |
 | `webdoo_analytics` | Visits, pages, sources and devices without cookies |
 | `webdoo_performance` | Page cache for visitors |
 | `webdoo_collections` | Lists of items with their own pages (team, portfolio, services) |

@@ -210,13 +210,13 @@ Goals, in rough order of how often they decide a trade-off:
 | `addons/` | The Odoo modules Webdoo keeps (pruned by `tools/webdoo/keep.txt`) and Webdoo's own `webdoo_*` modules and `payment_wompi` |
 | `addons/webdoo_mcp` | The MCP server, OAuth, policies, call log, and the tool registry (`tools/`) |
 | `addons/webdoo_modules`, `webdoo_upgrade`, `webdoo_orchestrator`, `webdoo_usage` | Module sources and zip install, series upgrades, the bridge to the orchestrator, usage metrics |
-| `addons/webdoo_ai`, `webdoo_backend`, `webdoo_page_versions`, `webdoo_forms`, `webdoo_collections`, `webdoo_health`, `webdoo_analytics`, `webdoo_performance`, `webdoo_3d`, `webdoo_motion` | Product features (see each manifest's description) |
+| `addons/webdoo_ai`, `webdoo_backend`, `webdoo_page_versions`, `webdoo_forms`, `webdoo_collections`, `webdoo_health`, `webdoo_seo`, `webdoo_aeo`, `webdoo_analytics`, `webdoo_performance`, `webdoo_3d`, `webdoo_motion` | Product features (see each manifest's description) |
 | `orchestrator/` | The Webdoo Orchestrator (separate Python package and image) |
 | `deploy/` | Docker kit, single-file compose, systemd install |
 | `install.sh`, `install.ps1`, `Dockerfile` | One-line installers and the Webdoo image |
 | `themes/` | Webdoo themes (generated) and the list of Odoo theme photos to download |
 | `tools/webdoo/` | Maintenance tooling: pruning, upstream sync, rebrand, themes and their QA (see its README) |
-| `doc/webdoo/` | Product and developer docs: `modules.md`, `module-guidelines.md`, `mcp.md`, `deploy.md`, `themes.md`, `motion.md`, `3d.md` |
+| `doc/webdoo/` | Product and developer docs: `modules.md`, `module-guidelines.md`, `mcp.md`, `seo.md`, `deploy.md`, `themes.md`, `motion.md`, `3d.md` |
 | `skills/` | Odoo's agent skills plus `webdoo-modules`; copy into `.agents/skills/` or `.claude/skills/` to use them |
 | `.github/workflows/` | `dco.yml`, `docker.yml` (build, compose smoke test, publish to ghcr), `install.yml` |
 
@@ -352,6 +352,16 @@ welcome; bring evidence.
   drafts and browser `localStorage` autosave (`webdoo_page_versions`),
   **collections** on top of `website.controller.page`
   (`webdoo_collections`), **forms**, **health**.
+- **SEO and AI answers** (`webdoo_seo`, `webdoo_aeo`) extend Odoo's own SEO
+  pieces by inheritance only (the Optimize SEO dialog through a template
+  extension and a component, `website.seo.metadata` defaults, the
+  structured-data mixin, `website.rewrite`, robots.txt and llms.txt
+  templates and Site Health), so upstream files stay untouched. *Weak
+  spots:* the analysis reads the saved page arch, not the rendered page, so
+  dynamic blocks are not analyzed; the 404 counter writes in its own
+  transaction on every missing address (rows are capped by autovacuum);
+  `webdoo_aeo` serves an automatic llms.txt when the written one is empty,
+  where Odoo answers 404.
 - **3D and motion effects** (`webdoo_3d` with bundled three.js,
   `webdoo_motion` with canvas 2D generators) load only on pages that use
   them; choices are stored as attributes and classes so pages degrade

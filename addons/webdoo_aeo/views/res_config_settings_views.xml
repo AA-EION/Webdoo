@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.webdoo_aeo</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="llms_setting" position="attributes">
+                <attribute name="help">LLMs.txt tells AI assistants what the site is about and where its content is. While it is empty, Webdoo writes it from the published pages (see Automatic llms.txt).</attribute>
+            </setting>
+            <setting id="llms_setting" position="after">
+                <setting id="webdoo_aeo_llms_auto_setting"
+                         help="While llms.txt is empty, write it from the published pages, posts, products and events, and serve llms-full.txt with their whole text.">
+                    <field name="webdoo_aeo_llms_auto"/>
+                    <div class="mt8" invisible="not webdoo_aeo_llms_auto">
+                        <field name="webdoo_aeo_summary" class="w-100" placeholder="What the site is about, in two or three sentences"/>
+                    </div>
+                    <div class="mt4" invisible="not webdoo_aeo_llms_auto">
+                        <a href="/llms.txt" target="_blank" class="btn-link">See llms.txt</a>
+                    </div>
+                </setting>
+                <setting id="webdoo_aeo_markdown_setting"
+                         help="Every published page is also served as plain Markdown (its address plus .md), which AI assistants read more reliably.">
+                    <field name="webdoo_aeo_markdown"/>
+                </setting>
+                <setting id="webdoo_aeo_crawlers_setting" string="AI crawlers"
+                         help="Answer engines (ChatGPT search, Claude, Perplexity...) cite and link your pages. Training crawlers collect them to train models. Blocking is a request in robots.txt that the big companies follow.">
+                    <div class="mt8">
+                        <field name="webdoo_aeo_block_training" class="o_light_label"/>
+                        <label for="webdoo_aeo_block_training" class="o_light_label"/>
+                    </div>
+                    <div>
+                        <field name="webdoo_aeo_block_answer" class="o_light_label"/>
+                        <label for="webdoo_aeo_block_answer" class="o_light_label"/>
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>

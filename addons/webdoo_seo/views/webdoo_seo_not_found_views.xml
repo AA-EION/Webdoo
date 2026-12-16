@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="webdoo_seo_not_found_view_list" model="ir.ui.view">
+        <field name="name">webdoo.seo.not_found.list</field>
+        <field name="model">webdoo.seo.not_found</field>
+        <field name="arch" type="xml">
+            <list string="Pages not found" create="false" edit="false">
+                <field name="url"/>
+                <field name="hits"/>
+                <field name="referrer"/>
+                <field name="first_seen" optional="hide"/>
+                <field name="last_seen"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <button name="action_create_redirect" type="object" string="Redirect" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="webdoo_seo_not_found_view_search" model="ir.ui.view">
+        <field name="name">webdoo.seo.not_found.search</field>
+        <field name="model">webdoo.seo.not_found</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="url"/>
+                <field name="referrer"/>
+                <filter name="frequent" string="Visited several times" domain="[('hits', '&gt;=', 3)]"/>
+                <group>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="webdoo_seo_not_found_action" model="ir.actions.act_window">
+        <field name="name">Pages not found</field>
+        <field name="res_model">webdoo.seo.not_found</field>
+        <field name="view_mode">list</field>
+        <field name="path">pages-not-found</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No missing page so far</p>
+            <p>When visitors or search engines ask for an address that does not exist, it shows here with how often
+                it happened. Redirect it to the right page and it leaves the list.</p>
+        </field>
+    </record>
+
+    <menuitem id="webdoo_seo_not_found_menu" name="Pages not found" action="webdoo_seo_not_found_action"
+              parent="website.menu_website_global_configuration" sequence="31"/>
+</odoo>
