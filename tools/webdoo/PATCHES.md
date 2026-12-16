@@ -87,6 +87,7 @@ every merge, it has two parts:
 | `addons/mail/static/src/discuss/core/public/welcome_page.xml` | Empty call preview template (follows `strip_calls.py`) |
 | `odoo/addons/base/views/ir_actions_views.xml`, `res_company_views.xml`, `res_partner_views.xml` | Texts with Webdoo and sample URL `example.com` |
 | `addons/web/tests/test_action.py`, `test_router.py`, `test_webmanifest.py`, `addons/web/static/tests/` (`mock_server_utils.js`, `clickbot.test.js`, `error_dialogs.test.js`, `download.test.js`, calendar, form and list views, `client_action.test.js`) | Expect "Webdoo Server Error", the Webdoo name and the `webdoo-icon-*` icons |
+| `addons/mail/tests/discuss/test_discuss_channel.py` | The group avatar test recolors `#000000`, the glyph color after `rebrand.py` |
 
 ## Modules and updates
 
