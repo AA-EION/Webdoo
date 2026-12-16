@@ -345,8 +345,12 @@ welcome; bring evidence.
 ### Product modules
 
 - **Page cache** (`webdoo_performance`) in worker memory for anonymous
-  visitors, with a placeholder for CSRF tokens replaced per request.
-  *Security-sensitive:* review cache keys, what counts as "anonymous", and
+  visitors, with a placeholder for CSRF tokens replaced per request. The
+  key holds website, language, path, host, cookie bar, GeoIP country and the
+  frontend translations hash; unpublished pages are never served from it
+  (publishing is stored on the page, so it does not clear the template
+  cache). Odoo's `website` tests (`test_page.py`, `test_lang_url.py`) check
+  these cases. *Security-sensitive:* review cache keys, what counts as "anonymous", and
   the token substitution for leaks between visitors.
 - **Analytics without cookies** (`webdoo_analytics`), **page versions** with
   drafts and browser `localStorage` autosave (`webdoo_page_versions`),
@@ -360,8 +364,8 @@ welcome; bring evidence.
   spots:* the analysis reads the saved page arch, not the rendered page, so
   dynamic blocks are not analyzed; the 404 counter writes in its own
   transaction on every missing address (rows are capped by autovacuum);
-  `webdoo_aeo` serves an automatic llms.txt when the written one is empty,
-  where Odoo answers 404.
+  the automatic llms.txt of `webdoo_aeo` is off by default so that an
+  empty llms.txt keeps Odoo's 404; Site Health suggests turning it on.
 - **3D and motion effects** (`webdoo_3d` with bundled three.js,
   `webdoo_motion` with canvas 2D generators) load only on pages that use
   them; choices are stored as attributes and classes so pages degrade

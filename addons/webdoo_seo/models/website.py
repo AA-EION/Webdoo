@@ -29,7 +29,7 @@ class Website(models.Model):
         help="Questions and answers of the accordion and FAQ blocks are described to search and answer engines "
              "as a FAQPage.")
     webdoo_seo_organization_type = fields.Selection(
-        ORGANIZATION_TYPES, "Who publishes the site", default='Organization', required=True,
+        ORGANIZATION_TYPES, "Who publishes the site", default='Organization',
         help="How search engines describe the owner of the site (Schema.org type).")
     webdoo_seo_organization_description = fields.Text(
         "About the organization", translate=True,

@@ -183,7 +183,6 @@
      "type": "text"
     },
     "webdoo_seo_organization_type": {
-     "required": true,
      "store": true,
      "type": "selection"
     },

@@ -39,8 +39,8 @@ class Website(models.Model):
     _inherit = 'website'
 
     webdoo_aeo_llms_auto = fields.Boolean(
-        "Automatic llms.txt", default=True,
-        help="While llms.txt is empty, Webdoo writes it from the published pages, posts, products and events, and "
+        "Automatic llms.txt", default=False,
+        help="Off by default, so that an empty llms.txt answers 404 as in Odoo. When on and llms.txt is empty, Webdoo writes it from the published pages, posts, products and events, and "
              "also serves llms-full.txt with their whole text.")
     webdoo_aeo_summary = fields.Text(
         "Summary for AI assistants", translate=True,

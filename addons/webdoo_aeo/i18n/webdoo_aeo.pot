@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Webdoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 04:50+0000\n"
-"PO-Revision-Date: 2026-12-16 04:50+0000\n"
+"POT-Creation-Date: 2026-12-16 11:16+0000\n"
+"PO-Revision-Date: 2026-12-16 11:16+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -283,6 +283,15 @@ msgid "No page about you"
 msgstr ""
 
 #. module: webdoo_aeo
+#: model:ir.model.fields,help:webdoo_aeo.field_res_config_settings__webdoo_aeo_llms_auto
+#: model:ir.model.fields,help:webdoo_aeo.field_website__webdoo_aeo_llms_auto
+msgid ""
+"Off by default, so that an empty llms.txt answers 404 as in Odoo. When on "
+"and llms.txt is empty, Webdoo writes it from the published pages, posts, "
+"products and events, and also serves llms-full.txt with their whole text."
+msgstr ""
+
+#. module: webdoo_aeo
 #. odoo-python
 #: code:addons/webdoo_aeo/models/website.py:0
 msgid "Optional"
@@ -412,14 +421,6 @@ msgstr ""
 #: model:ir.model.fields,help:webdoo_aeo.field_res_config_settings__webdoo_aeo_summary
 #: model:ir.model.fields,help:webdoo_aeo.field_website__webdoo_aeo_summary
 msgid "What the site is about, in two or three sentences. It opens llms.txt."
-msgstr ""
-
-#. module: webdoo_aeo
-#: model:ir.model.fields,help:webdoo_aeo.field_res_config_settings__webdoo_aeo_llms_auto
-#: model:ir.model.fields,help:webdoo_aeo.field_website__webdoo_aeo_llms_auto
-msgid ""
-"While llms.txt is empty, Webdoo writes it from the published pages, posts, "
-"products and events, and also serves llms-full.txt with their whole text."
 msgstr ""
 
 #. module: webdoo_aeo

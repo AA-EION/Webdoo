@@ -13,7 +13,7 @@ upstream merges stay clean.
 | Redirects (`website.rewrite`) | **Pages not found**: missing addresses with visits and referring site, one-click redirect | |
 | Sitemap | **IndexNow** notice on publication (off by default) | |
 | robots.txt (editable) | | **AI crawlers**: block training crawlers and, separately, answer engines |
-| llms.txt (written by hand) | | **Automatic llms.txt** while the written one is empty, **llms-full.txt**, **Markdown** of every page (`/page.md`, `/index.md`) |
+| llms.txt (written by hand) | | **Automatic llms.txt** while the written one is empty (off by default; Site Health suggests it), **llms-full.txt**, **Markdown** of every page (`/page.md`, `/index.md`) |
 | Site Health | duplicate titles and descriptions, links to missing pages, missing profiles, visited missing addresses | blocked answer engines, no llms.txt, no summary, no page about you |
 
 Settings are in Settings > Website, next to robots.txt and llms.txt; the

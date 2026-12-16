@@ -32,9 +32,23 @@ class WebsitePage(models.Model):
             return None
         if self.group_ids or req.env.context.get('edit_translations'):
             return None
+        # Publishing is stored on the page, not on its view, so unpublishing
+        # does not clear the template cache: check it on every request (the
+        # page record is read fresh) and let Odoo answer 404 for hidden pages.
+        if not self.is_visible:
+            return None
         website = self.env.website
         cookies_bar = req.cookies.get('website_cookies_bar', '') if website.cookies_bar else ''
-        return (website.id, req.lang.code, req.httprequest.path, req.httprequest.url_root, cookies_bar)
+        # The layout prints the visitor's GeoIP country (and blocks can be
+        # shown per country), so the country is part of what they see.
+        country = req.geoip.country_code or ''
+        # The session info printed in the page carries the hash of the
+        # frontend translations once they are cached (empty before), so the
+        # browser can skip fetching them: a page cached before must not hide
+        # it. Reading the hash only looks the ormcache up.
+        translations = req.env['ir.http']._get_cached_frontend_translations_hash(req.lang.code)
+        return (website.id, req.lang.code, req.httprequest.path, req.httprequest.url_root, cookies_bar, country,
+                translations)
 
     def _get_response(self, request):
         minutes = self.env['ir.config_parameter'].sudo().get_int('webdoo_performance.cache_minutes', 5)
