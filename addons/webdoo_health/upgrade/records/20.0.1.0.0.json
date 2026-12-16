@@ -1,0 +1,171 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_health",
+ "version": "20.0.1.0.0",
+ "models": {
+  "webdoo.health": {
+   "fields": {
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "error_count": {
+     "store": false,
+     "type": "integer"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "info_count": {
+     "store": false,
+     "type": "integer"
+    },
+    "line_ids": {
+     "relation": "webdoo.health.line",
+     "store": true,
+     "type": "one2many"
+    },
+    "score": {
+     "store": false,
+     "type": "integer"
+    },
+    "warning_count": {
+     "store": false,
+     "type": "integer"
+    },
+    "website_id": {
+     "relation": "website",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": true
+  },
+  "webdoo.health.line": {
+   "fields": {
+    "action_xmlid": {
+     "store": true,
+     "type": "char"
+    },
+    "category": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "detail": {
+     "store": true,
+     "type": "text"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "health_id": {
+     "relation": "webdoo.health",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "level": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "res_id": {
+     "store": true,
+     "type": "integer"
+    },
+    "res_model": {
+     "store": true,
+     "type": "char"
+    },
+    "sequence": {
+     "store": true,
+     "type": "integer"
+    },
+    "title": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "url": {
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": true
+  }
+ },
+ "xmlids": {
+  "webdoo_health.access_webdoo_health_designer": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_health.access_webdoo_health_line_designer": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_health.action_webdoo_health": {
+   "model": "ir.actions.server",
+   "noupdate": false
+  },
+  "webdoo_health.ir_cron_health_check": {
+   "model": "ir.cron",
+   "noupdate": false
+  },
+  "webdoo_health.ir_cron_health_check_ir_actions_server": {
+   "model": "ir.actions.server",
+   "noupdate": false
+  },
+  "webdoo_health.menu_webdoo_health": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_health.webdoo_health_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

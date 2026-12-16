@@ -426,6 +426,16 @@ welcome; bring evidence.
 - `event.event` create needs a request (fails in `odoo-bin shell`).
 - `html_editor` and `website` used `iap` without declaring it; that is why
   the shim exists.
+- Odoo code names apps by string (settings `module_*` checkboxes, the
+  website's "New" menu, suggested links, `t-install` snippets). A pruned app
+  there fails silently or in the browser; `webdoo_backend` filters them. Look
+  for these when pruning more modules.
+- To change a record that another module loads as `noupdate` (crons, for
+  example), use a `<function>` in data, not a `<record>`: the record is
+  skipped on update.
+- Snapshots (`upgrade/records`) list `ir.model.inherit` xmlids that exist only
+  when optional apps are installed; generate them in a database with only the
+  module's dependencies, or the diff between versions gets noise.
 - In a dark palette, `o_cc5` is the light band.
 - Canvas trails with `destination-out` at low alpha leave ghost lines in
   8-bit; initialize particle positions or the first frame draws from (0,0).

@@ -1,3 +1,4 @@
+// Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 import { Plugin } from "@html_editor/plugin";
 import { browser } from "@web/core/browser/browser";
 import { _t } from "@web/core/l10n/translation";

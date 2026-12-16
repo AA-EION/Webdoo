@@ -17,29 +17,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #. module: webdoo_backend
-#: model:ir.module.module,description:base.module_webdoo_backend
-msgid ""
-"\n"
-"The backend of Webdoo is about the website:\n"
-"\n"
-"* The first screen is a website dashboard: publishing state, visits of the\n"
-"  week, most visited pages, new form submissions, orders when the shop is\n"
-"  installed, pending updates, the AI engine and its tasks.\n"
-"* No chat, channels, meetings or calls: the Discuss app is hidden and chats or\n"
-"  channels cannot be created. The chatter of records (notes, messages to\n"
-"  customers, the inbox) stays.\n"
-msgstr ""
-"\n"
-"El backend de Webdoo gira en torno al sitio web:\n"
-"\n"
-"* La primera pantalla es un tablero del sitio web: estado de publicación, visitas de la\n"
-"  semana, páginas más visitadas, nuevos envíos de formularios, pedidos cuando la tienda\n"
-"  está instalada, actualizaciones pendientes, el motor de IA y sus tareas.\n"
-"* Sin chat, canales, reuniones ni llamadas: la app Conversaciones está oculta y no se\n"
-"  pueden crear chats ni canales. El chatter de los registros (notas, mensajes a\n"
-"  clientes, la bandeja de entrada) se mantiene.\n"
-
-#. module: webdoo_backend
 #. odoo-javascript
 #: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
 msgid "% vs previous week"
@@ -118,7 +95,11 @@ msgstr "Canal de conversación"
 #. module: webdoo_backend
 #: model:ir.model.fields,field_description:webdoo_backend.field_discuss_channel__display_name
 #: model:ir.model.fields,field_description:webdoo_backend.field_discuss_channel_member__display_name
+#: model:ir.model.fields,field_description:webdoo_backend.field_ir_module_module__display_name
+#: model:ir.model.fields,field_description:webdoo_backend.field_publisher_warranty_contract__display_name
+#: model:ir.model.fields,field_description:webdoo_backend.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:webdoo_backend.field_webdoo_dashboard__display_name
+#: model:ir.model.fields,field_description:webdoo_backend.field_website__display_name
 msgid "Display Name"
 msgstr "Nombre para mostrar"
 
@@ -137,7 +118,11 @@ msgstr "Todo está al día."
 #. module: webdoo_backend
 #: model:ir.model.fields,field_description:webdoo_backend.field_discuss_channel__id
 #: model:ir.model.fields,field_description:webdoo_backend.field_discuss_channel_member__id
+#: model:ir.model.fields,field_description:webdoo_backend.field_ir_module_module__id
+#: model:ir.model.fields,field_description:webdoo_backend.field_publisher_warranty_contract__id
+#: model:ir.model.fields,field_description:webdoo_backend.field_res_config_settings__id
 #: model:ir.model.fields,field_description:webdoo_backend.field_webdoo_dashboard__id
+#: model:ir.model.fields,field_description:webdoo_backend.field_website__id
 msgid "ID"
 msgstr "ID"
 
@@ -273,3 +258,56 @@ msgstr "no publicado"
 #: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
 msgid "this week"
 msgstr "esta semana"
+
+#. module: webdoo_backend
+#: model:ir.module.module,description:base.module_webdoo_backend
+msgid ""
+"\n"
+"The backend of Webdoo is about the website:\n"
+"\n"
+"* The first screen is a website dashboard: publishing state, visits of the\n"
+"  week, most visited pages, new form submissions, orders when the shop is\n"
+"  installed, pending updates, the AI engine and its tasks.\n"
+"* No chat, channels, meetings or calls: the Discuss app is hidden and chats or\n"
+"  channels cannot be created. The chatter of records (notes, messages to\n"
+"  customers, the inbox) stays.\n"
+"* Nothing points to apps that Webdoo does not ship: Settings hide the options\n"
+"  that would install them, and the website's \"New\" menu and link suggestions\n"
+"  only offer apps that exist.\n"
+"* No call home: Odoo's weekly publisher warranty message (database id, users,\n"
+"  apps, company contact) is never sent.\n"
+msgstr ""
+"\n"
+"El backend de Webdoo gira en torno al sitio web:\n"
+"\n"
+"* La primera pantalla es un tablero del sitio web: estado de publicación, visitas de la\n"
+"  semana, páginas más visitadas, nuevos envíos de formularios, pedidos cuando la tienda\n"
+"  está instalada, actualizaciones pendientes, el motor de IA y sus tareas.\n"
+"* Sin chat, canales, reuniones ni llamadas: la app Conversaciones está oculta y no se\n"
+"  pueden crear chats ni canales. El chatter de los registros (notas, mensajes a\n"
+"  clientes, la bandeja de entrada) se mantiene.\n"
+"* Nada apunta a apps que Webdoo no incluye: los Ajustes ocultan las opciones\n"
+"  que las instalarían, y el menú \"Nuevo\" del sitio y los enlaces sugeridos\n"
+"  solo ofrecen apps que existen.\n"
+"* Sin llamadas a casa: nunca se envía el mensaje semanal de garantía del\n"
+"  editor de Odoo (id de la base, usuarios, apps, contacto de la empresa).\n"
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_ir_module_module
+msgid "Module"
+msgstr "Módulo"
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_publisher_warranty_contract
+msgid "Publisher Warranty Contract"
+msgstr "Contrato de garantía del editor"
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_website
+msgid "Website"
+msgstr "Sitio web"

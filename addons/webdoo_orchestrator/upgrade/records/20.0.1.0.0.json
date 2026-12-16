@@ -1,0 +1,308 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_orchestrator",
+ "version": "20.0.1.0.0",
+ "models": {
+  "webdoo.backup": {
+   "fields": {
+    "backup_id": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "created": {
+     "store": true,
+     "type": "datetime"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "kind": {
+     "store": false,
+     "type": "char"
+    },
+    "label": {
+     "store": true,
+     "type": "char"
+    },
+    "series": {
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.module.package": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.orchestrator": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.orchestrator.job": {
+   "fields": {
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "ended": {
+     "store": true,
+     "type": "datetime"
+    },
+    "error": {
+     "store": true,
+     "type": "text"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "job_id": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "kind": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "package_ids": {
+     "relation": "webdoo.module.package",
+     "store": true,
+     "type": "many2many"
+    },
+    "result": {
+     "store": true,
+     "type": "text"
+    },
+    "state": {
+     "store": true,
+     "type": "selection"
+    },
+    "step": {
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.orchestrator.status": {
+   "fields": {
+    "backup_id": {
+     "store": true,
+     "type": "char"
+    },
+    "backups_html": {
+     "store": true,
+     "type": "html"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "instance": {
+     "store": true,
+     "type": "char"
+    },
+    "latest_version": {
+     "store": true,
+     "type": "char"
+    },
+    "major_version": {
+     "store": true,
+     "type": "char"
+    },
+    "managed": {
+     "store": true,
+     "type": "boolean"
+    },
+    "modules_generation": {
+     "store": true,
+     "type": "char"
+    },
+    "orchestrator_version": {
+     "store": true,
+     "type": "char"
+    },
+    "postgres": {
+     "store": true,
+     "type": "char"
+    },
+    "runtime": {
+     "store": true,
+     "type": "char"
+    },
+    "security_update": {
+     "store": true,
+     "type": "boolean"
+    },
+    "series": {
+     "store": true,
+     "type": "char"
+    },
+    "updates_checked": {
+     "store": true,
+     "type": "datetime"
+    },
+    "version": {
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": true
+  }
+ },
+ "xmlids": {
+  "webdoo_orchestrator.access_webdoo_backup": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.access_webdoo_orchestrator_job": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.access_webdoo_orchestrator_status": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.action_webdoo_backup": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.action_webdoo_orchestrator_job": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.action_webdoo_orchestrator_status": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.ir_cron_poll_orchestrator_jobs": {
+   "model": "ir.cron",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.ir_cron_poll_orchestrator_jobs_ir_actions_server": {
+   "model": "ir.actions.server",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.ir_cron_sync_backups": {
+   "model": "ir.cron",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.ir_cron_sync_backups_ir_actions_server": {
+   "model": "ir.actions.server",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.menu_webdoo_backup": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.menu_webdoo_deployment": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.menu_webdoo_orchestrator_job": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.webdoo_backup_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.webdoo_orchestrator_job_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.webdoo_orchestrator_job_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_orchestrator.webdoo_orchestrator_status_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

@@ -34,6 +34,8 @@ class TestWebdooHealth(TransactionCase):
 
     def test_default_admin_password(self):
         admin = self.env.ref('base.user_admin')
+        # auth_password_policy (kept by Webdoo) refuses short passwords
+        self.env['ir.config_parameter'].sudo().set_int('auth_password_policy.minlength', 0)
         admin.password = 'admin'
         self.assertTrue(any(i['category'] == 'security' for i in self._issues()))
         admin.password = 'a-long-and-unique-passphrase'

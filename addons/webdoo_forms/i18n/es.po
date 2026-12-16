@@ -53,7 +53,6 @@ msgstr "Activo"
 
 #. module: webdoo_forms
 #: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__answers_html
-#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__data
 msgid "Answers"
 msgstr "Respuestas"
 
@@ -445,3 +444,8 @@ msgstr "https://..."
 #: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
 msgid "owner@example.com"
 msgstr "dueno@example.com"
+
+#. module: webdoo_forms
+#: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__data
+msgid "Answer data"
+msgstr "Datos de las respuestas"

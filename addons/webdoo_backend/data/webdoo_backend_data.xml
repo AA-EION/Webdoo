@@ -15,6 +15,12 @@
               web_icon="webdoo_backend,static/description/icon.png" sequence="-100"
               groups="base.group_user"/>
 
+    <!-- No call home: the publisher warranty job of Odoo stays off
+         (publisher_warranty.py sends nothing anyway). A function, not a
+         record, because the cron is noupdate in mail. -->
+    <function model="ir.cron" name="write"
+              eval="[[ref('mail.ir_cron_module_update_notification')], {'active': False}]"/>
+
     <!-- Bases que ya existían: el bot de sistema pasa a llamarse Webdoo Bot -->
     <function model="webdoo.dashboard" name="_rename_system_bot"/>
 </odoo>

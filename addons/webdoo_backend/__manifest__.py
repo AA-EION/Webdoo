@@ -13,6 +13,11 @@ The backend of Webdoo is about the website:
 * No chat, channels, meetings or calls: the Discuss app is hidden and chats or
   channels cannot be created. The chatter of records (notes, messages to
   customers, the inbox) stays.
+* Nothing points to apps that Webdoo does not ship: Settings hide the options
+  that would install them, and the website's "New" menu and link suggestions
+  only offer apps that exist.
+* No call home: Odoo's weekly publisher warranty message (database id, users,
+  apps, company contact) is never sent.
 """,
     'author': 'Issen Software Group',
     'website': 'https://issensoftware.com',

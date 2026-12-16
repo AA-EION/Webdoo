@@ -1,0 +1,213 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_forms",
+ "version": "20.0.1.0.0",
+ "models": {
+  "res.config.settings": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "webdoo_forms_notify_email": {
+     "store": true,
+     "type": "char"
+    },
+    "webdoo_forms_webhook_secret": {
+     "store": true,
+     "type": "char"
+    },
+    "webdoo_forms_webhook_url": {
+     "store": true,
+     "type": "char"
+    }
+   },
+   "transient": true
+  },
+  "webdoo.form.submission": {
+   "fields": {
+    "active": {
+     "store": true,
+     "type": "boolean"
+    },
+    "answers_html": {
+     "store": false,
+     "type": "html"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "data": {
+     "store": true,
+     "type": "json"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "email": {
+     "store": true,
+     "type": "char"
+    },
+    "form_model": {
+     "store": true,
+     "type": "char"
+    },
+    "has_message": {
+     "store": false,
+     "type": "boolean"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "is_read": {
+     "store": true,
+     "type": "boolean"
+    },
+    "message_attachment_count": {
+     "store": false,
+     "type": "integer"
+    },
+    "message_follower_ids": {
+     "relation": "mail.followers",
+     "store": true,
+     "type": "one2many"
+    },
+    "message_has_error": {
+     "store": false,
+     "type": "boolean"
+    },
+    "message_has_error_counter": {
+     "store": false,
+     "type": "integer"
+    },
+    "message_ids": {
+     "relation": "mail.message",
+     "store": true,
+     "type": "one2many"
+    },
+    "message_is_follower": {
+     "store": false,
+     "type": "boolean"
+    },
+    "message_needaction": {
+     "store": false,
+     "type": "boolean"
+    },
+    "message_needaction_counter": {
+     "store": false,
+     "type": "integer"
+    },
+    "message_partner_ids": {
+     "relation": "res.partner",
+     "store": false,
+     "type": "many2many"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "page_url": {
+     "store": true,
+     "type": "char"
+    },
+    "partner_id": {
+     "relation": "res.partner",
+     "store": true,
+     "type": "many2one"
+    },
+    "rating_ids": {
+     "relation": "rating.rating",
+     "store": true,
+     "type": "one2many"
+    },
+    "res_id": {
+     "store": true,
+     "type": "integer"
+    },
+    "webhook_attempts": {
+     "store": true,
+     "type": "integer"
+    },
+    "webhook_error": {
+     "store": true,
+     "type": "char"
+    },
+    "webhook_state": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "website_id": {
+     "relation": "website",
+     "store": true,
+     "type": "many2one"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "webdoo_forms.access_webdoo_form_submission_designer": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_forms.action_webdoo_form_submission": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_forms.ir_cron_retry_form_webhooks": {
+   "model": "ir.cron",
+   "noupdate": false
+  },
+  "webdoo_forms.ir_cron_retry_form_webhooks_ir_actions_server": {
+   "model": "ir.actions.server",
+   "noupdate": false
+  },
+  "webdoo_forms.menu_webdoo_form_submission": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_forms.model_inherit__webdoo_form_submission__mail_thread": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_forms.res_config_settings_view_form_forms": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_forms.webdoo_form_submission_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_forms.webdoo_form_submission_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_forms.webdoo_form_submission_view_search": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

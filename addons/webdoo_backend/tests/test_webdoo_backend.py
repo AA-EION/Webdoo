@@ -1,4 +1,6 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+from unittest.mock import patch
+
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -28,6 +30,20 @@ class TestWebdooBackend(TransactionCase):
             Channel._create_channel(name='general', group_id=False)
         with self.assertRaises(UserError):
             Channel._create_group(partners_to=partner.ids)
+
+    def test_settings_without_absent_apps(self):
+        # Settings must not offer to install apps that are not in the apps
+        # list (ticking them did nothing), but keep those that are.
+        arch = self.env['res.config.settings'].get_view(view_type='form')['arch']
+        self.assertNotIn('module_website_livechat', arch)
+        self.assertNotIn('module_auth_ldap', arch)
+        self.assertIn('module_web_unsplash', arch)
+
+    def test_no_call_home(self):
+        self.assertFalse(self.env.ref('mail.ir_cron_module_update_notification').active)
+        with patch('requests.post') as post:
+            self.assertTrue(self.env['publisher_warranty.contract'].update_notification(cron_mode=False))
+        post.assert_not_called()
 
     def test_chatter_still_works(self):
         partner = self.env['res.partner'].create({'name': 'Customer'})

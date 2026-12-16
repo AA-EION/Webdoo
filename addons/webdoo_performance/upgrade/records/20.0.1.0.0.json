@@ -1,0 +1,43 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_performance",
+ "version": "20.0.1.0.0",
+ "models": {
+  "res.config.settings": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "webdoo_page_cache_minutes": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": true
+  },
+  "website.page": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "webdoo_performance.res_config_settings_view_form_performance": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

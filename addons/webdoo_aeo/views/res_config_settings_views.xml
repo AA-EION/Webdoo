@@ -16,7 +16,7 @@
                         <field name="webdoo_aeo_summary" class="w-100" placeholder="What the site is about, in two or three sentences"/>
                     </div>
                     <div class="mt4" invisible="not webdoo_aeo_llms_auto">
-                        <a href="/llms.txt" target="_blank" class="btn-link">See llms.txt</a>
+                        <a href="/llms.txt" target="_blank" class="btn-link" role="button">See llms.txt</a>
                     </div>
                 </setting>
                 <setting id="webdoo_aeo_markdown_setting"

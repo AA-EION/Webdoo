@@ -1,3 +1,4 @@
+// Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 import { Component, signal, t, useProps } from "@odoo/owl";
 import { Plugin } from "@html_editor/plugin";
 import { toolbarButtonProps } from "@html_editor/main/toolbar/toolbar";

@@ -1,0 +1,16 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_3d",
+ "version": "20.0.1.0.0",
+ "models": {},
+ "xmlids": {
+  "webdoo_3d.s_webdoo_3d_hero": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_3d.snippets": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

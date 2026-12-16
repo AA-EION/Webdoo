@@ -28,7 +28,7 @@ class WebdooFormSubmission(models.Model):
     res_id = fields.Integer("Created record")
     email = fields.Char(index=True)
     partner_id = fields.Many2one('res.partner', ondelete='set null')
-    data = fields.Json("Answers", help="List of {label, value}")
+    data = fields.Json("Answer data", help="List of {label, value}")
     answers_html = fields.Html("Answers", compute='_compute_answers_html', sanitize=False)
     is_read = fields.Boolean("Read", default=False)
     active = fields.Boolean(default=True)

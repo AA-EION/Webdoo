@@ -35,7 +35,7 @@
         <field name="model">webdoo.upgrade.plan</field>
         <field name="arch" type="xml">
             <form string="Upgrade Webdoo">
-                <div class="alert alert-warning" invisible="managed">
+                <div class="alert alert-warning" role="alert" invisible="managed">
                     Upgrades are run by the Webdoo Orchestrator. In development mode, use OpenUpgrade by hand.
                 </div>
                 <group>
