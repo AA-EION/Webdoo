@@ -14,8 +14,16 @@ The editor's image dialog finds free pictures with no account, key or setup.
 
 Every saved picture is a public attachment with its credit (source, title,
 author, license and original page) in the `webdoo_media_*` fields of
-`ir.attachment`, visible in its form. The public page `/media-credits` lists
-them; link it from the footer when a license (CC BY, CC BY-SA) asks for credit.
+`ir.attachment`, visible in its form, and **inside the file itself**, so the
+page looks the same and the credit travels with the image: XMP (Dublin Core,
+Creative Commons, IPTC credit) in JPEG, PNG, WebP and SVG, EXIF `Artist`,
+`Copyright` and `ImageDescription` in JPEG and WebP, PNG text keywords, and an
+SVG `<title>`. The blocks are spliced into the file, never re-encoded, after
+Odoo's resize; the copies the editor makes when it crops or converts a picture
+to WebP (and their resized versions) get the same credit
+(`models/credit_metadata.py`). GIF files keep the credit on the attachment
+only. The public page `/media-credits` also lists every credit; it is not
+linked anywhere by default.
 
 Ids sent by the browser are only ids (`openverse:<uuid>`, `wikimedia:<page id>`,
 `iconify:<set>:<icon>`): the server asks the provider for the file address, so

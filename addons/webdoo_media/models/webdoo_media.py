@@ -16,7 +16,8 @@ APIs instead, all usable anonymously and free:
 A site that has a Pexels key (set with the AI engine, ``webdoo_ai``) gets its
 photos from Pexels first.
 
-Every image keeps its author, license and original page, shown on the
+Every image keeps its author, license and original page, on the attachment
+and inside the file's metadata (``credit_metadata.py``), also listed on the
 ``/media-credits`` page. The addresses of the three APIs are system parameters
 (``webdoo_media.*_endpoint``) only to allow a self-hosted copy; nothing needs to
 be configured.
@@ -32,6 +33,8 @@ from lxml import html as lxml_html
 
 from odoo import SUPERUSER_ID, _, api, models, release
 from odoo.exceptions import AccessError, UserError
+
+from .credit_metadata import read_credit
 
 _logger = logging.getLogger(__name__)
 
@@ -226,7 +229,12 @@ class WebdooMedia(models.AbstractModel):
             attachment = Attachment.search([
                 ('webdoo_media_source_url', '=', values['webdoo_media_source_url']),
                 ('res_model', '=', 'ir.ui.view'), ('res_id', '=', 0), ('public', '=', True),
-            ], limit=1) or Attachment.create(values)
+            ], limit=1)
+            if not attachment:
+                attachment = Attachment.create(values)
+            elif not read_credit(attachment.raw.content):
+                # saved before the credit was written in the files
+                attachment.write({'raw': attachment.raw.content, 'mimetype': attachment.mimetype})
             if options.get('is_dynamic_svg') and attachment.mimetype == 'image/svg+xml':
                 colors = {k: v for k, v in (options.get('dynamic_colors') or {}).items()
                           if re.fullmatch(r'c[1-5]', k) and isinstance(v, str)}

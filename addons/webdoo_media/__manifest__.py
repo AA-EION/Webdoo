@@ -17,9 +17,10 @@ media library, so it works out of the box with no account and no key:
 * **Icons** from Iconify (over 200 000 open source icons), drawn in the
   theme's color like the editor's illustrations.
 
-Every picture keeps its author, license and original page. The public page
-/media-credits lists them, so the credit that licenses such as CC BY ask for
-is one link away (add it to the footer if you like).
+Every picture keeps its author, license and original page inside the file's
+own metadata (XMP, EXIF, PNG text, SVG metadata), also in the copies the
+editor makes, so the page looks the same and the credit travels with the
+image. The page /media-credits lists them too (not linked by default).
 """,
     'version': '1.0.0',
     # Webdoo releases of the series this module supports (see module-guidelines.md).
