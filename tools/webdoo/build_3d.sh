@@ -11,10 +11,14 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 cd "$TMP"
 npm init -y >/dev/null
-npm install --silent "three@$VERSION" esbuild@0.25 >/dev/null
+npm install --silent "three@$VERSION" esbuild@0.25 terser@5 >/dev/null
 cp "$MOD/static/lib_src/webdoo_3d.mjs" entry.mjs
-npx esbuild entry.mjs --bundle --format=esm --minify --target=es2020 --legal-comments=none \
-    --banner:js="/* webdoo_3d: 3D backgrounds of Webdoo (LGPL-3). Includes three.js $VERSION, (c) three.js authors, MIT License: see THREE_LICENSE. */" \
-    --outfile="$MOD/static/lib/webdoo_3d.min.js"
+npx esbuild entry.mjs --bundle --format=esm --minify-syntax --minify-whitespace --target=es2020 \
+    --legal-comments=none --outfile=bundle.mjs
+# Names are mangled by terser, never as `_`: Odoo's lint (test_lint/test_jstranslate)
+# reads `_("...")` as a misused translation marker.
+npx terser bundle.mjs --module --compress --mangle reserved=['_'] \
+    --preamble "/* webdoo_3d: 3D backgrounds of Webdoo (LGPL-3). Includes three.js $VERSION, (c) three.js authors, MIT License: see THREE_LICENSE. */" \
+    --output "$MOD/static/lib/webdoo_3d.min.js"
 cp node_modules/three/LICENSE "$MOD/static/lib/THREE_LICENSE"
 ls -l "$MOD/static/lib/webdoo_3d.min.js"

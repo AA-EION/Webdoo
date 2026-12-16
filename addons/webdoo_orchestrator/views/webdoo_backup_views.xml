@@ -14,7 +14,7 @@
                 <field name="kind"/>
                 <field name="series"/>
                 <field name="backup_id" optional="hide"/>
-                <button name="action_restore" type="object" string="Restore" icon="fa-undo"
+                <button name="action_restore" type="object" string="Restore" icon="undo"
                         confirm="The site stops for a moment, goes back to this backup (database, files and modules) and starts again. A backup of the current state is made first."/>
             </list>
         </field>

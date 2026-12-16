@@ -57,7 +57,7 @@
                         <field name="has_records"/>
                         <field name="records_problems" optional="show"/>
                         <field name="status"/>
-                        <button name="action_upload" type="object" string="Upload zip" icon="fa-upload"
+                        <button name="action_upload" type="object" string="Upload zip" icon="upload"
                                 invisible="status == 'ready'"/>
                     </list>
                 </field>

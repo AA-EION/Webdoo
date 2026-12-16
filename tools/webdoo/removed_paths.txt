@@ -6,3 +6,7 @@ setup/docker/              # imágenes de compilación de setup/package.py
 setup/rpm/                 # paquete .rpm de Odoo
 setup/win32/               # instalador de Windows de Odoo
 setup/iot_box_builder/     # imagen de la IoT Box de Odoo (Raspberry Pi)
+# Inside kept modules: files that Webdoo stops using (Odoo's test_lint flags files left behind).
+odoo/addons/base/data/ir_module_module.xml        # ads for Enterprise modules (dropped from base's manifest)
+addons/account/tests/test_account_journal.py      # imports test_mail, which is pruned
+addons/account/tests/test_account_incoming_supplier_invoice.py   # imports test_mail

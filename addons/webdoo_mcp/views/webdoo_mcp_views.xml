@@ -103,7 +103,7 @@
                 <field name="registered_dynamically"/>
                 <field name="last_used"/>
                 <field name="active" widget="boolean_toggle"/>
-                <button name="action_revoke_tokens" type="object" string="Revoke tokens" icon="fa-ban"/>
+                <button name="action_revoke_tokens" type="object" string="Revoke tokens" icon="block"/>
             </list>
         </field>
     </record>

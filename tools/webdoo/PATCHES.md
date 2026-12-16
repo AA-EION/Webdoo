@@ -6,7 +6,7 @@ any new change to an Odoo file must be recorded here.
 
 | File | Change | Reason |
 | --- | --- | --- |
-| `odoo/addons/base/__manifest__.py` | Drops `data/ir_module_module.xml` | Those are ads for Enterprise modules, and they point to categories of pruned modules |
+| `odoo/addons/base/__manifest__.py` | Drops `data/ir_module_module.xml` (the file is deleted too, `removed_paths.txt`) | Those are ads for Enterprise modules, and they point to categories of pruned modules |
 | `addons/payment/data/payment_provider_data.xml` | Drops `payment_provider_sepa_direct_debit` | Ad for an Enterprise module that is no longer registered |
 | `addons/website/data/website_data.xml` | Drops `feature_module_career` and `feature_module_live_chat` from the configurator | They point to `website_hr_recruitment` and `website_livechat`, which are pruned |
 | `addons/html_editor/controllers/main.py`, `addons/website/models/website.py` | Import `odoo.tools.webdoo_rpc` instead of `odoo.addons.iap.tools.iap_tools` | Removes the undeclared dependency on `iap`, which is pruned; `webdoo_rpc` is a new Webdoo file with the same interface |
@@ -98,7 +98,7 @@ every merge, it has two parts:
 | `tools/webdoo/removed_paths.txt` | Deletes `debian/`, `setup/package.py`, `setup/docker/`, `setup/rpm/`, `setup/win32/` and `setup/iot_box_builder/` (Odoo S.A. packages); `sync_upstream.sh` resolves their conflicts by itself |
 | `odoo/tools/webdoo_version.py` (new), `.gitignore` | Webdoo release number (`<series>.<n>`) read from the `WEBDOO_VERSION` file that the release workflow writes; `.gitignore` ignores that file and `graphify-out/`. See `doc/webdoo/releases.md` |
 | `tools/webdoo/sync_upstream.sh` | In a shallow clone, fetches the needed history (`--shallow-since`) before merging |
-| `addons/account/tests/__init__.py` | Without `test_account_journal` or `test_account_incoming_supplier_invoice` (they import `test_mail`, which is pruned). `prune.py --check` warns about these imports |
+| `addons/account/tests/__init__.py` | Without `test_account_journal` or `test_account_incoming_supplier_invoice` (they import `test_mail`, which is pruned); both files are deleted (`removed_paths.txt`) so Odoo's `test_lint` finds no test file left out. `prune.py --check` warns about these imports |
 | `base_import_module`, `base_install_request` (in `exclude.txt`) | Pruned: they were a second way to install modules by zip, outside `webdoo_modules` and the orchestrator. `odoo-bin deploy` has no server left to receive it |
 | `tools/webdoo/prune.py` | Also deletes `addons/` folders without `__manifest__.py` that upstream leaves behind (e.g. `mrp_subcontracting_repair`, translations only), and new upstream modules that the merge already staged (`git rm -f`) |
 

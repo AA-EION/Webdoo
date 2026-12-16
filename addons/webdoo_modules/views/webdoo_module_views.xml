@@ -15,8 +15,8 @@
                 <field name="update_available" column_invisible="1"/>
                 <field name="last_check"/>
                 <field name="last_error" decoration-danger="last_error"/>
-                <button name="action_check" type="object" string="Check" icon="fa-refresh"/>
-                <button name="action_download" type="object" string="Download" icon="fa-download"
+                <button name="action_check" type="object" string="Check" icon="refresh"/>
+                <button name="action_download" type="object" string="Download" icon="download"
                         invisible="not update_available"/>
             </list>
         </field>

@@ -15,8 +15,8 @@ class WebdooModuleUpload(models.TransientModel):
     apply_now = fields.Boolean(default=True, help="Install or update the module right after uploading it")
 
     @api.model
-    def default_get(self, fields_list):
-        values = super().default_get(fields_list)
+    def default_get(self, fields):
+        values = super().default_get(fields)
         if self.env.context.get('webdoo_target_series'):
             values['series'] = self.env.context['webdoo_target_series']
             values['apply_now'] = False

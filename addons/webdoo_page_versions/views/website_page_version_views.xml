@@ -12,7 +12,7 @@
                 <field name="website_id" groups="website.group_multi_website"/>
                 <field name="create_uid" string="Edited by" widget="many2one_avatar_user"/>
                 <field name="reason"/>
-                <button name="action_restore" type="object" string="Restore" icon="fa-undo"
+                <button name="action_restore" type="object" string="Restore" icon="undo"
                         confirm="The page goes back to this version. Its current state is kept as a new version."/>
             </list>
         </field>
@@ -90,7 +90,7 @@
                         help="Prepare changes in a hidden copy of this page, and publish them when they are ready."/>
                     <button name="action_webdoo_publish_draft" type="object" string="Publish draft" class="btn-primary"
                         invisible="not webdoo_is_draft" confirm="The content of the page will be replaced by this draft. The current content is kept as a version."/>
-                    <button name="action_webdoo_versions" type="object" string="Versions" icon="fa-history"/>
+                    <button name="action_webdoo_versions" type="object" string="Versions" icon="history"/>
                 </header>
             </xpath>
             <xpath expr="//sheet" position="inside">

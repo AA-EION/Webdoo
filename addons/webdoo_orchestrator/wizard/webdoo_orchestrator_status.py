@@ -32,8 +32,8 @@ class WebdooOrchestratorStatus(models.TransientModel):
     managed = fields.Boolean(readonly=True)
 
     @api.model
-    def default_get(self, fields_list):
-        values = super().default_get(fields_list)
+    def default_get(self, fields):
+        values = super().default_get(fields)
         values.update(runtime=webdoo_runtime.runtime(), managed=webdoo_runtime.is_managed(),
                       instance=webdoo_runtime.instance_name())
         if not values['managed']:
@@ -48,8 +48,7 @@ class WebdooOrchestratorStatus(models.TransientModel):
             version=status.get('version'), orchestrator_version=status.get('orchestrator'),
             latest_version=updates.get('latest') or False, security_update=bool(updates.get('security')),
             major_version=', '.join(major[s] for s in sorted(major)) or False,
-            updates_checked=fields.Datetime.to_datetime(
-                datetime.fromtimestamp(updates['checked'], tz=UTC).replace(tzinfo=None))
+            updates_checked=datetime.fromtimestamp(updates['checked'], tz=UTC).replace(tzinfo=None)
             if updates.get('checked') else False,
             series=status.get('series'), postgres=status.get('postgres'),
             modules_generation=status.get('modules_generation'),

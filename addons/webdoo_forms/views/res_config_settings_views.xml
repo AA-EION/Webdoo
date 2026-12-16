@@ -11,7 +11,7 @@
                     <setting string="Form submissions" help="Every form sent from the website is kept in the inbox and emailed to this address (empty: the company email).">
                         <field name="webdoo_forms_notify_email" placeholder="owner@example.com"/>
                         <div class="mt8">
-                            <button type="action" name="%(webdoo_forms.action_webdoo_form_submission)d" string="Open the inbox" class="btn-link" icon="oi-arrow-right"/>
+                            <button type="action" name="%(webdoo_forms.action_webdoo_form_submission)d" string="Open the inbox" class="btn-link" icon="arrow_forward"/>
                         </div>
                     </setting>
                     <setting string="Webhook" help="Send each submission as JSON to another app (CRM, Zapier, n8n...). Retried up to 5 times.">

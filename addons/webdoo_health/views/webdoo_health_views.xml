@@ -27,7 +27,7 @@
                             <field name="category"/>
                             <field name="title"/>
                             <field name="detail"/>
-                            <button name="action_fix" type="object" string="Fix" icon="oi-arrow-right"/>
+                            <button name="action_fix" type="object" string="Fix" icon="arrow_forward"/>
                         </list>
                     </field>
                 </sheet>

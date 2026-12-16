@@ -25,10 +25,10 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_items" type="object" class="oe_stat_button" icon="fa-th-large">
+                        <button name="action_open_items" type="object" class="oe_stat_button" icon="grid_view">
                             <field name="item_count" widget="statinfo" string="Items"/>
                         </button>
-                        <button name="action_open_website" type="object" class="oe_stat_button" icon="fa-globe"
+                        <button name="action_open_website" type="object" class="oe_stat_button" icon="public"
                             invisible="not page_id" string="Go to website"/>
                     </div>
                     <div class="oe_title">
