@@ -63,3 +63,4 @@ webdoo_performance
 webdoo_collections
 webdoo_3d
 webdoo_motion
+webdoo_media

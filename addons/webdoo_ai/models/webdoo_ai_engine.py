@@ -93,7 +93,7 @@ class WebdooAiEngine(models.Model):
     chatgpt_paste = fields.Boolean(compute='_compute_mcp_url')
     pexels_api_key = fields.Char("Pexels API key", compute='_compute_pexels', inverse='_inverse_pexels',
                                  groups='base.group_system',
-                                 help="Optional. Without it the image library uses Openverse (free licensed images).")
+                                 help="Optional. Without it the image dialog uses free photos (Openverse, Wikimedia Commons).")
 
     def _compute_mcp_url(self):
         site = self._site_url()

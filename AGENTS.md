@@ -217,13 +217,13 @@ Goals, in rough order of how often they decide a trade-off:
 | `addons/` | The Odoo modules Webdoo keeps (pruned by `tools/webdoo/keep.txt`) and Webdoo's own `webdoo_*` modules and `payment_wompi` |
 | `addons/webdoo_mcp` | The MCP server, OAuth, policies, call log, and the tool registry (`tools/`) |
 | `addons/webdoo_modules`, `webdoo_upgrade`, `webdoo_orchestrator`, `webdoo_usage` | Module sources and zip install, series upgrades, the bridge to the orchestrator, usage metrics |
-| `addons/webdoo_ai`, `webdoo_backend`, `webdoo_page_versions`, `webdoo_forms`, `webdoo_collections`, `webdoo_health`, `webdoo_seo`, `webdoo_aeo`, `webdoo_analytics`, `webdoo_performance`, `webdoo_3d`, `webdoo_motion` | Product features (see each manifest's description) |
+| `addons/webdoo_ai`, `webdoo_backend`, `webdoo_page_versions`, `webdoo_forms`, `webdoo_collections`, `webdoo_health`, `webdoo_seo`, `webdoo_aeo`, `webdoo_analytics`, `webdoo_performance`, `webdoo_3d`, `webdoo_motion`, `webdoo_media` | Product features (see each manifest's description) |
 | `orchestrator/` | The Webdoo Orchestrator (separate Python package and image) |
 | `deploy/` | Docker kit, single-file compose, systemd install |
 | `install.sh`, `install.ps1`, `Dockerfile` | One-line installers and the Webdoo image |
 | `themes/` | Webdoo themes (generated) and the list of Odoo theme photos to download |
 | `tools/webdoo/` | Maintenance tooling: pruning, upstream sync, rebrand, themes and their QA (see its README) |
-| `doc/webdoo/` | Product and developer docs: `modules.md`, `module-guidelines.md`, `mcp.md`, `seo.md`, `deploy.md`, `releases.md`, `themes.md`, `motion.md`, `3d.md` |
+| `doc/webdoo/` | Product and developer docs: `modules.md`, `module-guidelines.md`, `mcp.md`, `seo.md`, `deploy.md`, `releases.md`, `themes.md`, `motion.md`, `3d.md`, `media.md` |
 | `skills/` | Odoo's agent skills plus `webdoo-modules`; copy into `.agents/skills/` or `.claude/skills/` to use them |
 | `.github/workflows/` | `dco.yml`, `docker.yml` (build, compose smoke test, publish to ghcr), `install.yml`, `orchestrator.yml` (unit tests), `release.yml` (cut `v20.0.N`), `sync-upstream.yml` (Odoo fixes every two weeks), `tests.yml` (check_patches, check_compat, `webdoo check`, Odoo's test_lint, tests of Webdoo modules and of the Odoo modules Webdoo changes, install/uninstall/reinstall) |
 
@@ -376,6 +376,15 @@ welcome; bring evidence.
   transaction on every missing address (rows are capped by autovacuum);
   the automatic llms.txt of `webdoo_aeo` is off by default so that an
   empty llms.txt keeps Odoo's 404; Site Health suggests turning it on.
+- **Free photos and icons** (`webdoo_media`) answer Odoo's own media-library
+  routes, so the image dialog is unchanged apart from two filters: photos from
+  Openverse (Wikimedia Commons when Openverse fails; Pexels first with a
+  key), icons from Iconify recolored like Odoo's illustrations. Nothing to set
+  up; endpoints are system parameters only for self-hosted copies. Every file
+  keeps its credit on the attachment, listed on `/media-credits`. *Weak
+  spots:* Openverse's anonymous quota is small (hence the fallback); these are
+  outside services, so the dialog shows no results when they are down; the
+  credits page is not linked from the footer by default.
 - **3D and motion effects** (`webdoo_3d` with bundled three.js,
   `webdoo_motion` with canvas 2D generators) load only on pages that use
   them; choices are stored as attributes and classes so pages degrade

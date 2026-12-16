@@ -19,8 +19,9 @@ without depending on any outside service:
   listed from the provider.
 
 It also replaces the remote services of the website configurator (industries,
-texts), the editor (AI text, translation) and the image library (Openverse, or
-Pexels with your key).
+texts) and of the editor (AI text, translation). The Pexels key set here gives
+photos to the image dialog of webdoo_media (free photos without a key
+otherwise).
 """,
     'author': 'Issen Software Group',
     'website': 'https://issensoftware.com',
