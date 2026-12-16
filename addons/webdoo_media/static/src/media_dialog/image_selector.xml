@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="html_editor.FileSelectorControlPanel" t-inherit-mode="extension">
+        <xpath expr="//option[@value='media-library']" position="replace">
+            <option t-if="this.props.useMediaLibrary" t-att-selected="this.props.searchService === 'media-library'" value="media-library">Free photos</option>
+            <option t-if="this.props.useMediaLibrary" t-att-selected="this.props.searchService === 'webdoo-icons'" value="webdoo-icons">Free icons</option>
+        </xpath>
+    </t>
+    <t t-inherit="html_editor.ImagesListTemplate" t-inherit-mode="extension">
+        <xpath expr="//t[@id='o_we_media_library_images']" position="after">
+            <t t-if="this.state.searchService === 'webdoo-icons'">
+                <t t-foreach="this.state.libraryMedia" t-as="record" t-key="record.id">
+                    <t t-call="html_editor.ExternalImage"/>
+                </t>
+            </t>
+        </xpath>
+    </t>
+</templates>

@@ -17,41 +17,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #. module: webdoo_ai
-#: model:ir.module.module,description:base.module_webdoo_ai
-msgid ""
-"\n"
-"The AI engine writes, translates and optimizes the content of the website,\n"
-"without depending on any outside service:\n"
-"\n"
-"* **My AI agent (MCP)**: no key. Webdoo leaves the AI work as tasks and the\n"
-"  agent connected to the Webdoo MCP server (Claude, ChatGPT, Cursor...) does it.\n"
-"* **Sign in with an AI account**: ChatGPT (Plus or Pro plan), OpenRouter,\n"
-"  Hugging Face.\n"
-"* **API key**: OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, xAI, Groq,\n"
-"  OpenRouter, Hugging Face, Ollama or any OpenAI-compatible API. The models are\n"
-"  listed from the provider.\n"
-"\n"
-"It also replaces the remote services of the website configurator (industries,\n"
-"texts), the editor (AI text, translation) and the image library (Openverse, or\n"
-"Pexels with your key).\n"
-msgstr ""
-"\n"
-"El motor de IA escribe, traduce y optimiza el contenido del sitio web, sin\n"
-"depender de ningún servicio externo:\n"
-"\n"
-"* **Mi agente de IA (MCP)**: sin clave. Webdoo deja el trabajo de IA como tareas y\n"
-"  el agente conectado al servidor MCP de Webdoo (Claude, ChatGPT, Cursor...) las hace.\n"
-"* **Iniciar sesión con una cuenta de IA**: ChatGPT (plan Plus o Pro), OpenRouter,\n"
-"  Hugging Face.\n"
-"* **Clave de API**: OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, xAI, Groq,\n"
-"  OpenRouter, Hugging Face, Ollama o cualquier API compatible con OpenAI. Los\n"
-"  modelos se listan desde el proveedor.\n"
-"\n"
-"También reemplaza los servicios remotos del configurador del sitio web (sectores,\n"
-"textos), del editor (texto con IA, traducción) y de la biblioteca de imágenes\n"
-"(Openverse, o Pexels con tu clave).\n"
-
-#. module: webdoo_ai
 #. odoo-python
 #: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
 msgid "%s models found."
@@ -255,12 +220,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__connected
 msgid "Connected"
 msgstr "Conectado"
-
-#. module: webdoo_ai
-#. odoo-python
-#: code:addons/webdoo_ai/controllers/main.py:0
-msgid "Could not download the image: %s"
-msgstr "No se pudo descargar la imagen: %s"
 
 #. module: webdoo_ai
 #. odoo-python
@@ -628,15 +587,6 @@ msgid "Optimize the site"
 msgstr "Optimizar el sitio"
 
 #. module: webdoo_ai
-#: model:ir.model.fields,help:webdoo_ai.field_webdoo_ai_engine__pexels_api_key
-msgid ""
-"Optional. Without it the image library uses Openverse (free licensed "
-"images)."
-msgstr ""
-"Opcional. Sin ella la biblioteca de imágenes usa Openverse (imágenes con "
-"licencia libre)."
-
-#. module: webdoo_ai
 #: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__api_provider__custom
 #: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_engine__provider__custom
 #: model:ir.model.fields.selection,name:webdoo_ai.selection__webdoo_ai_model__provider__custom
@@ -884,12 +834,6 @@ msgstr ""
 
 #. module: webdoo_ai
 #. odoo-python
-#: code:addons/webdoo_ai/controllers/main.py:0
-msgid "The image is too large."
-msgstr "La imagen es demasiado grande."
-
-#. module: webdoo_ai
-#. odoo-python
 #: code:addons/webdoo_ai/models/webdoo_ai_task.py:0
 msgid "The record of task #%s no longer exists."
 msgstr "El registro de la tarea #%s ya no existe."
@@ -922,12 +866,6 @@ msgid ""
 msgstr ""
 "El texto que intentas traducir es demasiado largo. Selecciona menos texto e "
 "inténtalo de nuevo."
-
-#. module: webdoo_ai
-#. odoo-python
-#: code:addons/webdoo_ai/controllers/main.py:0
-msgid "This image format is not supported."
-msgstr "Este formato de imagen no es compatible."
 
 #. module: webdoo_ai
 #: model:ir.model.constraint,message:webdoo_ai.constraint_webdoo_ai_model_unique_model
@@ -1076,7 +1014,52 @@ msgid "xAI (Grok)"
 msgstr "xAI (Grok)"
 
 #. module: webdoo_ai
-#: code:addons/webdoo_ai/models/webdoo_ai_engine.py
-#, python-format
+#. odoo-python
+#: code:addons/webdoo_ai/models/webdoo_ai_engine.py:0
 msgid "Ready: %(provider)s, %(model)s"
 msgstr "Listo: %(provider)s, %(model)s"
+
+#. module: webdoo_ai
+#: model:ir.module.module,description:base.module_webdoo_ai
+msgid ""
+"\n"
+"The AI engine writes, translates and optimizes the content of the website,\n"
+"without depending on any outside service:\n"
+"\n"
+"* **My AI agent (MCP)**: no key. Webdoo leaves the AI work as tasks and the\n"
+"  agent connected to the Webdoo MCP server (Claude, ChatGPT, Cursor...) does it.\n"
+"* **Sign in with an AI account**: ChatGPT (Plus or Pro plan), OpenRouter,\n"
+"  Hugging Face.\n"
+"* **API key**: OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, xAI, Groq,\n"
+"  OpenRouter, Hugging Face, Ollama or any OpenAI-compatible API. The models are\n"
+"  listed from the provider.\n"
+"\n"
+"It also replaces the remote services of the website configurator (industries,\n"
+"texts) and of the editor (AI text, translation). The Pexels key set here gives\n"
+"photos to the image dialog of webdoo_media (free photos without a key\n"
+"otherwise).\n"
+msgstr ""
+"\n"
+"El motor de IA escribe, traduce y optimiza el contenido del sitio web, sin\n"
+"depender de ningún servicio externo:\n"
+"\n"
+"* **Mi agente de IA (MCP)**: sin clave. Webdoo deja el trabajo de IA como tareas y\n"
+"  el agente conectado al servidor MCP de Webdoo (Claude, ChatGPT, Cursor...) las hace.\n"
+"* **Iniciar sesión con una cuenta de IA**: ChatGPT (plan Plus o Pro), OpenRouter,\n"
+"  Hugging Face.\n"
+"* **Clave de API**: OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, xAI, Groq,\n"
+"  OpenRouter, Hugging Face, Ollama o cualquier API compatible con OpenAI. Los\n"
+"  modelos se listan desde el proveedor.\n"
+"\n"
+"También reemplaza los servicios remotos del configurador del sitio web (sectores,\n"
+"textos) y del editor (texto con IA, traducción). La clave de Pexels que se pone\n"
+"aquí da fotos al diálogo de imágenes de webdoo_media (sin clave, usa fotos libres).\n"
+
+#. module: webdoo_ai
+#: model:ir.model.fields,help:webdoo_ai.field_webdoo_ai_engine__pexels_api_key
+msgid ""
+"Optional. Without it the image dialog uses free photos (Openverse, Wikimedia"
+" Commons)."
+msgstr ""
+"Opcional. Sin ella, el diálogo de imágenes usa fotos libres (Openverse, "
+"Wikimedia Commons)."

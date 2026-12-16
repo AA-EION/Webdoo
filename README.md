@@ -311,6 +311,7 @@ Webdoo keeps Odoo's website, editor, portal, mail and backend, and adds:
 | `webdoo_usage` | Usage metrics and optional limits |
 | `webdoo_3d` | Animated 3D backgrounds for any block |
 | `webdoo_motion` | Generative backgrounds (code rain, rose, tribal, flow, tiles, circuit), text and image effects |
+| `webdoo_media` | Free photos (Openverse, Wikimedia Commons) and icons (Iconify) in the image dialog, with no key, and their credits |
 | `payment_wompi` | Wompi payments (cards, PSE, Nequi, Bancolombia) |
 
 ## 📚 Documentation

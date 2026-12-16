@@ -1,0 +1,198 @@
+# Translation of Webdoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_media
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webdoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 16:24+0000\n"
+"PO-Revision-Date: 2026-12-16 16:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_media
+#: model:ir.module.module,description:base.module_webdoo_media
+msgid ""
+"\n"
+"Free photos and icons for the website, with nothing to set up\n"
+"=============================================================\n"
+"\n"
+"The image dialog of the editor searches open, free services instead of Odoo's\n"
+"media library, so it works out of the box with no account and no key:\n"
+"\n"
+"* **Free photos** from Openverse (openly licensed images from Wikimedia\n"
+"  Commons, Flickr, museums...; only licenses that allow commercial use and\n"
+"  changes), or from Wikimedia Commons directly when Openverse is busy. A site\n"
+"  with a Pexels key (AI engine settings) gets Pexels photos first.\n"
+"* **Icons** from Iconify (over 200 000 open source icons), drawn in the\n"
+"  theme's color like the editor's illustrations.\n"
+"\n"
+"Every picture keeps its author, license and original page. The public page\n"
+"/media-credits lists them, so the credit that licenses such as CC BY ask for\n"
+"is one link away (add it to the footer if you like).\n"
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model,name:webdoo_media.model_ir_attachment
+msgid "Attachment"
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model.fields,field_description:webdoo_media.field_ir_attachment__webdoo_media_author
+#: model:ir.model.fields,field_description:webdoo_media.field_product_document__webdoo_media_author
+msgid "Author"
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model.fields,field_description:webdoo_media.field_ir_attachment__webdoo_media_author_url
+#: model:ir.model.fields,field_description:webdoo_media.field_product_document__webdoo_media_author_url
+msgid "Author link"
+msgstr ""
+
+#. module: webdoo_media
+#: model_terms:ir.ui.view,arch_db:webdoo_media.view_attachment_form
+msgid "Credit"
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model.fields,field_description:webdoo_media.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:webdoo_media.field_webdoo_media__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.module.module,shortdesc:base.module_webdoo_media
+msgid "Free Photos and Icons"
+msgstr ""
+
+#. module: webdoo_media
+#. odoo-javascript
+#: code:addons/webdoo_media/static/src/media_dialog/image_selector.xml:0
+msgid "Free icons"
+msgstr ""
+
+#. module: webdoo_media
+#. odoo-python
+#: code:addons/webdoo_media/models/webdoo_media.py:0
+msgid "Free media must come from a secure address."
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model.fields,field_description:webdoo_media.field_ir_attachment__webdoo_media_provider
+#: model:ir.model.fields,field_description:webdoo_media.field_product_document__webdoo_media_provider
+msgid "Free media source"
+msgstr ""
+
+#. module: webdoo_media
+#. odoo-javascript
+#: code:addons/webdoo_media/static/src/media_dialog/image_selector.xml:0
+msgid "Free photos"
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model,name:webdoo_media.model_webdoo_media
+msgid "Free photos and icons"
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.module.module,summary:base.module_webdoo_media
+msgid "Free photos and icons in the image dialog, with no account or key"
+msgstr ""
+
+#. module: webdoo_media
+#: model_terms:ir.ui.view,arch_db:webdoo_media.media_credits
+msgid ""
+"Free photos and icons used on this website, with their authors and licenses."
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model.fields,field_description:webdoo_media.field_ir_attachment__id
+#: model:ir.model.fields,field_description:webdoo_media.field_webdoo_media__id
+msgid "ID"
+msgstr ""
+
+#. module: webdoo_media
+#: model_terms:ir.ui.view,arch_db:webdoo_media.media_credits
+msgid "Image credits"
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model.fields,field_description:webdoo_media.field_ir_attachment__webdoo_media_license
+#: model:ir.model.fields,field_description:webdoo_media.field_product_document__webdoo_media_license
+msgid "License"
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model.fields,field_description:webdoo_media.field_ir_attachment__webdoo_media_license_url
+#: model:ir.model.fields,field_description:webdoo_media.field_product_document__webdoo_media_license_url
+msgid "License link"
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model.fields,field_description:webdoo_media.field_ir_attachment__webdoo_media_title
+#: model:ir.model.fields,field_description:webdoo_media.field_product_document__webdoo_media_title
+msgid "Media title"
+msgstr ""
+
+#. module: webdoo_media
+#. odoo-python
+#: code:addons/webdoo_media/models/webdoo_media.py:0
+msgid "Only internal users can add free photos and icons."
+msgstr ""
+
+#. module: webdoo_media
+#: model:ir.model.fields,field_description:webdoo_media.field_ir_attachment__webdoo_media_source_url
+#: model:ir.model.fields,field_description:webdoo_media.field_product_document__webdoo_media_source_url
+msgid "Original"
+msgstr ""
+
+#. module: webdoo_media
+#. odoo-python
+#: code:addons/webdoo_media/models/webdoo_media.py:0
+msgid "Public domain"
+msgstr ""
+
+#. module: webdoo_media
+#. odoo-python
+#: code:addons/webdoo_media/models/webdoo_media.py:0
+msgid "The license of this icon set does not allow using it here."
+msgstr ""
+
+#. module: webdoo_media
+#: model_terms:ir.ui.view,arch_db:webdoo_media.media_credits
+msgid "There are no credits to show."
+msgstr ""
+
+#. module: webdoo_media
+#. odoo-python
+#: code:addons/webdoo_media/models/webdoo_media.py:0
+msgid "This file is not a picture the website can use (%s)."
+msgstr ""
+
+#. module: webdoo_media
+#. odoo-python
+#: code:addons/webdoo_media/models/webdoo_media.py:0
+msgid "This icon is not a valid SVG."
+msgstr ""
+
+#. module: webdoo_media
+#. odoo-python
+#: code:addons/webdoo_media/models/webdoo_media.py:0
+msgid "This picture is too large."
+msgstr ""
+
+#. module: webdoo_media
+#. odoo-python
+#: code:addons/webdoo_media/models/webdoo_media.py:0
+msgid "Unknown free media: %s"
+msgstr ""
+
+#. module: webdoo_media
+#: model_terms:ir.ui.view,arch_db:webdoo_media.media_credits
+msgid "by"
+msgstr ""

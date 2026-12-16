@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_media",
+ "version": "20.0.1.0.0",
+ "models": {
+  "ir.attachment": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "webdoo_media_author": {
+     "store": true,
+     "type": "char"
+    },
+    "webdoo_media_author_url": {
+     "store": true,
+     "type": "char"
+    },
+    "webdoo_media_license": {
+     "store": true,
+     "type": "char"
+    },
+    "webdoo_media_license_url": {
+     "store": true,
+     "type": "char"
+    },
+    "webdoo_media_provider": {
+     "store": true,
+     "type": "char"
+    },
+    "webdoo_media_source_url": {
+     "store": true,
+     "type": "char"
+    },
+    "webdoo_media_title": {
+     "store": true,
+     "type": "char"
+    }
+   },
+   "transient": false
+  },
+  "product.document": {
+   "extends": true,
+   "fields": {
+    "webdoo_media_author": {
+     "store": false,
+     "type": "char"
+    },
+    "webdoo_media_author_url": {
+     "store": false,
+     "type": "char"
+    },
+    "webdoo_media_license": {
+     "store": false,
+     "type": "char"
+    },
+    "webdoo_media_license_url": {
+     "store": false,
+     "type": "char"
+    },
+    "webdoo_media_provider": {
+     "store": false,
+     "type": "char"
+    },
+    "webdoo_media_source_url": {
+     "store": false,
+     "type": "char"
+    },
+    "webdoo_media_title": {
+     "store": false,
+     "type": "char"
+    }
+   }
+  },
+  "webdoo.media": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "webdoo_media.media_credits": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_media.view_attachment_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

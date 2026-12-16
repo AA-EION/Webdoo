@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Webdoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 13:01+0000\n"
-"PO-Revision-Date: 2026-12-16 13:01+0000\n"
+"POT-Creation-Date: 2026-12-16 16:25+0000\n"
+"PO-Revision-Date: 2026-12-16 16:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -31,8 +31,9 @@ msgid ""
 "  listed from the provider.\n"
 "\n"
 "It also replaces the remote services of the website configurator (industries,\n"
-"texts), the editor (AI text, translation) and the image library (Openverse, or\n"
-"Pexels with your key).\n"
+"texts) and of the editor (AI text, translation). The Pexels key set here gives\n"
+"photos to the image dialog of webdoo_media (free photos without a key\n"
+"otherwise).\n"
 msgstr ""
 
 #. module: webdoo_ai
@@ -228,12 +229,6 @@ msgstr ""
 #. module: webdoo_ai
 #: model:ir.model.fields,field_description:webdoo_ai.field_webdoo_ai_engine__connected
 msgid "Connected"
-msgstr ""
-
-#. module: webdoo_ai
-#. odoo-python
-#: code:addons/webdoo_ai/controllers/main.py:0
-msgid "Could not download the image: %s"
 msgstr ""
 
 #. module: webdoo_ai
@@ -597,8 +592,8 @@ msgstr ""
 #. module: webdoo_ai
 #: model:ir.model.fields,help:webdoo_ai.field_webdoo_ai_engine__pexels_api_key
 msgid ""
-"Optional. Without it the image library uses Openverse (free licensed "
-"images)."
+"Optional. Without it the image dialog uses free photos (Openverse, Wikimedia"
+" Commons)."
 msgstr ""
 
 #. module: webdoo_ai
@@ -846,12 +841,6 @@ msgstr ""
 
 #. module: webdoo_ai
 #. odoo-python
-#: code:addons/webdoo_ai/controllers/main.py:0
-msgid "The image is too large."
-msgstr ""
-
-#. module: webdoo_ai
-#. odoo-python
 #: code:addons/webdoo_ai/models/webdoo_ai_task.py:0
 msgid "The record of task #%s no longer exists."
 msgstr ""
@@ -879,12 +868,6 @@ msgstr ""
 msgid ""
 "The text you are trying to translate is too long. Please select less text "
 "and try it again."
-msgstr ""
-
-#. module: webdoo_ai
-#. odoo-python
-#: code:addons/webdoo_ai/controllers/main.py:0
-msgid "This image format is not supported."
 msgstr ""
 
 #. module: webdoo_ai
