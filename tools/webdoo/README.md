@@ -22,6 +22,7 @@ listed in [PATCHES.md](PATCHES.md).
 | `check_patches.py` | Fails if a file of a kept Odoo module differs from Odoo without coming from the scripts above, `removed_paths.txt` or `PATCHES.md` (`--list-modules` prints the Odoo modules Webdoo changes in code) |
 | `check_compat.py` | Fails if a Webdoo module does not declare `'webdoo': {'versions': ...}` or does not accept the release being built |
 | `ci_test_groups.py` | Groups of modules for the test matrix of `.github/workflows/tests.yml` (`--leaf-first`: Webdoo modules in uninstall order) |
+| `ci_test_report.py`, `ci_known_failures.txt` | Judge a CI test log: any failing test or error line fails the job, except the known failures listed with their reason (`WEBDOO:` to fix in Webdoo, `ODOO:` from Odoo's code) |
 | `release_manifest.py` | Writes `release.json` and `WEBDOO_VERSION` for a release |
 
 The Odoo design themes are downloaded by `odoo/tools/webdoo_themes.py`, not

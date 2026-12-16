@@ -106,7 +106,10 @@ class TestConfigurator(TestConfiguratorCommon):
                 'content': '["theme_clean", "theme_cobalt", "theme_unknown"]',
             }
 
-        with patch('odoo.tools.webdoo_rpc.iap_jsonrpc', iap_jsonrpc_mocked_olg):
+        # Webdoo: webdoo_ai answers _OLG_api_rpc with the site's own AI engine,
+        # so the answer is mocked at that method rather than at the RPC.
+        Website = type(self.env['website'])
+        with patch.object(Website, '_OLG_api_rpc', lambda self, *args, **kwargs: iap_jsonrpc_mocked_olg()):
             themes = self.env['website']._ai_recommend_themes(
                 {
                     'theme_clean': 'Clean theme',

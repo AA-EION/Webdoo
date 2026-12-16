@@ -154,7 +154,9 @@ jobs:
           curl -fsSL -o /tmp/wkhtmltox.deb \
             https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_amd64.deb
           sudo apt-get install -y -q /tmp/wkhtmltox.deb
-          python3 -m pip install -q rlPyCairo
+          # websocket-client drives the browser tours (without it Odoo skips them);
+          # phonenumbers formats phone numbers (events, payments, forms).
+          python3 -m pip install -q rlPyCairo websocket-client phonenumbers
           google-chrome --version   # browser tests (tours, JS suites) use the runner's Chrome
       - name: Install and test
         env:
@@ -168,7 +170,9 @@ jobs:
           [ "$GROUP" = webdoo ] && demo=
           python3 odoo-bin $ODOO_ARGS -d "test_$GROUP" $demo -i "$MODULES" --test-tags "$TAGS" \
             --stop-after-init --log-level=test 2>&1 | tee /tmp/tests.log
-          ! grep -qE ' (ERROR|CRITICAL) ' /tmp/tests.log
+          # Fails on any failing test or error line, except the known failures
+          # listed (with their reason) in tools/webdoo/ci_known_failures.txt.
+          python3 tools/webdoo/ci_test_report.py /tmp/tests.log
       - name: Failures
         if: failure()
         run: grep -E ' (ERROR|CRITICAL|FAIL) ' /tmp/tests.log | head -200

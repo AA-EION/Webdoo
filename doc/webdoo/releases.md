@@ -97,6 +97,10 @@ runbot, it checks:
 - **Tests**: every Webdoo module (without demo data, as sites run), and every
   Odoo module that Webdoo changes in code, with demo data, in groups
   (`core`, `website`, `shop`, `l10n`) from `tools/webdoo/ci_test_groups.py`.
+- **Known failures**: a test group fails on any failing test or error line
+  except those in `tools/webdoo/ci_known_failures.txt`, each with its reason
+  (`WEBDOO:` still to fix in Webdoo, `ODOO:` from Odoo's own code). The list
+  should only shrink.
 - **Install, uninstall, reinstall** of every Webdoo module
   (`odoo/tests/test_module_operations.py`, as Odoo's runbot does).
 

@@ -10,7 +10,7 @@ any new change to an Odoo file must be recorded here.
 | `addons/payment/data/payment_provider_data.xml` | Drops `payment_provider_sepa_direct_debit` | Ad for an Enterprise module that is no longer registered |
 | `addons/website/data/website_data.xml` | Drops `feature_module_career` and `feature_module_live_chat` from the configurator | They point to `website_hr_recruitment` and `website_livechat`, which are pruned |
 | `addons/html_editor/controllers/main.py`, `addons/website/models/website.py` | Import `odoo.tools.webdoo_rpc` instead of `odoo.addons.iap.tools.iap_tools` | Removes the undeclared dependency on `iap`, which is pruned; `webdoo_rpc` is a new Webdoo file with the same interface |
-| `addons/website/tests/test_configurator.py` | Patches `odoo.tools.webdoo_rpc.iap_jsonrpc` | Follows the previous change |
+| `addons/website/tests/test_configurator.py` | Patches `odoo.tools.webdoo_rpc.iap_jsonrpc`; `test_ai_recommend_themes` mocks `_OLG_api_rpc` (overridden by `webdoo_ai`) | Follows the previous change |
 | `addons/website/__manifest__.py`, `addons/website/models/__init__.py`, `addons/website/tests/__init__.py` | Drops `digest` from the dependencies, and the digest files | The digest integration moved to the new module `website_digest` (auto_install), so a site installs neither `digest` nor `resource`. If Odoo changes `website/models/digest.py`, `website/data/digest_data.xml`, `website/views/digest_digest_views.xml` or `website/tests/test_digest.py`, apply the change to its copy in `website_digest` |
 
 ## Dependencies kept on purpose
@@ -104,6 +104,7 @@ every merge, it has two parts:
 | `odoo/addons/test_lint/tests/test_manifests.py` | The `webdoo` manifest key (release `source` and supported `versions`) is a known key |
 | `addons/mail/tests/test_res_config_settings.py` | No check of the `mail.assets_odoo_sfu` asset paths (the bundle is removed with calls) |
 | `addons/mail/tests/test_discuss_tools.py` | The bot's name is read from its partner (`rebrand.py` renames it in data, not in tests) |
+| `addons/mail/tests/common.py` | `_activate_multi_lang` updates `test_mail` translations only if that (pruned) module exists |
 | `addons/account/tests/__init__.py` | Without `test_account_journal` or `test_account_incoming_supplier_invoice` (they import `test_mail`, which is pruned); both files are deleted (`removed_paths.txt`) so Odoo's `test_lint` finds no test file left out. `prune.py --check` warns about these imports |
 | `base_import_module`, `base_install_request` (in `exclude.txt`) | Pruned: they were a second way to install modules by zip, outside `webdoo_modules` and the orchestrator. `odoo-bin deploy` has no server left to receive it |
 | `tools/webdoo/prune.py` | Also deletes `addons/` folders without `__manifest__.py` that upstream leaves behind (e.g. `mrp_subcontracting_repair`, translations only), and new upstream modules that the merge already staged (`git rm -f`) |
