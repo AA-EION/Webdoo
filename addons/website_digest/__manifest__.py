@@ -7,7 +7,7 @@
     'category': 'Website/Website',
     'version': '1.0.0',
     # Webdoo releases of the series this module supports (see module-guidelines.md).
-    'webdoo': {'versions': '>=20.0.1'},
+    'webdoo': {'versions': '>=20.0.0'},
     'depends': ['website', 'digest'],
     'data': [
         'data/digest_data.xml',

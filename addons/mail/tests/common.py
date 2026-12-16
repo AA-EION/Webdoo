@@ -2121,7 +2121,9 @@ class MailCommon(MailCase):
         with mute_logger("odoo.addons.base.models.ir_module", "odoo.tools.translate"):
             cls.env.ref('base.module_base')._update_translations([lang_code])
             cls.env.ref('base.module_mail')._update_translations([lang_code])
-            cls.env.ref('base.module_test_mail')._update_translations([lang_code])
+            # Webdoo: test_mail is pruned; update its translations only when it exists.
+            if test_mail := cls.env.ref('base.module_test_mail', raise_if_not_found=False):
+                test_mail._update_translations([lang_code])
             code_translations.get_python_translations('mail', lang_code)
             code_translations.get_python_translations('test_mail', lang_code)
 

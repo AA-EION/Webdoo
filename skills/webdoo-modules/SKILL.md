@@ -18,6 +18,6 @@ Before you finish:
 
 - every feature and setting of the module has an `@mcp_tool`, with gates;
 - the module serves no MCP server of its own;
-- the manifest declares the releases it supports, `'webdoo': {'versions': '>=20.0.1'}`;
+- the manifest declares the releases it supports, `'webdoo': {'versions': '>=20.0.0'}`;
 - `odoo-bin webdoo check path/to/module` passes;
 - `i18n/<module>.pot` is up to date (`odoo-bin i18n export -d DB <module>`).

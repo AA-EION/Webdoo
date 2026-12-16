@@ -49,7 +49,7 @@ static URL, or as a PyPI wheel):
   "sha256": "<sha256 of the zip>",
   "depends": ["website"],
   "python": ["requests>=2"],
-  "versions": ">=20.0.1",
+  "versions": ">=20.0.0",
   "changelog": {"en": "…"}
 }
 ```

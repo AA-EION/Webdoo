@@ -3,7 +3,7 @@
     'name': 'SEO',
     'version': '1.0.0',
     # Webdoo releases of the series this module supports (see module-guidelines.md).
-    'webdoo': {'versions': '>=20.0.1'},
+    'webdoo': {'versions': '>=20.0.0'},
     'category': 'Website/Website',
     'summary': "Completes the website's SEO: content analysis, structured data, pages not found, IndexNow",
     'description': """

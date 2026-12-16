@@ -24,7 +24,7 @@ image. The page /media-credits lists them too (not linked by default).
 """,
     'version': '1.0.0',
     # Webdoo releases of the series this module supports (see module-guidelines.md).
-    'webdoo': {'versions': '>=20.0.1'},
+    'webdoo': {'versions': '>=20.0.0'},
     'depends': ['website', 'html_editor', 'web_unsplash'],
     'data': [
         'views/ir_attachment_views.xml',

@@ -47,6 +47,7 @@ if [ -n "$VERSION" ]; then
 fi
 echo "$SERIES" | grep -Eq '^[0-9]{2}\.[0-9]$' || die "--series like 20.0"
 command -v systemctl >/dev/null || die "systemd is required"
+command -v wkhtmltopdf >/dev/null || echo "warning: wkhtmltopdf not found; PDF reports (invoices, tickets) will not work. Install 0.12.6.1-3 from https://github.com/wkhtmltopdf/packaging/releases" >&2
 [ -x "$PG_BIN/initdb" ] || [ -n "$EXTERNAL_DB" ] || die "PostgreSQL 16 binaries not found in $PG_BIN (or use --external-db)"
 
 USER_NAME="webdoo-$INSTANCE"

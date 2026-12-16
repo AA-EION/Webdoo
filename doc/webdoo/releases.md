@@ -97,6 +97,10 @@ runbot, it checks:
 - **Tests**: every Webdoo module (without demo data, as sites run), and every
   Odoo module that Webdoo changes in code, with demo data, in groups
   (`core`, `website`, `shop`, `l10n`) from `tools/webdoo/ci_test_groups.py`.
+- **Known failures**: a test group fails on any failing test or error line
+  except those in `tools/webdoo/ci_known_failures.txt`, each with its reason
+  (`WEBDOO:` still to fix in Webdoo, `ODOO:` from Odoo's own code). The list
+  should only shrink.
 - **Install, uninstall, reinstall** of every Webdoo module
   (`odoo/tests/test_module_operations.py`, as Odoo's runbot does).
 
@@ -106,7 +110,7 @@ installers) and `orchestrator.yml` (orchestrator unit tests) run alongside.
 ## Module compatibility
 
 Modules declare the releases they support in their manifest,
-`'webdoo': {'versions': '>=20.0.1'}` (see `doc/webdoo/module-guidelines.md`).
+`'webdoo': {'versions': '>=20.0.0'}` (see `doc/webdoo/module-guidelines.md`).
 The series is the major version; the spec names the intermediate releases.
 The orchestrator refuses a module package that does not accept the running
 release, and refuses to update the site to a release that an installed

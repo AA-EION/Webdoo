@@ -49,7 +49,7 @@ What changes on Webdoo:
     'assets': {'web.assets_frontend': ['my_module/static/src/**/*']},
     'webdoo': {
         'source': 'github:me/my_module',
-        'versions': '>=20.0.1',         # Webdoo releases of the series it supports
+        'versions': '>=20.0.0',         # Webdoo releases of the series it supports
     },
     'license': 'LGPL-3',
 }
@@ -66,7 +66,7 @@ What changes on Webdoo:
   of the series that the module works with. The series (major version) comes
   from the module version (`20.0.1.2.0` is for Webdoo 20.0); `versions` names
   the intermediate releases (`20.0.N`) with comma-separated clauses that must
-  all hold: `>=20.0.1`, `>=20.0.3,<20.0.9`, `>=20.0.3,!=20.0.5`. It needs a
+  all hold: `>=20.0.0`, `>=20.0.3,<20.0.9`, `>=20.0.3,!=20.0.5`. It needs a
   lower bound; a bare series means its release 0 (`<21.0`). Raise the lower
   bound when the module starts using something added in a newer release, and
   add an upper bound only when a known release breaks it. What Webdoo does

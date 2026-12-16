@@ -18,7 +18,7 @@ Cada release de un módulo publica dos archivos:
       "sha256": "…64 hex…",
       "depends": ["website"],
       "python": ["requests>=2"],         # external_dependencies.python
-      "versions": ">=20.0.1",            # releases of the series it supports
+      "versions": ">=20.0.0",            # releases of the series it supports
       "changelog": {"es": "…", "en": "…"}   # opcional
     }
 

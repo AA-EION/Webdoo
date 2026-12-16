@@ -3,7 +3,7 @@
     'name': 'Webdoo Orchestrator connector',
     'version': '1.0.0',
     # Webdoo releases of the series this module supports (see module-guidelines.md).
-    'webdoo': {'versions': '>=20.0.1'},
+    'webdoo': {'versions': '>=20.0.0'},
     'category': 'Hidden/Tools',
     'summary': 'Applies module updates and upgrades through the Webdoo Orchestrator',
     'description': """

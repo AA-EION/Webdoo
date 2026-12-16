@@ -44,7 +44,7 @@ def upcoming(current_series):
     tags = subprocess.run(['git', 'tag', '--list', f'v{current_series}.*'], cwd=ROOT,
                           capture_output=True, text=True, check=False).stdout.split()
     numbers = [int(m.group(1)) for t in tags if (m := re.match(rf'^v{re.escape(current_series)}\.(\d+)$', t))]
-    return f'{current_series}.{max(numbers, default=0) + 1}'
+    return f"{current_series}.{max(numbers, default=-1) + 1}"
 
 
 def webdoo_modules():
