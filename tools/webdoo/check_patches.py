@@ -119,8 +119,12 @@ def reproduce(base, paths):
             subprocess.run(['tar', '-x', '-C', str(scratch)], input=archive.stdout, check=True)
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
         for script in ('rebrand.py', 'monochrome.py'):
-            subprocess.run([sys.executable, str(TOOLS / script), str(scratch)], cwd=scratch, env=env,
-                           check=False, capture_output=True)
+            done = subprocess.run([sys.executable, str(TOOLS / script), str(scratch)], cwd=scratch, env=env,
+                                  check=False, capture_output=True, text=True)
+            if done.returncode:
+                # A script that cannot run (Pillow missing for monochrome.py) would
+                # make its changes look unexplained: stop with its error instead.
+                sys.exit(f'{script} failed in the scratch tree:\n{done.stderr[-2000:]}')
         result = {}
         for path in paths:
             target = scratch / path
