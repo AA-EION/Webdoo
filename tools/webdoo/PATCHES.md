@@ -39,7 +39,8 @@ every merge, it has two parts:
 | File | Change |
 | --- | --- |
 | `addons/web/static/src/scss/primary_variables.scss` | Monochrome brand color (`$o-webdoo-color: #000000`) |
-| `addons/html_editor/static/src/scss/html_editor.variables.scss` | Editor accent, success and primary in white (dark UI) |
+| `addons/html_editor/static/src/scss/html_editor.variables.scss` | Editor accent, success, primary and global (theme options, was lime) in white (dark UI) |
+| `addons/website/static/src/systray_items/edit_website.scss` | The website's Edit button takes the contrast of the navbar (white, or near black in dark mode) instead of Odoo's teal |
 | `addons/website/static/src/img/snippets_thumbs/*.svg` | Green `#00FDA3` to white |
 | `addons/web/static/img/` | New `webdoo*` logos and icons, `logo*.png` and `favicon.ico`; Odoo icons and logos deleted |
 | `addons/web/controllers/webmanifest.py`, `addons/web/views/webclient_templates.xml`, `addons/mail/models/mail_thread.py`, `odoo/http/not_found_nodb.html` | `webdoo-icon-*` icons, Webdoo app name, no `twitter:site @Odoo` |
