@@ -94,41 +94,67 @@ class WebdooMcpPolicy(models.Model):
     gate_users = fields.Boolean(string='Users and permissions', help="Change users, groups and access rights")
 
     @api.model
-    def _effective(self, user):
-        """``(tool_names | None, gates)`` que la unión de políticas da a ``user``.
+    def _grants(self, user):
+        """Lo que da cada política de ``user``: ``[(tool_names | None, gates)]``.
 
-        ``None`` en ``tool_names`` significa todas las herramientas.
+        ``None`` en ``tool_names`` significa todas las herramientas. Cada política
+        se evalúa sola: una llamada se permite si UNA política da a la vez la
+        herramienta y todos los permisos sensibles que necesita, de modo que los
+        permisos de una política no se suman a las herramientas de otra.
         """
         user = user.sudo()
         policies = self.sudo().search([]).filtered(
             lambda p: user in p.user_ids or (p.group_ids & user.all_group_ids))
-        names, gates, everything, readonly_names = set(), set(), False, set()
+        Tool = self.env['webdoo.mcp.tool'].sudo()
+        grants = []
         for policy in policies:
-            granted = {g for g in GATES if policy[f'gate_{g}']}
-            gates |= granted
+            gates = frozenset(g for g in GATES if policy[f'gate_{g}'])
             if policy.all_tools and not policy.readonly_only:
-                everything = True
+                names = None
             elif policy.all_tools:
-                readonly_names |= {t.name for t in self.env['webdoo.mcp.tool'].sudo().search([('readonly', '=', True)])}
+                names = frozenset(Tool.search([('readonly', '=', True)]).mapped('name'))
             else:
-                names |= {t.name for t in policy.tool_ids if t.readonly or not policy.readonly_only}
-        return (None if everything else names | readonly_names), gates
+                names = frozenset(t.name for t in policy.tool_ids if t.readonly or not policy.readonly_only)
+            grants.append((names, gates))
+        return grants
+
+    @api.model
+    def _effective(self, user):
+        """Unión de lo que dan las políticas: ``(tool_names | None, gates)`` (solo informativo)."""
+        names, gates, everything = set(), set(), False
+        for tool_names, tool_gates in self._grants(user):
+            gates |= tool_gates
+            if tool_names is None:
+                everything = True
+            else:
+                names |= tool_names
+        return (None if everything else names), gates
+
+    @api.model
+    def _can(self, user, tool_name, gates=()):
+        """True si una sola política da ``tool_name`` con todos los ``gates``."""
+        return any((names is None or tool_name in names) and set(gates) <= granted
+                   for names, granted in self._grants(user))
 
     @api.model
     def _check(self, user, tool, arguments):
         """Lanza ``AccessDenied`` si ``user`` no puede llamar ``tool`` con ``arguments``."""
-        names, gates = self._effective(user)
-        if names is not None and tool.name not in names:
+        grants = [(names, gates) for names, gates in self._grants(user) if names is None or tool.name in names]
+        if not grants:
             raise AccessDenied(f"the tool {tool.name} is not allowed for this user")
-        missing = tool.required_gates(self.env(user=user), arguments) - gates
-        if missing:
-            raise AccessDenied(f"this call needs the permission(s): {', '.join(sorted(missing))}")
+        required = tool.required_gates(self.env(user=user), arguments)
+        if not any(required <= gates for _names, gates in grants):
+            best = min((required - gates for _names, gates in grants), key=len)
+            raise AccessDenied(f"this call needs the permission(s): {', '.join(sorted(best))}")
 
     @api.model
     def _allowed_tools(self, user):
-        names, _gates = self._effective(user)
+        """Herramientas que alguna política da con sus permisos fijos (los que dependen
+        de los argumentos se comprueban en cada llamada)."""
+        grants = self._grants(user)
         tools = installed_tools(self.env)
-        return {n: t for n, t in tools.items() if names is None or n in names}
+        return {n: t for n, t in tools.items()
+                if any((names is None or n in names) and t.gates <= gates for names, gates in grants)}
 
 
 class WebdooMcpOauthClient(models.Model):

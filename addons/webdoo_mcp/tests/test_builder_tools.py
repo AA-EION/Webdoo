@@ -30,10 +30,9 @@ class TestWebdooMcpBuilderTools(TransactionCase):
         catalog = {b['key'] for b in self.call('website_list_block_types')['blocks']}
         self.assertIn('website.s_text_image', catalog)
         self.call('website_insert_block', page_id=self.page_id, block_type='website.s_text_image')
-        self.call('website_insert_block', page_id=self.page_id, html='<section class="s_x"><h2>Two</h2></section>',
-                  position=0)
+        self.call('website_insert_block', page_id=self.page_id, block_type='website.s_title', position=0)
         blocks = self.call('website_list_blocks', page_id=self.page_id)['blocks']
-        self.assertEqual([b['block_type'] for b in blocks], ['', 's_text_image'])
+        self.assertEqual([b['block_type'] for b in blocks], ['s_title', 's_text_image'])
         self.call('website_set_text', page_id=self.page_id, index=1, selector='h2', text='Hello')
         self.call('website_set_animation', page_id=self.page_id, index=1, selector='h2', effect='slide',
                   direction='left', trigger='scroll', duration=2)
@@ -56,10 +55,8 @@ class TestWebdooMcpBuilderTools(TransactionCase):
                        {'attributes': {'href': 'javascript:alert(1)'}, 'selector': 'a'}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 self.call('website_set_block_options', page_id=self.page_id, index=0, **kwargs)
-        for html in ('<section><script>alert(1)</script></section>', '<section><t t-out="1"/></section>',
-                     '<section><img src="x" onerror="alert(1)"/></section>'):
-            with self.subTest(html=html), self.assertRaises(ValueError):
-                self.call('website_insert_block', page_id=self.page_id, html=html)
+        self.assertNotIn('html', TOOLS['website_insert_block'].schema['properties'],
+                         "free HTML only goes in through the Embed Code block")
 
     def test_design(self):
         self.call('website_set_design', colors={'o-color-1': '#112233'}, values={'font': 'Inter'},

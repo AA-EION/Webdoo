@@ -180,8 +180,7 @@ def mcp_save_policy(env, policy_id=None, name=None, active=None, groups=None, us
         if not name:
             raise ValueError("a new policy needs a name")
         policy = Policy.create(values)
-    after_names, after_gates = env['webdoo.mcp.policy']._effective(env.user)
-    if (after_names is not None and 'mcp_save_policy' not in after_names) or 'users' not in after_gates:
+    if not env['webdoo.mcp.policy']._can(env.user, 'mcp_save_policy', {'users'}):
         raise ValueError("this change would take away your own permission to manage MCP policies")
     return mcp_list_policies(env)
 
@@ -191,8 +190,7 @@ def mcp_save_policy(env, policy_id=None, name=None, active=None, groups=None, us
           schema={'type': 'object', 'required': ['policy_id'], 'properties': {'policy_id': {'type': 'integer'}}})
 def mcp_delete_policy(env, policy_id):
     env['webdoo.mcp.policy'].with_context(active_test=False).browse(policy_id).exists().unlink()
-    names, gates = env['webdoo.mcp.policy']._effective(env.user)
-    if (names is not None and 'mcp_save_policy' not in names) or 'users' not in gates:
+    if not env['webdoo.mcp.policy']._can(env.user, 'mcp_save_policy', {'users'}):
         raise ValueError("this would take away your own permission to manage MCP policies")
     return mcp_list_policies(env)
 

@@ -2,8 +2,8 @@
 """Herramientas MCP de webdoo_motion: fondos animados, efectos de animación y de imagen."""
 from odoo.addons.webdoo_mcp.tools import mcp_tool
 from odoo.addons.webdoo_mcp.tools.blocks import (
+    AREA,
     BLOCK,
-    PAGE,
     TARGET,
     _doc,
     register_animation_effect,
@@ -27,13 +27,14 @@ register_animation_effect('webdoo_motion', 'typewriter', 'o_anim_typewriter', ap
                       + ', '.join(f"{k} ({v})" for k, v in SCENES.items()) + ". 'none' removes it. side 'text' "
                       "draws beside the text, 'full' fills the whole block. It uses the block's colors. For "
                       "Motion Split blocks, pass selector '.s_webdoo_motion_panel'.",
-          schema={'type': 'object', 'required': ['page_id', 'index', 'scene'], 'properties': {
-              'page_id': PAGE, 'index': BLOCK, **TARGET,
+          schema={'type': 'object', 'required': ['index', 'scene'], 'properties': {
+              **AREA, 'index': BLOCK, **TARGET,
               'scene': {'type': 'string', 'enum': ['none', *SCENES]},
               'speed': {'type': 'number', 'minimum': 0.2, 'maximum': 2, 'default': 1},
               'side': {'type': 'string', 'enum': ['text', 'full'], 'default': 'text'}}})
-def website_set_motion_background(env, page_id, index, scene, speed=1, side='text', selector=None, xpath=None, match=0):
-    doc = _doc(env, page_id)
+def website_set_motion_background(env, index, scene, speed=1, side='text', selector=None, xpath=None, match=0,
+                                  **area):
+    doc = _doc(env, **area)
     el = doc.element(index, selector, xpath, match)
     if scene == 'none':
         set_attributes(el, {'data-webdoo-motion': None, 'data-webdoo-motion-speed': None,
@@ -51,12 +52,12 @@ def website_set_motion_background(env, page_id, index, scene, speed=1, side='tex
 @mcp_tool('website_set_image_effect', module='webdoo_motion', title="Image effect",
           description="Give an image an effect, like Image > Image Effect: tilt (on hover) or duotone (in the "
                       "theme colors). 'none' removes it.",
-          schema={'type': 'object', 'required': ['page_id', 'index', 'effect'], 'properties': {
-              'page_id': PAGE, 'index': BLOCK,
+          schema={'type': 'object', 'required': ['index', 'effect'], 'properties': {
+              **AREA, 'index': BLOCK,
               'effect': {'type': 'string', 'enum': ['none', *IMAGE_EFFECTS]},
               'selector': {'type': 'string', 'default': 'img'}, 'xpath': TARGET['xpath'], 'match': TARGET['match']}})
-def website_set_image_effect(env, page_id, index, effect, selector='img', xpath=None, match=0):
-    doc = _doc(env, page_id)
+def website_set_image_effect(env, index, effect, selector='img', xpath=None, match=0, **area):
+    doc = _doc(env, **area)
     el = doc.element(index, selector, xpath, match)
     if el.tag != 'img':
         raise ValueError(f"the element is a <{el.tag}>, not an image")

@@ -54,11 +54,13 @@ def blog_list_posts(env, blog_id=None, search=None, published=None, limit=50):
 
 
 @mcp_tool('blog_save_post', module='website_blog', title="Write a blog post",
-          description="Create (no post_id) or change a blog post. content is HTML (sanitized). A new post needs "
-                      "blog_id (blog_list_posts) or blog_name to create the blog.",
+          description="Create (no post_id) or change a blog post: title, subtitle, teaser, tags, date, "
+                      "publication and SEO. A new post needs blog_id (blog_list_posts) or blog_name to create the "
+                      "blog. The body is edited with the block tools (model blog.post, record_id, field content), "
+                      "as in the editor.",
           schema={'type': 'object', 'properties': {
               'post_id': {'type': 'integer'}, 'blog_id': {'type': 'integer'}, 'blog_name': {'type': 'string'},
-              'name': {'type': 'string'}, 'subtitle': {'type': 'string'}, 'content': {'type': 'string'},
+              'name': {'type': 'string'}, 'subtitle': {'type': 'string'},
               'teaser': {'type': 'string'}, 'tags': {'type': 'array', 'items': {'type': 'string'}},
               'is_published': {'type': 'boolean'},
               'published_date': {'type': 'string', 'description': 'UTC, YYYY-MM-DD HH:MM:SS'},
@@ -109,13 +111,14 @@ def shop_list_products(env, search=None, published=None, category_id=None, limit
 
 @mcp_tool('shop_save_product', module='website_sale', title="Create or change a product",
           description="Create (no product_id) or change a shop product: name, price, kind (goods or service), "
-                      "description, categories (by name, created if missing), main image, publication.",
+                      "categories (by name, created if missing), main image, publication. The description of the "
+                      "product page is edited with the block tools (model product.template, field "
+                      "description_ecommerce), as in the editor.",
           dynamic_gates=lambda env, args: {'files'} if args.get('image_base64') else set(),
           schema={'type': 'object', 'properties': {
               'product_id': {'type': 'integer'}, 'name': {'type': 'string'}, 'list_price': {'type': 'number'},
               'type': {'type': 'string', 'enum': ['consu', 'service', 'combo']},
               'default_code': {'type': 'string', 'description': 'Internal reference / SKU'},
-              'description_ecommerce': {'type': 'string', 'description': 'HTML shown on the product page'},
               'categories': {'type': 'array', 'items': {'type': 'string'}},
               'image_base64': {'type': 'string'}, 'is_published': {'type': 'boolean'},
               'website_sequence': {'type': 'integer'}}})
@@ -215,11 +218,12 @@ def events_list(env, upcoming=True, search=None):
 
 @mcp_tool('events_save', module='website_event', title="Create or change an event",
           description="Create (no event_id) or change an event: name, start and end (UTC, YYYY-MM-DD HH:MM:SS), "
-                      "time zone, seats limit (0 = unlimited), description (HTML) and publication.",
+                      "time zone, seats limit (0 = unlimited) and publication. The event page is edited with the "
+                      "block tools (model event.event, field description), as in the editor.",
           schema={'type': 'object', 'properties': {
               'event_id': {'type': 'integer'}, 'name': {'type': 'string'}, 'date_begin': {'type': 'string'},
               'date_end': {'type': 'string'}, 'date_tz': {'type': 'string'}, 'seats_max': {'type': 'integer'},
-              'description': {'type': 'string'}, 'is_published': {'type': 'boolean'},
+              'is_published': {'type': 'boolean'},
               'address_id': {'type': 'integer', 'description': 'Contact (res.partner) of the venue'}}})
 def events_save(env, event_id=None, seats_max=None, **values):
     values = {k: v for k, v in values.items() if v is not None}

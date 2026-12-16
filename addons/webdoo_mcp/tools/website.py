@@ -72,31 +72,23 @@ def website_get_page(env, page_id):
 
 
 @mcp_tool('website_create_page', title="Create a page",
-          description="Create an empty page, optionally with HTML sections and a menu entry.",
+          description="Create a page as the editor's New Page dialog does, optionally with a menu entry and "
+                      "blocks from the catalog (website_list_block_types), dropped in order.",
           schema={'type': 'object', 'required': ['name'], 'properties': {
               'name': {'type': 'string'},
               'add_menu': {'type': 'boolean'},
-              'sections_html': {'type': 'string', 'description': '<section> elements placed in the page body'},
+              'block_types': {'type': 'array', 'items': {'type': 'string'},
+                              'description': "Catalog keys, e.g. ['website.s_banner', 'website.s_text_image']"},
               'website_id': WEBSITE_ID,
-          }}, dynamic_gates=lambda env, args: {'code'} if args.get('sections_html') else set())
-def website_create_page(env, name, add_menu=False, sections_html=None, website_id=None):
-    website = _website(env, website_id)
-    result = website.with_context(website_id=website.id).new_page(
-        name=name, add_menu=add_menu, sections_arch=sections_html or None)
-    return {'page_id': result.get('page_id'), 'view_id': result.get('view_id'), 'url': result['url']}
-
-
-@mcp_tool('website_set_page_content', gates=('code',), title="Replace a page's content",
-          description="Replace the QWeb architecture of a page. QWeb is rendered on the server, "
-                      "so this needs the 'code' permission.",
-          schema={'type': 'object', 'required': ['page_id', 'arch'], 'properties': {
-              'page_id': {'type': 'integer'},
-              'arch': {'type': 'string'},
           }})
-def website_set_page_content(env, page_id, arch):
-    page = env['website.page'].browse(page_id)
-    page.view_id.with_context(website_id=page.website_id.id).write({'arch': arch})
-    return {'page_id': page.id, 'view_id': page.view_id.id}
+def website_create_page(env, name, add_menu=False, block_types=None, website_id=None):
+    from .blocks import website_insert_block  # noqa: PLC0415
+    website = _website(env, website_id)
+    result = website.with_context(website_id=website.id).new_page(name=name, add_menu=add_menu)
+    page_id = result.get('page_id')
+    for key in block_types or ():
+        website_insert_block(env(context=dict(env.context, website_id=website.id)), block_type=key, page_id=page_id)
+    return {'page_id': page_id, 'view_id': result.get('view_id'), 'url': result['url']}
 
 
 @mcp_tool('website_set_page_properties', title="Set page properties",
