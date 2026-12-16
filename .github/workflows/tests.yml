@@ -146,6 +146,11 @@ jobs:
         run: |
           sed -e 's/^psycopg2\b/psycopg2-binary/' -e '/python-ldap/d' requirements.txt > /tmp/requirements.txt
           python3 -m pip install -q -r /tmp/requirements.txt
+          # PDF reports (wkhtmltopdf) and barcodes (reportlab's cairo backend), which
+          # Odoo's report tests need. Note: the Webdoo image does not ship them yet.
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends \
+            wkhtmltopdf libcairo2-dev pkg-config
+          python3 -m pip install -q rlPyCairo
           google-chrome --version   # browser tests (tours, JS suites) use the runner's Chrome
       - name: Install and test
         env:
