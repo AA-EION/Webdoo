@@ -382,6 +382,18 @@ class TestVersions(OrchestratorCase):
         self.assertEqual(engine.scheduled_check(now=10 ** 10)['latest'], '20.0.3')
         self.assertEqual(engine.version(), '20.0.1')
 
+    def test_failed_check_waits_an_hour(self):
+        engine = self.engine()
+
+        def offline(url, timeout=30):
+            raise OSError('no network')
+        engine.check_updates = lambda fetch=None: Engine.check_updates(engine, fetch=offline)
+        with self.assertRaises(OSError):
+            engine.scheduled_check(now=10 ** 9)
+        self.assertIsNone(engine.scheduled_check(now=10 ** 9 + 600))
+        with self.assertRaises(OSError):
+            engine.scheduled_check(now=10 ** 9 + 3700)
+
     @staticmethod
     def check(engine, fetch):
         return Engine.check_updates(engine, fetch=fetch)

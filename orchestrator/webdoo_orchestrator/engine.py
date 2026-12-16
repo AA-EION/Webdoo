@@ -553,11 +553,23 @@ class Engine:
         if hours <= 0 or not self.config.releases_url:
             return None
         now = now or time.time()
-        if now - (self.updates().get('checked') or 0) < hours * 3600:
+        updates = self.updates()
+        if now - (updates.get('checked') or 0) < hours * 3600:
             return None
-        if self.driver.self_update():
-            return 'replaced'          # el orquestador nuevo sigue desde aquí
-        result = self.check_updates()
+        if now - (updates.get('failed') or 0) < 3600:
+            return None                # sin red o sin GitHub: se reintenta en una hora
+        try:
+            if self.driver.self_update():
+                return 'replaced'      # el orquestador nuevo sigue desde aquí
+        except Exception:  # noqa: BLE001  sin la imagen nueva se sigue con esta
+            _logger.exception('the orchestrator could not update itself')
+        try:
+            result = self.check_updates()
+        except Exception:
+            tmp = self.state_dir / 'updates.tmp'
+            tmp.write_text(json.dumps(dict(updates, failed=int(now)), indent=1))
+            os.replace(tmp, self.state_dir / 'updates.json')
+            raise
         policy = self.config.auto_update
         if result.get('latest') and (policy == 'minor' or (policy == 'security' and result.get('security'))):
             try:
