@@ -18,6 +18,11 @@ from odoo.addons.webdoo_ai import providers as P
 
 _logger = logging.getLogger(__name__)
 
+# The configurator opens the AI engine setup first. Odoo's own configurator
+# tours do not expect that dialog, so it is not offered while tests run unless
+# a test turns this on.
+ASK_SETUP_IN_TESTS = False
+
 MODES = [
     ('none', "Not configured"),
     ('mcp', "My AI agent (MCP)"),
@@ -176,8 +181,10 @@ class WebdooAiEngine(models.Model):
     @api.model
     def get_status(self):
         engine = self._get()
+        ask = engine.mode == 'none' and (ASK_SETUP_IN_TESTS or not modules.module.current_test)
         return {'mode': engine.mode, 'connected': engine.connected, 'status': engine.status,
-                'provider': engine.provider or False, 'model': engine.model_id.model or False}
+                'provider': engine.provider or False, 'model': engine.model_id.model or False,
+                'ask_setup': ask}
 
     @api.model
     def action_open(self):

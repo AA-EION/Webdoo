@@ -22,7 +22,7 @@ test("set a theme (color combination) background on .s_tabs tabs", async () => {
     await setupWebsiteBuilderWithButtonsTabs();
     await contains(".o_we_color_preview:eq(1)").click();
     await contains(".color-combination-button.o_cc4").click();
-    expect(".o_we_color_preview:eq(1)").toHaveStyle({ backgroundColor: "rgb(113, 75, 103)" });
+    expect(".o_we_color_preview:eq(1)").toHaveStyle({ backgroundColor: "rgb(0, 0, 0)" });
     expect(":iframe .s_tabs_nav .nav-link.active").toHaveStyle({
         backgroundColor: "rgb(27, 19, 25)",
     });

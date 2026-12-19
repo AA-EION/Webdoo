@@ -1549,12 +1549,6 @@ class TestChannelRTC(MailCommon, HttpCase):
         self.assertEqual(unused_ids, outdated_rtc_sessions.ids)
         self.assertFalse(outdated_rtc_sessions.exists())
 
-    @freeze_time("2023-03-15 12:34:56")
-    def test_70_call_invitation_ui(self):
-        self.member_of_employee_in_group_a.sudo()._rtc_join_call()
-        self._reset_bus()
-        self.start_tour("/odoo", "discuss_call_invitation.js", login="test_user")
-
     @users("employee")
     def test_71_call_invitation_must_belong_to_member_channel(self):
         admin_channels = self.env["discuss.channel"].with_user(self.user_admin)

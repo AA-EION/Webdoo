@@ -11,6 +11,8 @@ any new change to an Odoo file must be recorded here.
 | `addons/website/data/website_data.xml` | Drops `feature_module_career` and `feature_module_live_chat` from the configurator | They point to `website_hr_recruitment` and `website_livechat`, which are pruned |
 | `addons/html_editor/controllers/main.py`, `addons/website/models/website.py` | Import `odoo.tools.webdoo_rpc` instead of `odoo.addons.iap.tools.iap_tools` | Removes the undeclared dependency on `iap`, which is pruned; `webdoo_rpc` is a new Webdoo file with the same interface |
 | `addons/website/tests/test_configurator.py` | Patches `odoo.tools.webdoo_rpc.iap_jsonrpc`; `test_ai_recommend_themes` mocks `_OLG_api_rpc` (overridden by `webdoo_ai`) | Follows the previous change |
+| `addons/website/static/tests/builder/image_shape.test.js`, `s_tabs.test.js` | Color previews expect `rgb(0, 0, 0)` instead of `rgb(113, 75, 103)` | `rebrand.py` turns the purple first theme color black (tests are skipped by the script) |
+| `addons/website_mass_mailing/static/src/website_builder/mailing_list_subscribe_option_plugin.js` | A dropped newsletter block starts with a public mailing list when there is one | Odoo took the newest list, often a private one that visitors cannot subscribe to (`test_snippet_newsletter_popup` failed with demo data) |
 | `addons/website/__manifest__.py`, `addons/website/models/__init__.py`, `addons/website/tests/__init__.py` | Drops `digest` from the dependencies, and the digest files | The digest integration moved to the new module `website_digest` (auto_install), so a site installs neither `digest` nor `resource`. If Odoo changes `website/models/digest.py`, `website/data/digest_data.xml`, `website/views/digest_digest_views.xml` or `website/tests/test_digest.py`, apply the change to its copy in `website_digest` |
 
 ## Dependencies kept on purpose
@@ -129,6 +131,7 @@ every merge, it has two parts:
 | `addons/mail/static/tests/mail_test_helpers.js` | No `makeMockRtcNetwork` and no `Rtc` patch |
 | `addons/mail/static/tests/messaging_menu/messaging_menu_tab.test.js` | No "create new meeting" test |
 | `addons/mail/tests/discuss/test_discuss_action.py`, `test_discuss_channel_as_guest.py` | No tests that join a call |
+| `addons/mail/tests/discuss/test_rtc.py` | No call invitation tour (`discuss_call_invitation.js` is removed with calls; the test hung under `freeze_time`) |
 | `addons/mail/models/res_config_settings.py` | No change: the SFU/Twilio settings stay inert (no client uses them) |
 | `.dockerignore` | No `static/tests` (22 MB of JS tests and tours; only the test bundles use them) |
 

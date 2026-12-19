@@ -264,7 +264,7 @@ test("Should change the shape color of an image", async () => {
 
     expect(`[data-label="Colors"] .o_we_color_preview:nth-child(1)`).toHaveAttribute(
         "style",
-        `background-color: rgb(113, 75, 103);`
+        `background-color: rgb(0, 0, 0);`
     );
     expect(`[data-label="Colors"] .o_we_color_preview:nth-child(2)`).toHaveAttribute(
         "style",
@@ -321,7 +321,7 @@ test("Should change the shape color of an image with a class color", async () =>
 
     expect(`[data-label="Colors"] .o_we_color_preview:nth-child(1)`).toHaveAttribute(
         "style",
-        `background-color: rgb(113, 75, 103);`
+        `background-color: rgb(0, 0, 0);`
     );
     expect(`[data-label="Colors"] .o_we_color_preview:nth-child(2)`).toHaveAttribute(
         "style",

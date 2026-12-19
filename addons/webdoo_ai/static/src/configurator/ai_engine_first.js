@@ -17,7 +17,7 @@ patch(Configurator.prototype, {
                 return;
             }
             const status = await orm.call("webdoo.ai.engine", "get_status", []);
-            if (status.mode === "none") {
+            if (status.ask_setup) {
                 await action.doAction("webdoo_ai.webdoo_ai_engine_setup_action");
             }
         });

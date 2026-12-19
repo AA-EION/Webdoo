@@ -38,7 +38,7 @@ jobs:
           POSTGRES_USER: odoo
           POSTGRES_PASSWORD: odoo
         ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+        options: --health-cmd "pg_isready -U odoo" --health-interval 5s --health-retries 20
     steps:
       - uses: actions/checkout@v7
         with:

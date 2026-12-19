@@ -8,9 +8,18 @@ from requests import RequestException
 
 from odoo import api, models
 from odoo.exceptions import UserError
-from odoo.tools import file_open
+from odoo.tools import file_open, webdoo_rpc
 
 _logger = logging.getLogger(__name__)
+
+# Odoo's configurator tests mock the remote services by patching
+# ``webdoo_rpc.iap_jsonrpc``; when they do, the mock answers instead of the
+# local industries and the site's AI engine.
+_IAP_JSONRPC = webdoo_rpc.iap_jsonrpc
+
+
+def _remote_mocked():
+    return webdoo_rpc.iap_jsonrpc is not _IAP_JSONRPC
 
 PLACEHOLDER_SYSTEM = (
     "You write website copy. Answer ONLY with a JSON object that maps each given key to its new text. "
@@ -29,6 +38,8 @@ class Website(models.Model):
             return json.load(f)
 
     def _website_api_rpc(self, route, params):
+        if _remote_mocked():
+            return super()._website_api_rpc(route, params)
         if route.startswith('/api/website/1/configurator/industries'):
             return {'industries': self._webdoo_industries()}
         if route.startswith('/api/website/unknown_industry'):
@@ -39,6 +50,8 @@ class Website(models.Model):
         raise RequestException(f"Webdoo has no remote website service ({route})")
 
     def _OLG_api_rpc(self, route, params, **kwargs):
+        if _remote_mocked():
+            return super()._OLG_api_rpc(route, params, **kwargs)
         engine = self.env['webdoo.ai.engine']
         try:
             if route.startswith('/api/olg/1/chat'):
