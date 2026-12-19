@@ -449,3 +449,8 @@ msgstr "dueno@example.com"
 #: model:ir.model.fields,field_description:webdoo_forms.field_webdoo_form_submission__data
 msgid "Answer data"
 msgstr "Datos de las respuestas"
+
+#. module: webdoo_forms
+#: code:addons/webdoo_forms/controllers/form.py:0
+msgid "Please wait a moment and send the form again."
+msgstr "Espera un momento y vuelve a enviar el formulario."

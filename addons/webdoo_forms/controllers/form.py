@@ -5,6 +5,7 @@ import threading
 import time
 from collections import defaultdict, deque
 
+from odoo import modules
 from odoo.http import request
 
 from odoo.addons.website.controllers.form import WebsiteForm
@@ -13,7 +14,11 @@ _logger = logging.getLogger(__name__)
 
 HONEYPOT = 'webdoo_hp'
 STARTED = 'webdoo_ts'
-MIN_SECONDS = 3
+MIN_SECONDS = 2
+# Odoo's own browser tours fill and send forms in well under MIN_SECONDS, many
+# times from 127.0.0.1: the speed and rate checks are off while Odoo's tests run,
+# except in this module's tests, which turn them on.
+CHECK_IN_TESTS = False
 RATE_WINDOW = 600  # s
 RATE_MAX = 10      # envíos por visitante y ventana
 # Claves técnicas que no son respuestas del visitante
@@ -44,6 +49,8 @@ class WebdooWebsiteForm(WebsiteForm):
     def _webdoo_is_spam(self, kwargs):
         if kwargs.get(HONEYPOT):
             return 'honeypot'
+        if modules.module.current_test and not CHECK_IN_TESTS:
+            return False
         started = kwargs.get(STARTED)
         if started:
             try:
@@ -64,6 +71,9 @@ class WebdooWebsiteForm(WebsiteForm):
             _logger.info("website form dropped as spam (%s)", spam)
             if spam == 'rate':
                 return json.dumps({'error': request.env._("Too many messages sent. Please try again later.")})
+            if spam == 'too fast':
+                # A person with autofill can be this fast: say so, nothing is lost.
+                return json.dumps({'error': request.env._("Please wait a moment and send the form again.")})
             # al bot se le responde como si todo hubiera ido bien
             return json.dumps({'id': 0})
         res = super()._handle_website_form(model_name, **kwargs)

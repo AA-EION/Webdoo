@@ -158,7 +158,7 @@ class WebdooHealth(models.TransientModel):
                                        "server. Add an outgoing mail server in Settings."),
                            'action': 'base.action_ir_mail_server_list'})
         if 'webdoo.form.submission' in self.env and not (
-                Param.get_str('webdoo_forms.notify_email') or website.company_id.email):
+                Param.get_str('webdoo_forms.notify_email') or website.company_id.sudo().email):
             issues.append({'level': 'warning', 'category': 'setup', 'title': _("No email receives the forms"),
                            'detail': _("Set the company email or the forms address in the website settings."),
                            'action': 'website.action_website_configuration'})

@@ -15,6 +15,7 @@ class TestWebdooForms(HttpCase):
 
     def setUp(self):
         super().setUp()
+        self.startPatcher(patch.object(form_ctrl, 'CHECK_IN_TESTS', True))
         form_ctrl._hits.clear()
         self.env.company.email = 'owner@example.com'
         self.website = self.env['website'].search([], limit=1)
@@ -51,7 +52,9 @@ class TestWebdooForms(HttpCase):
 
     def test_honeypot_and_speed(self):
         self.assertEqual(self._post(webdoo_hp='http://spam')['id'], 0)
-        self.assertEqual(self._post(webdoo_ts=str(int(time.time() * 1000)))['id'], 0)
+        too_fast = self._post(webdoo_ts=str(int(time.time() * 1000)))
+        self.assertFalse(too_fast['id'] if 'id' in too_fast else None)
+        self.assertIn('error', too_fast)
         self.assertFalse(self.Sub.search([]))
         self.assertFalse(self.env['mail.mail'].search([('subject', '=', 'Quote')]))
 

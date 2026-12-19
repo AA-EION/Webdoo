@@ -426,3 +426,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:webdoo_forms.res_config_settings_view_form_forms
 msgid "owner@example.com"
 msgstr ""
+
+#. module: webdoo_forms
+#: code:addons/webdoo_forms/controllers/form.py:0
+msgid "Please wait a moment and send the form again."
+msgstr ""
