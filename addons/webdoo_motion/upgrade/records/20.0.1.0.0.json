@@ -1,0 +1,24 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_motion",
+ "version": "20.0.1.0.0",
+ "models": {},
+ "xmlids": {
+  "webdoo_motion.s_webdoo_motion_banner": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_motion.s_webdoo_motion_hero": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_motion.s_webdoo_motion_split": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_motion.snippets": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

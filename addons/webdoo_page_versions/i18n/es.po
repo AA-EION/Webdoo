@@ -1,0 +1,412 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_page_versions
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: webdoo_page_versions
+#: model:ir.module.module,description:base.module_webdoo_page_versions
+msgid ""
+"\n"
+"Every time a page (or any website template: header, footer...) is edited, the\n"
+"state it had before the editing session is kept as a version, with all its\n"
+"translations. Versions can be compared with the current page and restored in\n"
+"one click; restoring keeps a version of what it replaces, so it can be undone.\n"
+"\n"
+"Drafts: \"Edit as draft\" prepares changes in a hidden copy of a page; \"Publish\n"
+"draft\" (one page, or every draft at once from the list of pages) puts them on\n"
+"the page, keeping the previous content as a version.\n"
+"\n"
+"The editor also keeps unsaved changes in the browser: after a closed tab, a\n"
+"crash or a lost connection, it offers to restore them.\n"
+msgstr ""
+"\n"
+"Cada vez que se edita una página (o cualquier plantilla del sitio web: encabezado, pie de página...), el\n"
+"estado que tenía antes de la sesión de edición se guarda como una versión, con todas sus\n"
+"traducciones. Las versiones se pueden comparar con la página actual y restaurar con un\n"
+"clic; restaurar guarda una versión de lo que reemplaza, así que se puede deshacer.\n"
+"\n"
+"Borradores: \"Editar como borrador\" prepara cambios en una copia oculta de una página; \"Publicar\n"
+"borrador\" (una página, o todos los borradores a la vez desde la lista de páginas) los pone en\n"
+"la página, guardando el contenido anterior como una versión.\n"
+"\n"
+"El editor también guarda en el navegador los cambios sin guardar: después de cerrar una pestaña, un\n"
+"fallo o una conexión perdida, ofrece restaurarlos.\n"
+
+#. module: webdoo_page_versions
+#. odoo-python
+#: code:addons/webdoo_page_versions/models/website_page_version.py:0
+msgid "%(name)s is back to its version of %(date)s."
+msgstr "%(name)s volvió a su versión del %(date)s."
+
+#. module: webdoo_page_versions
+#. odoo-python
+#: code:addons/webdoo_page_versions/models/website_page.py:0
+msgid "%s (draft)"
+msgstr "%s (borrador)"
+
+#. module: webdoo_page_versions
+#. odoo-python
+#: code:addons/webdoo_page_versions/models/website_page.py:0
+msgid "%s drafts published."
+msgstr "%s borradores publicados."
+
+#. module: webdoo_page_versions
+#. odoo-python
+#: code:addons/webdoo_page_versions/models/website_page.py:0
+msgid "%s is not a draft."
+msgstr "%s no es un borrador."
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_pages_form_view_versions
+msgid ". Visitors do not see it."
+msgstr ". Los visitantes no lo ven."
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__arch
+msgid "Arch"
+msgstr "Arquitectura"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_search
+msgid "Before a restore"
+msgstr "Antes de una restauración"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields.selection,name:webdoo_page_versions.selection__website_page_version__reason__edit
+msgid "Before editing"
+msgstr "Antes de editar"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields.selection,name:webdoo_page_versions.selection__website_page_version__reason__draft
+msgid "Before publishing a draft"
+msgstr "Antes de publicar un borrador"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields.selection,name:webdoo_page_versions.selection__website_page_version__reason__restore
+msgid "Before restoring"
+msgstr "Antes de restaurar"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_form
+msgid ""
+"Changes from this version to the current page: removed text is struck\n"
+"                        through, added text is highlighted."
+msgstr ""
+"Cambios de esta versión a la página actual: el texto eliminado está\n"
+"                        tachado y el texto agregado está resaltado."
+
+#. module: webdoo_page_versions
+#. odoo-javascript
+#: code:addons/webdoo_page_versions/static/src/builder/autosave_plugin.js:0
+msgid "Changes made on this page on %s were not saved."
+msgstr "Los cambios hechos en esta página el %s no se guardaron."
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__comparison
+msgid "Changes since this version"
+msgstr "Cambios desde esta versión"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_form
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_list
+msgid "Date"
+msgstr "Fecha"
+
+#. module: webdoo_page_versions
+#. odoo-javascript
+#: code:addons/webdoo_page_versions/static/src/builder/autosave_plugin.js:0
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page__display_name
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page__webdoo_draft_of_id
+msgid "Draft of"
+msgstr "Borrador de"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page__webdoo_draft_ids
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_pages_view_search_drafts
+msgid "Drafts"
+msgstr "Borradores"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.actions.act_window,help:webdoo_page_versions.action_website_page_version
+msgid "Each time a page is edited, the state it had before is kept here."
+msgstr ""
+"Cada vez que se edita una página, el estado que tenía antes se guarda aquí."
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_pages_form_view_versions
+msgid "Edit as draft"
+msgstr "Editar como borrador"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_form
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_list
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_search
+msgid "Edited by"
+msgstr "Editado por"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page__id
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__id
+msgid "ID"
+msgstr "ID"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page__webdoo_is_draft
+msgid "Is a draft"
+msgstr "Es un borrador"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.actions.act_window,help:webdoo_page_versions.action_website_page_version
+msgid "No versions yet"
+msgstr "Aún no hay versiones"
+
+#. module: webdoo_page_versions
+#. odoo-python
+#: code:addons/webdoo_page_versions/models/website_page_version.py:0
+msgid "Only website designers can restore a version."
+msgstr "Solo los diseñadores del sitio web pueden restaurar una versión."
+
+#. module: webdoo_page_versions
+#. odoo-python
+#: code:addons/webdoo_page_versions/models/website_page.py:0
+msgid "Only website designers can work with drafts."
+msgstr "Solo los diseñadores del sitio web pueden trabajar con borradores."
+
+#. module: webdoo_page_versions
+#: model:ir.model,name:webdoo_page_versions.model_website_page
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_search
+msgid "Page"
+msgstr "Página"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__page_url
+msgid "Page URL"
+msgstr "URL de la página"
+
+#. module: webdoo_page_versions
+#: model:ir.module.module,shortdesc:base.module_webdoo_page_versions
+msgid "Page Versions"
+msgstr "Versiones de página"
+
+#. module: webdoo_page_versions
+#: model:ir.actions.act_window,name:webdoo_page_versions.action_website_page_version
+#: model:ir.ui.menu,name:webdoo_page_versions.menu_website_page_version
+msgid "Page versions"
+msgstr "Versiones de página"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_pages_form_view_versions
+msgid ""
+"Prepare changes in a hidden copy of this page, and publish them when they "
+"are ready."
+msgstr ""
+"Prepara cambios en una copia oculta de esta página y publícalos cuando estén"
+" listos."
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_pages_form_view_versions
+msgid "Publish draft"
+msgstr "Publicar borrador"
+
+#. module: webdoo_page_versions
+#: model:ir.actions.server,name:webdoo_page_versions.action_publish_drafts
+msgid "Publish drafts"
+msgstr "Publicar borradores"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_list
+msgid "Restore"
+msgstr "Restaurar"
+
+#. module: webdoo_page_versions
+#. odoo-javascript
+#: code:addons/webdoo_page_versions/static/src/builder/autosave_plugin.js:0
+msgid "Restore them"
+msgstr "Restaurarlos"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_form
+msgid "Restore this version"
+msgstr "Restaurar esta versión"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields.selection,name:webdoo_page_versions.selection__website_page_version__reason__manual
+msgid "Saved by hand"
+msgstr "Guardado a mano"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__view_id
+msgid "Template"
+msgstr "Plantilla"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_pages_form_view_versions
+msgid ""
+"The content of the page will be replaced by this draft. The current content "
+"is kept as a version."
+msgstr ""
+"El contenido de la página se reemplazará por este borrador. El contenido "
+"actual se guarda como una versión."
+
+#. module: webdoo_page_versions
+#. odoo-javascript
+#: code:addons/webdoo_page_versions/static/src/builder/autosave_plugin.js:0
+msgid "The page changed since then: nothing to restore."
+msgstr "La página cambió desde entonces: no hay nada que restaurar."
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_form
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_list
+msgid ""
+"The page goes back to this version. Its current state is kept as a new "
+"version."
+msgstr ""
+"La página vuelve a esta versión. Su estado actual se guarda como una versión"
+" nueva."
+
+#. module: webdoo_page_versions
+#. odoo-python
+#: code:addons/webdoo_page_versions/models/website_page_version.py:0
+msgid "The template of this version no longer exists."
+msgstr "La plantilla de esta versión ya no existe."
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,help:webdoo_page_versions.field_website_page_version__arch
+msgid "The template with all its translations"
+msgstr "La plantilla con todas sus traducciones"
+
+#. module: webdoo_page_versions
+#. odoo-python
+#: code:addons/webdoo_page_versions/models/website_page.py:0
+msgid "There is no draft to publish."
+msgstr "No hay ningún borrador para publicar."
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_pages_form_view_versions
+msgid "This is a draft of"
+msgstr "Este es un borrador de"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,help:webdoo_page_versions.field_website_page__webdoo_draft_of_id
+msgid ""
+"This page is a draft: it is not published, and publishing it replaces the "
+"content of this page."
+msgstr ""
+"Esta página es un borrador: no está publicada, y publicarla reemplaza el "
+"contenido de esta página."
+
+#. module: webdoo_page_versions
+#. odoo-javascript
+#: code:addons/webdoo_page_versions/static/src/builder/autosave_plugin.js:0
+msgid "Unsaved changes"
+msgstr "Cambios sin guardar"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_form
+msgid "Version"
+msgstr "Versión"
+
+#. module: webdoo_page_versions
+#: model:ir.module.module,summary:base.module_webdoo_page_versions
+msgid "Version history, drafts and autosave of the website pages"
+msgstr ""
+"Historial de versiones, borradores y guardado automático de las páginas del "
+"sitio web"
+
+#. module: webdoo_page_versions
+#. odoo-python
+#: code:addons/webdoo_page_versions/models/website_page_version.py:0
+msgid "Version restored"
+msgstr "Versión restaurada"
+
+#. module: webdoo_page_versions
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_page_version_view_list
+#: model_terms:ir.ui.view,arch_db:webdoo_page_versions.website_pages_form_view_versions
+msgid "Versions"
+msgstr "Versiones"
+
+#. module: webdoo_page_versions
+#. odoo-python
+#: code:addons/webdoo_page_versions/models/website_page.py:0
+msgid "Versions of %s"
+msgstr "Versiones de %s"
+
+#. module: webdoo_page_versions
+#: model:ir.model,name:webdoo_page_versions.model_ir_ui_view
+msgid "View"
+msgstr "Vista"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__view_key
+msgid "View Key"
+msgstr "Clave de la vista"
+
+#. module: webdoo_page_versions
+#: model:ir.model.fields,field_description:webdoo_page_versions.field_website_page_version__website_id
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: webdoo_page_versions
+#: model:ir.model,name:webdoo_page_versions.model_website_page_version
+msgid "Website page version"
+msgstr "Versión de página del sitio web"
+
+#. module: webdoo_page_versions
+#. odoo-javascript
+#: code:addons/webdoo_page_versions/static/src/builder/autosave_plugin.js:0
+msgid "Your changes are back. Save them to publish them."
+msgstr "Tus cambios volvieron. Guárdalos para publicarlos."

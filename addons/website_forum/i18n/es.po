@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-30 17:40+0000\n"
-"PO-Revision-Date: 2026-11-10 13:51+0000\n"
+"PO-Revision-Date: 2026-12-10 20:33+0000\n"
 "Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-20/"
 "website_forum/es/>\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website_forum
 #: model:ir.module.module,description:base.module_website_forum
@@ -372,8 +372,8 @@ msgid ""
 "information."
 msgstr ""
 "<b>Las respuestas no deben simplemente referirse a otras preguntas</b>. "
-"Mejor añada un comentario en el que se indique <i>\"Posible duplicado de..."
-"\"</i>. Sin embargo, está bien incluir enlaces a otras preguntas o "
+"Mejor añada un comentario en el que se indique <i>\"Posible duplicado "
+"de...\"</i>. Sin embargo, está bien incluir enlaces a otras preguntas o "
 "respuestas que proporcionen información adicional relevante."
 
 #. module: website_forum
@@ -482,8 +482,7 @@ msgstr ""
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.forum_model_nav
 msgid "<i class=\"oi me-1\" data-icon=\"bug_report\"/>Filter Tool"
-msgstr ""
-"<i class=\"oi me-1\" data-icon=\"bug_report\"/> Herramienta de filtrado"
+msgstr "<i class=\"oi me-1\" data-icon=\"bug_report\"/> Herramienta de filtrado"
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.display_post_question_block
@@ -3456,8 +3455,7 @@ msgstr "Lo sentimos, no pudimos encontrar ningún resultado <b>resuelto</b>"
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.no_results_message
 msgid "Sorry, we could not find any <b>unanswered</b> results"
-msgstr ""
-"Lo sentimos, no pudimos encontrar ningún resultado <b>no respondido</b>"
+msgstr "Lo sentimos, no pudimos encontrar ningún resultado <b>no respondido</b>"
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.no_results_message
@@ -3608,10 +3606,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_forum.faq_karma
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
 "El objetivo de este sitio es crear una base de conocimiento relevante que "
-"responda a preguntas de Odoo."
+"responda a preguntas de Webdoo."
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.post_description_full
@@ -3715,8 +3713,9 @@ msgid ""
 "                    As a moderator you can either <b>Accept</b> or "
 "<b>Reject</b> this post."
 msgstr ""
-"Actualmente está publicación de moderación y aún no se ha publicado.\n"
-"                    Como moderador puede <b>Aceptar</b> o <b>Rechazar</b> "
+"Esta publicación está pendiente de moderación y aún no se ha publicado.<br/>"
+"\n"
+"                    Como moderador, puedes <b>Aceptar</b> o <b>Rechazar</b> "
 "esta publicación."
 
 #. module: website_forum
@@ -4298,9 +4297,9 @@ msgstr "aquí"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr ""
-"cómo configurar o personalizar Odoo según las necesidades específicas del "
+"cómo configurar o personalizar Webdoo según las necesidades específicas del "
 "negocio,"
 
 #. module: website_forum
@@ -4312,8 +4311,8 @@ msgstr "cómo desarrollar módulos para sus propias necesidades,"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to install Odoo on a specific infrastructure,"
-msgstr "cómo instalar Odoo en una infraestructura específica,"
+msgid "how to install Webdoo on a specific infrastructure,"
+msgstr "cómo instalar Webdoo en una infraestructura específica,"
 
 #. module: website_forum
 #. odoo-javascript
@@ -4413,8 +4412,8 @@ msgstr "publicaciones"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "specific questions about Odoo service offers, etc."
-msgstr "preguntas específicas sobre las ofertas de servicio Odoo, etc."
+msgid "specific questions about Webdoo service offers, etc."
+msgstr "preguntas específicas sobre las ofertas de servicio Webdoo, etc."
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.no_results_message
@@ -4465,9 +4464,9 @@ msgstr ""
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "what's the best way to use Odoo for a specific business need,"
+msgid "what's the best way to use Webdoo for a specific business need,"
 msgstr ""
-"cuál es la mejor manera de usar Odoo para una necesidad de negocio "
+"cuál es la mejor manera de usar Webdoo para una necesidad de negocio "
 "determinada,"
 
 #. module: website_forum

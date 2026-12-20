@@ -210,10 +210,10 @@ msgstr "ID"
 #: model:ir.model.fields,help:payment_stripe.field_payment_provider__stripe_webhook_secret
 msgid ""
 "If a webhook is enabled on your Stripe account, this signing secret must be "
-"set to authenticate the messages sent from Stripe to Odoo."
+"set to authenticate the messages sent from Stripe to Webdoo."
 msgstr ""
 "Если на вашем аккаунте Stripe включен веб-хук, этот секрет подписи должен "
-"быть установлен для аутентификации сообщений, отправляемых из Stripe в Odoo."
+"быть установлен для аутентификации сообщений, отправляемых из Stripe в Webdoo."
 
 #. module: payment_stripe
 #. odoo-javascript

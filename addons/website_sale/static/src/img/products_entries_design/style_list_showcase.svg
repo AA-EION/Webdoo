@@ -10,9 +10,9 @@
 <path d="M32 20.3999H110.4" stroke="white" stroke-width="1.6"/>
 <path d="M32 25.3999H89.4" stroke="white" stroke-width="1.6"/>
 <path d="M32 30.3999H48.6" stroke="white" stroke-width="1.6"/>
-<path d="M32 94.6001H57.9833" stroke="#F8F6F7" stroke-width="2.4"/>
-<path d="M183.217 89.6001H209.2" stroke="#F8F6F7" stroke-width="2.4"/>
-<path d="M183.217 94.6001H209.2" stroke="#F8F6F7" stroke-width="2.4"/>
+<path d="M32 94.6001H57.9833" stroke="#F6F6F6" stroke-width="2.4"/>
+<path d="M183.217 89.6001H209.2" stroke="#F6F6F6" stroke-width="2.4"/>
+<path d="M183.217 94.6001H209.2" stroke="#F6F6F6" stroke-width="2.4"/>
 </g>
 <defs>
 <clipPath id="clip0_6882_7570">

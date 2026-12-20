@@ -25,17 +25,17 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-08-31 15:57+0000\n"
+"PO-Revision-Date: 2026-12-06 23:05+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Slovak <https://translate.odoo.com/projects/odoo-s19-4/"
-"account/sk/>\n"
+"Language-Team: Slovak <https://translate.odoo.com/projects/odoo-20/account/"
+"sk/>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && n "
-">= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && "
+"n >= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__type
@@ -90,7 +90,7 @@ msgid ""
 "\n"
 "Invoicing & Payments\n"
 "====================\n"
-"The specific and easy-to-use Invoicing system in Odoo allows you to keep "
+"The specific and easy-to-use Invoicing system in Webdoo allows you to keep "
 "track of your accounting, even when you are not an accountant. It provides "
 "an easy way to follow up on your vendors and customers.\n"
 "\n"
@@ -411,10 +411,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 #, fuzzy
 msgid ""
-". The journal entries need to be computed by Odoo before being posted in "
+". The journal entries need to be computed by Webdoo before being posted in "
 "your company's currency."
 msgstr ""
-". Záznamy denníka musí byť spočítané systémom Odoo pred tým, než budú "
+". Záznamy denníka musí byť spočítané systémom Webdoo pred tým, než budú "
 "zaúčtované v mene vašej spoločnosti."
 
 #. module: account
@@ -962,8 +962,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
 "'fixed'\">%</span>"
 msgstr ""
-"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
-"'fixed'\">%</span>"
+"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == 'fixed'\">"
+"%</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_form
@@ -1510,7 +1510,7 @@ msgid ""
 "                    <tr>\n"
 "                        <td align=\"center\">\n"
 "                            <table width=\"100%\" cellpadding=\"0\" "
-"cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+"cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 "                                <tr>\n"
 "                                    <td align=\"left\" style=\"padding-left: "
@@ -1521,7 +1521,7 @@ msgid ""
 "                                    </td>\n"
 "                                    <td align=\"right\" style=\"padding-"
 "right: 16px;\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height: 2em; object-fit: contain;"
 "\" class=\"align-baseline w-auto\">\n"
 "                                    </td>\n"
@@ -1649,7 +1649,7 @@ msgid ""
 "0.12);\">\n"
 "                    <tr>\n"
 "                        <td colspan=\"2\" style=\"background:linear-"
-"gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+"gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 "padding:38px;\">\n"
 "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 "border=\"0\" style=\"width:100%;\">\n"
@@ -1661,7 +1661,7 @@ msgid ""
 "                                        <t t-else=\"\">Incoming Bill</t>\n"
 "                                    </td>\n"
 "                                    <td align=\"right\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height:30px; width:92px; object-"
 "fit:contain;\">\n"
 "                                    </td>\n"
@@ -1834,7 +1834,7 @@ msgid ""
 "                                <a t-if=\"portal_url\" t-attf-"
 "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px 14px; "
 "padding:13px 30px; min-width:210px; background:linear-"
-"gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+"gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 "target=\"_blank\">\n"
 "                                    View on Portal\n"
@@ -2081,8 +2081,7 @@ msgstr "Výpis by mal obsahovať riadky len z toho istého denníka."
 #, fuzzy
 msgid ""
 "A tag with the same name and applicability already exists in this country."
-msgstr ""
-"Značka s rovnakým názvom a použiteľnosťou pre tuto krajinu už existuje."
+msgstr "Značka s rovnakým názvom a použiteľnosťou pre tuto krajinu už existuje."
 
 #. module: account
 #. odoo-python
@@ -7323,10 +7322,10 @@ msgstr "Príklad dátumu"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_financial_year_op__opening_date
 msgid ""
-"Date from which the accounting is managed in Odoo. It is the date of the "
+"Date from which the accounting is managed in Webdoo. It is the date of the "
 "opening entry."
 msgstr ""
-"Dátum odkedy je účtovníctvo riadené v Odoo. Je to dátum otváracej položky."
+"Dátum odkedy je účtovníctvo riadené v Webdoo. Je to dátum otváracej položky."
 
 #. module: account
 #. odoo-javascript
@@ -8698,8 +8697,8 @@ msgstr "Zľava za včasnú platbu"
 msgid ""
 "Early Payment Discount: <b>%(amount)s</b> if paid before <b>%(date)s</b>"
 msgstr ""
-"Zľava za včasnú platbu: <b>%(amount)s</b> ak bude zaplatené pred <b>%"
-"(date)s</b>"
+"Zľava za včasnú platbu: <b>%(amount)s</b> ak bude zaplatené pred <b>%(date)"
+"s</b>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
@@ -10841,8 +10840,7 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:account.open_account_journal_dashboard_kanban
 msgid ""
 "If you have not installed a chart of account, please install one first.<br>"
-msgstr ""
-"Ak ste ešte nenainštalovali účtovnú osnovu, najprv ju nainštalujte.<br>"
+msgstr "Ak ste ešte nenainštalovali účtovnú osnovu, najprv ju nainštalujte.<br>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
@@ -10994,8 +10992,8 @@ msgid ""
 "(label)s',\n"
 "Failed to parse the cross report id or xml_id.\n"
 msgstr ""
-"Vo výkaze „%(report_name)s“, v riadku „%(line_name)s“, s označením „%"
-"(label)s“,\n"
+"Vo výkaze „%(report_name)s“, v riadku „%(line_name)s“, s označením „%(label)s"
+"“,\n"
 "sa nepodarilo analyzovať id krížového výkazu alebo xml_id.\n"
 
 #. module: account
@@ -12772,8 +12770,7 @@ msgstr "Skupina účtovných kníh"
 #: model_terms:ir.actions.act_window,help:account.action_account_journal_group_list
 #, fuzzy
 msgid "Ledger group allows managing multiple accounting standards."
-msgstr ""
-"Skupina účtovných kníh umožňuje spravovať viacero účtovných štandardov."
+msgstr "Skupina účtovných kníh umožňuje spravovať viacero účtovných štandardov."
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_report_line__horizontal_split_side__left
@@ -13142,7 +13139,7 @@ msgstr "Manuálne zadanie"
 #: model:ir.model.fields,help:account.field_account_journal__inbound_payment_method_line_ids
 #, fuzzy
 msgid ""
-"Manual: Get paid by any method outside of Odoo.\n"
+"Manual: Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
@@ -13152,7 +13149,7 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Manuálne: Nechajte si vyplácať platby akýmkoľvek spôsobom mimo Odoo.\n"
+"Manuálne: Nechajte si vyplácať platby akýmkoľvek spôsobom mimo Webdoo.\n"
 "Poskytovatelia platobných služieb: Každý poskytovateľ platobných služieb má "
 "svoj vlastný spôsob platby. Požiadajte o transakciu na kartu vďaka "
 "platobnému tokenu uloženého partnerom pri nákupe alebo predplatnom online.\n"
@@ -13166,13 +13163,13 @@ msgstr ""
 #: model:ir.model.fields,help:account.field_account_journal__outbound_payment_method_line_ids
 #, fuzzy
 msgid ""
-"Manual: Pay by any method outside of Odoo.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Manual: Pay by any method outside of Webdoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit "
 "Transfer file to your bank. Module account_sepa is necessary.\n"
 msgstr ""
-"Manuálne: Platba akoukoľvek metódou mimo Odoo.\n"
-"Šek: Platba faktúr šekom a jeho tlač z Odoo.\n"
+"Manuálne: Platba akoukoľvek metódou mimo Webdoo.\n"
+"Šek: Platba faktúr šekom a jeho tlač z Webdoo.\n"
 "SEPA prevod: Platba v zóne SEPA zaslaním súboru SEPA prevodu do vašej banky. "
 "Je potrebný modul account_sepa.\n"
 
@@ -13180,11 +13177,11 @@ msgstr ""
 #: model:ir.model.fields,help:account.field_account_payment__payment_method_line_id
 #, fuzzy
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -13195,11 +13192,11 @@ msgid ""
 "U.S. ISO20022: Pay in the US by submitting an ISO20022 file to your bank. "
 "Module account_iso20022 is necessary.\n"
 msgstr ""
-"Manuálne: Platba alebo prijatie platby akýmkolvek spôsobom mimo Odoo.\n"
+"Manuálne: Platba alebo prijatie platby akýmkolvek spôsobom mimo Webdoo.\n"
 "Poskytovatelia platobných služieb: Každý poskytovateľ platobných služieb má "
 "svoju vlastnú platobnú metódu. Požiadajte o karetnú transakciu vďaka "
 "platobnému tokenu uloženému partnerom pri nákupe alebo predplatnom online.\n"
-"Šek: Platba faktúr šekom a jeho tlač z Odoo.\n"
+"Šek: Platba faktúr šekom a jeho tlač z Webdoo.\n"
 "Hromadný vklad: Zber viacerých šekov od zákazníkov, vytvorenie a odoslanie "
 "hromadného vkladu do vašej banky. Je potrebný modul account_batch_payment.\n"
 "SEPA prevod: Platba v zóne SEPA odoslaním súboru SEPA prevodu do vašej "
@@ -13213,11 +13210,11 @@ msgstr ""
 #: model:ir.model.fields,help:account.field_account_payment_register__payment_method_line_id
 #, fuzzy
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -13226,12 +13223,12 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Manuálne: Platba alebo prijatie platby akoukoľvek metódou mimo Odoo.\n"
+"Manuálne: Platba alebo prijatie platby akoukoľvek metódou mimo Webdoo.\n"
 "Poskytovatelia platobných služieb: Každý poskytovateľ platobných služieb má "
 "svoju vlastnú platobnú metódu. Požiadajte o platobnú transakciu na/z karty "
 "vďaka platobnému tokenu uloženému partnerom pri online nákupe alebo "
 "predplatnom.\n"
-"Šek: Platba faktúr šekom a jeho tlač z Odoo.\n"
+"Šek: Platba faktúr šekom a jeho tlač z Webdoo.\n"
 "Hromadný vklad: Zozbierajte niekoľko šekov od zákazníkov naraz a vytvorte a "
 "odošlite hromadný vklad do vašej banky. Je potrebný modul "
 "account_batch_payment.\n"
@@ -13827,8 +13824,7 @@ msgstr ""
 #: model:ir.model.fields,help:account.field_account_payment__amount_signed
 #, fuzzy
 msgid "Negative value of amount field if payment_type is outbound"
-msgstr ""
-"Záporná hodnota poľa sumy, ak je typ platby (payment_type) odchádzajúci"
+msgstr "Záporná hodnota poľa sumy, ak je typ platby (payment_type) odchádzajúci"
 
 #. module: account
 #. odoo-python
@@ -14410,26 +14406,26 @@ msgstr "Október"
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_report_expression__engine__domain
 #, fuzzy
-msgid "Odoo Domain"
-msgstr "Odoo doména"
+msgid "Webdoo Domain"
+msgstr "Webdoo doména"
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
 #: model_terms:ir.actions.act_window,help:account.action_credit_statement_tree
 msgid ""
-"Odoo allows you to reconcile a transaction directly with\n"
+"Webdoo allows you to reconcile a transaction directly with\n"
 "                the related sale or purchase invoices."
 msgstr ""
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_customer
-msgid "Odoo helps you easily track all activities related to a customer."
-msgstr "Odoo pomáha pri sledovaní všetkých aktivít spojených so zákazníkom."
+msgid "Webdoo helps you easily track all activities related to a customer."
+msgstr "Webdoo pomáha pri sledovaní všetkých aktivít spojených so zákazníkom."
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier
-msgid "Odoo helps you easily track all activities related to a supplier."
-msgstr "Odoo vám pomôže ľahko sledovať všetky činnosti spojené s dodávateľom."
+msgid "Webdoo helps you easily track all activities related to a supplier."
+msgstr "Webdoo vám pomôže ľahko sledovať všetky činnosti spojené s dodávateľom."
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_account__internal_group__off
@@ -14541,9 +14537,8 @@ msgid ""
 "Once installed, set 'Bank Feeds' to 'File Import' in bank account "
 "settings.This adds a button to import from the Accounting dashboard."
 msgstr ""
-"Po inštalácii nastavte v nastaveniach bankového účtu položku „Bankové "
-"výpisy“ na „Import súboru“. Tým sa pridá tlačidlo na import z účtovného "
-"panela."
+"Po inštalácii nastavte v nastaveniach bankového účtu položku „Bankové výpisy"
+"“ na „Import súboru“. Tým sa pridá tlačidlo na import z účtovného panela."
 
 #. module: account
 #. odoo-javascript
@@ -14623,8 +14618,7 @@ msgstr ""
 #: code:addons/account/models/account_move.py:0
 #, fuzzy
 msgid "Only posted/cancelled journal entries can be reset to draft."
-msgstr ""
-"Iba zaúčtované/zrušené účtovné zápisy môžu byť vrátené do stavu návrhu."
+msgstr "Iba zaúčtované/zrušené účtovné zápisy môžu byť vrátené do stavu návrhu."
 
 #. module: account
 #. odoo-python
@@ -14777,8 +14771,8 @@ msgid ""
 msgstr ""
 "Voliteľný jazyk prekladu (kód ISO), ktorý sa vyberie pri odosielaní e-mailu. "
 "Ak nie je nastavený, použije sa jazyk hlavného partnera. Zvyčajne by to mal "
-"byť zástupný výraz, ktorý poskytuje príslušný jazyk, napr. "
-"{{ object.partner_id.lang }}."
+"byť zástupný výraz, ktorý poskytuje príslušný jazyk, napr. {{ "
+"object.partner_id.lang }}."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_resequence_wizard__ordering
@@ -18011,11 +18005,11 @@ msgstr ""
 msgid ""
 "Send one separate email for each invoice.\n"
 "Any file extension will be accepted.\n"
-"Only PDF and XML files will be interpreted by Odoo"
+"Only PDF and XML files will be interpreted by Webdoo"
 msgstr ""
 "Za každú faktúru pošlite jeden samostatný e-mail.\n"
 "Prijímajú sa všetky typy súborov.\n"
-"Odoo interpretuje iba súbory PDF a XML"
+"Webdoo interpretuje iba súbory PDF a XML"
 
 #. module: account
 #: model:ir.actions.act_window,name:account.account_send_payment_receipt_by_email_action
@@ -18506,8 +18500,7 @@ msgstr "Zobraziť všetky riadky"
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_search
 #, fuzzy
 msgid "Show all records whose next activity date is past"
-msgstr ""
-"Zobraziť všetky záznamy, kde dátum nasledujúcej aktivity je v minulosti"
+msgstr "Zobraziť všetky záznamy, kde dátum nasledujúcej aktivity je v minulosti"
 
 #. module: account
 #. odoo-python
@@ -19664,8 +19657,8 @@ msgstr ""
 "skupiny: prefix1, year, prefix2, month, prefix3, seq, suffix.\n"
 "Skupiny prefix* sú oddeľovače medzi rokom, mesiacom a skutočným vzostupným "
 "poradovým číslom (seq).\n"
-"Napr.: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})(?"
-"P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
+"Napr.: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})"
+"(?P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
 
 #. module: account
 #: model:account.account,description:account.22_account_account_us_technology
@@ -20221,9 +20214,9 @@ msgid ""
 "(expected_total)s. In order to post the invoice/bill, you can adjust its "
 "lines or the expected Total (tax inc.)."
 msgstr ""
-"Aktuálna suma je %(current_total)s, ale očakávaná suma je %"
-"(expected_total)s. Ak chcete faktúru zaúčtovať, môžete upraviť jej riadky "
-"alebo očakávanú sumu (vrátane dane)."
+"Aktuálna suma je %(current_total)s, ale očakávaná suma je %(expected_total)"
+"s. Ak chcete faktúru zaúčtovať, môžete upraviť jej riadky alebo očakávanú "
+"sumu (vrátane dane)."
 
 #. module: account
 #. odoo-python
@@ -20968,8 +20961,8 @@ msgid ""
 "The type of the journal's default credit/debit account shouldn't be "
 "'receivable' or 'payable'."
 msgstr ""
-"Typ predvoleného kreditného / debetného účtu denníka by nemal byť "
-"„pohľadávka“ alebo „záväzok“."
+"Typ predvoleného kreditného / debetného účtu denníka by nemal byť „pohľadávka"
+"“ alebo „záväzok“."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_res_currency__display_rounding_warning
@@ -21591,8 +21584,8 @@ msgstr "K overeniu"
 msgid ""
 "To add information to a previously sent invoice, reply to your \"sent\" email"
 msgstr ""
-"Ak chcete pridať informácie k predtým odoslanej faktúre, odpovedzte na svoj "
-"„odoslaný“ e-mail"
+"Ak chcete pridať informácie k predtým odoslanej faktúre, odpovedzte na svoj „"
+"odoslaný“ e-mail"
 
 #. module: account
 #. odoo-python
@@ -22803,13 +22796,13 @@ msgid ""
 "Vendors bills can be pre-generated based on purchase\n"
 "                orders or receipts. This allows you to control bills\n"
 "                you receive from your vendor according to the draft\n"
-"                document in Odoo."
+"                document in Webdoo."
 msgstr ""
 "Faktúry dodávateľov môžu byť vopred vygenerované na základe nákupných\n"
 "                objednávok alebo potvrdeniek. To vám umožňuje kontrolovať "
 "faktúry,\n"
 "                ktoré dostávate od svojho dodávateľa, podľa návrhu\n"
-"                dokumentu v Odoo."
+"                dokumentu v Webdoo."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_config_settings__vat_check_vies
@@ -23125,10 +23118,10 @@ msgstr "Pokúšate sa spárovať položky, ktoré sú už spárované."
 #: model:ir.model.fields,help:account.field_account_journal__invoice_reference_model
 msgid ""
 "You can choose different models for each type of reference. The default one "
-"is the Odoo reference."
+"is the Webdoo reference."
 msgstr ""
 "Pre každý typ komunikácie môžete zvoliť odlišné modely. Predvolený je model "
-"Odoo."
+"Webdoo."
 
 #. module: account
 #. odoo-python
@@ -23213,9 +23206,9 @@ msgid ""
 "invoices, once validated, to help the customer to refer to that particular "
 "invoice when making the payment."
 msgstr ""
-"Tu môžete nastaviť predvolenú formát platobnej referencie (variabilný "
-"symbol), ktorá sa po zaúčtovaní zobrazí na vystavených faktúrach, aby "
-"zákazník mohol pri platbe odkazovať na konkrétnu faktúru."
+"Tu môžete nastaviť predvolenú formát platobnej referencie (variabilný symbol)"
+", ktorá sa po zaúčtovaní zobrazí na vystavených faktúrach, aby zákazník "
+"mohol pri platbe odkazovať na konkrétnu faktúru."
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.portal_my_journal_mail_notifications
@@ -23396,8 +23389,7 @@ msgstr ""
 #, fuzzy
 msgid ""
 "You cannot add/modify entries prior to and inclusive of: %(lock_date_info)s."
-msgstr ""
-"Nemôžete pridávať/upravovať záznamy pred a vrátane: %(lock_date_info)s."
+msgstr "Nemôžete pridávať/upravovať záznamy pred a vrátane: %(lock_date_info)s."
 
 #. module: account
 #. odoo-python
@@ -23790,8 +23782,8 @@ msgstr "Účtovný záznam kurzového rozdielu nie je možné obnoviť do stavu 
 msgid ""
 "You cannot revoke Lock Date Exceptions. Ask someone with the 'Adviser' role."
 msgstr ""
-"Výnimky z dátumu uzamknutia nemožno zrušiť. Požiadajte niekoho s rolou "
-"„poradca“."
+"Výnimky z dátumu uzamknutia nemožno zrušiť. Požiadajte niekoho s rolou „"
+"poradca“."
 
 #. module: account
 #. odoo-python
@@ -24665,16 +24657,15 @@ msgid ""
 "{{ object.company_id.name }} - New invoice in "
 "{{ object.journal_id.display_name or 'Invoices' }} journal"
 msgstr ""
-"{{ object.company_id.name }} - Nová faktúra v denníku "
-"{{ object.journal_id.display_name or 'Invoices' }}"
+"{{ object.company_id.name }} - Nová faktúra v denníku {{ "
+"object.journal_id.display_name or 'Invoices' }}"
 
 #. module: account
 #: model:mail.template,subject:account.email_template_edi_credit_note
 #, fuzzy
 msgid ""
 "{{ object.company_id.name }} Credit Note (Ref {{ object.name or 'n/a' }})"
-msgstr ""
-"{{ object.company_id.name }} Dobropis (Ref. {{ object.name or 'n/a' }})"
+msgstr "{{ object.company_id.name }} Dobropis (Ref. {{ object.name or 'n/a' }})"
 
 #. module: account
 #: model:mail.template,subject:account.email_template_edi_invoice
@@ -24751,7 +24742,7 @@ msgstr ""
 #~ "                    <tr>\n"
 #~ "                        <td align=\"center\">\n"
 #~ "                            <table width=\"100%\" cellpadding=\"0\" "
-#~ "cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+#~ "cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 #~ "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 #~ "                                <tr>\n"
 #~ "                                    <td align=\"left\" style=\"padding-"
@@ -24891,7 +24882,7 @@ msgstr ""
 #~ "                    <tr>\n"
 #~ "                        <td align=\"center\">\n"
 #~ "                            <table width=\"100%\" cellpadding=\"0\" "
-#~ "cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+#~ "cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 #~ "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 #~ "                                <tr>\n"
 #~ "                                    <td align=\"left\" style=\"padding-"
@@ -25028,7 +25019,7 @@ msgstr ""
 #~ "60, 0.12);\">\n"
 #~ "                    <tr>\n"
 #~ "                        <td colspan=\"2\" style=\"background:linear-"
-#~ "gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+#~ "gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 #~ "padding:38px;\">\n"
 #~ "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 #~ "border=\"0\" style=\"width:100%;\">\n"
@@ -25222,7 +25213,7 @@ msgstr ""
 #~ "                                <a t-if=\"portal_url\" t-attf-"
 #~ "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px "
 #~ "14px; padding:13px 30px; min-width:210px; background:linear-"
-#~ "gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+#~ "gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 #~ "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 #~ "target=\"_blank\">\n"
 #~ "                                    View on Portal\n"
@@ -25267,7 +25258,7 @@ msgstr ""
 #~ "60, 0.12);\">\n"
 #~ "                    <tr>\n"
 #~ "                        <td colspan=\"2\" style=\"background:linear-"
-#~ "gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+#~ "gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 #~ "padding:38px;\">\n"
 #~ "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 #~ "border=\"0\" style=\"width:100%;\">\n"
@@ -25462,7 +25453,7 @@ msgstr ""
 #~ "                                <a t-if=\"portal_url\" t-attf-"
 #~ "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px "
 #~ "14px; padding:13px 30px; min-width:210px; background:linear-"
-#~ "gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+#~ "gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 #~ "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 #~ "target=\"_blank\">\n"
 #~ "                                    Zobraziť na portáli\n"

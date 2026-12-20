@@ -15,16 +15,16 @@ msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-18 17:39+0000\n"
-"PO-Revision-Date: 2026-08-31 16:28+0000\n"
+"PO-Revision-Date: 2026-12-06 21:19+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Uzbek <https://translate.odoo.com/projects/odoo-s19-4/"
-"base_setup/uz/>\n"
+"Language-Team: Uzbek <https://translate.odoo.com/projects/odoo-20/base_setup/"
+"uz/>\n"
 "Language: uz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_setup
 #: model:ir.module.module,description:base.module_base_setup
@@ -68,8 +68,8 @@ msgid ""
 "                                    <br/>"
 msgstr ""
 "<span class=\"o_form_label\" invisible=\"company_count &gt; 1\">Kompaniya</"
-"span> <span class=\"o_form_label\" invisible=\"company_count &lt;= "
-"1\">Kompaniyalar</span> <br/>"
+"span> <span class=\"o_form_label\" invisible=\"company_count &lt;= 1\">"
+"Kompaniyalar</span> <br/>"
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
@@ -144,11 +144,11 @@ msgstr "API kalitlari"
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 #, fuzzy
 msgid ""
-"API Keys allow your users to access Odoo with external tools when multi-"
+"API Keys allow your users to access Webdoo with external tools when multi-"
 "factor authentication is enabled."
 msgstr ""
 "API kalitlari ko‘p omilli autentifikatsiya yoqilganda foydalanuvchilarga "
-"tashqi vositalar orqali Odoo xizmatiga kirishga imkon beradi."
+"tashqi vositalar orqali Webdoo xizmatiga kirishga imkon beradi."
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
@@ -173,8 +173,7 @@ msgstr "Tillar qo‘shish"
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 #, fuzzy
 msgid "Add fun feedback and motivate your employees"
-msgstr ""
-"Qiziqarli fikr-mulohazalar qo‘shing va xodimlaringizni rag‘batlantiring"
+msgstr "Qiziqarli fikr-mulohazalar qo‘shing va xodimlaringizni rag‘batlantiring"
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_google_calendar
@@ -549,8 +548,8 @@ msgstr "OAuth autentifikatsiyasi"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 #, fuzzy
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_partner_autocomplete
@@ -662,9 +661,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 #, fuzzy
 msgid ""
-"This name will be used for the application when Odoo is installed through "
+"This name will be used for the application when Webdoo is installed through "
 "the browser."
-msgstr "Brauzer orqali Odoo o‘rnatilganda ilova uchun ushbu nom ishlatiladi."
+msgstr "Brauzer orqali Webdoo o‘rnatilganda ilova uchun ushbu nom ishlatiladi."
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_web_unsplash
@@ -721,11 +720,11 @@ msgstr "QQS"
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 #, fuzzy
 msgid ""
-"When populating your address book, Odoo provides a list of matching "
+"When populating your address book, Webdoo provides a list of matching "
 "companies. When selecting one item, the company data and logo are auto-"
 "filled."
 msgstr ""
-"Manzillar kitobingizni to‘ldirishda, Odoo mos keladigan kompaniyalar "
+"Manzillar kitobingizni to‘ldirishda, Webdoo mos keladigan kompaniyalar "
 "ro‘yxatini taqdim etadi. Bitta elementni tanlashda kompaniya ma'lumotlari va "
 "logotipi avtomatik ravishda to‘ldiriladi."
 

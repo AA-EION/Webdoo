@@ -357,7 +357,7 @@
                         <group class="d-flex flex-column gap-0">
                             <label for="name"/>
                             <h1>
-                                <field name="name" string="Key Name — your only way to identify that key" placeholder='e.g. "Odoo MCP"'/>
+                                <field name="name" string="Key Name — your only way to identify that key" placeholder='e.g. "Webdoo MCP"'/>
                             </h1>
                         </group>
                         <group>

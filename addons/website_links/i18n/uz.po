@@ -33,7 +33,7 @@ msgid ""
 "Generate short links with analytics trackers (UTM) to share your pages "
 "through marketing campaigns.\n"
 "Those trackers can be used in Google Analytics to track clicks and visitors, "
-"or in Odoo reports to analyze the efficiency of those campaigns in terms of "
+"or in Webdoo reports to analyze the efficiency of those campaigns in terms of "
 "lead generation, related revenues (sales orders), recruitment, etc.\n"
 msgstr ""
 
@@ -344,10 +344,10 @@ msgstr "Bu kod allaqachon band"
 #, fuzzy
 msgid ""
 "Those trackers can be used in Google Analytics to track clicks and visitors, "
-"or in Odoo reports to track opportunities and related revenues."
+"or in Webdoo reports to track opportunities and related revenues."
 msgstr ""
 "Bu kuzatuvchilar Google Analytics'da kliklar va tashrif buyuruvchilarni "
-"kuzatish uchun yoki Odoo hisobotlarida imkoniyatlar va tegishli daromadlarni "
+"kuzatish uchun yoki Webdoo hisobotlarida imkoniyatlar va tegishli daromadlarni "
 "kuzatish uchun qo‘llanilishi mumkin."
 
 #. module: website_links

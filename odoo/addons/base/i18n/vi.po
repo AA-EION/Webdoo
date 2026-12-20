@@ -16,16 +16,16 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-06 17:49+0000\n"
-"PO-Revision-Date: 2026-06-22 00:43+0000\n"
+"PO-Revision-Date: 2026-12-06 20:51+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Vietnamese <https://translate.odoo.com/projects/odoo-master/"
-"base/vi/>\n"
+"Language-Team: Vietnamese <https://translate.odoo.com/projects/odoo-20/base/"
+"vi/>\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_users_apikeys_description__scope
@@ -59,11 +59,11 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base
 msgid ""
 "\n"
-"The kernel of Odoo, needed for all installation.\n"
+"The kernel of Webdoo, needed for all installation.\n"
 "===================================================\n"
 msgstr ""
 "\n"
-"Hạt nhân của Odoo, cần cho mọi cài đặt.\n"
+"Hạt nhân của Webdoo, cần cho mọi cài đặt.\n"
 "===================================================\n"
 
 #. module: base
@@ -366,8 +366,7 @@ msgstr "- trường “%(name)s” không tồn tại trong mô hình “%(model
 #. odoo-python
 #: code:addons/base/models/ir_ui_view.py:0
 msgid "- field “%(name)s” is accessible for groups: %(field_groups)s"
-msgstr ""
-"- trường “%(name)s” có thể truy cập được cho các nhóm: %(field_groups)s"
+msgstr "- trường “%(name)s” có thể truy cập được cho các nhóm: %(field_groups)s"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.report_irmodeloverview
@@ -657,8 +656,8 @@ msgid ""
 "<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
 "<code>timezone</code>: useful Python libraries"
 msgstr ""
-"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
-"<code>timezone</code>: các thư viện Python hữu ích"
+"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, <code>"
+"timezone</code>: các thư viện Python hữu ích"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
@@ -4417,8 +4416,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_partner_bank.py:0
 msgid "BSB is not valid (expected format is \"NNN-NNN\"). Please rectify."
-msgstr ""
-"BSB không hợp lệ (định dạng mong đợi là “NNN-NNN”). Vui lòng chỉnh sửa."
+msgstr "BSB không hợp lệ (định dạng mong đợi là “NNN-NNN”). Vui lòng chỉnh sửa."
 
 #. module: base
 #. odoo-python
@@ -4642,8 +4640,8 @@ msgid ""
 "views through inherited views or customization with Odoo Studio."
 msgstr ""
 "Xin lưu ý rằng không nên chỉnh sửa kiến trúc của chế độ xem tiêu chuẩn, vì "
-"các thay đổi sẽ bị ghi đè trong các bản cập nhật phân hệ trong tương lai.<br/"
-">\n"
+"các thay đổi sẽ bị ghi đè trong các bản cập nhật phân hệ trong tương "
+"lai.<br/>\n"
 "                        Chúng tôi khuyên bạn nên sửa đổi chế độ xem tiêu "
 "chuẩn thông qua chế độ xem kế thừa hoặc tùy chỉnh với Studio Odoo."
 
@@ -6483,10 +6481,10 @@ msgstr "Tạo ngành nghề"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_res_company_form
 msgid ""
-"Create and manage the companies that will be managed by Odoo from here. "
+"Create and manage the companies that will be managed by Webdoo from here. "
 "Shops or subsidiaries can be created and maintained from here."
 msgstr ""
-"Tạo và quản lý các công ty sẽ được quản lý tại Odoo ở đây. Các cửa hàng hoặc "
+"Tạo và quản lý các công ty sẽ được quản lý tại Webdoo ở đây. Các cửa hàng hoặc "
 "công ty con cũng có thể được tạo và điều hành từ đây."
 
 #. module: base
@@ -7739,8 +7737,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
 msgid "Display an option on related documents to print this report"
-msgstr ""
-"Hiển thị phần tùy chọn trên các tài liệu liên quan để in ra báo cáo này"
+msgstr "Hiển thị phần tùy chọn trên các tài liệu liên quan để in ra báo cáo này"
 
 #. module: base
 #. odoo-python
@@ -9641,9 +9638,9 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 msgid ""
-"For more details about translating Odoo in your language, please refer to the"
+"For more details about translating Webdoo in your language, please refer to the"
 msgstr ""
-"Để tìm hiểu thêm thông tin về việc dịch Odoo sang ngôn ngữ của bạn, vui lòng "
+"Để tìm hiểu thêm thông tin về việc dịch Webdoo sang ngôn ngữ của bạn, vui lòng "
 "truy cập"
 
 #. module: base
@@ -10905,11 +10902,11 @@ msgstr ""
 #: model:ir.model.fields,help:base.field_ir_ui_menu__group_ids
 msgid ""
 "If you have groups, the visibility of this menu will be based on these "
-"groups. If this field is empty, Odoo will compute visibility based on the "
+"groups. If this field is empty, Webdoo will compute visibility based on the "
 "related object's read access."
 msgstr ""
 "Nếu bạn có nhóm, khả năng hiển thị của menu này sẽ dựa trên nhóm đó. Nếu "
-"trường này trống, Odoo sẽ tính toán khả năng hiển thị dựa trên quyền xem của "
+"trường này trống, Webdoo sẽ tính toán khả năng hiển thị dựa trên quyền xem của "
 "đối tượng liên quan."
 
 #. module: base
@@ -11427,8 +11424,8 @@ msgid ""
 "\n"
 " %(error)s"
 msgstr ""
-"Ngữ cảnh không hợp lệ: “%(expr)s” không phải là một biểu thức Python hợp "
-"lệ \n"
+"Ngữ cảnh không hợp lệ: “%(expr)s” không phải là một biểu thức Python hợp lệ "
+"\n"
 "\n"
 " %(error)s"
 
@@ -12897,13 +12894,13 @@ msgstr ""
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.grant_menu_access
 msgid ""
-"Manage and customize the items available and displayed in your Odoo system "
+"Manage and customize the items available and displayed in your Webdoo system "
 "menu. You can delete an item by clicking on the box at the beginning of each "
 "line and then delete it through the button that appeared. Items can be "
 "assigned to specific groups in order to make them accessible to some users "
 "within the system."
 msgstr ""
-"Quản lý và tùy chỉnh các mục có sẵn và hiển thị trong menu hệ thống Odoo của "
+"Quản lý và tùy chỉnh các mục có sẵn và hiển thị trong menu hệ thống Webdoo của "
 "bạn. Bạn có thể xóa một mục bằng cách chọn ở đầu mỗi dòng và sau đó xóa bằng "
 "nút xuất hiện trên màn hình. Các mục có thể được gán cho các nhóm cụ thể để "
 "một số người dùng trong hệ thống có thể truy cập chúng."
@@ -13800,11 +13797,11 @@ msgstr "Ni-ca-ra-goa"
 #: model_terms:res.partner,website_description:base.res_partner_address_16
 msgid ""
 "Nicole is <b>author of several books</b>, including Amazon best seller\n"
-"                \"How Azure and Odoo will change the business world!\"."
+"                \"How Azure and Webdoo will change the business world!\"."
 msgstr ""
 "Nicole là <b>tác giả của một số cuốn sách</b>, bao gồm cuốn bán chạy nhất "
 "của Amazon\n"
-"                \"Azure sẽ cùng Odoo thay đổi thế giới kinh doanh như thế "
+"                \"Azure sẽ cùng Webdoo thay đổi thế giới kinh doanh như thế "
 "nào!\"."
 
 #. module: base
@@ -13815,7 +13812,7 @@ msgid ""
 "                first company at 30 years old and manage to grow Azure "
 "Interior\n"
 "                from 1 to 55 employees mostly by reselling services on\n"
-"                Odoo."
+"                Webdoo."
 msgstr ""
 "Nicole làm việc trong lĩnh vực CNTT <b>được 20 năm</b>. Cô\n"
 "                phát triển phần mềm để giúp cải thiện các trang web. Ở tuổi "
@@ -13824,7 +13821,7 @@ msgstr ""
 "Azure Interior\n"
 "                từ 1 lên 55 nhân viên chủ yếu bằng cách bán lại các dịch vụ "
 "trên\n"
-"                Odoo."
+"                Webdoo."
 
 #. module: base
 #: model:res.country,name:base.ne
@@ -13904,8 +13901,8 @@ msgstr ""
 msgid ""
 "No matching record found for %(field_type)s '%(value)s' in field '%%(field)s'"
 msgstr ""
-"Không tìm thấy bản ghi phù hợp cho %(field_type)s '%(value)s' trong trường '%"
-"%(field)s'"
+"Không tìm thấy bản ghi phù hợp cho %(field_type)s '%(value)s' trong trường "
+"'%%(field)s'"
 
 #. module: base
 #. odoo-python
@@ -14076,7 +14073,7 @@ msgstr ""
 #: code:addons/base/models/ir_access.py:0
 msgid ""
 "Note: this might be a multi-company issue. Switching company may help - in "
-"Odoo, not in real life!"
+"Webdoo, not in real life!"
 msgstr ""
 
 #. module: base
@@ -14187,29 +14184,28 @@ msgstr "Giấy phép Độc quyền Odoo v1.0"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
-msgid "Odoo helps you easily track all activities related to a customer."
-msgstr "Odoo giúp bạn dễ dàng nắm bắt các hoạt động liên quan tới khách hàng."
+msgid "Webdoo helps you easily track all activities related to a customer."
+msgstr "Webdoo giúp bạn dễ dàng nắm bắt các hoạt động liên quan tới khách hàng."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
-msgid "Odoo helps you easily track all activities related to a vendor."
-msgstr ""
-"Odoo giúp bạn dễ dàng nắm bắt các hoạt động liên quan tới nhà cung cấp."
+msgid "Webdoo helps you easily track all activities related to a vendor."
+msgstr "Webdoo giúp bạn dễ dàng nắm bắt các hoạt động liên quan tới nhà cung cấp."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_form
-msgid "Odoo helps you track all activities related to your contacts."
-msgstr "Odoo giúp bạn theo dõi tất cả hoạt động liên quan tới các liên hệ."
+msgid "Webdoo helps you track all activities related to your contacts."
+msgstr "Webdoo giúp bạn theo dõi tất cả hoạt động liên quan tới các liên hệ."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing a scheduled action.\n"
+"Webdoo is currently processing a scheduled action.\n"
 "Module operations are not possible at this time, please try again later or "
 "contact your system administrator."
 msgstr ""
-"Odoo hiện đang xử lý một tác vụ đã lên lịch.\n"
+"Webdoo hiện đang xử lý một tác vụ đã lên lịch.\n"
 "Không thể triển khai phân hệ vào lúc này, vui lòng thử lại sau hoặc liên hệ "
 "với quản trị viên hệ thống của bạn."
 
@@ -14217,10 +14213,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing another module operation.\n"
+"Webdoo is currently processing another module operation.\n"
 "Please try again later or contact your system administrator."
 msgstr ""
-"Odoo hiện đang xử lý một hoạt động khác của phân hệ. \n"
+"Webdoo hiện đang xử lý một hoạt động khác của phân hệ. \n"
 "Vui lòng thử lại sau hoặc liên hệ với quản trị viên hệ thống của bạn để được "
 "hỗ trợ."
 
@@ -14228,24 +14224,23 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
 msgid ""
-"Odoo is unable to merge the generated PDFs because of %(num_errors)s "
+"Webdoo is unable to merge the generated PDFs because of %(num_errors)s "
 "corrupted file(s)"
-msgstr ""
-"Odoo không thể hợp nhất các tệp PDF đã tạo vì %(num_errors)s tệp bị lỗi"
+msgstr "Webdoo không thể hợp nhất các tệp PDF đã tạo vì %(num_errors)s tệp bị lỗi"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
-msgid "Odoo is unable to merge the generated PDFs."
-msgstr "Odoo không thể hợp nhất các tệp PDF đã tạo."
+msgid "Webdoo is unable to merge the generated PDFs."
+msgstr "Webdoo không thể hợp nhất các tệp PDF đã tạo."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_sequence__padding
 msgid ""
-"Odoo will automatically adds some '0' on the left of the 'Next Number' to "
+"Webdoo will automatically adds some '0' on the left of the 'Next Number' to "
 "get the required padding size."
 msgstr ""
-"Odoo sẽ tự động thêm một vài số '0' vào bên trái của 'Số Tiếp theo' để đạt "
+"Webdoo sẽ tự động thêm một vài số '0' vào bên trái của 'Số Tiếp theo' để đạt "
 "số lượng chữ số yêu cầu."
 
 #. module: base
@@ -15436,11 +15431,11 @@ msgstr "Người dùng Cổng thông tin"
 msgid ""
 "Portal members have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups."
+"                They usually do not belong to the usual Webdoo groups."
 msgstr ""
 "Các thành viên cổng thông tin có quyền truy cập riêng (chẳng hạn như quy tắc "
 "ghi và menu bị hạn chế).\n"
-"                Chúng thường không thuộc về các nhóm Odoo thông thường."
+"                Chúng thường không thuộc về các nhóm Webdoo thông thường."
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__report_paperformat__orientation__portrait
@@ -15752,12 +15747,12 @@ msgstr ""
 msgid ""
 "Public users have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups.\n"
+"                They usually do not belong to the usual Webdoo groups.\n"
 "                This makes group restrictions more convenient."
 msgstr ""
 "Người dùng công khai có quyền truy cập cụ thể (chẳng hạn như quy tắc ghi "
 "chép và menu bị giới hạn).\n"
-"                Họ thường không thuộc các nhóm Odoo thông thường.\n"
+"                Họ thường không thuộc các nhóm Webdoo thông thường.\n"
 "                Điều này giúp việc áp dụng các hạn chế nhóm trở nên thuận "
 "tiện hơn."
 
@@ -16197,8 +16192,7 @@ msgstr "Đối tác liên quan"
 #: code:addons/base/models/ir_model.py:0
 msgid ""
 "Related field \"%(related_field)s\" does not have comodel \"%(comodel)s\""
-msgstr ""
-"Trường liên quan \"%(related_field)s\" không có comodel \"%(comodel)s\""
+msgstr "Trường liên quan \"%(related_field)s\" không có comodel \"%(comodel)s\""
 
 #. module: base
 #. odoo-python
@@ -17196,7 +17190,7 @@ msgid ""
 "Select the list of fields used to search for\n"
 "                            duplicated records. If you select several "
 "fields,\n"
-"                            Odoo will propose you to merge only those "
+"                            Webdoo will propose you to merge only those "
 "having\n"
 "                            all these fields in common. (not one of the "
 "fields)."
@@ -17204,7 +17198,7 @@ msgstr ""
 "Chọn danh sách các trường được sử dụng để tìm kiếm\n"
 "                            các bản ghi trùng lặp. Nếu bạn chọn nhiều "
 "trường,\n"
-"                            Odoo sẽ đề xuất bạn chỉ gộp những bản ghi có\n"
+"                            Webdoo sẽ đề xuất bạn chỉ gộp những bản ghi có\n"
 "                            tất cả các trường được chọn có giá trị giống "
 "nhau (không phải chỉ một trong số các trường)."
 
@@ -17711,9 +17705,9 @@ msgid ""
 "(field_names)s are set as company-dependent, but the model doesn't have a "
 "`company_id` or `company_ids` field!"
 msgstr ""
-"Bỏ qua kiểm tra công ty cho mô hình %(model_name)s. Các trường %"
-"(field_names)s của mô hình này được đặt thành phụ thuộc theo công ty, nhưng "
-"mô hình không có trường `company_id` hoặc `company_ids`!"
+"Bỏ qua kiểm tra công ty cho mô hình %(model_name)s. Các trường %(field_names)"
+"s của mô hình này được đặt thành phụ thuộc theo công ty, nhưng mô hình không "
+"có trường `company_id` hoặc `company_ids`!"
 
 #. module: base
 #. odoo-python
@@ -18841,8 +18835,8 @@ msgstr ""
 "phẩy, như <code>tên và kích thước</code>. Bạn cũng có thể tham khảo\n"
 "                                                các trường có thể truy cập "
 "thông qua các trường quan hệ khác, ví dụ như\n"
-"                                                <code>partner_id.company_id.name</"
-"code>."
+"                                                <code>"
+"partner_id.company_id.name</code>."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_fields_form
@@ -18863,8 +18857,8 @@ msgstr ""
 "phẩy, như <code>tên và kích thước</code>. Bạn cũng có thể tham khảo\n"
 "                                                các trường có thể truy cập "
 "thông qua các trường quan hệ khác, ví dụ như\n"
-"                                                <code>partner_id.company_id.name</"
-"code>."
+"                                                <code>"
+"partner_id.company_id.name</code>."
 
 #. module: base
 #. odoo-python
@@ -19486,8 +19480,8 @@ msgid ""
 "to (soft) reset a broken view."
 msgstr ""
 "This field will save the current `arch_db` before writing on it.\n"
-"                                                                         Useful "
-"to (soft) reset a broken view."
+"                                                                         "
+"Useful to (soft) reset a broken view."
 
 #. module: base
 #. odoo-python
@@ -19737,9 +19731,8 @@ msgid ""
 "remaining=task_remaining_count)</code>"
 msgstr ""
 "Để thông báo tiến độ cho lệnh gọi CRON và kích hoạt lại lệnh gọi nếu vẫn còn "
-"nhiệm vụ, sử dụng "
-"<code>env['ir.cron']._notify_progress(done=task_done_count, "
-"remaining=task_remaining_count)</code>"
+"nhiệm vụ, sử dụng <code>env['ir.cron']._notify_progress"
+"(done=task_done_count, remaining=task_remaining_count)</code>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -20411,8 +20404,8 @@ msgid ""
 "Unknown value '%(value)s' for boolean '%(label_property)s' property "
 "(subfield of '%%(field)s' field)."
 msgstr ""
-"Giá trị không xác định '%(value)s' cho thuộc tính boolean '%"
-"(label_property)s' (trường phụ của trường '%%(field)s')."
+"Giá trị không xác định '%(value)s' cho thuộc tính boolean '%(label_property)"
+"s' (trường phụ của trường '%%(field)s')."
 
 #. module: base
 #. odoo-python
@@ -20426,8 +20419,8 @@ msgstr "Giá trị không xác định '%s' cho trường boolean '%%(field)s'"
 msgid ""
 "Unrecognized extension: must be one of .csv, .po, or .tgz (received .%s)."
 msgstr ""
-"Tiện ích mở rộng không xác định: phải là một trong số các định dạng "
-"sau: .csv, .po, or .tgz (đã nhận .%s)."
+"Tiện ích mở rộng không xác định: phải là một trong số các định dạng sau: "
+".csv, .po, or .tgz (đã nhận .%s)."
 
 #. module: base
 #. odoo-python
@@ -21088,10 +21081,10 @@ msgstr "Lượt xem"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_ui_view
 msgid ""
-"Views allows you to personalize each view of Odoo. You can add new fields, "
+"Views allows you to personalize each view of Webdoo. You can add new fields, "
 "move fields, rename them or delete the ones that you do not need."
 msgstr ""
-"Giao diện cho phép bạn cá nhân hoá các khung nhìn (giao diện) trong Odoo. "
+"Giao diện cho phép bạn cá nhân hoá các khung nhìn (giao diện) trong Webdoo. "
 "Bạn có thể thêm trường, di chuyển trưởng, đặt lại tên cho chúng hoặc xoá bỏ "
 "những cái mà bạn không cần."
 
@@ -21652,10 +21645,10 @@ msgstr ""
 #: code:addons/base/models/res_users.py:0
 msgid ""
 "You can not remove the admin user as it is used internally for resources "
-"created by Odoo (updates, module installation, ...)"
+"created by Webdoo (updates, module installation, ...)"
 msgstr ""
 "Bạn không thể gỡ bỏ tài khoản người dùng admin vì nó được sử dụng nội bộ "
-"trong mã nguồn Odoo và được sử dụng cho các mục đích kỹ thuật khác (cập "
+"trong mã nguồn Webdoo và được sử dụng cho các mục đích kỹ thuật khác (cập "
 "nhật, cài phân hệ, v.v.)"
 
 #. module: base
@@ -21722,10 +21715,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_lang.py:0
 msgid ""
-"You cannot archive the language in which Odoo was setup as it is used by "
+"You cannot archive the language in which Webdoo was setup as it is used by "
 "automated processes."
 msgstr ""
-"Bạn không thể lưu trữ ngôn ngữ dùng để thiết lập Odoo vì ngôn ngữ này được "
+"Bạn không thể lưu trữ ngôn ngữ dùng để thiết lập Webdoo vì ngôn ngữ này được "
 "sử dụng cho các quy trình tự động."
 
 #. module: base
@@ -21922,9 +21915,8 @@ msgid ""
 "\n"
 "Operation: %(operation)s"
 msgstr ""
-"Bạn không có đủ quyền để truy cập vào trường \"%(field)s\" ở %"
-"(document_kind)s (%(document_model)s). Vui lòng liên hệ với quản trị hệ "
-"thống.\n"
+"Bạn không có đủ quyền để truy cập vào trường \"%(field)s\" ở %(document_kind)"
+"s (%(document_model)s). Vui lòng liên hệ với quản trị hệ thống.\n"
 "\n"
 "Hành động: %(operation)s"
 
@@ -21984,8 +21976,8 @@ msgid ""
 "(dependency)s.\n"
 "But this module is not available in your system."
 msgstr ""
-"Bạn đang cố cài đặt phân hệ %(module)s phụ thuộc vào phân hệ: %"
-"(dependency)s.\n"
+"Bạn đang cố cài đặt phân hệ %(module)s phụ thuộc vào phân hệ: %(dependency)"
+"s.\n"
 "Nhưng phân hệ này hiện tại không có trong hệ thống của bạn."
 
 #. module: base
@@ -22319,8 +22311,8 @@ msgstr "VD: https://maker.ifttt.com/use/..."
 #: model_terms:ir.ui.view,arch_db:base.view_company_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_address_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
-msgid "e.g. https://www.odoo.com"
-msgstr "vd: https://www.odoo.com"
+msgid "e.g. https://www.example.com"
+msgstr "vd: https://www.example.com"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view

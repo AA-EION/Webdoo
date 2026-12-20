@@ -140,9 +140,9 @@ msgstr "Τοπική Προσαρμογή"
 
 #. module: contacts
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr ""
-"Το Odoo σας βοηθάει να παρακολουθείτε όλες τις δραστηριότητες που "
+"Το Webdoo σας βοηθάει να παρακολουθείτε όλες τις δραστηριότητες που "
 "σχετίζονται με τις επαφές σας."
 
 #. module: contacts

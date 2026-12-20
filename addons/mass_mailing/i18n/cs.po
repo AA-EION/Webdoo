@@ -21,8 +21,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-06 17:38+0000\n"
-"PO-Revision-Date: 2026-12-04 20:07+0000\n"
-"Last-Translator: \"Marta (wacm)\" <wacm@odoo.com>\n"
+"PO-Revision-Date: 2026-12-07 00:33+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Czech <https://translate.odoo.com/projects/odoo-20/"
 "mass_mailing/cs/>\n"
 "Language: cs\n"
@@ -651,8 +651,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_contact_view_form_split_name
 msgid ""
 "<span class=\"opacity-50\" invisible=\"name\">e.g. \"John Smith\"</span>"
-msgstr ""
-"<span class=\"opacity-50\" invisible=\"name\">např. „John Smith“</span>"
+msgstr "<span class=\"opacity-50\" invisible=\"name\">např. „John Smith“</span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_filter_view_kanban
@@ -1434,8 +1433,8 @@ msgid ""
 "Blocklist removal request from portal of mailing %(mailing_link)s (document %"
 "(record_link)s)"
 msgstr ""
-"Žádost o odstranění blokovacího seznamu z poštovního portálu%"
-"(mailing_link)s(dokument%(record_link)s)"
+"Žádost o odstranění blokovacího seznamu z poštovního portálu%(mailing_link)s"
+"(dokument%(record_link)s)"
 
 #. module: mass_mailing
 #. odoo-python
@@ -3460,8 +3459,8 @@ msgstr ""
 #. module: mass_mailing
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/snippets/mass_mailing_text_snippets.xml:0
-msgid "Interactive Odoo demo"
-msgstr "Interaktivní demo Odoo"
+msgid "Interactive Webdoo demo"
+msgstr "Interaktivní demo Webdoo"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_invalid
@@ -4303,8 +4302,8 @@ msgid ""
 "\">Customer Service</span>"
 msgstr ""
 "Michael Fletcher<br/>\n"
-"                   <span style=\"font-size: 12px; font-weight: bolder;"
-"\">Zákaznická podpora</span>"
+"                   <span style=\"font-size: 12px; font-weight: bolder;\">"
+"Zákaznická podpora</span>"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_missing
@@ -4579,10 +4578,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailing_lists
 msgid ""
 "No need to import mailing lists, you can send mailings to contacts saved in "
-"other Odoo apps."
+"other Webdoo apps."
 msgstr ""
 "Není třeba importovat seznamy adresátů, můžete odesílat zprávy kontaktům "
-"uloženým v jiných aplikacích Odoo."
+"uloženým v jiných aplikacích Webdoo."
 
 #. module: mass_mailing
 #. odoo-javascript
@@ -5053,8 +5052,8 @@ msgid ""
 msgstr ""
 "Volitelný překladový jazyk (kód ISO), který se použije při odesílání e-"
 "mailu. Pokud není nastaven, použije se jazyk hlavního partnera. Obvykle by "
-"se mělo jednat o zástupný výraz, který poskytuje příslušný jazyk, např. "
-"{{ object.partner_id.lang }}."
+"se mělo jednat o zástupný výraz, který poskytuje příslušný jazyk, např. {{ "
+"object.partner_id.lang }}."
 
 #. module: mass_mailing
 #: model:ir.actions.act_window,name:mass_mailing.mailing_subscription_optout_action
@@ -6953,11 +6952,11 @@ msgstr "Použít seznam vyloučení"
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__mass_mailing_outgoing_mail_server
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 msgid ""
-"Use a specific mail server in priority. Otherwise Odoo relies on the first "
+"Use a specific mail server in priority. Otherwise Webdoo relies on the first "
 "outgoing mail server available (based on their sequencing) as it does for "
 "normal mails."
 msgstr ""
-"Prioritně používejte konkrétní poštovní server. V opačném případě se Odoo "
+"Prioritně používejte konkrétní poštovní server. V opačném případě se Webdoo "
 "spoléhá na první dostupný server odchozí pošty (založený na jejich řazení) "
 "stejně jako na normální poštu."
 
@@ -7376,11 +7375,11 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailings_from_campaign
 msgid ""
 "You don't need to import your mailing lists, you can easily\n"
-"                send emails<br> to any contact saved in other Odoo apps."
+"                send emails<br> to any contact saved in other Webdoo apps."
 msgstr ""
 "Nemusíte importovat své seznamy adresátů, můžete to snadno\n"
 "               posílat e-maily<br> na jakýkoli kontakt uložený v jiných "
-"aplikacích Odoo."
+"aplikacích Webdoo."
 
 #. module: mass_mailing
 #. odoo-python

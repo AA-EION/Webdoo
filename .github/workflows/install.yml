@@ -1,0 +1,72 @@
+# Instalación directa (sin Docker) con deploy/install.sh en una máquina con
+# systemd: crea la instancia, arranca su Postgres propio (solo socket), el
+# orquestador y Webdoo, y comprueba que el sitio responde. Luego vuelve a correr
+# el instalador para comprobar que es idempotente.
+name: Direct install
+
+on:
+  push:
+    branches: ['20.0']
+  pull_request:
+    paths:
+      - deploy/install.sh
+      - deploy/systemd/**
+      - deploy/docker/init_db.py
+      - orchestrator/**
+      - requirements.txt
+      - odoo/**
+      - addons/**
+      - .github/workflows/install.yml
+  workflow_dispatch:
+
+concurrency:
+  group: install-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-venv python3-dev build-essential \
+            libpq-dev libldap2-dev libsasl2-dev
+          [ -x /usr/lib/postgresql/16/bin/initdb ] || sudo apt-get install -y --no-install-recommends postgresql-16
+          # El Postgres del sistema no se usa: Webdoo levanta el suyo.
+          sudo systemctl disable --now postgresql 2>/dev/null || true
+
+      - name: Install the instance
+        run: sudo deploy/install.sh --instance demo --port 8069
+
+      - name: Check the site
+        run: |
+          for i in $(seq 60); do curl -fsS http://127.0.0.1:8069/web/health && break; sleep 5; done
+          curl -fsS http://127.0.0.1:8069/web/health
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8069/)
+          echo "home page: $code"; [ "$code" = 200 ]
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8069/web/login)
+          echo "login page: $code"; [ "$code" = 200 ]
+          systemctl is-active webdoo@demo webdoo-db@demo webdoo-orchestrator@demo
+          # El Postgres de la instancia solo escucha en su socket.
+          if sudo ss -ltnp | grep -q postgres; then sudo ss -ltnp; echo "Postgres listens on TCP"; exit 1; fi
+          sudo test -S /run/webdoo-demo/.s.PGSQL.5432
+          # Secretos sin acceso para otros usuarios.
+          [ "$(sudo stat -c %a /etc/webdoo/demo/db_password)" = 640 ]
+          [ "$(sudo stat -c %U /opt/webdoo/demo/current/odoo-bin)" = root ]
+
+      - name: Run the installer again (idempotent)
+        run: |
+          sudo deploy/install.sh --instance demo --port 8069
+          for i in $(seq 30); do curl -fsS http://127.0.0.1:8069/web/health && break; sleep 5; done
+          curl -fsS http://127.0.0.1:8069/web/health
+
+      - name: Logs
+        if: failure()
+        run: sudo journalctl -u webdoo@demo -u webdoo-db@demo -u webdoo-orchestrator@demo --no-pager | tail -300

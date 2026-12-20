@@ -152,7 +152,7 @@ test("respond to notification prompt (denied)", async () => {
     await openMessagingMenu(MENU_ACTIVE_IDS.CHAT);
     await click(".o-mail-NotificationItem");
     await contains(
-        ".o_notification:has(.o_notification_bar.bg-warning):text('Notifications blocked. Odoo will not send notifications on this device.')"
+        ".o_notification:has(.o_notification_bar.bg-warning):text('Notifications blocked. Webdoo will not send notifications on this device.')"
     );
     await contains(".o-mail-MessagingMenuInDropdown-counter", { count: 0 });
     await openMessagingMenu();
@@ -166,7 +166,7 @@ test("respond to notification prompt (granted)", async () => {
     await openMessagingMenu(MENU_ACTIVE_IDS.CHAT);
     await click(".o-mail-NotificationItem");
     await contains(
-        ".o_notification:has(.o_notification_bar.bg-success):text('Notifications allowed. Odoo will send notifications on this device!')"
+        ".o_notification:has(.o_notification_bar.bg-success):text('Notifications allowed. Webdoo will send notifications on this device!')"
     );
 });
 
@@ -900,8 +900,7 @@ test("Attachment-only message preview shows file type icon", async () => {
     await contains(".o-mail-NotificationItem:eq(2):has(:text('Partner3: File.pdf'))");
     await contains(".o-mail-NotificationItem:eq(3) i[data-icon='videocam']");
     await contains(".o-mail-NotificationItem:eq(3):has(:text('Partner2: Video.mp4'))");
-    await contains(".o-mail-NotificationItem:eq(4) i[data-icon='mic']");
-    await contains(".o-mail-NotificationItem:eq(4):has(:text('Partner1: Voice Message'))");
+    // Webdoo: no voice messages (strip_calls.py), so no "Voice Message" preview.
 });
 
 test("Attachment-only message preview shows file names (2 files)", async () => {

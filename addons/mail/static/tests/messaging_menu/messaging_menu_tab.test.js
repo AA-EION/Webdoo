@@ -12,7 +12,6 @@ import {
     startServer,
     triggerEvents,
     MENU_ACTIVE_IDS,
-    mockGetMedia,
 } from "@mail/../tests/mail_test_helpers";
 import {
     MENU_TABS,
@@ -329,15 +328,6 @@ test("meeting tab displays message when empty", async () => {
         ".o-mail-MessagingMenuEmpty:contains('Collaborate with coworkers and customers in video calls.')"
     );
     await contains(".o-mail-MessagingMenuEmpty:contains('No install needed.')");
-});
-
-test("create new meeting from meeting tab", async () => {
-    mockGetMedia();
-    await start();
-    await openMessagingMenu(MENU_ACTIVE_IDS.MEETING);
-    await click("button:text(Meeting)");
-    await click(".o-dropdown-item:text('Start Now')");
-    await contains(".o-mail-Meeting");
 });
 
 test("unread filter shows only unread meetings", async () => {

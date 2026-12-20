@@ -89,7 +89,7 @@ test("should add opacity to custom background colors but not to theme colors", a
     expect(getContent(el)).toBe(`<p><font class="bg-o-color-1">[test]</font></p>`);
     // Verify computed background color has no opacity.
     expect(queryFirst("p font", { root: el })).toHaveStyle({
-        backgroundColor: "rgb(113, 75, 103)",
+        backgroundColor: "rgb(0, 0, 0)",
     });
 });
 
@@ -1378,7 +1378,7 @@ describe("color preview", () => {
         expect("font").toHaveCount(0); // The color was deleted
         await press("Tab"); // Tab to 1st color
         await animationFrame();
-        expect("font").toHaveStyle({ color: "rgb(113, 75, 103)" });
+        expect("font").toHaveStyle({ color: "rgb(0, 0, 0)" });
     });
 
     test("should preview when changing custom color", async () => {

@@ -150,6 +150,8 @@ def initialize_sys_path() -> None:
         tools.config.addons_data_dir,
         *tools.config['addons_path'],
         tools.config.addons_community_dir,
+        # Webdoo: themes/ (Odoo design themes and Webdoo themes) next to addons/
+        os.path.join(os.path.dirname(tools.config.root_path), 'themes'),
     ):
         if os.access(path, os.R_OK) and path not in odoo.addons.__path__:
             odoo.addons.__path__.append(path)

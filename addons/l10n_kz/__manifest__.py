@@ -6,7 +6,7 @@
     'countries': ['kz'],
     'category': 'Accounting/Localizations/Account Charts',
     'description': """
-This provides a base chart of accounts and taxes template for use in Odoo for Kazakhstan.
+This provides a base chart of accounts and taxes template for use in Webdoo for Kazakhstan.
     """,
     'depends': [
         'account',

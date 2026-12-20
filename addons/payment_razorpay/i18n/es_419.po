@@ -42,8 +42,8 @@ msgstr "Ocurrió un error"
 
 #. module: payment_razorpay
 #: model_terms:ir.ui.view,arch_db:payment_razorpay.authorization_error
-msgid "An error occurred while linking your Razorpay account with Odoo."
-msgstr "Ocurrió un error al vincular tu cuenta de Razorpay con Odoo."
+msgid "An error occurred while linking your Razorpay account with Webdoo."
+msgstr "Ocurrió un error al vincular tu cuenta de Razorpay con Webdoo."
 
 #. module: payment_razorpay
 #: model_terms:ir.ui.view,arch_db:payment_razorpay.payment_provider_form_razorpay
@@ -327,10 +327,10 @@ msgstr "Este proveedor está vinculado a tu cuenta de Razorpay."
 #. module: payment_razorpay
 #. odoo-python
 #: code:addons/payment_razorpay/models/payment_transaction.py:0
-msgid "Transactions processed by Razorpay can't be manually voided from Odoo."
+msgid "Transactions processed by Razorpay can't be manually voided from Webdoo."
 msgstr ""
 "Las transacciones que se procesen con Razorpay no se pueden anular de manera "
-"manual desde Odoo."
+"manual desde Webdoo."
 
 #. module: payment_razorpay
 #: model:payment.method,name:payment_razorpay.payment_method_upi

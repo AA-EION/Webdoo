@@ -55,8 +55,15 @@ export class MailingListSubscribeOptionPlugin extends Plugin {
                 return true;
             }
         } else {
+            // Webdoo: visitors can only subscribe to public lists, so a new
+            // block starts with one of those when there is any.
+            const [publicListId] = await this.services.orm.search(
+                "mailing.list",
+                [["is_public", "=", true]],
+                { limit: 1 }
+            );
             for (const newsLetterEl of newsLetterEls) {
-                newsLetterEl.dataset.listId = this.mailingLists[0].id;
+                newsLetterEl.dataset.listId = publicListId || this.mailingLists[0].id;
             }
         }
     }

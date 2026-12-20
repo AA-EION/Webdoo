@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="res_config_settings_view_form_performance" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.webdoo.performance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_info_settings']" position="after">
+                <block title="Speed" id="webdoo_performance_settings">
+                    <setting string="Page cache" help="Pages seen by visitors are served from memory. Any change to pages, menus, theme or settings empties it at once. 0 turns it off.">
+                        <field name="webdoo_page_cache_minutes"/> <span class="o_light_label">minutes</span>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

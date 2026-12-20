@@ -22,8 +22,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-06 17:49+0000\n"
-"PO-Revision-Date: 2026-10-06 10:33+0000\n"
-"Last-Translator: MAHAMADASIF ANSARI <maan@odoo.com>\n"
+"PO-Revision-Date: 2026-12-06 20:50+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.odoo.com/projects/odoo-"
 "20/base/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -32,7 +32,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
 "1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_users_apikeys_description__scope
@@ -74,11 +74,11 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base
 msgid ""
 "\n"
-"The kernel of Odoo, needed for all installation.\n"
+"The kernel of Webdoo, needed for all installation.\n"
 "===================================================\n"
 msgstr ""
 "\n"
-"O kernel do Odoo, necessário para todas as instalações.\n"
+"O kernel do Webdoo, necessário para todas as instalações.\n"
 "===================================================\n"
 
 #. module: base
@@ -222,8 +222,8 @@ msgid ""
 "'%(value)s' does not seem to be a valid Selection value for '%"
 "(label_property)s' (subfield of '%%(field)s' field)."
 msgstr ""
-"'%(value)s' não parece ser um valor de seleção válido para '%"
-"(label_property)s' (subcampo do campao '%%(field)s')."
+"'%(value)s' não parece ser um valor de seleção válido para '%(label_property)"
+"s' (subcampo do campao '%%(field)s')."
 
 #. module: base
 #. odoo-python
@@ -546,8 +546,7 @@ msgstr "Número 700"
 #: model_terms:res.partner,website_description:base.res_partner_5
 msgid ""
 "<a href=\"#\" class=\"btn btn-primary o_translate_inline\">Discover more</a>"
-msgstr ""
-"<a href=\"#\" class=\"btn btn-primary o_translate_inline\">Ver mais</a>"
+msgstr "<a href=\"#\" class=\"btn btn-primary o_translate_inline\">Ver mais</a>"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_ir_mail_server_list
@@ -673,8 +672,8 @@ msgid ""
 "<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
 "<code>timezone</code>: useful Python libraries"
 msgstr ""
-"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
-"<code>timezone</code>: bibliotecas Python úteis"
+"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, <code>"
+"timezone</code>: bibliotecas Python úteis"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
@@ -963,8 +962,7 @@ msgstr "<span class=\"text-white text-uppercase\">Zona de perigo</span>"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
 msgid "<span colspan=\"2\" class=\"text-muted\"> Available variables: </span>"
-msgstr ""
-"<span colspan=\"2\" class=\"text-muted\">Variáveis disponíveis: </span>"
+msgstr "<span colspan=\"2\" class=\"text-muted\">Variáveis disponíveis: </span>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.sequence_view
@@ -993,8 +991,8 @@ msgstr ""
 "<span colspan=\"2\">Dia do ano: %(doy)s</span>\n"
 "                                <span colspan=\"2\">Semana do ano: %(woy)s</"
 "span>\n"
-"                                <span colspan=\"2\">Dia da semana "
-"(0:Segunda): %(weekday)s</span>"
+"                                <span colspan=\"2\">Dia da semana (0:Segunda)"
+": %(weekday)s</span>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.sequence_view
@@ -6585,10 +6583,10 @@ msgstr "Criar uma indústria"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_res_company_form
 msgid ""
-"Create and manage the companies that will be managed by Odoo from here. "
+"Create and manage the companies that will be managed by Webdoo from here. "
 "Shops or subsidiaries can be created and maintained from here."
 msgstr ""
-"Crie e gerencie as empresas que serão gerenciadas pelo Odoo a partir daqui. "
+"Crie e gerencie as empresas que serão gerenciadas pelo Webdoo a partir daqui. "
 "Lojas ou subsidiárias podem ser criadas e mantidas a partir daqui."
 
 #. module: base
@@ -6991,8 +6989,7 @@ msgstr "Código numérico da moeda."
 #. odoo-python
 #: code:addons/base/models/res_currency.py:0
 msgid "Currency rates should only be created for main companies"
-msgstr ""
-"As taxas de câmbio devem ser criadas apenas para as principais empresas"
+msgstr "As taxas de câmbio devem ser criadas apenas para as principais empresas"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_currency__symbol
@@ -9769,9 +9766,9 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 msgid ""
-"For more details about translating Odoo in your language, please refer to the"
+"For more details about translating Webdoo in your language, please refer to the"
 msgstr ""
-"Para mais informações sobre a tradução do Odoo para o seu idioma, consulte a"
+"Para mais informações sobre a tradução do Webdoo para o seu idioma, consulte a"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_model_fields__relation_field
@@ -10939,8 +10936,8 @@ msgid ""
 "few records (e.g. Stages, Job Positions, Event Types, etc.)."
 msgstr ""
 "Se marcado, todos os registros do modelo de destino serão incluídos em um "
-"resultado agrupado (por exemplo, filtros 'Agrupar por', colunas Kanban "
-"etc.).\n"
+"resultado agrupado (por exemplo, filtros 'Agrupar por', colunas Kanban etc.)"
+".\n"
 "Observe que isso pode reduzir significativamente o desempenho se o modelo de "
 "destino do campo contém muitos registros; geralmente usado em modelos com "
 "poucos registros (por exemplo, estágios, cargos, tipos de eventos etc.)."
@@ -11068,11 +11065,11 @@ msgstr ""
 #: model:ir.model.fields,help:base.field_ir_ui_menu__group_ids
 msgid ""
 "If you have groups, the visibility of this menu will be based on these "
-"groups. If this field is empty, Odoo will compute visibility based on the "
+"groups. If this field is empty, Webdoo will compute visibility based on the "
 "related object's read access."
 msgstr ""
 "Se você tiver grupos, a visibilidade deste menu será com base nesses grupos. "
-"Se este campo estiver vazio, o Odoo calculará a visibilidade com base no "
+"Se este campo estiver vazio, o Webdoo calculará a visibilidade com base no "
 "acesso de leitura do objeto relacionado."
 
 #. module: base
@@ -13069,14 +13066,14 @@ msgstr "Gerenciar escopos"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.grant_menu_access
 msgid ""
-"Manage and customize the items available and displayed in your Odoo system "
+"Manage and customize the items available and displayed in your Webdoo system "
 "menu. You can delete an item by clicking on the box at the beginning of each "
 "line and then delete it through the button that appeared. Items can be "
 "assigned to specific groups in order to make them accessible to some users "
 "within the system."
 msgstr ""
 "Gerencie e personalize os itens disponíveis e exibidos no menu do sistema "
-"Odoo. Você pode excluir um item clicando na caixa no início de cada linha e, "
+"Webdoo. Você pode excluir um item clicando na caixa no início de cada linha e, "
 "em seguida, excluindo-o por meio do botão exibido. Os itens podem ser "
 "atribuídos a grupos específicos para torná-los acessíveis a alguns usuários "
 "do sistema."
@@ -13606,8 +13603,7 @@ msgstr "Módulos"
 #: code:addons/base/models/ir_module.py:0
 msgid ""
 "Modules \"%(module)s\" and \"%(incompatible_module)s\" are incompatible."
-msgstr ""
-"Módulos \"%(module)s\" e \"%(incompatible_module)s\" são incompatíveis."
+msgstr "Módulos \"%(module)s\" e \"%(incompatible_module)s\" são incompatíveis."
 
 #. module: base
 #: model:res.country,name:base.md
@@ -13977,10 +13973,10 @@ msgstr "Nicarágua"
 #: model_terms:res.partner,website_description:base.res_partner_address_16
 msgid ""
 "Nicole is <b>author of several books</b>, including Amazon best seller\n"
-"                \"How Azure and Odoo will change the business world!\"."
+"                \"How Azure and Webdoo will change the business world!\"."
 msgstr ""
 "Nicole é <b>autora de vários livros</b>, incluindo o best-seller da Amazon\n"
-"                \"Como o Azure e o Odoo mudarão o mundo dos negócios!\"."
+"                \"Como o Azure e o Webdoo mudarão o mundo dos negócios!\"."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_16
@@ -13990,13 +13986,13 @@ msgid ""
 "                first company at 30 years old and manage to grow Azure "
 "Interior\n"
 "                from 1 to 55 employees mostly by reselling services on\n"
-"                Odoo."
+"                Webdoo."
 msgstr ""
 "Nicole trabalha no setor de TI <b>há 20 anos</b>. Ela\n"
 "desenvolve software para ajudar a desenvolver sites. Ela vendeu sua\n"
 "primeira empresa aos 30 anos e consegue crescer Azure Interior\n"
 "de 1 a 55 funcionários principalmente revendendo serviços em\n"
-"Odoo."
+"Webdoo."
 
 #. module: base
 #: model:res.country,name:base.ne
@@ -14255,10 +14251,10 @@ msgstr "Observação: o formato esperado é %(expected_format)s"
 #: code:addons/base/models/ir_access.py:0
 msgid ""
 "Note: this might be a multi-company issue. Switching company may help - in "
-"Odoo, not in real life!"
+"Webdoo, not in real life!"
 msgstr ""
 "Observação: isso pode ser um problema que envolve várias empresas. Mudar de "
-"empresa pode ajudar — no Odoo, não na vida real!"
+"empresa pode ajudar — no Webdoo, não na vida real!"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_groups__comment
@@ -14369,34 +14365,34 @@ msgstr "Licença proprietária do Odoo v1.0"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"O Odoo ajuda você a rastrear facilmente todas as atividades relacionadas a "
+"O Webdoo ajuda você a rastrear facilmente todas as atividades relacionadas a "
 "um cliente."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
-msgid "Odoo helps you easily track all activities related to a vendor."
+msgid "Webdoo helps you easily track all activities related to a vendor."
 msgstr ""
-"O Odoo ajuda você a rastrear facilmente todas as atividades relacionadas a "
+"O Webdoo ajuda você a rastrear facilmente todas as atividades relacionadas a "
 "um fornecedor."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_form
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr ""
-"O Odoo ajuda você a rastrear todas as atividades relacionadas aos seus "
+"O Webdoo ajuda você a rastrear todas as atividades relacionadas aos seus "
 "contatos."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing a scheduled action.\n"
+"Webdoo is currently processing a scheduled action.\n"
 "Module operations are not possible at this time, please try again later or "
 "contact your system administrator."
 msgstr ""
-"O Odoo está processando uma ação agendada.\n"
+"O Webdoo está processando uma ação agendada.\n"
 "As operações do módulo não são possíveis neste momento, tente novamente mais "
 "tarde ou entre em contato com o administrador do sistema."
 
@@ -14404,10 +14400,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing another module operation.\n"
+"Webdoo is currently processing another module operation.\n"
 "Please try again later or contact your system administrator."
 msgstr ""
-"O Odoo está processando outra operação de módulo no momento.\n"
+"O Webdoo está processando outra operação de módulo no momento.\n"
 "Tente novamente mais tarde ou entre em contato com o administrador do "
 "sistema."
 
@@ -14415,25 +14411,25 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
 msgid ""
-"Odoo is unable to merge the generated PDFs because of %(num_errors)s "
+"Webdoo is unable to merge the generated PDFs because of %(num_errors)s "
 "corrupted file(s)"
 msgstr ""
-"O Odoo não conseguiu mesclar os PDFs gerados devido a %(num_errors)s "
-"arquivo(s) corrompido(s)"
+"O Webdoo não conseguiu mesclar os PDFs gerados devido a %(num_errors)s arquivo"
+"(s) corrompido(s)"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
-msgid "Odoo is unable to merge the generated PDFs."
+msgid "Webdoo is unable to merge the generated PDFs."
 msgstr "Não foi possível mesclar os PDFs gerados."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_sequence__padding
 msgid ""
-"Odoo will automatically adds some '0' on the left of the 'Next Number' to "
+"Webdoo will automatically adds some '0' on the left of the 'Next Number' to "
 "get the required padding size."
 msgstr ""
-"O Odoo adicionará alguns '0' automaticamente a esquerda do 'Próximo número' "
+"O Webdoo adicionará alguns '0' automaticamente a esquerda do 'Próximo número' "
 "para ficar do tamanho correto."
 
 #. module: base
@@ -15635,11 +15631,11 @@ msgstr "Usuários do portal"
 msgid ""
 "Portal members have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups."
+"                They usually do not belong to the usual Webdoo groups."
 msgstr ""
 "Membros do portal têm direitos de acesso específicos (tais como regras de "
 "registro e menus restritos).\n"
-"Eles geralmente não pertencem aos grupos Odoo habituais."
+"Eles geralmente não pertencem aos grupos Webdoo habituais."
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__report_paperformat__orientation__portrait
@@ -15950,12 +15946,12 @@ msgstr "Usuário público"
 msgid ""
 "Public users have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups.\n"
+"                They usually do not belong to the usual Webdoo groups.\n"
 "                This makes group restrictions more convenient."
 msgstr ""
 "Os usuários públicos têm direitos de acesso específicos (como regras de "
 "registro e menus restritos).\n"
-"Eles geralmente não pertencem aos grupos Odoo habituais.\n"
+"Eles geralmente não pertencem aos grupos Webdoo habituais.\n"
 "Isso torna as restrições de grupo mais convenientes."
 
 #. module: base
@@ -16395,8 +16391,8 @@ msgstr "Usuário relacionado"
 msgid ""
 "Related field \"%(related_field)s\" does not have comodel \"%(comodel)s\""
 msgstr ""
-"Campo relacionado \"%(related_field)s\" não possui um comodelo \"%"
-"(comodel)s\""
+"Campo relacionado \"%(related_field)s\" não possui um comodelo \"%(comodel)"
+"s\""
 
 #. module: base
 #. odoo-python
@@ -17345,8 +17341,7 @@ msgstr "O marcador de busca pode conter apenas um painel de busca"
 #. odoo-python
 #: code:addons/base/models/ir_ui_view.py:0
 msgid "Searchpanel item with select multi cannot have a domain."
-msgstr ""
-"O item do painel de busca com seleção múltipla não pode ter um domínio."
+msgstr "O item do painel de busca com seleção múltipla não pode ter um domínio."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_company__secondary_color
@@ -17402,14 +17397,14 @@ msgid ""
 "Select the list of fields used to search for\n"
 "                            duplicated records. If you select several "
 "fields,\n"
-"                            Odoo will propose you to merge only those "
+"                            Webdoo will propose you to merge only those "
 "having\n"
 "                            all these fields in common. (not one of the "
 "fields)."
 msgstr ""
 "Selecione a lista de campos usados para procurar \n"
 "registros duplicados. Se você selecionar vários campos,\n"
-"o Odoo proporá que você mescle apenas aqueles que tenham \n"
+"o Webdoo proporá que você mescle apenas aqueles que tenham \n"
 "todos esses campos em comum. (não um dos campos)."
 
 #. module: base
@@ -19715,8 +19710,8 @@ msgid ""
 "to (soft) reset a broken view."
 msgstr ""
 "Este campo salvará o ʻarch_db` atual antes de escrever nele.\n"
-"                                                                         Útil "
-"para redefinir (suavemente) uma visualização quebrada."
+"                                                                         "
+"Útil para redefinir (suavemente) uma visualização quebrada."
 
 #. module: base
 #. odoo-python
@@ -19737,8 +19732,8 @@ msgid ""
 "file encoding, please be sure to view and edit\n"
 "                               using the same encoding."
 msgstr ""
-"Este arquivo foi gerado usando a codificação universal de arquivo "
-"<strong>Unicode/UTF-8</strong>; certifique-se de visualizar e editar\n"
+"Este arquivo foi gerado usando a codificação universal de arquivo <strong>"
+"Unicode/UTF-8</strong>; certifique-se de visualizar e editar\n"
 "usando a mesma codificação."
 
 #. module: base
@@ -19972,9 +19967,8 @@ msgid ""
 "remaining=task_remaining_count)</code>"
 msgstr ""
 "Para notificar o progresso da chamada CRON e reativar uma chamada se houver "
-"tarefas restantes, use "
-"<code>env['ir.cron']._notify_progress(done=task_done_count, "
-"remaining=task_remaining_count)</code>"
+"tarefas restantes, use <code>env['ir.cron']._notify_progress"
+"(done=task_done_count, remaining=task_remaining_count)</code>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -20674,8 +20668,8 @@ msgstr "Valor desconhecido '%s' para o campo booleano '%%(field)s'"
 msgid ""
 "Unrecognized extension: must be one of .csv, .po, or .tgz (received .%s)."
 msgstr ""
-"Extensão não reconhecida. Deve ser uma destas: .csv, .po, ou .tgz (recebeu ."
-"%s)."
+"Extensão não reconhecida. Deve ser uma destas: .csv, .po, ou .tgz (recebeu "
+".%s)."
 
 #. module: base
 #. odoo-python
@@ -20688,8 +20682,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/domains.py:0
 msgid "Unsupported operator on %(field_label)s %(model_label)s in %(domain)s"
-msgstr ""
-"Operador não suportado em %(field_label)s %(model_label)s em %(domain)s"
+msgstr "Operador não suportado em %(field_label)s %(model_label)s em %(domain)s"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_data_search
@@ -21340,10 +21333,10 @@ msgstr "Visualizações"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_ui_view
 msgid ""
-"Views allows you to personalize each view of Odoo. You can add new fields, "
+"Views allows you to personalize each view of Webdoo. You can add new fields, "
 "move fields, rename them or delete the ones that you do not need."
 msgstr ""
-"Visualizações permitem personalizar cada modo de visualização do Odoo. Você "
+"Visualizações permitem personalizar cada modo de visualização do Webdoo. Você "
 "pode adicionar novos campos, mover campos, renomear ou excluir os campos que "
 "você não precisa."
 
@@ -21863,8 +21856,8 @@ msgid ""
 "You are trying to install incompatible modules in category \"%(category)s\":%"
 "(module_list)s"
 msgstr ""
-"Você está tentando instalar módulos incompatíveis na categoria \"%"
-"(category)s\":%(module_list)s"
+"Você está tentando instalar módulos incompatíveis na categoria \"%(category)"
+"s\":%(module_list)s"
 
 #. module: base
 #. odoo-python
@@ -21913,10 +21906,10 @@ msgstr ""
 #: code:addons/base/models/res_users.py:0
 msgid ""
 "You can not remove the admin user as it is used internally for resources "
-"created by Odoo (updates, module installation, ...)"
+"created by Webdoo (updates, module installation, ...)"
 msgstr ""
 "Não é possível remover o usuário administrador, pois ele é usado "
-"internamente para recursos criados pelo Odoo (atualizações, instalação de "
+"internamente para recursos criados pelo Webdoo (atualizações, instalação de "
 "módulos etc.)."
 
 #. module: base
@@ -21981,10 +21974,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_lang.py:0
 msgid ""
-"You cannot archive the language in which Odoo was setup as it is used by "
+"You cannot archive the language in which Webdoo was setup as it is used by "
 "automated processes."
 msgstr ""
-"Você não pode arquivar o idioma no qual o Odoo foi configurado, pois ele é "
+"Você não pode arquivar o idioma no qual o Webdoo foi configurado, pois ele é "
 "usado por processos automatizados."
 
 #. module: base
@@ -21995,8 +21988,8 @@ msgid ""
 "they are still used in the following case(s):\n"
 "%(usage_details)s"
 msgstr ""
-"Não é possível arquivar esses servidores de envio de e-mail (%"
-"(server_usage)s) porque eles ainda são usados nos seguintes casos:\n"
+"Não é possível arquivar esses servidores de envio de e-mail (%(server_usage)"
+"s) porque eles ainda são usados nos seguintes casos:\n"
 "%(usage_details)s"
 
 #. module: base
@@ -22579,8 +22572,8 @@ msgstr "ex., https://maker.ifttt.com/use/..."
 #: model_terms:ir.ui.view,arch_db:base.view_company_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_address_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
-msgid "e.g. https://www.odoo.com"
-msgstr "ex.: https://www.odoo.com"
+msgid "e.g. https://www.example.com"
+msgstr "ex.: https://www.example.com"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view

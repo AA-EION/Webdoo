@@ -1,0 +1,517 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_mcp",
+ "version": "20.0.1.0.0",
+ "models": {
+  "ir.http": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.mcp.call": {
+   "fields": {
+    "client_id": {
+     "relation": "webdoo.mcp.oauth.client",
+     "store": true,
+     "type": "many2one"
+    },
+    "date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "duration_ms": {
+     "store": true,
+     "type": "integer"
+    },
+    "error": {
+     "store": true,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "ok": {
+     "store": true,
+     "type": "boolean"
+    },
+    "tool": {
+     "store": true,
+     "type": "char"
+    },
+    "user_id": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.mcp.oauth.client": {
+   "fields": {
+    "active": {
+     "store": true,
+     "type": "boolean"
+    },
+    "client_id": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "last_used": {
+     "store": true,
+     "type": "datetime"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "redirect_uris": {
+     "required": true,
+     "store": true,
+     "type": "text"
+    },
+    "registered_dynamically": {
+     "store": true,
+     "type": "boolean"
+    },
+    "software": {
+     "store": true,
+     "type": "char"
+    },
+    "token_ids": {
+     "relation": "webdoo.mcp.token",
+     "store": true,
+     "type": "one2many"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.mcp.oauth.code": {
+   "fields": {
+    "client_id": {
+     "relation": "webdoo.mcp.oauth.client",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "code_challenge": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "code_hash": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "expires": {
+     "required": true,
+     "store": true,
+     "type": "datetime"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "redirect_uri": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "resource": {
+     "store": true,
+     "type": "char"
+    },
+    "user_id": {
+     "relation": "res.users",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.mcp.policy": {
+   "fields": {
+    "active": {
+     "store": true,
+     "type": "boolean"
+    },
+    "all_tools": {
+     "store": true,
+     "type": "boolean"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "gate_code": {
+     "store": true,
+     "type": "boolean"
+    },
+    "gate_files": {
+     "store": true,
+     "type": "boolean"
+    },
+    "gate_irreversible": {
+     "store": true,
+     "type": "boolean"
+    },
+    "gate_secrets": {
+     "store": true,
+     "type": "boolean"
+    },
+    "gate_users": {
+     "store": true,
+     "type": "boolean"
+    },
+    "group_ids": {
+     "relation": "res.groups",
+     "store": true,
+     "type": "many2many"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "readonly_only": {
+     "store": true,
+     "type": "boolean"
+    },
+    "sequence": {
+     "store": true,
+     "type": "integer"
+    },
+    "tool_ids": {
+     "relation": "webdoo.mcp.tool",
+     "store": true,
+     "type": "many2many"
+    },
+    "user_ids": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2many"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.mcp.token": {
+   "fields": {
+    "client_id": {
+     "relation": "webdoo.mcp.oauth.client",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "expires": {
+     "required": true,
+     "store": true,
+     "type": "datetime"
+    },
+    "family": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "kind": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "revoked": {
+     "store": true,
+     "type": "boolean"
+    },
+    "token_hash": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "used": {
+     "store": true,
+     "type": "boolean"
+    },
+    "user_id": {
+     "relation": "res.users",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.mcp.tool": {
+   "fields": {
+    "active": {
+     "store": true,
+     "type": "boolean"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "description": {
+     "store": true,
+     "type": "text"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "gates": {
+     "store": true,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "module": {
+     "store": true,
+     "type": "char"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "readonly": {
+     "store": true,
+     "type": "boolean"
+    },
+    "title": {
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "webdoo_mcp.access_webdoo_mcp_call_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_mcp.access_webdoo_mcp_oauth_client_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_mcp.access_webdoo_mcp_policy_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_mcp.access_webdoo_mcp_token_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_mcp.access_webdoo_mcp_tool_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_mcp.action_webdoo_mcp_call": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_mcp.action_webdoo_mcp_oauth_client": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_mcp.action_webdoo_mcp_policy": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_mcp.action_webdoo_mcp_tool": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_mcp.menu_webdoo_mcp": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_mcp.menu_webdoo_mcp_call": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_mcp.menu_webdoo_mcp_oauth_client": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_mcp.menu_webdoo_mcp_policy": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_mcp.menu_webdoo_mcp_tool": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_mcp.oauth_consent": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_mcp.oauth_error": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_mcp.param_allow_dynamic_registration": {
+   "model": "ir.config_parameter",
+   "noupdate": true
+  },
+  "webdoo_mcp.policy_administrators": {
+   "model": "webdoo.mcp.policy",
+   "noupdate": true
+  },
+  "webdoo_mcp.policy_internal_users": {
+   "model": "webdoo.mcp.policy",
+   "noupdate": true
+  },
+  "webdoo_mcp.policy_portal_users": {
+   "model": "webdoo.mcp.policy",
+   "noupdate": true
+  },
+  "webdoo_mcp.webdoo_mcp_call_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_mcp.webdoo_mcp_oauth_client_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_mcp.webdoo_mcp_policy_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_mcp.webdoo_mcp_policy_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_mcp.webdoo_mcp_tool_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

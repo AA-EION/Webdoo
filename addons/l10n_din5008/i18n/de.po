@@ -371,8 +371,8 @@ msgstr ""
 
 #. module: l10n_din5008
 #: model:ir.module.module,description:base.module_l10n_din5008
-msgid "This is the base module that defines the DIN 5008 standard in Odoo."
-msgstr "Dies ist das Basismodul, das den DIN-5008-Standard in Odoo definiert."
+msgid "This is the base module that defines the DIN 5008 standard in Webdoo."
+msgstr "Dies ist das Basismodul, das den DIN-5008-Standard in Webdoo definiert."
 
 #. module: l10n_din5008
 #: model_terms:ir.ui.view,arch_db:l10n_din5008.report_invoice_document

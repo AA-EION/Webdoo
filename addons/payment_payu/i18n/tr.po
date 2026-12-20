@@ -44,7 +44,7 @@ msgstr "Bir hata oluştu"
 
 #. module: payment_payu
 #: model_terms:ir.ui.view,arch_db:payment_payu.authorization_error
-msgid "An error occurred while linking your PayU account with Odoo."
+msgid "An error occurred while linking your PayU account with Webdoo."
 msgstr ""
 
 #. module: payment_payu

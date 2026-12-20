@@ -24,7 +24,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_l10n_dz
 msgid ""
 "\n"
-"This is the module to manage the accounting chart for Algeria in Odoo.\n"
+"This is the module to manage the accounting chart for Algeria in Webdoo.\n"
 "======================================================================\n"
 "This module applies to companies based in Algeria.\n"
 msgstr ""

@@ -1,10 +1,10 @@
 {
     'name': 'Base import',
     'description': """
-New extensible file import for Odoo
+New extensible file import for Webdoo
 ======================================
 
-Re-implement Odoo's file import system:
+Re-implement Webdoo's file import system:
 
 * Server side, the previous system forces most of the logic into the
   client which duplicates the effort (between clients), makes the

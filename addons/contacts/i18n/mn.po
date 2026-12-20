@@ -152,9 +152,9 @@ msgstr "Нутагшуулах"
 
 #. module: contacts
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr ""
-"Odoo нь харилцагчидтай холбоотой бүхий л үйл ажиллагааг бүртгэж, хянахад "
+"Webdoo нь харилцагчидтай холбоотой бүхий л үйл ажиллагааг бүртгэж, хянахад "
 "тусална."
 
 #. module: contacts

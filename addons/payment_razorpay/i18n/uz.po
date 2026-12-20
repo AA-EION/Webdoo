@@ -51,8 +51,8 @@ msgstr "Xatolik yuz berdi"
 #. module: payment_razorpay
 #: model_terms:ir.ui.view,arch_db:payment_razorpay.authorization_error
 #, fuzzy
-msgid "An error occurred while linking your Razorpay account with Odoo."
-msgstr "Razorpay hisobingizni Odoo bilan bog‘lashda xatolik yuz berdi."
+msgid "An error occurred while linking your Razorpay account with Webdoo."
+msgstr "Razorpay hisobingizni Webdoo bilan bog‘lashda xatolik yuz berdi."
 
 #. module: payment_razorpay
 #: model_terms:ir.ui.view,arch_db:payment_razorpay.payment_provider_form_razorpay
@@ -371,7 +371,7 @@ msgstr "Bu provayder Razorpay hisobingizga ulangan."
 #. odoo-python
 #: code:addons/payment_razorpay/models/payment_transaction.py:0
 #, fuzzy
-msgid "Transactions processed by Razorpay can't be manually voided from Odoo."
+msgid "Transactions processed by Razorpay can't be manually voided from Webdoo."
 msgstr ""
 "Razorpay tomonidan amalga oshirilgan operatsiyalarni Odoodan qo‘lda bekor "
 "qilib bo‘lmaydi."

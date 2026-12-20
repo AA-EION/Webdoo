@@ -1,0 +1,298 @@
+# Translation of Webdoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_backend
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webdoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 12:15+0000\n"
+"PO-Revision-Date: 2026-12-16 12:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_backend
+#: model:ir.module.module,description:base.module_webdoo_backend
+msgid ""
+"\n"
+"The backend of Webdoo is about the website:\n"
+"\n"
+"* The first screen is a website dashboard: publishing state, visits of the\n"
+"  week, most visited pages, new form submissions, orders when the shop is\n"
+"  installed, pending updates, the AI engine and its tasks.\n"
+"* No chat, channels, meetings or calls: the Discuss app is hidden and chats or\n"
+"  channels cannot be created. The chatter of records (notes, messages to\n"
+"  customers, the inbox) stays.\n"
+"* Nothing points to apps that Webdoo does not ship: Settings hide the options\n"
+"  that would install them, and the website's \"New\" menu and link suggestions\n"
+"  only offer apps that exist.\n"
+"* No call home: Odoo's weekly publisher warranty message (database id, users,\n"
+"  apps, company contact) is never sent.\n"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "% vs previous week"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "AI engine"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "AI tasks are waiting for your agent."
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "All visits"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Backups"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Change"
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_discuss_channel_member
+msgid "Channel Member"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-python
+#: code:addons/webdoo_backend/models/discuss_channel.py:0
+msgid "Chat, channels and calls are not available in Webdoo."
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Check"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Choose the AI engine"
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Counted without cookies."
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.actions.client,name:webdoo_backend.action_webdoo_dashboard
+#: model:ir.ui.menu,name:webdoo_backend.menu_webdoo_dashboard
+msgid "Dashboard"
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_discuss_channel
+msgid "Discussion Channel"
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.model.fields,field_description:webdoo_backend.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:webdoo_backend.field_discuss_channel_member__display_name
+#: model:ir.model.fields,field_description:webdoo_backend.field_ir_module_module__display_name
+#: model:ir.model.fields,field_description:webdoo_backend.field_publisher_warranty_contract__display_name
+#: model:ir.model.fields,field_description:webdoo_backend.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:webdoo_backend.field_webdoo_dashboard__display_name
+#: model:ir.model.fields,field_description:webdoo_backend.field_website__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Edit the website"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Everything is up to date."
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.model.fields,field_description:webdoo_backend.field_discuss_channel__id
+#: model:ir.model.fields,field_description:webdoo_backend.field_discuss_channel_member__id
+#: model:ir.model.fields,field_description:webdoo_backend.field_ir_module_module__id
+#: model:ir.model.fields,field_description:webdoo_backend.field_publisher_warranty_contract__id
+#: model:ir.model.fields,field_description:webdoo_backend.field_res_config_settings__id
+#: model:ir.model.fields,field_description:webdoo_backend.field_webdoo_dashboard__id
+#: model:ir.model.fields,field_description:webdoo_backend.field_website__id
+msgid "ID"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Last backup:"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Maintenance"
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_ir_module_module
+msgid "Module"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Most visited pages"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "New form submissions"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "No visits yet this week."
+msgstr ""
+
+#. module: webdoo_backend
+#: model_terms:ir.ui.view,arch_db:webdoo_backend.theme_view_search_origin
+msgid "Odoo design themes"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Orders, last 7 days"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Page views, last 7 days"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Pages"
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_publisher_warranty_contract
+msgid "Publisher Warranty Contract"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Review"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "See them"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Settings"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Site health:"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Visitors, last 7 days"
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.module.module,shortdesc:base.module_webdoo_backend
+msgid "Webdoo Backend"
+msgstr ""
+
+#. module: webdoo_backend
+#: model_terms:ir.ui.view,arch_db:webdoo_backend.theme_view_search_origin
+msgid "Webdoo themes"
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_website
+msgid "Website"
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.model,name:webdoo_backend.model_webdoo_dashboard
+msgid "Website dashboard"
+msgstr ""
+
+#. module: webdoo_backend
+#: model:ir.module.module,summary:base.module_webdoo_backend
+msgid "Website dashboard as the first screen, no chat or calls"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "Where visitors come from"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "issues to fix."
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "module updates ready."
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "not published"
+msgstr ""
+
+#. module: webdoo_backend
+#. odoo-javascript
+#: code:addons/webdoo_backend/static/src/dashboard/dashboard.xml:0
+msgid "this week"
+msgstr ""

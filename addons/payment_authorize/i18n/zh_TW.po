@@ -311,7 +311,7 @@ msgstr "只用於向 Authorize.Net 識別該帳戶的識別碼"
 #. module: payment_authorize
 #: model:ir.model.fields,help:payment_authorize.field_payment_provider__authorize_client_key
 msgid ""
-"The public client key. To generate directly from Odoo or from Authorize.Net "
+"The public client key. To generate directly from Webdoo or from Authorize.Net "
 "backend."
 msgstr "客戶公鑰。直接從Odoo或從Authorize.Net後端產生。"
 

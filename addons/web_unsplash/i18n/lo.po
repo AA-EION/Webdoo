@@ -76,11 +76,11 @@ msgstr "ຂໍ້ຜິດພາດ: ບໍ່ຮູ້ຈັກ URL ແຈ້�
 #: model:ir.module.module,description:base.module_web_unsplash
 msgid ""
 "Explore the free high-resolution image library of Unsplash.com and find "
-"images to use in Odoo. An Unsplash search bar is added to the image library "
+"images to use in Webdoo. An Unsplash search bar is added to the image library "
 "modal."
 msgstr ""
 "ສຳຫຼວດຄັງຮູບພາບຄວາມລະອຽດສູງແບບບໍ່ເສຍຄ່າຂອງ Unsplash.com ແລະ ຊອກຫາຮູບພາບເພື່ອນຳໃຊ້ໃນ "
-"Odoo. ແຖບຄົ້ນຫາ Unsplash ໄດ້ຖືກເພີ່ມໃສ່ໃນໜ້າຕ່າງຄັງຮູບພາບແລ້ວ."
+"Webdoo. ແຖບຄົ້ນຫາ Unsplash ໄດ້ຖືກເພີ່ມໃສ່ໃນໜ້າຕ່າງຄັງຮູບພາບແລ້ວ."
 
 #. module: web_unsplash
 #: model:ir.module.module,summary:base.module_web_unsplash

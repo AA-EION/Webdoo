@@ -19,6 +19,8 @@ MANIFEST_KEYS = {
     *_DEFAULT_MANIFEST,
     # unused "informative" keys
     'contributors', 'maintainer', 'url',
+    # Webdoo: release source and supported releases (doc/webdoo/module-guidelines.md)
+    'webdoo',
     # for odoo apps store
     'price', 'currency', 'support', 'live_test_url',
 }

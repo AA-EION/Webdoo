@@ -222,9 +222,9 @@ msgstr "ID"
 #, fuzzy
 msgid ""
 "If a webhook is enabled on your Stripe account, this signing secret must be "
-"set to authenticate the messages sent from Stripe to Odoo."
+"set to authenticate the messages sent from Stripe to Webdoo."
 msgstr ""
-"Agar Stripe hisobingizda webhook yoqilgan bo‘lsa, Stripe'dan Odoo‘ga "
+"Agar Stripe hisobingizda webhook yoqilgan bo‘lsa, Stripe'dan Webdoo‘ga "
 "yuborilgan xabarlarni autentifikatsiya qilish uchun ushbu imzolash siri "
 "o‘rnatilishi kerak."
 

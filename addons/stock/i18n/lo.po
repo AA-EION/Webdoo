@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~19.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 17:36+0000\n"
-"PO-Revision-Date: 2026-10-17 16:33+0000\n"
+"POT-Creation-Date: 2026-12-11 17:36+0000\n"
+"PO-Revision-Date: 2026-12-07 04:28+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://translate.odoo.com/projects/odoo-20/stock/lo/>\n"
 "Language: lo\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock
 #. odoo-python
@@ -2066,8 +2066,8 @@ msgstr "ນ້ຳໜັກລວມ"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.ir_module_module_action_delivery_provider_modules
-msgid "Buy Odoo Enterprise now to get more providers."
-msgstr "ຊື້ Odoo Enterprise ດຽວນີ້ເພື່ອຮັບຜູ້ໃຫ້ບໍລິການເພີ່ມເຕີມ."
+msgid "Install a delivery module to get more providers."
+msgstr ""
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__product_template__store_by__lot
@@ -3133,10 +3133,10 @@ msgstr "ເສັ້ນທາງເລີ່ມຕົ້ນຜ່ານສາງ
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_orderpoint
 msgid ""
-"Define a minimum stock rule so that Odoo automatically creates requests for "
+"Define a minimum stock rule so that Webdoo automatically creates requests for "
 "quotations or confirmed manufacturing orders to resupply your stock."
 msgstr ""
-"ກຳນົດກົດລະບຽບສະຕັອກຕໍ່າສຸດເພື່ອໃຫ້ Odoo ສ້າງໃບສະເໜີລາຄາ ຫຼື "
+"ກຳນົດກົດລະບຽບສະຕັອກຕໍ່າສຸດເພື່ອໃຫ້ Webdoo ສ້າງໃບສະເໜີລາຄາ ຫຼື "
 "ໃບສັ່ງຜະລິດທີ່ຢືນຢັນແລ້ວໂດຍອັດຕະໂນມັດເພື່ອເຕີມສະຕັອກຂອງທ່ານ."
 
 #. module: stock
@@ -3148,13 +3148,13 @@ msgstr "ກຳນົດສາງໃໝ່"
 #: model_terms:ir.actions.act_window,help:stock.action_location_form
 msgid ""
 "Define your locations to reflect your warehouse structure and\n"
-"            organization. Odoo is able to manage physical locations\n"
+"            organization. Webdoo is able to manage physical locations\n"
 "            (warehouses, shelves, bin, etc), partner locations (customers,\n"
 "            vendors) and virtual locations which are the counterpart of\n"
 "            the stock operations like the manufacturing orders\n"
 "            consumptions, inventories, etc."
 msgstr ""
-"ກຳນົດສະຖານທີ່ຂອງທ່ານເພື່ອສະທ້ອນເຖິງໂຄງສ້າງສາງ ແລະ ການຈັດຕັ້ງຂອງທ່ານ. Odoo "
+"ກຳນົດສະຖານທີ່ຂອງທ່ານເພື່ອສະທ້ອນເຖິງໂຄງສ້າງສາງ ແລະ ການຈັດຕັ້ງຂອງທ່ານ. Webdoo "
 "ສາມາດຈັດການສະຖານທີ່ທາງກາຍະພາບ (ສາງ, ຊັ້ນວາງ, ກະຕ່າ, ແລະອື່ນໆ), ສະຖານທີ່ຄູ່ຮ່ວມງານ (ລູກຄ້າ, "
 "ຜູ້ສະໜອງ) ແລະ ສະຖານທີ່ສະເໝືອນ ເຊິ່ງເປັນຄູ່ຮ່ວມຂອງການດຳເນີນງານສະຕັອກ ເຊັ່ນ: "
 "ການຊົມໃຊ້ໃນໃບສັ່ງຜະລິດ, ການກວດນັບສະຕັອກ, ແລະອື່ນໆ."
@@ -3810,12 +3810,12 @@ msgstr "ເປີດໃຊ້ງານການໂອນແບບຊຸດ (Batc
 #. module: stock
 #: model_terms:digest.tip,tip_description:stock.digest_tip_stock_0
 msgid ""
-"Enjoy a quick-paced experience with the Odoo barcode app. It is blazing fast "
+"Enjoy a quick-paced experience with the Webdoo barcode app. It is blazing fast "
 "and works even without a stable internet connection. It supports all flows: "
 "inventory adjustments, batch picking, moving lots or pallets, low inventory "
 "checks, etc. Go to the \"Apps\" menu to activate the barcode interface."
 msgstr ""
-"ເພີດເພີນໄປກັບປະສົບການທີ່ວ່ອງໄວກັບແອັບບາໂຄດຂອງ Odoo. ມັນໄວຫຼາຍ ແລະ "
+"ເພີດເພີນໄປກັບປະສົບການທີ່ວ່ອງໄວກັບແອັບບາໂຄດຂອງ Webdoo. ມັນໄວຫຼາຍ ແລະ "
 "ເຮັດວຽກໄດ້ເຖິງແມ່ນວ່າບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດທີ່ໝັ້ນຄົງ. ມັນຮອງຮັບທຸກຂັ້ນຕອນ: ການປັບປຸງສະຕັອກ, "
 "ການເກັບສິນຄ້າເປັນຊຸດ, ການເຄື່ອນຍ້າຍລັອດ ຫຼື ພາເລັດ, ການກວດສອບສະຕັອກຕໍ່າ, ແລະອື່ນໆ. ໄປທີ່ເມນູ "
 "\"ແອັບ\" ເພື່ອເປີດໃຊ້ງານອິນເຕີເຟສບາໂຄດ."
@@ -3845,14 +3845,14 @@ msgstr ""
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_location_form
 msgid ""
-"Every stock operation in Odoo moves the products from one\n"
+"Every stock operation in Webdoo moves the products from one\n"
 "            location to another one.  For instance, if you receive products\n"
-"            from a vendor, Odoo will move products from the Vendor\n"
+"            from a vendor, Webdoo will move products from the Vendor\n"
 "            location to the Stock location. Each report can be performed on\n"
 "            physical, partner or virtual locations."
 msgstr ""
-"ທຸກການດຳເນີນງານສະຕັອກໃນ Odoo ຈະຍ້າຍສິນຄ້າຈາກສະຖານທີ່ໜຶ່ງໄປຫາອີກສະຖານທີ່ໜຶ່ງ. ຕົວຢ່າງ, "
-"ຖ້າທ່ານຮັບສິນຄ້າຈາກຜູ້ສະໜອງ, Odoo ຈະຍ້າຍສິນຄ້າຈາກສະຖານທີ່ຜູ້ສະໜອງໄປຫາສະຖານທີ່ສະຕັອກ. "
+"ທຸກການດຳເນີນງານສະຕັອກໃນ Webdoo ຈະຍ້າຍສິນຄ້າຈາກສະຖານທີ່ໜຶ່ງໄປຫາອີກສະຖານທີ່ໜຶ່ງ. ຕົວຢ່າງ, "
+"ຖ້າທ່ານຮັບສິນຄ້າຈາກຜູ້ສະໜອງ, Webdoo ຈະຍ້າຍສິນຄ້າຈາກສະຖານທີ່ຜູ້ສະໜອງໄປຫາສະຖານທີ່ສະຕັອກ. "
 "ແຕ່ລະບົດລາຍງານສາມາດດຳເນີນການໄດ້ໃນສະຖານທີ່ທາງກາຍະພາບ, ຄູ່ຮ່ວມງານ ຫຼື ສະຖານທີ່ສະເໝືອນ."
 
 #. module: stock
@@ -4571,75 +4571,75 @@ msgstr "ຜູ້ໃຊ້ສາມາດເຫັນຈຳນວນທີ່ຄ
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_delivery_slip
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the delivery slip "
+"If this checkbox is ticked, Webdoo will automatically print the delivery slip "
 "of a picking when it is validated."
 msgstr ""
-"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Odoo ຈະພິມໃບນຳສົ່ງສິນຄ້າຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ."
+"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Webdoo ຈະພິມໃບນຳສົ່ງສິນຄ້າຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_lot_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the lot/SN labels "
+"If this checkbox is ticked, Webdoo will automatically print the lot/SN labels "
 "of a picking when it is validated."
 msgstr ""
-"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Odoo ຈະພິມສະຫຼາກ ລັອດ/ເລກຊີຣີ ຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ."
+"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Webdoo ຈະພິມສະຫຼາກ ລັອດ/ເລກຊີຣີ ຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_package_label
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the package label "
+"If this checkbox is ticked, Webdoo will automatically print the package label "
 "when \"Put in Pack\" button is used."
-msgstr "ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Odoo ຈະພິມສະຫຼາກແພັກເກັດໂດຍອັດຕະໂນມັດເມື່ອໃຊ້ປຸ່ມ \"ຫຸ້ມຫໍ່\"."
+msgstr "ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Webdoo ຈະພິມສະຫຼາກແພັກເກັດໂດຍອັດຕະໂນມັດເມື່ອໃຊ້ປຸ່ມ \"ຫຸ້ມຫໍ່\"."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_packages
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the packages and "
+"If this checkbox is ticked, Webdoo will automatically print the packages and "
 "their contents of a picking when it is validated."
 msgstr ""
-"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Odoo ຈະພິມແພັກເກັດ ແລະ "
+"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Webdoo ຈະພິມແພັກເກັດ ແລະ "
 "ສິ່ງບັນຈຸພາຍໃນຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_product_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the product labels "
+"If this checkbox is ticked, Webdoo will automatically print the product labels "
 "of a picking when it is validated."
-msgstr "ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Odoo ຈະພິມສະຫຼາກສິນຄ້າຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ."
+msgstr "ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Webdoo ຈະພິມສະຫຼາກສິນຄ້າຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_reception_report_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the reception "
+"If this checkbox is ticked, Webdoo will automatically print the reception "
 "report labels of a picking when it is validated."
 msgstr ""
-"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Odoo "
+"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Webdoo "
 "ຈະພິມສະຫຼາກບົດລາຍງານການຮັບສິນຄ້າຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_reception_report
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the reception "
+"If this checkbox is ticked, Webdoo will automatically print the reception "
 "report of a picking when it is validated and has assigned moves."
 msgstr ""
-"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Odoo "
+"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Webdoo "
 "ຈະພິມບົດລາຍງານການຮັບສິນຄ້າຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ ແລະ "
 "ມີການເຄື່ອນຍ້າຍທີ່ໄດ້ຮັບມອບໝາຍ."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_return_slip
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the return slip of "
+"If this checkbox is ticked, Webdoo will automatically print the return slip of "
 "a picking when it is validated."
-msgstr "ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Odoo ຈະພິມໃບສົ່ງຄືນຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ."
+msgstr "ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Webdoo ຈະພິມໃບສົ່ງຄືນຂອງການເກັບສິນຄ້າໂດຍອັດຕະໂນມັດເມື່ອມັນຖືກຢືນຢັນ."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_show_allocation_report
 msgid ""
-"If this checkbox is ticked, Odoo will automatically show the allocation "
+"If this checkbox is ticked, Webdoo will automatically show the allocation "
 "report (if there are moves to allocate to) when validating."
 msgstr ""
-"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Odoo ຈະສະແດງບົດລາຍງານການຈັດສັນໂດຍອັດຕະໂນມັດ "
+"ຖ້າໝາຍຕິກເອົາຫ້ອງນີ້, Webdoo ຈະສະແດງບົດລາຍງານການຈັດສັນໂດຍອັດຕະໂນມັດ "
 "(ຖ້າມີການເຄື່ອນຍ້າຍທີ່ຈະຈັດສັນໃຫ້) ເມື່ອຢືນຢັນ."
 
 #. module: stock
@@ -6601,14 +6601,14 @@ msgstr "ຕຸລາ"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
 msgid ""
-"Odoo opens a PDF preview by default. If you (Enterprise users only) want to "
+"Webdoo opens a PDF preview by default. If you (Enterprise users only) want to "
 "print instantly,\n"
 "                                        install the IoT App on a computer "
 "that is on the same local network as the\n"
 "                                        barcode operator and configure the "
 "routing of the reports."
 msgstr ""
-"ຕາມຄ່າເລີ່ມຕົ້ນ Odoo ຈະເປີດສະແດງຕົວຢ່າງ PDF. ຖ້າທ່ານ (ສະເພາະຜູ້ໃຊ້ Enterprise) "
+"ຕາມຄ່າເລີ່ມຕົ້ນ Webdoo ຈະເປີດສະແດງຕົວຢ່າງ PDF. ຖ້າທ່ານ (ສະເພາະຜູ້ໃຊ້ Enterprise) "
 "ຕ້ອງການພິມທັນທີ,\n"
 "                                        ໃຫ້ຕິດຕັ້ງແອັບ IoT "
 "ເທິງຄອມພິວເຕີທີ່ຢູ່ໃນເຄືອຂ່າຍທ້ອງຖິ່ນດຽວກັນກັບ\n"
@@ -11606,6 +11606,7 @@ msgstr "ການໂອນທີ່ລໍຖ້າ"
 #: model:ir.model.fields,field_description:stock.field_stock_rule__warehouse_id
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse__name
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__warehouse_id
+#: model_terms:ir.ui.view,arch_db:stock.quant_search_view
 #: model_terms:ir.ui.view,arch_db:stock.replenishment_option_tree_view
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:stock.stock_reorder_report_search

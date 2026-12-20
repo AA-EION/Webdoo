@@ -17,9 +17,9 @@ import {
 import { Reactive } from "@web/core/utils/reactive";
 import { useLayoutEffect } from "@web/owl2/utils";
 
-import { CallPermissionDeniedDialog } from "@mail/discuss/call/common/call_permission_denied_dialog";
 import { monitorAudio } from "@mail/utils/common/media_monitoring";
 import { browser } from "@web/core/browser/browser";
+import { _t } from "@web/core/l10n/translation";
 import { makeDraggableHook } from "@web/core/utils/draggable_hook_builder_owl";
 import { useService } from "@web/core/utils/hooks";
 import { useDropdownState } from "@web/core/dropdown/dropdown_hooks";
@@ -508,8 +508,8 @@ export function useMicrophoneVolume() {
                 });
                 track = audioStream.getAudioTracks()[0];
             } catch {
-                store.env.services.dialog.add(CallPermissionDeniedDialog, {
-                    permissionType: "microphone",
+                store.env.services.notification.add(_t("Microphone access was denied."), {
+                    type: "warning",
                 });
                 return;
             }

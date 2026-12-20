@@ -1,0 +1,249 @@
+# Webdoo in a single file: one site per deploy, every image from ghcr.io.
+#
+#   docker compose -f webdoo-compose.yaml up -d
+#
+# Works as it is in Portainer (Stacks > Add stack > Web editor or Repository,
+# path deploy/webdoo-compose.yaml). No other file is needed: the secrets are
+# created on the first start in their own volume, and the orchestrator
+# configuration is written from the variables below.
+#
+# Variables (all optional; set them in a .env file or in Portainer):
+#   WEBDOO_INSTANCE  name of the site: lowercase letters and digits (webdoo)
+#   WEBDOO_VERSION   Webdoo release to install, pinned on purpose (20.0.N).
+#                    Required here; the copy attached to each release has it
+#                    set. Never "latest" or a bare series: the orchestrator
+#                    checks versions and migrations before moving the site,
+#                    and after that its own pinned version wins (see
+#                    doc/webdoo/releases.md).
+#   WEBDOO_PORT      published port (8069)
+#   WEBDOO_BIND      address to publish on (0.0.0.0; use 127.0.0.1 behind a
+#                    reverse proxy with TLS)
+#   WEBDOO_MEMORY, WEBDOO_CPUS, POSTGRES_MEMORY   resources (2g, 2, 1g)
+#   WEBDOO_AUTO_UPDATE   off (default), security or minor: apply updates of the
+#                    same series on their own; a new series never is
+#
+# The orchestrator always runs its latest release (pulled on every start, and
+# it updates itself once a day): it is the one that moves the site from
+# WEBDOO_VERSION to newer versions, from Settings > Webdoo.
+#
+# Master password of the site:
+#   docker run --rm -v webdoo_<instance>_secrets:/s:ro alpine cat /s/admin_password
+name: webdoo-${WEBDOO_INSTANCE:-webdoo}
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  # First start only: creates the secrets of the instance (kept in a volume).
+  secrets:
+    image: postgres:16-alpine
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+    labels:
+      webdoo.instance: ${WEBDOO_INSTANCE:-webdoo}
+      webdoo.role: setup
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 022
+        for name in db_password admin_password orchestrator_secret; do
+          if [ ! -s "/secrets/$$name" ]; then
+            head -c 48 /dev/urandom | base64 | tr -d '/+=\n' > "/secrets/$$name.tmp"
+            chmod 0444 "/secrets/$$name.tmp"
+            mv "/secrets/$$name.tmp" "/secrets/$$name"
+          fi
+        done
+        echo "secrets ready"
+    volumes:
+      - secrets:/secrets
+    network_mode: none
+
+  db:
+    image: postgres:16-alpine
+    container_name: webdoo-${WEBDOO_INSTANCE:-webdoo}-db
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      webdoo.instance: ${WEBDOO_INSTANCE:-webdoo}
+      webdoo.role: db
+    # Tunes memory to the container limit on every start (same as postgres-autotune.sh).
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        limit=$$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max)
+        [ "$$limit" = "max" ] && limit=$$(awk '/MemTotal/ {print $$2 * 1024}' /proc/meminfo)
+        mb=$$((limit / 1024 / 1024))
+        shared=$$((mb / 4)); [ "$$shared" -lt 32 ] && shared=32
+        cache=$$((mb * 3 / 4)); [ "$$cache" -lt 64 ] && cache=64
+        maint=$$((mb / 16)); [ "$$maint" -lt 32 ] && maint=32
+        work=$$((mb / 300)); [ "$$work" -lt 4 ] && work=4
+        exec docker-entrypoint.sh postgres \
+          -c shared_buffers="$${shared}MB" -c effective_cache_size="$${cache}MB" \
+          -c maintenance_work_mem="$${maint}MB" -c work_mem="$${work}MB" \
+          -c max_connections=100 -c listen_addresses='*'
+    environment:
+      POSTGRES_USER: webdoo
+      POSTGRES_DB: webdoo
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    shm_size: 256m
+    mem_limit: ${POSTGRES_MEMORY:-1g}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - secrets:/run/secrets:ro
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U webdoo -d webdoo"]
+      interval: 10s
+      retries: 10
+    depends_on:
+      secrets: {condition: service_completed_successfully}
+
+  web:
+    <<: *hardening
+    image: ghcr.io/aa-eion/webdoo:${WEBDOO_VERSION:?set WEBDOO_VERSION to a Webdoo release such as 20.0.1}
+    container_name: webdoo-${WEBDOO_INSTANCE:-webdoo}-web
+    labels:
+      webdoo.instance: ${WEBDOO_INSTANCE:-webdoo}
+      webdoo.role: web
+    environment:
+      WEBDOO_INSTANCE: ${WEBDOO_INSTANCE:-webdoo}
+      WEBDOO_ORCHESTRATOR_URL: http://orchestrator:8070
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: webdoo
+      DB_USER: webdoo
+      WEBDOO_RESERVE_MB: ${WEBDOO_RESERVE_MB:-256}
+    tmpfs: ["/tmp:size=512m"]
+    volumes:
+      - secrets:/run/secrets:ro
+      - data:/var/lib/webdoo/data
+      - modules:/var/lib/webdoo/modules:ro
+      - pydeps:/var/lib/webdoo/pydeps:ro
+      - outbox:/var/lib/webdoo/outbox
+    ports:
+      - "${WEBDOO_BIND:-0.0.0.0}:${WEBDOO_PORT:-8069}:8069"
+    mem_limit: ${WEBDOO_MEMORY:-2g}
+    cpus: ${WEBDOO_CPUS:-2}
+    networks: [internal, egress]
+    depends_on:
+      db: {condition: service_healthy}
+      orchestrator: {condition: service_healthy}
+
+  orchestrator:
+    <<: *hardening
+    image: ghcr.io/aa-eion/webdoo-orchestrator:latest
+    pull_policy: always
+    container_name: webdoo-${WEBDOO_INSTANCE:-webdoo}-orchestrator
+    labels:
+      webdoo.instance: ${WEBDOO_INSTANCE:-webdoo}
+      webdoo.role: orchestrator
+    environment:
+      WEBDOO_INSTANCE: ${WEBDOO_INSTANCE:-webdoo}
+      WEBDOO_VERSION: ${WEBDOO_VERSION:?set WEBDOO_VERSION to a Webdoo release such as 20.0.1}
+      WEBDOO_AUTO_UPDATE: ${WEBDOO_AUTO_UPDATE:-off}
+      WEBDOO_ORCHESTRATOR_CONFIG: /tmp/orchestrator.toml
+    # Writes its configuration from the variables, then starts.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        series=$$(echo "$$WEBDOO_VERSION" | cut -d. -f1-2)
+        # A release (20.0.N) is pinned by the orchestrator; a bare series is a development build.
+        if echo "$$WEBDOO_VERSION" | grep -Eq '^[0-9]{2}\.[0-9]\.[0-9]+$$'; then
+          version="$$WEBDOO_VERSION"; dev_image=""
+        else
+          version=""; dev_image="\"$$series\" = \"ghcr.io/aa-eion/webdoo:$$WEBDOO_VERSION\""
+        fi
+        cat > /tmp/orchestrator.toml <<EOF
+        instance = "$$WEBDOO_INSTANCE"
+        mode = "docker"
+        series = "$$series"
+        version = "$$version"
+        listen = "0.0.0.0:8070"
+        secret_file = "/run/secrets/orchestrator_secret"
+        health_url = "http://web:8069/web/health"
+        keep_backups = 10
+        backup_every_hours = 24
+        check_updates_hours = 24
+        auto_update = "$${WEBDOO_AUTO_UPDATE:-off}"
+
+        [postgres]
+        mode = "bundled"
+        host = "db"
+        port = 5432
+        user = "webdoo"
+        database = "webdoo"
+        password_file = "/run/secrets/db_password"
+
+        [docker]
+        host = "tcp://socket-proxy:2375"
+        web_container = "webdoo-$$WEBDOO_INSTANCE-web"
+        orchestrator_container = "webdoo-$$WEBDOO_INSTANCE-orchestrator"
+
+        [docker.images]
+        $$dev_image
+        EOF
+        exec python3 -m webdoo_orchestrator serve
+    tmpfs: ["/tmp:size=256m"]
+    volumes:
+      - secrets:/run/secrets:ro
+      - state:/var/lib/webdoo-orchestrator
+      - data:/var/lib/webdoo/data
+      - modules:/var/lib/webdoo/modules
+      - pydeps:/var/lib/webdoo/pydeps
+      - outbox:/var/lib/webdoo/outbox:ro
+    networks: [internal, docker-api, egress]
+    depends_on:
+      secrets: {condition: service_completed_successfully}
+      socket-proxy: {condition: service_started}
+
+  # Only access to Docker: containers and image pulls; no exec, volumes,
+  # networks or builds. The orchestrator only pulls Webdoo's own images
+  # (ghcr.io/aa-eion/webdoo, -upgrade, -orchestrator), checked in its code.
+  socket-proxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
+    container_name: webdoo-${WEBDOO_INSTANCE:-webdoo}-socket-proxy
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    labels:
+      webdoo.instance: ${WEBDOO_INSTANCE:-webdoo}
+      webdoo.role: socket-proxy
+    environment:
+      CONTAINERS: 1
+      POST: 1
+      ALLOW_START: 1
+      ALLOW_STOP: 1
+      ALLOW_RESTARTS: 0
+      EXEC: 0
+      IMAGES: 1
+      VOLUMES: 0
+      NETWORKS: 0
+      INFO: 0
+      BUILD: 0
+      SECRETS: 0
+      SYSTEM: 0
+    tmpfs: ["/run", "/tmp"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [docker-api]
+
+networks:
+  internal:
+    internal: true
+  docker-api:
+    internal: true
+  egress: {}
+
+volumes:
+  secrets: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_secrets"}
+  pgdata: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_pgdata"}
+  data: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_data"}
+  modules: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_modules"}
+  pydeps: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_pydeps"}
+  outbox: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_outbox"}
+  state: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_orchestrator"}

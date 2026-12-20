@@ -1,0 +1,213 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_usage",
+ "version": "20.0.1.0.0",
+ "models": {
+  "ir.attachment": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "res.users": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.usage": {
+   "fields": {
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "date": {
+     "required": true,
+     "store": true,
+     "type": "date"
+    },
+    "db_mb": {
+     "store": true,
+     "type": "float"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "filestore_mb": {
+     "store": true,
+     "type": "float"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "internal_users": {
+     "store": true,
+     "type": "integer"
+    },
+    "modules": {
+     "store": true,
+     "type": "integer"
+    },
+    "pages": {
+     "store": true,
+     "type": "integer"
+    },
+    "pageviews_30d": {
+     "store": true,
+     "type": "integer"
+    },
+    "portal_users": {
+     "store": true,
+     "type": "integer"
+    },
+    "visitors_30d": {
+     "store": true,
+     "type": "integer"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.usage.limit": {
+   "fields": {
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "current": {
+     "store": false,
+     "type": "float"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "hard": {
+     "store": true,
+     "type": "boolean"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "metric": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "ratio": {
+     "store": false,
+     "type": "float"
+    },
+    "value": {
+     "required": true,
+     "store": true,
+     "type": "float"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "website.page": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "webdoo_usage.access_webdoo_usage_limit_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_usage.access_webdoo_usage_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_usage.action_webdoo_usage": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_usage.action_webdoo_usage_limit": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_usage.ir_cron_webdoo_usage": {
+   "model": "ir.cron",
+   "noupdate": false
+  },
+  "webdoo_usage.ir_cron_webdoo_usage_ir_actions_server": {
+   "model": "ir.actions.server",
+   "noupdate": false
+  },
+  "webdoo_usage.menu_webdoo_usage": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_usage.menu_webdoo_usage_limit": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_usage.webdoo_usage_limit_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_usage.webdoo_usage_view_graph": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_usage.webdoo_usage_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

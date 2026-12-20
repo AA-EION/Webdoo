@@ -4,7 +4,7 @@
     'name': 'Tours',
     'category': 'Hidden',
     'description': """
-Odoo Web tours.
+Webdoo Web tours.
 ========================
 
 """,

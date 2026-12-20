@@ -14,19 +14,19 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-10-29 17:40+0000\n"
-"Last-Translator: Alina Lisnenko <alina.lisnenko@erp.co.ua>\n"
+"PO-Revision-Date: 2026-12-06 23:05+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-20/"
 "account/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
-"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
-"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
-"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 "
+"? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
+"14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % "
+"100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__type
@@ -78,7 +78,7 @@ msgid ""
 "\n"
 "Invoicing & Payments\n"
 "====================\n"
-"The specific and easy-to-use Invoicing system in Odoo allows you to keep "
+"The specific and easy-to-use Invoicing system in Webdoo allows you to keep "
 "track of your accounting, even when you are not an accountant. It provides "
 "an easy way to follow up on your vendors and customers.\n"
 "\n"
@@ -90,7 +90,7 @@ msgstr ""
 "\n"
 "Виставлення рахунків та платежі\n"
 "====================\n"
-"Спеціальна та проста у використанні система виставлення рахунків в Odoo "
+"Спеціальна та проста у використанні система виставлення рахунків в Webdoo "
 "дозволяє вам стежити за вашим бухгалтерським обліком, навіть якщо ви не "
 "бухгалтер. Вона забезпечує простий спосіб відстежувати ваших постачальників "
 "та клієнтів.\n"
@@ -399,10 +399,10 @@ msgstr ""
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid ""
-". The journal entries need to be computed by Odoo before being posted in "
+". The journal entries need to be computed by Webdoo before being posted in "
 "your company's currency."
 msgstr ""
-". Записи в журналі повинні бути обчислені Odoo, перш ніж їх опублікувати у "
+". Записи в журналі повинні бути обчислені Webdoo, перш ніж їх опублікувати у "
 "валюті вашої компанії."
 
 #. module: account
@@ -953,8 +953,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
 "'fixed'\">%</span>"
 msgstr ""
-"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
-"'fixed'\">%</span>"
+"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == 'fixed'\">"
+"%</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_form
@@ -1461,7 +1461,7 @@ msgid ""
 "                    <tr>\n"
 "                        <td align=\"center\">\n"
 "                            <table width=\"100%\" cellpadding=\"0\" "
-"cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+"cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 "                                <tr>\n"
 "                                    <td align=\"left\" style=\"padding-left: "
@@ -1472,7 +1472,7 @@ msgid ""
 "                                    </td>\n"
 "                                    <td align=\"right\" style=\"padding-"
 "right: 16px;\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height: 2em; object-fit: contain;"
 "\" class=\"align-baseline w-auto\">\n"
 "                                    </td>\n"
@@ -1600,7 +1600,7 @@ msgid ""
 "0.12);\">\n"
 "                    <tr>\n"
 "                        <td colspan=\"2\" style=\"background:linear-"
-"gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+"gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 "padding:38px;\">\n"
 "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 "border=\"0\" style=\"width:100%;\">\n"
@@ -1612,7 +1612,7 @@ msgid ""
 "                                        <t t-else=\"\">Incoming Bill</t>\n"
 "                                    </td>\n"
 "                                    <td align=\"right\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height:30px; width:92px; object-"
 "fit:contain;\">\n"
 "                                    </td>\n"
@@ -1785,7 +1785,7 @@ msgid ""
 "                                <a t-if=\"portal_url\" t-attf-"
 "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px 14px; "
 "padding:13px 30px; min-width:210px; background:linear-"
-"gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+"gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 "target=\"_blank\">\n"
 "                                    View on Portal\n"
@@ -5287,8 +5287,7 @@ msgstr "Змінити період"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment_register__writeoff_label
 msgid "Change label of the counterpart that will hold the payment difference"
-msgstr ""
-"Змініть мітку відповідного партнера, який буде містити різницю в оплаті"
+msgstr "Змініть мітку відповідного партнера, який буде містити різницю в оплаті"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_lock_exception__lock_date
@@ -6955,9 +6954,9 @@ msgstr "Приклад дати"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_financial_year_op__opening_date
 msgid ""
-"Date from which the accounting is managed in Odoo. It is the date of the "
+"Date from which the accounting is managed in Webdoo. It is the date of the "
 "opening entry."
-msgstr "Дата, з якої бухоблік ведеться в Odoo. Це дата відкриття журналу."
+msgstr "Дата, з якої бухоблік ведеться в Webdoo. Це дата відкриття журналу."
 
 #. module: account
 #. odoo-javascript
@@ -10715,9 +10714,8 @@ msgid ""
 "Invalid \"Zip Range\", You have to configure both \"From\" and \"To\" values "
 "for the zip range and \"To\" should be greater than \"From\"."
 msgstr ""
-"Недійсний «Діапазон поштового зв’язку». Ви повинні налаштувати значення "
-"«Від» і «До» для діапазону поштового зв’язку, а «До» має бути більше, ніж "
-"«Від»."
+"Недійсний «Діапазон поштового зв’язку». Ви повинні налаштувати значення «Від"
+"» і «До» для діапазону поштового зв’язку, а «До» має бути більше, ніж «Від»."
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
@@ -12342,7 +12340,7 @@ msgstr "Ручний запис"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__inbound_payment_method_line_ids
 msgid ""
-"Manual: Get paid by any method outside of Odoo.\n"
+"Manual: Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
@@ -12352,7 +12350,7 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Вручну: отримуйте оплату будь-яким способом за межами Odoo.\n"
+"Вручну: отримуйте оплату будь-яким способом за межами Webdoo.\n"
 "Провайдери платежів: у кожного провайдера платежів є власний спосіб оплати. "
 "Запитуйте транзакцію на картку завдяки платіжному токенові, збереженому "
 "партнером під час покупки або підписки онлайн.\n"
@@ -12365,24 +12363,24 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__outbound_payment_method_line_ids
 msgid ""
-"Manual: Pay by any method outside of Odoo.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Manual: Pay by any method outside of Webdoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit "
 "Transfer file to your bank. Module account_sepa is necessary.\n"
 msgstr ""
-"Вручну: Оплата будь-яким способом за межами Odoo.\n"
-"Чек: Сплачуйте рахунки чеками і друкуйте їх з Odoo.\n"
+"Вручну: Оплата будь-яким способом за межами Webdoo.\n"
+"Чек: Сплачуйте рахунки чеками і друкуйте їх з Webdoo.\n"
 "Кредитний переказ SEPA: Сплачуйте в зоні SEPA через подання файлу кредитного "
 "переказу SEPA до вашого банку. Потрібен модуль account_sepa.\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12397,11 +12395,11 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment_register__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12410,11 +12408,11 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Вручну: платіть або отримуйте гроші будь-яким способом за межами Odoo.\n"
+"Вручну: платіть або отримуйте гроші будь-яким способом за межами Webdoo.\n"
 "Провайдери платежів: у кожного постачальника платежів є власний спосіб "
 "оплати. Запит на транзакцію на картку завдяки платіжному токену, збереженому "
 "партнером під час покупки або підписки онлайн.\n"
-"Чек: оплачуйте рахунки чеком і роздрукуйте його з Odoo.\n"
+"Чек: оплачуйте рахунки чеком і роздрукуйте його з Webdoo.\n"
 "Груповий платіж: збирайте кілька чеків клієнтів одночасно, генеруючи та "
 "надсилаючи груповий платіж у свій банк. Необхідний модуль "
 "account_batch_payment.\n"
@@ -13509,27 +13507,27 @@ msgstr "Жовтень"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_report_expression__engine__domain
-msgid "Odoo Domain"
-msgstr "Домен Odoo"
+msgid "Webdoo Domain"
+msgstr "Домен Webdoo"
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
 #: model_terms:ir.actions.act_window,help:account.action_credit_statement_tree
 msgid ""
-"Odoo allows you to reconcile a transaction directly with\n"
+"Webdoo allows you to reconcile a transaction directly with\n"
 "                the related sale or purchase invoices."
 msgstr ""
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_customer
-msgid "Odoo helps you easily track all activities related to a customer."
-msgstr "Odoo допоможе вам легко відстежувати всі дії, пов'язані з клієнтом."
+msgid "Webdoo helps you easily track all activities related to a customer."
+msgstr "Webdoo допоможе вам легко відстежувати всі дії, пов'язані з клієнтом."
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier
-msgid "Odoo helps you easily track all activities related to a supplier."
+msgid "Webdoo helps you easily track all activities related to a supplier."
 msgstr ""
-"Odoo допомагає вам легко відслідковувати всі дії, які належать постачальнику."
+"Webdoo допомагає вам легко відслідковувати всі дії, які належать постачальнику."
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_account__internal_group__off
@@ -16849,7 +16847,7 @@ msgstr ""
 msgid ""
 "Send one separate email for each invoice.\n"
 "Any file extension will be accepted.\n"
-"Only PDF and XML files will be interpreted by Odoo"
+"Only PDF and XML files will be interpreted by Webdoo"
 msgstr ""
 
 #. module: account
@@ -18370,8 +18368,8 @@ msgstr ""
 "prefix1, year, prefix2, month, prefix3, seq, suffix.\n"
 "Групи prefix* - це роздільники між роком, місяцем і фактичним порядковим "
 "номером (seq).\n"
-"e.g: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})(?"
-"P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
+"e.g: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})"
+"(?P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
 
 #. module: account
 #: model:account.account,description:account.22_account_account_us_technology
@@ -21279,12 +21277,12 @@ msgid ""
 "Vendors bills can be pre-generated based on purchase\n"
 "                orders or receipts. This allows you to control bills\n"
 "                you receive from your vendor according to the draft\n"
-"                document in Odoo."
+"                document in Webdoo."
 msgstr ""
 "Рахунки постачальників можуть бути попередньо створені на \n"
 "основі замовлень на купівлю або квитанцій. Це дозволяє вам \n"
 "контролювати рахунки, які ви отримуєте від свого \n"
-"постачальника відповідно до чернетки документа в Odoo."
+"постачальника відповідно до чернетки документа в Webdoo."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_config_settings__vat_check_vies
@@ -21520,8 +21518,8 @@ msgstr ""
 #: code:addons/account/static/src/js/tours/account.js:0
 msgid "Write a customer name to <b>create one</b> or <b>see suggestions</b>."
 msgstr ""
-"Напишіть імʼя користувача на <b>створенні</b> або <b>перегляді пропозицій</"
-"b>."
+"Напишіть імʼя користувача на <b>створенні</b> або <b>перегляді пропозицій</b>"
+"."
 
 #. module: account
 #. odoo-javascript
@@ -21579,9 +21577,9 @@ msgstr "Ви намагаєтеся узгодити деякі записи, я
 #: model:ir.model.fields,help:account.field_account_journal__invoice_reference_model
 msgid ""
 "You can choose different models for each type of reference. The default one "
-"is the Odoo reference."
+"is the Webdoo reference."
 msgstr ""
-"Ви можете обрати різні моделі для кожного типу референсу. Референс Odoo "
+"Ви можете обрати різні моделі для кожного типу референсу. Референс Webdoo "
 "встановлюється за замовчуванням."
 
 #. module: account
@@ -23015,8 +23013,8 @@ msgid ""
 "{{ object.company_id.name }} Self-billing credit note (Ref {{ object.name or "
 "'n/a' }})"
 msgstr ""
-"{{ object.company_id.name }} Самостійне виставлення сторно (Ref "
-"{{ object.name or 'n/a' }})"
+"{{ object.company_id.name }} Самостійне виставлення сторно (Ref {{ "
+"object.name or 'n/a' }})"
 
 #. module: account
 #: model:mail.template,subject:account.email_template_edi_self_billing_invoice
@@ -23025,8 +23023,8 @@ msgid ""
 "{{ object.company_id.name }} Self-billing invoice (Ref {{ object.name or 'n/"
 "a' }})"
 msgstr ""
-"{{ object.company_id.name }} Самостійне виставлення рахунків (Ref "
-"{{ object.name or 'n/a' }})"
+"{{ object.company_id.name }} Самостійне виставлення рахунків (Ref {{ "
+"object.name or 'n/a' }})"
 
 #. module: account
 #: model:mail.template,subject:account.mail_template_data_payment_receipt

@@ -15,16 +15,15 @@ msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-06 17:49+0000\n"
-"PO-Revision-Date: 2026-06-19 05:08+0000\n"
+"PO-Revision-Date: 2026-12-06 20:51+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Uzbek <https://translate.odoo.com/projects/odoo-master/base/"
-"uz/>\n"
+"Language-Team: Uzbek <https://translate.odoo.com/projects/odoo-20/base/uz/>\n"
 "Language: uz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_users_apikeys_description__scope
@@ -58,10 +57,10 @@ msgstr "Uni quyidagi buyruq orqali o‘rnatish mumkin: %s"
 #, fuzzy
 msgid ""
 "\n"
-"The kernel of Odoo, needed for all installation.\n"
+"The kernel of Webdoo, needed for all installation.\n"
 "===================================================\n"
 msgstr ""
-"Barcha o‘rnatishlar uchun zarur bo‘lgan Odoo yadrosi. "
+"Barcha o‘rnatishlar uchun zarur bo‘lgan Webdoo yadrosi. "
 "==================================================="
 
 #. module: base
@@ -239,8 +238,8 @@ msgid ""
 "'%(value)s' does not seem to be an float for field '%(label_property)s' "
 "property (subfield of '%%(field)s' field)."
 msgstr ""
-"'%(value)s' '%(label_property)s' xususiyati uchun haqiqiy son emas ('%"
-"(field)s' maydonining kichik maydoni)."
+"'%(value)s' '%(label_property)s' xususiyati uchun haqiqiy son emas ('%(field)"
+"s' maydonining kichik maydoni)."
 
 #. module: base
 #. odoo-python
@@ -250,8 +249,8 @@ msgid ""
 "'%(value)s' does not seem to be an integer for field '%(label_property)s' "
 "property (subfield of '%%(field)s' field)."
 msgstr ""
-"'%(value)s' '%(label_property)s' xususiyati uchun butun son emas ('%"
-"(field)s' maydonining kichik maydoni)."
+"'%(value)s' '%(label_property)s' xususiyati uchun butun son emas ('%(field)"
+"s' maydonining kichik maydoni)."
 
 #. module: base
 #. odoo-python
@@ -712,8 +711,8 @@ msgid ""
 "<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
 "<code>timezone</code>: useful Python libraries"
 msgstr ""
-"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
-"<code>timezone</code>: foydali Python kutubxonalari"
+"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, <code>"
+"timezone</code>: foydali Python kutubxonalari"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
@@ -1079,8 +1078,8 @@ msgid ""
 msgstr ""
 "<span invisible=\"reset_mode != 'soft'\">Bu ko‘rinishning oldingi versiyasi "
 "mavjud emas.</span> <span invisible=\"reset_mode != 'hard'\">Bu ko‘rinish "
-"fayldan olinmagan.</span> <span invisible=\"reset_mode != "
-"'other_view'\">Taqqoslash uchun ikkita ko‘rinish kerak.</span>"
+"fayldan olinmagan.</span> <span invisible=\"reset_mode != 'other_view'\">"
+"Taqqoslash uchun ikkita ko‘rinish kerak.</span>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -1268,8 +1267,7 @@ msgstr "<strong>Ketma-ketlik</strong>"
 #: model_terms:ir.ui.view,arch_db:base.view_users_form
 #, fuzzy
 msgid "<strong>The contact linked to this user is still active</strong>"
-msgstr ""
-"<strong>Ushbu foydalanuvchiga bog‘langan kontakt hali ham faol</strong>"
+msgstr "<strong>Ushbu foydalanuvchiga bog‘langan kontakt hali ham faol</strong>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_base_module_upgrade
@@ -6249,8 +6247,8 @@ msgstr ""
 "so‘raladi (tavsiya etiladi) - SSL/TLS: SMTP seanslar maxsus port orqali SSL/"
 "TLS bilan shifrlanadi (standart: 465) SSL yoki TLS uchun qo‘shimcha "
 "variantni tanlang: - shifrlash va tasdiqlash: ma'lumotlarni shifrlang va "
-"serverni SSL sertifikati yordamida autentifikatsiya qiling (tavsiya etiladi) "
-"- faqat shifrlash: ma'lumotlarni shifrlang, lekin server "
+"serverni SSL sertifikati yordamida autentifikatsiya qiling (tavsiya "
+"etiladi) - faqat shifrlash: ma'lumotlarni shifrlang, lekin server "
 "autentifikatsiyasini o‘tkazib yuboring"
 
 #. module: base
@@ -7320,10 +7318,10 @@ msgstr "Sanoat tarmog‘i yaratish"
 #: model_terms:ir.actions.act_window,help:base.action_res_company_form
 #, fuzzy
 msgid ""
-"Create and manage the companies that will be managed by Odoo from here. "
+"Create and manage the companies that will be managed by Webdoo from here. "
 "Shops or subsidiaries can be created and maintained from here."
 msgstr ""
-"Bu yerdan Odoo tomonidan boshqariladigan kompaniyalarni yaratish va "
+"Bu yerdan Webdoo tomonidan boshqariladigan kompaniyalarni yaratish va "
 "boshqarish. Do‘konlar yoki sho‘ba korxonalarini shu yerdan tashkil etish va "
 "yuritish mumkin."
 
@@ -10880,9 +10878,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 #, fuzzy
 msgid ""
-"For more details about translating Odoo in your language, please refer to the"
+"For more details about translating Webdoo in your language, please refer to the"
 msgstr ""
-"Odoo‘ni o‘z tilingizga tarjima qilish haqida batafsil ma'lumot olish uchun "
+"Webdoo‘ni o‘z tilingizga tarjima qilish haqida batafsil ma'lumot olish uchun "
 "quyidagi manbaga murojaat qiling"
 
 #. module: base
@@ -12302,11 +12300,11 @@ msgstr ""
 #, fuzzy
 msgid ""
 "If you have groups, the visibility of this menu will be based on these "
-"groups. If this field is empty, Odoo will compute visibility based on the "
+"groups. If this field is empty, Webdoo will compute visibility based on the "
 "related object's read access."
 msgstr ""
 "Agar guruhlaringiz bo‘lsa, bu menyuning ko‘rinishi shu guruhlarga "
-"asoslanadi. Agar bu maydon bo‘sh bo‘lsa, Odoo aloqador obyektning o‘qish "
+"asoslanadi. Agar bu maydon bo‘sh bo‘lsa, Webdoo aloqador obyektning o‘qish "
 "ruxsatiga asoslanib ko‘rinishni hisoblaydi."
 
 #. module: base
@@ -14525,13 +14523,13 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:base.grant_menu_access
 #, fuzzy
 msgid ""
-"Manage and customize the items available and displayed in your Odoo system "
+"Manage and customize the items available and displayed in your Webdoo system "
 "menu. You can delete an item by clicking on the box at the beginning of each "
 "line and then delete it through the button that appeared. Items can be "
 "assigned to specific groups in order to make them accessible to some users "
 "within the system."
 msgstr ""
-"Odoo tizim menyusidagi mavjud va ko‘rsatiladigan elementlarni boshqarish va "
+"Webdoo tizim menyusidagi mavjud va ko‘rsatiladigan elementlarni boshqarish va "
 "moslashtirish. Har bir satr boshidagi katakchani bosib, so‘ng paydo bo‘lgan "
 "tugma orqali elementni o‘chirishingiz mumkin. Elementlarni tizim ichidagi "
 "ma'lum foydalanuvchilar uchun ochiq bo‘lishi maqsadida muayyan guruhlarga "
@@ -15559,10 +15557,10 @@ msgstr "Nikaragua"
 #, fuzzy
 msgid ""
 "Nicole is <b>author of several books</b>, including Amazon best seller\n"
-"                \"How Azure and Odoo will change the business world!\"."
+"                \"How Azure and Webdoo will change the business world!\"."
 msgstr ""
 "Nikol <b>bir nechta kitoblar</b> muallifi, jumladan Amazon bestselleri "
-"\"Azure va Odoo biznes olamini qanday o‘zgartiradi!\" kitobi ham bor."
+"\"Azure va Webdoo biznes olamini qanday o‘zgartiradi!\" kitobi ham bor."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_16
@@ -15573,11 +15571,11 @@ msgid ""
 "                first company at 30 years old and manage to grow Azure "
 "Interior\n"
 "                from 1 to 55 employees mostly by reselling services on\n"
-"                Odoo."
+"                Webdoo."
 msgstr ""
 "Nikol <b>20 yildan beri</b> IT sohasida ishlaydi. U veb-saytlarni "
 "rivojlantirishga yordam beradigan dasturiy ta'minot ishlab chiqadi.  U "
-"o‘zining birinchi kompaniyasini 30 yoshida sotdi va asosan Odoo-da "
+"o‘zining birinchi kompaniyasini 30 yoshida sotdi va asosan Webdoo-da "
 "xizmatlarni qayta sotish orqali Azure Interior kompaniyasini 1 xodimdan 55 "
 "xodimgacha kengaytirishga erishdi."
 
@@ -15860,7 +15858,7 @@ msgstr ""
 #: code:addons/base/models/ir_access.py:0
 msgid ""
 "Note: this might be a multi-company issue. Switching company may help - in "
-"Odoo, not in real life!"
+"Webdoo, not in real life!"
 msgstr ""
 
 #. module: base
@@ -15986,25 +15984,25 @@ msgstr "Odoo xususiy litsenziyasi v1.0"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
 #, fuzzy
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"Odoo mijoz bilan bog‘liq barcha faoliyatlarni osonlik bilan kuzatib "
+"Webdoo mijoz bilan bog‘liq barcha faoliyatlarni osonlik bilan kuzatib "
 "borishingizga yordam beradi."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
 #, fuzzy
-msgid "Odoo helps you easily track all activities related to a vendor."
+msgid "Webdoo helps you easily track all activities related to a vendor."
 msgstr ""
-"Odoo yetkazib beruvchi bilan bog‘liq barcha faoliyatlarni osonlik bilan "
+"Webdoo yetkazib beruvchi bilan bog‘liq barcha faoliyatlarni osonlik bilan "
 "kuzatib borishingizga yordam beradi."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_form
 #, fuzzy
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr ""
-"Odoo kontaktlaringiz bilan bog‘liq barcha faoliyatlarni kuzatib "
+"Webdoo kontaktlaringiz bilan bog‘liq barcha faoliyatlarni kuzatib "
 "borishingizga yordam beradi."
 
 #. module: base
@@ -16012,11 +16010,11 @@ msgstr ""
 #: code:addons/base/models/ir_module.py:0
 #, fuzzy
 msgid ""
-"Odoo is currently processing a scheduled action.\n"
+"Webdoo is currently processing a scheduled action.\n"
 "Module operations are not possible at this time, please try again later or "
 "contact your system administrator."
 msgstr ""
-"Odoo hozirda rejalashtirilgan amalni bajarmoqda. Modul operatsiyalari ayni "
+"Webdoo hozirda rejalashtirilgan amalni bajarmoqda. Modul operatsiyalari ayni "
 "paytda imkonsiz, iltimos, keyinroq qayta urining yoki tizim "
 "administratoringizga murojaat qiling."
 
@@ -16025,10 +16023,10 @@ msgstr ""
 #: code:addons/base/models/ir_module.py:0
 #, fuzzy
 msgid ""
-"Odoo is currently processing another module operation.\n"
+"Webdoo is currently processing another module operation.\n"
 "Please try again later or contact your system administrator."
 msgstr ""
-"Odoo hozirda boshqa bir modul operatsiyasini bajarmoqda. Iltimos, keyinroq "
+"Webdoo hozirda boshqa bir modul operatsiyasini bajarmoqda. Iltimos, keyinroq "
 "qayta urining yoki tizim administratoringizga murojaat qiling."
 
 #. module: base
@@ -16036,27 +16034,27 @@ msgstr ""
 #: code:addons/base/models/ir_actions_report.py:0
 #, fuzzy
 msgid ""
-"Odoo is unable to merge the generated PDFs because of %(num_errors)s "
+"Webdoo is unable to merge the generated PDFs because of %(num_errors)s "
 "corrupted file(s)"
 msgstr ""
-"%(num_errors)s ta buzilgan fayl tufayli Odoo yaratilgan PDF fayllarni "
+"%(num_errors)s ta buzilgan fayl tufayli Webdoo yaratilgan PDF fayllarni "
 "birlashtira olmaydi."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
 #, fuzzy
-msgid "Odoo is unable to merge the generated PDFs."
-msgstr "Odoo yaratilgan PDF fayllarni birlashtira olmaydi."
+msgid "Webdoo is unable to merge the generated PDFs."
+msgstr "Webdoo yaratilgan PDF fayllarni birlashtira olmaydi."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_sequence__padding
 #, fuzzy
 msgid ""
-"Odoo will automatically adds some '0' on the left of the 'Next Number' to "
+"Webdoo will automatically adds some '0' on the left of the 'Next Number' to "
 "get the required padding size."
 msgstr ""
-"Odoo kerakli to‘ldirish o‘lchamiga erishish uchun \"Keyingi raqam\"ning chap "
+"Webdoo kerakli to‘ldirish o‘lchamiga erishish uchun \"Keyingi raqam\"ning chap "
 "tomoniga avtomatik ravishda '0' qo‘shadi."
 
 #. module: base
@@ -16317,8 +16315,7 @@ msgstr "Variant"
 #, fuzzy
 msgid ""
 "Optional domain filtering of the destination data, as a Python expression"
-msgstr ""
-"Manzil ma'lumotlarini Python ifodasi sifatida ixtiyoriy domen filtrlash"
+msgstr "Manzil ma'lumotlarini Python ifodasi sifatida ixtiyoriy domen filtrlash"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_actions_act_url__help
@@ -16456,8 +16453,8 @@ msgid ""
 "Other features are accessible through <code>self</code>, like\n"
 "                                                <code>self.env</code>, etc."
 msgstr ""
-"Boshqa funksiyalarga <code>self</code> orqali kirish mumkin, masalan, "
-"<code>self.env</code> va hokazo."
+"Boshqa funksiyalarga <code>self</code> orqali kirish mumkin, masalan, <code>"
+"self.env</code> va hokazo."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_fields_form
@@ -16466,8 +16463,8 @@ msgid ""
 "Other features are accessible through <code>self</code>, like\n"
 "                                    <code>self.env</code>, etc."
 msgstr ""
-"Boshqa funksiyalarga <code>self</code> orqali kirish mumkin, masalan, "
-"<code>self.env</code> va hokazo."
+"Boshqa funksiyalarga <code>self</code> orqali kirish mumkin, masalan, <code>"
+"self.env</code> va hokazo."
 
 #. module: base
 #: model:res.currency,currency_unit_label:base.MRO
@@ -17422,10 +17419,10 @@ msgstr "Portal foydalanuvchilari"
 msgid ""
 "Portal members have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups."
+"                They usually do not belong to the usual Webdoo groups."
 msgstr ""
 "Portal a'zolari maxsus kirish huquqlariga ega (masalan, yozuvlarni "
-"boshqarish qoidalari va cheklangan menyular). Ular odatda standart Odoo "
+"boshqarish qoidalari va cheklangan menyular). Ular odatda standart Webdoo "
 "guruhlariga mansub bo‘lmaydi."
 
 #. module: base
@@ -17781,7 +17778,7 @@ msgstr ""
 msgid ""
 "Public users have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups.\n"
+"                They usually do not belong to the usual Webdoo groups.\n"
 "                This makes group restrictions more convenient."
 msgstr ""
 
@@ -19433,13 +19430,13 @@ msgid ""
 "Select the list of fields used to search for\n"
 "                            duplicated records. If you select several "
 "fields,\n"
-"                            Odoo will propose you to merge only those "
+"                            Webdoo will propose you to merge only those "
 "having\n"
 "                            all these fields in common. (not one of the "
 "fields)."
 msgstr ""
 "Takroriy yozuvlarni qidirish uchun ishlatiladigan maydonlar ro‘yxatini "
-"tanlang. Agar bir nechta maydonni tanlasangiz, Odoo faqat ushbu "
+"tanlang. Agar bir nechta maydonni tanlasangiz, Webdoo faqat ushbu "
 "maydonlarning barchasi umumiy bo‘lgan yozuvlarni birlashtirish taklif qiladi "
 "(maydonlardan birini emas)"
 
@@ -21156,11 +21153,9 @@ msgstr "Kompaniya nomi noyob bo‘lishi shart!"
 #: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
 #, fuzzy
 msgid ""
-"The configuration wizards are used to help you configure a new instance of "
-"Odoo. They are launched during the installation of new modules, but you can "
-"choose to restart some wizards manually from this menu."
+"The configuration wizards are used to help you configure a new instance of Webdoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu."
 msgstr ""
-"Konfiguratsiya ustalari Odoo‘ning yangi nusxasini sozlashda sizga yordam "
+"Konfiguratsiya ustalari Webdoo‘ning yangi nusxasini sozlashda sizga yordam "
 "beradi. Ular yangi modullarni o‘rnatish paytida ishga tushiriladi, ammo siz "
 "ushbu menyudan ba'zi ustalarni qo‘lda qayta ishga tushirishni tanlashingiz "
 "ham mumkin."
@@ -21285,8 +21280,8 @@ msgid ""
 msgstr ""
 "<strong>Bog‘liqliklar</strong> maydonida joriy maydon bog‘liq bo‘lgan "
 "maydonlar ro‘yxati keltirilgan. Bu <code>nom, o‘lcham</code> kabi maydon "
-"nomlarining vergul bilan ajratilgan ro‘yxatidir. Shuningdek, "
-"<code>partner_id.company_id.name</code> kabi boshqa bog‘liq maydonlar orqali "
+"nomlarining vergul bilan ajratilgan ro‘yxatidir. Shuningdek, <code>"
+"partner_id.company_id.name</code> kabi boshqa bog‘liq maydonlar orqali "
 "kirish mumkin bo‘lgan maydonlarga ham murojaat qilishingiz mumkin."
 
 #. module: base
@@ -21304,9 +21299,9 @@ msgid ""
 msgstr ""
 "<strong>Bog‘liqliklar</strong> maydoni joriy maydon bog‘liq bo‘lgan "
 "maydonlar ro‘yxatini ko‘rsatadi. Bu <code>nom, o‘lcham</code> kabi maydon "
-"nomlarining vergul bilan ajratilgan ro‘yxatidir. Shuningdek, "
-"<code>partner_id.company_id.name</code> kabi boshqa aloqador maydonlar "
-"orqali kirish mumkin bo‘lgan maydonlarga ham murojaat qilishingiz mumkin."
+"nomlarining vergul bilan ajratilgan ro‘yxatidir. Shuningdek, <code>"
+"partner_id.company_id.name</code> kabi boshqa aloqador maydonlar orqali "
+"kirish mumkin bo‘lgan maydonlarga ham murojaat qilishingiz mumkin."
 
 #. module: base
 #. odoo-python
@@ -22124,9 +22119,9 @@ msgstr ""
 "orqali tuzatishingiz mumkin, shunda ushbu elementlarga kirish huquqiga ega "
 "bo‘lgan barcha foydalanuvchilar, odatda guruh implikatsiyalari orqali, "
 "maydonga ham kirish huquqiga ega bo‘lishiga ishonch hosil qilishingiz "
-"mumkin. Shuningdek, ushbu maydonlar uchun \"%(groups)s\" yoki \"%"
-"(invisible)s\" atributlarini sozlashingiz mumkin, shunda ular har doim "
-"birgalikda mavjud bo‘ladi."
+"mumkin. Shuningdek, ushbu maydonlar uchun \"%(groups)s\" yoki \"%(invisible)"
+"s\" atributlarini sozlashingiz mumkin, shunda ular har doim birgalikda "
+"mavjud bo‘ladi."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_base_module_uninstall
@@ -22267,8 +22262,8 @@ msgid ""
 "remaining=task_remaining_count)</code>"
 msgstr ""
 "CRON chaqiruvi jarayoni haqida xabar berish va qolgan vazifalar mavjud "
-"bo‘lsa, chaqiruvni qayta ishga tushirish uchun "
-"<code>env['ir.cron']._notify_progress(done=task_done_count, "
+"bo‘lsa, chaqiruvni qayta ishga tushirish uchun <code>"
+"env['ir.cron']._notify_progress(done=task_done_count, "
 "remaining=task_remaining_count)</code> dan foydalaning"
 
 #. module: base
@@ -23776,10 +23771,10 @@ msgstr "Ko‘rinishlar"
 #: model_terms:ir.actions.act_window,help:base.action_ui_view
 #, fuzzy
 msgid ""
-"Views allows you to personalize each view of Odoo. You can add new fields, "
+"Views allows you to personalize each view of Webdoo. You can add new fields, "
 "move fields, rename them or delete the ones that you do not need."
 msgstr ""
-"Ko‘rinishlar Odoo‘ning har bir ko‘rinishini shaxsiylashtirish imkonini "
+"Ko‘rinishlar Webdoo‘ning har bir ko‘rinishini shaxsiylashtirish imkonini "
 "beradi. Yangi maydonlar qo‘shish, maydonlarni ko‘chirish, qayta nomlash yoki "
 "kerak bo‘lmaganlarini o‘chirish mumkin."
 
@@ -24397,9 +24392,9 @@ msgstr ""
 #, fuzzy
 msgid ""
 "You can not remove the admin user as it is used internally for resources "
-"created by Odoo (updates, module installation, ...)"
+"created by Webdoo (updates, module installation, ...)"
 msgstr ""
-"Administrator foydalanuvchisini olib tashlay olmaysiz, chunki u Odoo "
+"Administrator foydalanuvchisini olib tashlay olmaysiz, chunki u Webdoo "
 "tomonidan yaratilgan resurslar (yangilanishlar, modul o‘rnatish va "
 "boshqalar) uchun ichki ravishda ishlatiladi"
 
@@ -24470,10 +24465,10 @@ msgstr ""
 #: code:addons/base/models/res_lang.py:0
 #, fuzzy
 msgid ""
-"You cannot archive the language in which Odoo was setup as it is used by "
+"You cannot archive the language in which Webdoo was setup as it is used by "
 "automated processes."
 msgstr ""
-"Odoo o‘rnatilgan tilni arxivlay olmaysiz, chunki u avtomatlashtirilgan "
+"Webdoo o‘rnatilgan tilni arxivlay olmaysiz, chunki u avtomatlashtirilgan "
 "jarayonlar tomonidan ishlatiladi."
 
 #. module: base
@@ -25120,7 +25115,7 @@ msgstr "Masalan, https://maker.ifttt.com/use/..."
 #: model_terms:ir.ui.view,arch_db:base.view_partner_address_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
 #, fuzzy
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "Masalan, https://www.odoo.com"
 
 #. module: base

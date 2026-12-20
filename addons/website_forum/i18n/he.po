@@ -3479,9 +3479,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_forum.faq_karma
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
+"questions related to Webdoo."
 msgstr ""
-"המטרה של האתר הזה ליצור בסיס ידע משותף ורחב שיענה על שאלות שקשורות ל-Odoo."
+"המטרה של האתר הזה ליצור בסיס ידע משותף ורחב שיענה על שאלות שקשורות ל-Webdoo."
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.post_description_full
@@ -4153,8 +4153,8 @@ msgstr "כאן"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to configure or customize Odoo to specific business needs,"
-msgstr "כיצד להגדיר או להתאים אישית את Odoo לצרכים עסקיים מסוימים,"
+msgid "how to configure or customize Webdoo to specific business needs,"
+msgstr "כיצד להגדיר או להתאים אישית את Webdoo לצרכים עסקיים מסוימים,"
 
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
@@ -4165,8 +4165,8 @@ msgstr "כיצד לפתח מודולים לצרכים שלך,"
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "how to install Odoo on a specific infrastructure,"
-msgstr "כיצד להתקין את Odoo בתשתית מסוימת,"
+msgid "how to install Webdoo on a specific infrastructure,"
+msgstr "כיצד להתקין את Webdoo בתשתית מסוימת,"
 
 #. module: website_forum
 #. odoo-javascript
@@ -4261,8 +4261,8 @@ msgstr ""
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "specific questions about Odoo service offers, etc."
-msgstr "שאלות ספציפיות לגבי הצעות שירות של Odoo וכו'."
+msgid "specific questions about Webdoo service offers, etc."
+msgstr "שאלות ספציפיות לגבי הצעות שירות של Webdoo וכו'."
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.no_results_message
@@ -4309,8 +4309,8 @@ msgstr "נשאלת שאלה פתוחה והיפותטית: \"מה אם ______ ה
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
-msgid "what's the best way to use Odoo for a specific business need,"
-msgstr "מה הדרך הטובה ביותר להשתמש ב Odoo לצורך עסקי מסוים,"
+msgid "what's the best way to use Webdoo for a specific business need,"
+msgstr "מה הדרך הטובה ביותר להשתמש ב Webdoo לצורך עסקי מסוים,"
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.author_box

@@ -76,7 +76,7 @@ msgstr ""
 #. module: l10n_eg_edi_eta
 #: model_terms:ir.ui.view,arch_db:l10n_eg_edi_eta.res_config_settings_view_form
 msgid ""
-"<span class=\"o_form_label\">Demo</span> - Internal Odoo validations only "
+"<span class=\"o_form_label\">Demo</span> - Internal Webdoo validations only "
 "(No credentials or ETA connection required)"
 msgstr ""
 
@@ -706,7 +706,7 @@ msgstr ""
 #. module: l10n_eg_edi_eta
 #. odoo-javascript
 #: code:addons/l10n_eg_edi_eta/static/src/client_action/sign_invoice.js:0
-msgid "Error trying to connect to Odoo. Check your internet connection"
+msgid "Error trying to connect to Webdoo. Check your internet connection"
 msgstr ""
 
 #. module: l10n_eg_edi_eta

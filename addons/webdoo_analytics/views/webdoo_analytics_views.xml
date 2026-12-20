@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="webdoo_analytics_hit_view_graph" model="ir.ui.view">
+        <field name="name">webdoo.analytics.hit.graph</field>
+        <field name="model">webdoo.analytics.hit</field>
+        <field name="arch" type="xml">
+            <graph string="Page views" type="line" sample="1">
+                <field name="day" interval="day"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="webdoo_analytics_hit_view_pivot" model="ir.ui.view">
+        <field name="name">webdoo.analytics.hit.pivot</field>
+        <field name="model">webdoo.analytics.hit</field>
+        <field name="arch" type="xml">
+            <pivot string="Page views" sample="1">
+                <field name="path" type="row"/>
+                <field name="day" interval="week" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="webdoo_analytics_hit_view_list" model="ir.ui.view">
+        <field name="name">webdoo.analytics.hit.list</field>
+        <field name="model">webdoo.analytics.hit</field>
+        <field name="arch" type="xml">
+            <list string="Page views" create="0" edit="0" delete="0">
+                <field name="day"/>
+                <field name="path"/>
+                <field name="source"/>
+                <field name="medium" optional="hide"/>
+                <field name="campaign" optional="hide"/>
+                <field name="device"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="webdoo_analytics_hit_view_search" model="ir.ui.view">
+        <field name="name">webdoo.analytics.hit.search</field>
+        <field name="model">webdoo.analytics.hit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="path"/>
+                <field name="source"/>
+                <field name="campaign"/>
+                <filter name="last_7" string="Last 7 days"
+                        domain="[('day', '&gt;=', (context_today() - relativedelta(days=6)).strftime('%Y-%m-%d'))]"/>
+                <filter name="last_30" string="Last 30 days"
+                        domain="[('day', '&gt;=', (context_today() - relativedelta(days=29)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_path" string="Page" context="{'group_by': 'path'}"/>
+                    <filter name="group_source" string="Source" context="{'group_by': 'source'}"/>
+                    <filter name="group_device" string="Device" context="{'group_by': 'device'}"/>
+                    <filter name="group_campaign" string="Campaign" context="{'group_by': 'campaign'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_webdoo_analytics" model="ir.actions.act_window">
+        <field name="name">Visits</field>
+        <field name="res_model">webdoo.analytics.hit</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="context">{'search_default_last_30': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No visits yet</p>
+            <p>Each page view is counted here, without cookies and without sending anything to other services.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_webdoo_analytics" name="Visits" action="action_webdoo_analytics"
+              parent="website.menu_reporting" sequence="0" groups="website.group_website_designer"/>
+</odoo>

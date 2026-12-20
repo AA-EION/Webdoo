@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<templates xml:space="preserve">
+    <!-- Webdoo: without chat the menu may have no tab at all (notifications by
+         email); then the systray button is not shown. -->
+    <t t-inherit="mail.MessagingMenuInDropdown" t-inherit-mode="extension">
+        <xpath expr="//Dropdown" position="attributes">
+            <attribute name="t-else"/>
+            <attribute name="t-elif">this.store.messagingMenu.visibleTabs.length</attribute>
+        </xpath>
+    </t>
+</templates>

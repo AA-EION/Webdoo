@@ -158,9 +158,9 @@ msgstr "Mahalliylashtirish"
 #. module: contacts
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
 #, fuzzy
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr ""
-"Odoo kontaktlaringiz bilan bog‘liq barcha faoliyatlarni kuzatishingizga "
+"Webdoo kontaktlaringiz bilan bog‘liq barcha faoliyatlarni kuzatishingizga "
 "yordam beradi"
 
 #. module: contacts

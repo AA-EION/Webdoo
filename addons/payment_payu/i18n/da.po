@@ -41,8 +41,8 @@ msgstr "Der opstod en fejl"
 
 #. module: payment_payu
 #: model_terms:ir.ui.view,arch_db:payment_payu.authorization_error
-msgid "An error occurred while linking your PayU account with Odoo."
-msgstr "Der opstod en fejl under tilknytning af din PayU-konto til Odoo."
+msgid "An error occurred while linking your PayU account with Webdoo."
+msgstr "Der opstod en fejl under tilknytning af din PayU-konto til Webdoo."
 
 #. module: payment_payu
 #: model_terms:ir.ui.view,arch_db:payment_payu.payment_provider_form

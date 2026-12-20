@@ -521,11 +521,11 @@ msgstr "L’encaissement de la transaction %s a échoué."
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "La capture ou l'annulation de la transaction peut prendre quelques minutes "
 "pour être \n"
-"traitée par Adyen et reflétée dans Odoo."
+"traitée par Adyen et reflétée dans Webdoo."
 
 #. module: payment_adyen
 #. odoo-python

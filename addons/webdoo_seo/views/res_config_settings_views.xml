@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.webdoo_seo</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="llms_setting" position="after">
+                <setting id="webdoo_seo_auto_description_setting"
+                         help="Pages without a description of their own use their first paragraph in search results and when shared.">
+                    <field name="webdoo_seo_auto_description"/>
+                </setting>
+                <setting id="webdoo_seo_faq_setting"
+                         help="Questions and answers of the accordion and FAQ blocks are described to search and answer engines.">
+                    <field name="webdoo_seo_faq_schema"/>
+                </setting>
+                <setting id="webdoo_seo_organization_setting" string="Who publishes the site"
+                         help="How search and answer engines describe you: your type, a short presentation and your other profiles (one URL per line; the company's social links are added).">
+                    <div class="mt8">
+                        <field name="webdoo_seo_organization_type" class="o_light_label"/>
+                    </div>
+                    <div class="mt8">
+                        <field name="webdoo_seo_organization_description" class="w-100" placeholder="Who you are, in one or two sentences"/>
+                    </div>
+                    <div class="mt8">
+                        <field name="webdoo_seo_same_as" class="w-100" placeholder="https://en.wikipedia.org/wiki/..."/>
+                    </div>
+                </setting>
+                <setting id="webdoo_seo_indexnow_setting"
+                         help="Tell Bing, Yandex, Naver and other IndexNow engines right away when a page is published. Needs the website domain. Google reads the sitemap instead.">
+                    <field name="webdoo_seo_indexnow"/>
+                </setting>
+                <setting id="webdoo_seo_not_found_setting" string="Pages not found"
+                         help="Addresses visitors asked for that do not exist, to redirect them to the right page.">
+                    <div class="mt4">
+                        <button type="object" name="action_webdoo_seo_not_found" string="See pages not found" class="btn-link"/>
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>

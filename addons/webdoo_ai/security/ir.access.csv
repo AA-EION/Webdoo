@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_webdoo_ai_engine_system,webdoo.ai.engine system,webdoo.ai.engine,base.group_system,cru,
+access_webdoo_ai_model_user,webdoo.ai.model user,webdoo.ai.model,base.group_user,r,
+access_webdoo_ai_model_system,webdoo.ai.model system,webdoo.ai.model,base.group_system,crud,
+access_webdoo_ai_task_designer,webdoo.ai.task designer,webdoo.ai.task,website.group_website_designer,cru,
+access_webdoo_ai_task_system,webdoo.ai.task system,webdoo.ai.task,base.group_system,crud,

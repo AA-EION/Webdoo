@@ -324,7 +324,7 @@ class TestDiscussTools(MailCase):
                 },
             ],
             "res.partner": [
-                {"id": odoobot_partner.id, "name": "OdooBot"},
+                {"id": odoobot_partner.id, "name": odoobot_partner.name},
                 {"id": bob_user.partner_id.id, "name": "Bob"},
             ],
         }

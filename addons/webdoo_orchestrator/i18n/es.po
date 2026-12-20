@@ -1,0 +1,530 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_orchestrator
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: webdoo_orchestrator
+#: model:ir.module.module,description:base.module_webdoo_orchestrator
+msgid ""
+"\n"
+"On Docker and direct (systemd) installs, Webdoo never changes its own code.\n"
+"This module hands staged packages to the Webdoo Orchestrator of the instance,\n"
+"follows the jobs (backup, update, smoke test, automatic rollback) and lets\n"
+"administrators make backups and roll back.\n"
+msgstr ""
+"\n"
+"En las instalaciones con Docker y directas (systemd), Webdoo nunca cambia su propio código.\n"
+"Este módulo entrega los paquetes preparados al orquestador de Webdoo de la instancia,\n"
+"sigue los trabajos (copia de seguridad, actualización, prueba de humo, reversión automática) y\n"
+"permite a los administradores hacer copias de seguridad y revertir.\n"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "20261214T101500-before-apply"
+msgstr "20261214T101500-before-apply"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.constraint,message:webdoo_orchestrator.constraint_webdoo_backup_backup_id_uniq
+msgid "A backup is listed once."
+msgstr "Una copia de seguridad se lista una sola vez."
+
+#. module: webdoo_orchestrator
+#: model:ir.module.module,summary:base.module_webdoo_orchestrator
+msgid "Applies module updates and upgrades through the Webdoo Orchestrator"
+msgstr ""
+"Aplica actualizaciones de módulos y de serie mediante el orquestador de "
+"Webdoo"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_backup_view_list
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "Back up now"
+msgstr "Hacer copia ahora"
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/wizard/webdoo_orchestrator_status.py:0
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__backup_id
+#: model:ir.model.fields.selection,name:webdoo_orchestrator.selection__webdoo_orchestrator_job__kind__backup
+msgid "Backup"
+msgstr "Copia de seguridad"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__backup_id
+msgid "Backup to restore"
+msgstr "Copia de seguridad que se restaurará"
+
+#. module: webdoo_orchestrator
+#: model:ir.actions.act_window,name:webdoo_orchestrator.action_webdoo_backup
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__backups_html
+#: model:ir.ui.menu,name:webdoo_orchestrator.menu_webdoo_backup
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_backup_view_list
+msgid "Backups"
+msgstr "Copias de seguridad"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__created
+msgid "Created"
+msgstr "Creada"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__create_uid
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__create_uid
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__create_date
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__create_date
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_backup_view_list
+msgid "Date"
+msgstr "Fecha"
+
+#. module: webdoo_orchestrator
+#: model:ir.actions.act_window,name:webdoo_orchestrator.action_webdoo_orchestrator_status
+#: model:ir.ui.menu,name:webdoo_orchestrator.menu_webdoo_deployment
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "Deployment"
+msgstr "Despliegue"
+
+#. module: webdoo_orchestrator
+#: model:ir.actions.act_window,name:webdoo_orchestrator.action_webdoo_orchestrator_job
+#: model:ir.ui.menu,name:webdoo_orchestrator.menu_webdoo_orchestrator_job
+msgid "Deployment jobs"
+msgstr "Trabajos de despliegue"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__display_name
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_module_package__display_name
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator__display_name
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__display_name
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields.selection,name:webdoo_orchestrator.selection__webdoo_orchestrator_job__state__done
+msgid "Done"
+msgstr "Hecha"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__ended
+msgid "Ended"
+msgstr "Terminado"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__error
+msgid "Error"
+msgstr "Error"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields.selection,name:webdoo_orchestrator.selection__webdoo_orchestrator_job__state__failed
+msgid "Failed"
+msgstr "Fallido"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__id
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_module_package__id
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator__id
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__id
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__id
+msgid "ID"
+msgstr "ID"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,help:webdoo_orchestrator.field_webdoo_orchestrator_status__backup_id
+msgid "Id of a backup listed above"
+msgstr "Id de una copia de seguridad de la lista de arriba"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields.selection,name:webdoo_orchestrator.selection__webdoo_orchestrator_job__kind__apply
+msgid "Install or update modules"
+msgstr "Instalar o actualizar módulos"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__instance
+msgid "Instance"
+msgstr "Instancia"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__job_id
+msgid "Job"
+msgstr "Trabajo"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__label
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__write_uid
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__write_uid
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__write_date
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__write_date
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__managed
+msgid "Managed"
+msgstr "Gestionado"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__modules_generation
+msgid "Modules Generation"
+msgstr "Generación de módulos"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.actions.act_window,help:webdoo_orchestrator.action_webdoo_backup
+msgid "No backups listed yet"
+msgstr "Aún no hay copias de seguridad listadas"
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/wizard/webdoo_orchestrator_status.py:0
+msgid "No backups yet."
+msgstr "Aún no hay copias de seguridad."
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/models/webdoo_orchestrator.py:0
+msgid "Only administrators can talk to the orchestrator."
+msgstr "Solo los administradores pueden comunicarse con el orquestador."
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/models/webdoo_module_package.py:0
+msgid "Orchestrator job %s"
+msgstr "Trabajo del orquestador %s"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__package_ids
+msgid "Package"
+msgstr "Paquete"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__postgres
+msgid "PostgreSQL"
+msgstr "PostgreSQL"
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/wizard/webdoo_orchestrator_status.py:0
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__kind
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_backup_view_list
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_job_view_form
+msgid "Refresh"
+msgstr "Actualizar"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_backup_view_list
+msgid "Restore"
+msgstr "Restaurar"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields.selection,name:webdoo_orchestrator.selection__webdoo_orchestrator_job__kind__rollback
+msgid "Restore a backup"
+msgstr "Restaurar una copia de seguridad"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "Restore backup"
+msgstr "Restaurar copia de seguridad"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields.selection,name:webdoo_orchestrator.selection__webdoo_orchestrator_job__state__running
+msgid "Running"
+msgstr "En curso"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__runtime
+msgid "Runtime"
+msgstr "Entorno de ejecución"
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/wizard/webdoo_orchestrator_status.py:0
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_backup__series
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__series
+msgid "Series"
+msgstr "Serie"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__state
+msgid "State"
+msgstr "Estado"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_job__step
+msgid "Step"
+msgstr "Paso"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.actions.act_window,help:webdoo_orchestrator.action_webdoo_backup
+msgid ""
+"The orchestrator backs up the site every day, before each update and when you ask. Keep\n"
+"               the last ones (10 by default, <code>keep_backups</code>) and restore any of them in one click."
+msgstr ""
+"El orquestador hace una copia del sitio cada día, antes de cada actualización y cuando lo pides. Guarda\n"
+"               las últimas (10 por defecto, <code>keep_backups</code>) y restaura cualquiera con un clic."
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/models/webdoo_orchestrator.py:0
+msgid "The orchestrator is not reachable: %s"
+msgstr "No se puede contactar al orquestador: %s"
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/models/webdoo_orchestrator.py:0
+msgid "The orchestrator refused the request: %s"
+msgstr "El orquestador rechazó la solicitud: %s"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_backup_view_list
+msgid ""
+"The site stops for a moment, goes back to this backup (database, files and "
+"modules) and starts again. A backup of the current state is made first."
+msgstr ""
+"El sitio se detiene un momento, vuelve a esta copia de seguridad (base de "
+"datos, archivos y módulos) y arranca de nuevo. Antes se hace una copia del "
+"estado actual."
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid ""
+"The site will stop, the database and files will be replaced by the backup. "
+"Continue?"
+msgstr ""
+"El sitio se detendrá y la base de datos y los archivos se reemplazarán por "
+"la copia de seguridad. ¿Continuar?"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid ""
+"This Webdoo runs in development mode: modules are applied in place and there"
+" is no orchestrator."
+msgstr ""
+"Este Webdoo corre en modo desarrollo: los módulos se aplican en el sitio y "
+"no hay orquestador."
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/models/webdoo_orchestrator.py:0
+msgid ""
+"This instance has no orchestrator configured (WEBDOO_ORCHESTRATOR_URL)."
+msgstr ""
+"Esta instancia no tiene un orquestador configurado "
+"(WEBDOO_ORCHESTRATOR_URL)."
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields.selection,name:webdoo_orchestrator.selection__webdoo_orchestrator_job__kind__upgrade
+msgid "Upgrade to a new series"
+msgstr "Actualizar a una nueva serie"
+
+#. module: webdoo_orchestrator
+#: model:ir.model,name:webdoo_orchestrator.model_webdoo_orchestrator
+msgid "Webdoo Orchestrator client"
+msgstr "Cliente del orquestador de Webdoo"
+
+#. module: webdoo_orchestrator
+#: model:ir.module.module,shortdesc:base.module_webdoo_orchestrator
+msgid "Webdoo Orchestrator connector"
+msgstr "Conector del orquestador de Webdoo"
+
+#. module: webdoo_orchestrator
+#: model:ir.model,name:webdoo_orchestrator.model_webdoo_orchestrator_job
+msgid "Webdoo Orchestrator job"
+msgstr "Trabajo del orquestador de Webdoo"
+
+#. module: webdoo_orchestrator
+#: model:ir.model,name:webdoo_orchestrator.model_webdoo_backup
+msgid "Webdoo backup"
+msgstr "Copia de seguridad de Webdoo"
+
+#. module: webdoo_orchestrator
+#: model:ir.model,name:webdoo_orchestrator.model_webdoo_orchestrator_status
+msgid "Webdoo deployment status"
+msgstr "Estado del despliegue de Webdoo"
+
+#. module: webdoo_orchestrator
+#: model:ir.model,name:webdoo_orchestrator.model_webdoo_module_package
+msgid "Webdoo module package"
+msgstr "Paquete de módulo de Webdoo"
+
+#. module: webdoo_orchestrator
+#: model:ir.actions.server,name:webdoo_orchestrator.ir_cron_poll_orchestrator_jobs_ir_actions_server
+msgid "Webdoo: follow orchestrator jobs"
+msgstr "Webdoo: seguir los trabajos del orquestador"
+
+#. module: webdoo_orchestrator
+#: model:ir.actions.server,name:webdoo_orchestrator.ir_cron_sync_backups_ir_actions_server
+msgid "Webdoo: list the orchestrator backups"
+msgstr "Webdoo: listar las copias de seguridad del orquestador"
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/wizard/webdoo_orchestrator_status.py:0
+msgid "Write the id of the backup to restore."
+msgstr "Escribe el id de la copia de seguridad que se restaurará."
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,help:webdoo_orchestrator.field_webdoo_orchestrator_status__major_version
+msgid "A newer series is a major upgrade (OpenUpgrade): use Upgrade Webdoo."
+msgstr "Una serie más nueva es una migración mayor (OpenUpgrade): use Actualizar a una nueva serie."
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,help:webdoo_orchestrator.field_webdoo_orchestrator_status__security_update
+msgid "A pending release of this series fixes a vulnerability."
+msgstr "Una versión pendiente de esta serie corrige una vulnerabilidad."
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "A security update is available. Apply it soon."
+msgstr "Hay una actualización de seguridad. Aplíquela pronto."
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "Check for updates"
+msgstr "Buscar actualizaciones"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__updates_checked
+msgid "Last check"
+msgstr "Última búsqueda"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__major_version
+msgid "New series available"
+msgstr "Nueva serie disponible"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,help:webdoo_orchestrator.field_webdoo_orchestrator_status__latest_version
+msgid ""
+"Newest release of the same series: a minor update, with a backup first and "
+"an automatic rollback if it fails."
+msgstr "Versión más nueva de la misma serie: una actualización menor, con respaldo previo y vuelta atrás automática si falla."
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__orchestrator_version
+msgid "Orchestrator Version"
+msgstr "Versión del orquestador"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,help:webdoo_orchestrator.field_webdoo_orchestrator_status__version
+msgid ""
+"Release this site runs. Empty for a development build, which gets no "
+"updates."
+msgstr "Versión que corre este sitio. Vacía en un build de desarrollo, que no recibe actualizaciones."
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__security_update
+msgid "Security Update"
+msgstr "Actualización de seguridad"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid ""
+"The site stops for a few minutes while Webdoo is updated. A backup is made "
+"first. Continue?"
+msgstr "El sitio se detiene unos minutos mientras se actualiza Webdoo. Antes se hace un respaldo. ¿Continuar?"
+
+#. module: webdoo_orchestrator
+#. odoo-python
+#: code:addons/webdoo_orchestrator/wizard/webdoo_orchestrator_status.py:0
+msgid ""
+"There is no newer Webdoo release of this series. Check for updates first."
+msgstr "No hay una versión más nueva de Webdoo en esta serie. Busque actualizaciones primero."
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields.selection,name:webdoo_orchestrator.selection__webdoo_orchestrator_job__kind__update
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "Update Webdoo"
+msgstr "Actualizar Webdoo"
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__latest_version
+msgid "Update available"
+msgstr "Actualización disponible"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid "Updates"
+msgstr "Actualizaciones"
+
+#. module: webdoo_orchestrator
+#: model_terms:ir.ui.view,arch_db:webdoo_orchestrator.webdoo_orchestrator_status_view_form
+msgid ""
+"Updates of the same series keep the site's data as it is and only update the modules that\n"
+"                        changed. The orchestrator backs up first and goes back to the current version if anything fails."
+msgstr "Las actualizaciones de la misma serie mantienen los datos del sitio y solo actualizan los módulos que cambiaron. El orquestador hace un respaldo antes y vuelve a la versión actual si algo falla."
+
+#. module: webdoo_orchestrator
+#: model:ir.model.fields,field_description:webdoo_orchestrator.field_webdoo_orchestrator_status__version
+msgid "Webdoo version"
+msgstr "Versión de Webdoo"
+
+#. module: webdoo_orchestrator
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py
+msgid "Before a restore"
+msgstr "Antes de una restauración"
+
+#. module: webdoo_orchestrator
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py
+msgid "Before a series upgrade"
+msgstr "Antes de un cambio de serie"
+
+#. module: webdoo_orchestrator
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py
+msgid "Before an update"
+msgstr "Antes de una actualización"
+
+#. module: webdoo_orchestrator
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py
+msgid "By hand"
+msgstr "A mano"
+
+#. module: webdoo_orchestrator
+#: code:addons/webdoo_orchestrator/models/webdoo_backup.py
+msgid "Scheduled"
+msgstr "Programado"

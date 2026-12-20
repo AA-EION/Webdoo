@@ -21,7 +21,7 @@ from odoo.tools.mimetypes import guess_mimetype
 from ..models.ir_attachment import SUPPORTED_IMAGE_MIMETYPES
 from ..tools import search_icons
 from .svg_utils import get_shape_svg, make_shaped_image, update_svg_colors
-from odoo.addons.iap.tools import iap_tools
+from odoo.tools import webdoo_rpc as iap_tools  # Webdoo: sin depender de iap
 from odoo.addons.mail.tools import link_preview
 from odoo.addons.web.icons import ICONS
 

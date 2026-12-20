@@ -1,0 +1,173 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * website_digest
+#
+# Translators:
+# Friederike Fasterling-Nesselbosch, 2022
+# e2f <projects@e2f.com>, 2022
+# Michael Hofer, 2022
+# Tobias R <tobias.reinwarth@manatec.de>, 2023
+# Chris Egal <sodaswed@web.de>, 2023
+# Martin Trigaux, 2023
+# Stefan Reisich <nafex@gmx.net>, 2023
+# Larissa Manderfeld, 2023
+# "Dylan Kiss (dyki)" <dyki@odoo.com>, 2025.
+# "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025, 2026.
+# Michael Hofer <michael.hofer@nordicdrinks.ch>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Virginie Blanc <virginie.blanc@mgmaudio.ch>, 2025.
+# OpenAI <noreply-mt-openai@weblate.org>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 17:39+0000\n"
+"PO-Revision-Date: 2026-12-07 07:47+0000\n"
+"Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
+"Language-Team: German <https://translate.odoo.com/projects/odoo-20/website/de/>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: website_digest
+#: model:ir.model,name:website_digest.model_digest_digest
+msgid "Digest"
+msgstr "Übersicht"
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__kpi_website_track_count_value
+msgid "Kpi Website Track Count Value"
+msgstr "KPI-Wert für Anzahl Website-Beiträge"
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__kpi_website_visitor_count_value
+msgid "Kpi Website Visitor Count Value"
+msgstr "KPI-Wert für Anzahl Website-Besucher"
+
+#. module: website_digest
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_0
+msgid ""
+"Monitor your visitors while they are browsing your website. If they have "
+"completed one of your forms, you can call them right away while they are "
+"browsing your website."
+msgstr ""
+
+#. module: website_digest
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_4
+msgid ""
+"More than 90 shapes exist and their colors are picked to match your Theme."
+msgstr ""
+"Es gibt mehr als 90 Formen, deren Farben passend zu Ihrem Design ausgewählt "
+"werden."
+
+#. module: website_digest
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_3
+msgid ""
+"Not only can you search for royalty-free illustrations, their colors are "
+"also converted so that they always fit your Theme."
+msgstr ""
+"Sie können nicht nur nach lizenzfreien Illustrationen suchen. Farben werden "
+"auch so angepasst, dass sie immer zu Ihrem Design passen."
+
+#. module: website_digest
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_1
+msgid ""
+"Search in the media dialogue when you need photos to illustrate your "
+"website. Webdoo's integration with Unsplash, featuring millions of royalty "
+"free and high quality photos, makes it possible for you to get the perfect "
+"picture, in just a few clicks."
+msgstr ""
+"Suchen Sie im Mediendialog, wenn Sie Fotos zur Illustration Ihrer Website "
+"benötigen. Die Integration von Webdoo mit Unsplash, das Millionen von "
+"lizenzfreien und qualitativ hochwertigen Fotos bietet, ermöglicht es Ihnen, "
+"mit wenigen Klicks das perfekte Bild zu finden."
+
+#. module: website_digest
+#: model:digest.tip,name:website_digest.digest_tip_website_4
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_4
+msgid "Tip: Add shapes to energize your Website"
+msgstr "Tipp: Fügen Sie Formen hinzu, um Ihrer Website leben einzuhauchen"
+
+#. module: website_digest
+#: model:digest.tip,name:website_digest.digest_tip_website_0
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_0
+msgid "Tip: Engage with visitors to convert them into leads"
+msgstr "Tipp: Interagieren Sie mit Besuchern, um sie in Leads umzuwandeln"
+
+#. module: website_digest
+#: model:digest.tip,name:website_digest.digest_tip_website_2
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_2
+msgid "Tip: Search Engine Optimization (SEO)"
+msgstr "Tipp: Suchmaschinen-Optimierung (SEO)"
+
+#. module: website_digest
+#: model:digest.tip,name:website_digest.digest_tip_website_3
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_3
+msgid "Tip: Use illustrations to spice up your website"
+msgstr ""
+"Tipp: Nutzen Sie Illustrationen, um Ihre Website interessanter zu gestalten"
+
+#. module: website_digest
+#: model:digest.tip,name:website_digest.digest_tip_website_1
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_1
+msgid "Tip: Use royalty-free photos"
+msgstr "Tipp: Verwenden Sie lizenzfreie Fotos"
+
+#. module: website_digest
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_2
+msgid ""
+"To get more visitors, you should target keywords that are often searched in "
+"Google. With the built-in SEO tool, once you define a few keywords, Webdoo "
+"will recommend you the best keywords to target. Then adapt your title and "
+"description accordingly to boost your traffic."
+msgstr ""
+"Um mehr Besucher zu erhalten, sollten Sie auf Schlüsselwörter abzielen, die "
+"häufig in Google gesucht werden. Mit dem eingebauten SEO-Tool empfiehlt "
+"Ihnen Webdoo, sobald Sie ein paar Schlagwörter definiert haben, die besten "
+"Schlagwörter, auf die Sie abzielen sollten. Passen Sie dann Ihren Titel und "
+"Ihre Beschreibung entsprechend an, um Ihr Besucheraufkommen zu steigern."
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__kpi_website_track_count
+msgid "Tracked Page Views"
+msgstr "Verfolgte Seitenaufrufe"
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__kpi_website_visitor_count
+msgid "Visitors"
+msgstr "Besucher"
+
+#. module: website_digest
+#: model:ir.module.module,description:base.module_website_digest
+msgid ""
+"Webdoo moves the digest integration out of `website`, so a site does not "
+"need `digest`, `resource` and their data unless both are installed."
+msgstr ""
+
+#. module: website_digest
+#: model_terms:ir.ui.view,arch_db:website_digest.digest_digest_view_form
+msgid "Website"
+msgstr "Website"
+
+#. module: website_digest
+#: model:ir.module.module,shortdesc:base.module_website_digest
+msgid "Website Digest"
+msgstr ""
+
+#. module: website_digest
+#: model:ir.module.module,summary:base.module_website_digest
+msgid "Website KPIs (visitors, page views) in the periodic digest emails"
+msgstr ""

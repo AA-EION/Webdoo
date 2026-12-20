@@ -24,9 +24,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 17:39+0000\n"
-"PO-Revision-Date: 2026-12-04 20:04+0000\n"
-"Last-Translator: \"Marta (wacm)\" <wacm@odoo.com>\n"
+"POT-Creation-Date: 2026-12-11 17:38+0000\n"
+"PO-Revision-Date: 2026-12-06 22:14+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Czech <https://translate.odoo.com/projects/odoo-20/web/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
@@ -1918,10 +1918,10 @@ msgstr "Zkontrolujte oprávnění svého prohlížeče"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
 msgid ""
-"Check your network connection and come back here. Odoo will load as soon as "
+"Check your network connection and come back here. Webdoo will load as soon as "
 "you're back online."
 msgstr ""
-"Zkontrolujte své přípojení k síti a vraťte se sem. Odoo se načte co "
+"Zkontrolujte své přípojení k síti a vraťte se sem. Webdoo se načte co "
 "nejrychleji a jste opět online."
 
 #. module: web
@@ -5866,14 +5866,14 @@ msgstr "Objekty"
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml:0
 #: model_terms:ir.ui.view,arch_db:web.brand_promotion_message
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Client Error"
-msgstr "Chyba klienta Odoo"
+msgid "Webdoo Client Error"
+msgstr "Chyba klienta Webdoo"
 
 #. module: web
 #. odoo-javascript
@@ -5884,13 +5884,13 @@ msgstr "Odoo Enterprise"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Error"
-msgstr "Odoo chyba"
+msgid "Webdoo Error"
+msgstr "Webdoo chyba"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Network Error"
+msgid "Webdoo Network Error"
 msgstr ""
 
 #. module: web
@@ -5903,31 +5903,31 @@ msgstr "Odoo S.A."
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Server Error"
+msgid "Webdoo Server Error"
 msgstr ""
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Odoo Session Expired"
-msgstr "Platnost Odoo vypršela"
+msgid "Webdoo Session Expired"
+msgstr "Platnost Webdoo vypršela"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Warning"
-msgstr "Odoo varování"
+msgid "Webdoo Warning"
+msgstr "Webdoo varování"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
-msgid "Odoo logo"
+msgid "Webdoo logo"
 msgstr ""
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_video_scanner.js:0
-msgid "Odoo needs your authorization first."
+msgid "Webdoo needs your authorization first."
 msgstr ""
 
 #. module: web
@@ -6356,8 +6356,8 @@ msgstr "Běží na %s%s"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.login_layout
-msgid "Powered by <span>Odoo</span>"
-msgstr "Přináší vám <span>Odoo</span>"
+msgid "Powered by <span>Webdoo</span>"
+msgstr "Přináší vám <span>Webdoo</span>"
 
 #. module: web
 #. odoo-javascript
@@ -9140,7 +9140,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/start.js:0
 msgid ""
-"You are currently using a non-secure context. As a result, some Odoo "
+"You are currently using a non-secure context. As a result, some Webdoo "
 "features may be unavailable or function improperly. For more information, "
 "please visit: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/"
 "Secure_Contexts"
@@ -9223,10 +9223,10 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
-"You need to start Odoo with at least two workers to print a pdf version of "
+"You need to start Webdoo with at least two workers to print a pdf version of "
 "the reports."
 msgstr ""
-"Potřebujete spustit Odoo s nejméně dvěma pracovníky, abyste mohli vytisknout "
+"Potřebujete spustit Webdoo s nejméně dvěma pracovníky, abyste mohli vytisknout "
 "pdf verzi zpráv."
 
 #. module: web
@@ -9241,8 +9241,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Your Odoo session expired. The current page is about to be refreshed."
-msgstr "Vaše relace Odoo vypršela. Aktuální stránka se brzy obnoví."
+msgid "Your Webdoo session expired. The current page is about to be refreshed."
+msgstr "Vaše relace Webdoo vypršela. Aktuální stránka se brzy obnoví."
 
 #. module: web
 #. odoo-javascript
@@ -10799,16 +10799,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"add|anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
-"celebration|confection|delicious|dessert|edible|event|festive|food|frosting|"
-"happy birthday|holiday|new|occasion|party|pastries|pastry|patisserie|plus|"
-"slice|snack|social|special occasion|sugar|sweet|symbol|treat"
-msgstr ""
-
-#. module: web
-#. odoo-python
-#: code:addons/web/icons.py:0
-msgid ""
 "add|append|attach|attachment|binding|chain|choose|clip|communication|connect|"
 "correspondence|data|document|email|fastener|file|input|insert|link|mail|"
 "media|message|office|paper|paperclip|record|report|secure|select|send|share|"
@@ -10939,17 +10929,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"adjust|adjustments|area|aspect ratio|border|crop|crop landscape|dimensions|"
-"edit|edit tool|editing|frame|framing|horizontal|image|image editing|images|"
-"landscape|landscape mode|media|media editing|modify|orientation|outline|"
-"photo|photo editing|photos|picture|picture editing|rectangle|rectangular|"
-"reframe|resize|settings|shape|size|tool|visual|wide ratio|wide screen"
-msgstr ""
-
-#. module: web
-#. odoo-python
-#: code:addons/web/icons.py:0
-msgid ""
 "adjust|adjustments|area|boundary|clip|corners|crop|cropping|cut|edit|editing|"
 "editor|format|frame|graphic|image|images|media|modify|outline|photo|photos|"
 "picture|proportion|rectangle|reframe|resize|selection|settings|shape|size|"
@@ -10960,10 +10939,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
+"adjust|adjustments|area|crop|edit|editing|frame|image|images|landscape|photo|"
+"photos|settings|size"
+msgstr ""
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
 "adjust|adjustments|audio|balance|bars|bass|configure|control|controls|custom|"
-"customize|edit|editing|equalizer|filter|filters|instant|levels|lines|mix|"
-"modify|music|options|preferences|setting|settings|setup|slider|sliders|sound|"
-"switches|three lines|tone|treble|tune|volume"
+"customize|edit|editing|equalizer|fader|faders|filter|filters|instant|level|"
+"levels|lever|levers|lines|mix|modify|music|options|preferences|setting|"
+"settings|setup|slider|sliders|sound|switches|three lines|tone|treble|tune|"
+"volume"
 msgstr ""
 
 #. module: web
@@ -11571,6 +11559,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
+"air|air travel|aircraft|airplane|airplanes|airport|arrival|arrow|departure|"
+"direction|flight|flight mode|flights|fly|flying|flying mode|forward|icon|jet|"
+"mode|move|navigation|on|plane|planes|point|settings|signal|silhouette|sky|"
+"speed|symbol|transport|transportation|travel|trip|vehicle"
+msgstr ""
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
 "air|atmosphere|climate|cloud|cloudy|connection|environment|filled|forecast|"
 "graphic|icon|internet|meteorology|minimal|nature|network|outline|overcast|"
 "queue|rain|round|rounded|shape|simple|sky|snow|solid|symbol|temperature|ui|"
@@ -11581,12 +11579,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"ai|air|air travel|aircraft|airplane|airplanes|airport|arrival|arrow|"
-"artificial intelligence|automation|clover|departure|direction|flight|flight "
-"mode|flights|fly|flying|flying mode|forward|genai|icon|intelligence|jet|"
-"magic|mode|move|navigation|on|plane|planes|point|settings|signal|silhouette|"
-"sky|spark|sparkle|speed|star|symbol|transport|transportation|travel|trip|"
-"vehicle"
+"ai|android|artificial intelligence|assistant|automation|bot|character|"
+"chatbot|companion|computing|digital|droid|future|futuristic|games|head|icon|"
+"innovation|intelligence|interaction|interface|machine learning|mechanical|"
+"playful|robot|round eyes|smart|smart toy|square|symbol|technology|toy|virtual"
 msgstr ""
 
 #. module: web
@@ -12483,6 +12479,16 @@ msgstr "trápící se"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "anguished face"
 msgstr "trápící se obličej"
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
+"anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
+"celebration|confection|delicious|dessert|edible|event|festive|food|frosting|"
+"happy birthday|holiday|occasion|party|pastries|pastry|patisserie|slice|snack|"
+"social|special occasion|sugar|sweet|treat"
+msgstr ""
 
 #. module: web
 #. odoo-python

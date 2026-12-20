@@ -27,9 +27,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 17:36+0000\n"
-"PO-Revision-Date: 2026-11-28 22:39+0000\n"
-"Last-Translator: Toma Tomov <toma.tomov@gmail.com>\n"
+"POT-Creation-Date: 2026-12-11 17:36+0000\n"
+"PO-Revision-Date: 2026-12-06 20:55+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Bulgarian <https://translate.odoo.com/projects/odoo-20/stock/"
 "bg/>\n"
 "Language: bg\n"
@@ -2125,7 +2125,7 @@ msgstr "Насипно тегло"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.ir_module_module_action_delivery_provider_modules
-msgid "Buy Odoo Enterprise now to get more providers."
+msgid "Install a delivery module to get more providers."
 msgstr ""
 
 #. module: stock
@@ -2345,7 +2345,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock/models/stock_picking.py:0
 msgid "Changing the operation type of this record is forbidden at this point."
-msgstr "Промяната на типа на операцията на този запис е забранена на този етап."
+msgstr ""
+"Промяната на типа на операцията на този запис е забранена на този етап."
 
 #. module: stock
 #. odoo-python
@@ -3220,10 +3221,10 @@ msgstr "Стандартни маршрути през склада"
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_orderpoint
 msgid ""
-"Define a minimum stock rule so that Odoo automatically creates requests for "
+"Define a minimum stock rule so that Webdoo automatically creates requests for "
 "quotations or confirmed manufacturing orders to resupply your stock."
 msgstr ""
-"Определете правило за минимални наличности, така че Odoo автоматично да "
+"Определете правило за минимални наличности, така че Webdoo автоматично да "
 "създава заявки за оферти или потвърдени производствени поръчки за попълване "
 "на запасите ви."
 
@@ -3236,14 +3237,14 @@ msgstr "Дефиниране на нов склад"
 #: model_terms:ir.actions.act_window,help:stock.action_location_form
 msgid ""
 "Define your locations to reflect your warehouse structure and\n"
-"            organization. Odoo is able to manage physical locations\n"
+"            organization. Webdoo is able to manage physical locations\n"
 "            (warehouses, shelves, bin, etc), partner locations (customers,\n"
 "            vendors) and virtual locations which are the counterpart of\n"
 "            the stock operations like the manufacturing orders\n"
 "            consumptions, inventories, etc."
 msgstr ""
 "Определете локациите си, за да отразите складовата си структура и\n"
-"            организация. Odoo е способна да управлява физически локации\n"
+"            организация. Webdoo е способна да управлява физически локации\n"
 "            (складове, стелажи, контейнери и т.н.), локации на контрагенти "
 "(клиенти,\n"
 "            доставчици) и виртуални локации, които са кореспондентската "
@@ -3835,8 +3836,8 @@ msgid ""
 "Due to receipts scheduled in the future, you might end up with "
 "excessive stock . Check the Forecasted Report  before reordering"
 msgstr ""
-"Поради планирани в бъдеще получавания може да се окажете с излишни "
-"наличности . Проверете прогнозния отчет  преди да поръчате отново"
+"Поради планирани в бъдеще получавания може да се окажете с "
+"излишни наличности . Проверете прогнозния отчет  преди да поръчате отново"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__procurement_values
@@ -3922,16 +3923,16 @@ msgstr ""
 #. module: stock
 #: model_terms:digest.tip,tip_description:stock.digest_tip_stock_0
 msgid ""
-"Enjoy a quick-paced experience with the Odoo barcode app. It is blazing fast "
+"Enjoy a quick-paced experience with the Webdoo barcode app. It is blazing fast "
 "and works even without a stable internet connection. It supports all flows: "
 "inventory adjustments, batch picking, moving lots or pallets, low inventory "
 "checks, etc. Go to the \"Apps\" menu to activate the barcode interface."
 msgstr ""
-"Насладете се на бързо темпо с приложението за баркодове на Odoo. То е "
+"Насладете се на бързо темпо с приложението за баркодове на Webdoo. То е "
 "изключително бързо и работи дори без стабилна интернет връзка. Поддържа "
 "всички потоци: корекции на запасите, събиране на партиди, преместване на "
-"партиди или палети, проверки на ниски запаси и др. Отидете в менюто „"
-"Приложения“, за да активирате интерфейса за баркодове."
+"партиди или палети, проверки на ниски запаси и др. Отидете в менюто "
+"„Приложения“, за да активирате интерфейса за баркодове."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_product_product__store_by
@@ -3956,14 +3957,14 @@ msgstr ""
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_location_form
 msgid ""
-"Every stock operation in Odoo moves the products from one\n"
+"Every stock operation in Webdoo moves the products from one\n"
 "            location to another one.  For instance, if you receive products\n"
-"            from a vendor, Odoo will move products from the Vendor\n"
+"            from a vendor, Webdoo will move products from the Vendor\n"
 "            location to the Stock location. Each report can be performed on\n"
 "            physical, partner or virtual locations."
 msgstr ""
-"Всяка операция в склада на Odoo премества продукт от една локация в друга. "
-"Примерно, ако получавате проукти от доставчик, Odoo ще придвижи продуктите "
+"Всяка операция в склада на Webdoo премества продукт от една локация в друга. "
+"Примерно, ако получавате проукти от доставчик, Webdoo ще придвижи продуктите "
 "от локацията на доставчика до локацията на склада. Всеки отчет може да се "
 "извърши по физически контрагент или виртуална локация."
 
@@ -4134,8 +4135,8 @@ msgid ""
 "Otherwise, this includes goods stored in any Stock Location with 'internal' "
 "type."
 msgstr ""
-"Прогнозно количество (изчислено като Налично количество - Изходящо + "
-"Входящо - Количество за премахване)\n"
+"Прогнозно количество (изчислено като Налично количество - Изходящо + Входящо "
+"- Количество за премахване)\n"
 "В контекст с едно складово местоположение това включва стоки, съхранявани в "
 "това местоположение или което и да е от неговите подчинени.\n"
 "В контекст с един склад това включва стоки, съхранявани в складовото "
@@ -4699,79 +4700,79 @@ msgstr "Дали потребителят може да види очакван�
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_delivery_slip
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the delivery slip "
+"If this checkbox is ticked, Webdoo will automatically print the delivery slip "
 "of a picking when it is validated."
 msgstr ""
-"Ако това поле е отметнато, Odoo автоматично ще отпечата стоковата разписка "
+"Ако това поле е отметнато, Webdoo автоматично ще отпечата стоковата разписка "
 "на товарене, когато е валидирано."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_lot_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the lot/SN labels "
+"If this checkbox is ticked, Webdoo will automatically print the lot/SN labels "
 "of a picking when it is validated."
 msgstr ""
-"Ако това поле е отметнато, Odoo автоматично ще отпечата етикетите за партида/"
+"Ако това поле е отметнато, Webdoo автоматично ще отпечата етикетите за партида/"
 "сериен номер на товарене, когато е валидирано."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_package_label
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the package label "
+"If this checkbox is ticked, Webdoo will automatically print the package label "
 "when \"Put in Pack\" button is used."
 msgstr ""
-"Ако това квадратче е отметнато, Odoo автоматично ще отпечата етикета на "
+"Ако това квадратче е отметнато, Webdoo автоматично ще отпечата етикета на "
 "пакета, когато се използва бутонът „Сложи в пакет“."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_packages
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the packages and "
+"If this checkbox is ticked, Webdoo will automatically print the packages and "
 "their contents of a picking when it is validated."
 msgstr ""
-"Ако това поле е отметнато, Odoo автоматично ще отпечата пакетите и тяхното "
+"Ако това поле е отметнато, Webdoo автоматично ще отпечата пакетите и тяхното "
 "съдържание на товарене, когато е валидирано."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_product_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the product labels "
+"If this checkbox is ticked, Webdoo will automatically print the product labels "
 "of a picking when it is validated."
 msgstr ""
-"Ако това поле е отметнато, Odoo автоматично ще отпечата етикетите на "
+"Ако това поле е отметнато, Webdoo автоматично ще отпечата етикетите на "
 "продуктите на товарене, когато е валидирано."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_reception_report_labels
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the reception "
+"If this checkbox is ticked, Webdoo will automatically print the reception "
 "report labels of a picking when it is validated."
 msgstr ""
-"Ако това поле е отметнато, Odoo автоматично ще отпечата етикетите на "
+"Ако това поле е отметнато, Webdoo автоматично ще отпечата етикетите на "
 "справката за приемане на товарене, когато е валидирано."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_reception_report
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the reception "
+"If this checkbox is ticked, Webdoo will automatically print the reception "
 "report of a picking when it is validated and has assigned moves."
 msgstr ""
-"Ако това поле е отметнато, Odoo автоматично ще отпечата справката за "
+"Ако това поле е отметнато, Webdoo автоматично ще отпечата справката за "
 "приемане на товарене, когато е валидирано и има присвоени движения."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_return_slip
 msgid ""
-"If this checkbox is ticked, Odoo will automatically print the return slip of "
+"If this checkbox is ticked, Webdoo will automatically print the return slip of "
 "a picking when it is validated."
 msgstr ""
-"Ако това поле е отметнато, Odoo автоматично ще отпечата разписката за "
+"Ако това поле е отметнато, Webdoo автоматично ще отпечата разписката за "
 "връщане на товарене, когато е валидирано."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_show_allocation_report
 msgid ""
-"If this checkbox is ticked, Odoo will automatically show the allocation "
+"If this checkbox is ticked, Webdoo will automatically show the allocation "
 "report (if there are moves to allocate to) when validating."
 msgstr ""
 
@@ -6763,7 +6764,7 @@ msgstr "Октомври"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
 msgid ""
-"Odoo opens a PDF preview by default. If you (Enterprise users only) want to "
+"Webdoo opens a PDF preview by default. If you (Enterprise users only) want to "
 "print instantly,\n"
 "                                        install the IoT App on a computer "
 "that is on the same local network as the\n"
@@ -7602,7 +7603,8 @@ msgstr "Проблем с планирането"
 #. odoo-python
 #: code:addons/stock/models/stock_warehouse.py:0
 msgid "Please contact your administrator to configure your warehouse."
-msgstr "Моля, свържете се с вашия администратор, за да конфигурира вашия склад."
+msgstr ""
+"Моля, свържете се с вашия администратор, за да конфигурира вашия склад."
 
 #. module: stock
 #. odoo-python
@@ -9158,7 +9160,8 @@ msgstr "Запазете"
 #. odoo-python
 #: code:addons/stock/models/product.py:0
 msgid "Save the product form before updating the Quantity On Hand."
-msgstr "Запазете формуляра на продукта, преди да обновите наличното количество."
+msgstr ""
+"Запазете формуляра на продукта, преди да обновите наличното количество."
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_quant__inventory_date
@@ -9547,8 +9550,8 @@ msgstr ""
 "Най-близка локация: продуктите/партидите, най-близки до целевата локация, ще "
 "бъдат изведени първи.\n"
 "FEFO: продуктите/партидите с най-близка дата на извеждане ще бъдат изведени "
-"първи (наличността на този метод зависи от настройката „Срокове на годност“)"
-".\n"
+"първи (наличността на този метод зависи от настройката „Срокове на "
+"годност“).\n"
 "Най-малко пакети: FIFO, но с възможно най-малък брой пакети, когато има "
 "няколко пакета, съдържащи един и същ продукт."
 
@@ -11729,7 +11732,8 @@ msgstr "Потребител"
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_quant__user_id
 msgid "User assigned to do product count."
-msgstr "Потребител, на когото е възложено да извърши преброяване на продуктите."
+msgstr ""
+"Потребител, на когото е възложено да извърши преброяване на продуктите."
 
 #. module: stock
 #. odoo-javascript
@@ -11881,6 +11885,7 @@ msgstr "Изчакващи трансфери"
 #: model:ir.model.fields,field_description:stock.field_stock_rule__warehouse_id
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse__name
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__warehouse_id
+#: model_terms:ir.ui.view,arch_db:stock.quant_search_view
 #: model_terms:ir.ui.view,arch_db:stock.replenishment_option_tree_view
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:stock.stock_reorder_report_search
@@ -12118,8 +12123,8 @@ msgid ""
 "When products arrive in <b>%(source_location)s</b>, <br> <b>%(operation)s</"
 "b> are created to send them to <b>%(destination)s</b>."
 msgstr ""
-"Когато продукти пристигнат в <b>%(source_location)s</b>, <br> се създават <b>"
-"%(operation)s</b>, за да бъдат изпратени към <b>%(destination)s</b>."
+"Когато продукти пристигнат в <b>%(source_location)s</b>, <br> се създават "
+"<b>%(operation)s</b>, за да бъдат изпратени към <b>%(destination)s</b>."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_rule__location_dest_from_rule
@@ -12271,8 +12276,8 @@ msgid ""
 "Lots/Serial Numbers\"."
 msgstr ""
 "Нямате право да създавате партиден или сериен номер с този тип операция. За "
-"да промените това, отидете на типа операция и отметнете квадратчето „"
-"Създаване на нови партиди/серийни номера“."
+"да промените това, отидете на типа операция и отметнете квадратчето "
+"„Създаване на нови партиди/серийни номера“."
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_package_destination_form_view
@@ -12519,8 +12524,8 @@ msgstr ""
 #: code:addons/stock/models/stock_move.py:0
 msgid "You cannot unreserve a stock move that has been set to 'Done'."
 msgstr ""
-"Не можете да отрезервирате складово движение, което е зададено като „"
-"Извършено\"."
+"Не можете да отрезервирате складово движение, което е зададено като "
+"„Извършено\"."
 
 #. module: stock
 #. odoo-python

@@ -345,10 +345,10 @@ msgstr "Ushbu ID faqat Authorize.Net hisobini aniqlash uchun ishlatiladi"
 #: model:ir.model.fields,help:payment_authorize.field_payment_provider__authorize_client_key
 #, fuzzy
 msgid ""
-"The public client key. To generate directly from Odoo or from Authorize.Net "
+"The public client key. To generate directly from Webdoo or from Authorize.Net "
 "backend."
 msgstr ""
-"Ommaviy mijoz kaliti. Bevosita Odoo yoki Authorize.Net orqa qismidan "
+"Ommaviy mijoz kaliti. Bevosita Webdoo yoki Authorize.Net orqa qismidan "
 "yaratish mumkin."
 
 #. module: payment_authorize

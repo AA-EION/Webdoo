@@ -42,8 +42,8 @@ msgstr "Se ha producido un error"
 
 #. module: payment_payu
 #: model_terms:ir.ui.view,arch_db:payment_payu.authorization_error
-msgid "An error occurred while linking your PayU account with Odoo."
-msgstr "Se ha producido un error al vincular tu cuenta de PayU con Odoo."
+msgid "An error occurred while linking your PayU account with Webdoo."
+msgstr "Se ha producido un error al vincular tu cuenta de PayU con Webdoo."
 
 #. module: payment_payu
 #: model_terms:ir.ui.view,arch_db:payment_payu.payment_provider_form

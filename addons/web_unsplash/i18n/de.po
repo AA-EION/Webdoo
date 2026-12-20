@@ -80,11 +80,11 @@ msgstr "FEHLER: Unbekannte Unsplash-Benachrichtigungs-URL!"
 #: model:ir.module.module,description:base.module_web_unsplash
 msgid ""
 "Explore the free high-resolution image library of Unsplash.com and find "
-"images to use in Odoo. An Unsplash search bar is added to the image library "
+"images to use in Webdoo. An Unsplash search bar is added to the image library "
 "modal."
 msgstr ""
 "Entdecken Sie die kostenlose hochauflösende Bildbibliothek von Unsplash.com "
-"und finden Sie Bilder, die Sie in Odoo verwenden können. Eine Unsplash-"
+"und finden Sie Bilder, die Sie in Webdoo verwenden können. Eine Unsplash-"
 "Suchleiste wird der Bildbibliothek hinzugefügt."
 
 #. module: web_unsplash

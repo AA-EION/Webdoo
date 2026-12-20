@@ -525,11 +525,11 @@ msgstr "Nie udało się przechwycić transakcji %s."
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "Przechwycenie lub unieważnienie transakcji może potrwać kilka minut, zanim "
 "zostanie\n"
-"                    przetworzone przez Adyen i odzwierciedlone w Odoo."
+"                    przetworzone przez Adyen i odzwierciedlone w Webdoo."
 
 #. module: payment_adyen
 #. odoo-python

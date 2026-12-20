@@ -1,0 +1,93 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_analytics",
+ "version": "20.0.1.0.0",
+ "models": {
+  "webdoo.analytics.hit": {
+   "fields": {
+    "campaign": {
+     "store": true,
+     "type": "char"
+    },
+    "day": {
+     "required": true,
+     "store": true,
+     "type": "date"
+    },
+    "device": {
+     "store": true,
+     "type": "selection"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "medium": {
+     "store": true,
+     "type": "char"
+    },
+    "path": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "source": {
+     "store": true,
+     "type": "char"
+    },
+    "visitor": {
+     "store": true,
+     "type": "char"
+    },
+    "website_id": {
+     "relation": "website",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "webdoo_analytics.access_webdoo_analytics_hit_designer": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_analytics.action_webdoo_analytics": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_analytics.ir_cron_prune_hits": {
+   "model": "ir.cron",
+   "noupdate": false
+  },
+  "webdoo_analytics.ir_cron_prune_hits_ir_actions_server": {
+   "model": "ir.actions.server",
+   "noupdate": false
+  },
+  "webdoo_analytics.menu_webdoo_analytics": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_analytics.webdoo_analytics_hit_view_graph": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_analytics.webdoo_analytics_hit_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_analytics.webdoo_analytics_hit_view_pivot": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_analytics.webdoo_analytics_hit_view_search": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

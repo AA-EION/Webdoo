@@ -23,7 +23,7 @@
                         </t>
                         <div style="padding: 16px 8px 16px 8px; text-align: center;">
                             <a t-att-href="object.website_share_url"
-                                t-attf-style="background-color: {{object.user_id.company_id.email_secondary_color or '#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {{object.user_id.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px;">View content</a>
+                                t-attf-style="background-color: {{object.user_id.company_id.email_secondary_color or '#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {{object.user_id.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px;">View content</a>
                         </div>
                         Enjoy this exclusive content!
                         <t t-if="user.signature">
@@ -57,7 +57,7 @@
                         </div>
                         <div style="padding: 16px 8px 16px 8px; text-align: center;">
                             <a t-att-href="(object.website_share_url + '?fullscreen=1') if ctx.get('fullscreen') else object.website_share_url"
-                                t-attf-style="background-color: {{user.company_id.email_secondary_color or '#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px;">View <strong t-out="object.name or ''">Trees</strong></a>
+                                t-attf-style="background-color: {{user.company_id.email_secondary_color or '#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px;">View <strong t-out="object.name or ''">Trees</strong></a>
                         </div>
                         <t t-if="user.signature">
                             <br />
@@ -88,7 +88,7 @@
                         <p>Check out the other available courses.</p><br/>
 
                         <div style="padding: 16px 8px 16px 8px; text-align: center;">
-                            <a href="/slides" t-attf-style="background-color: {{object.channel_id.user_id.company_id.email_secondary_color or '#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {{object.channel_id.user_id.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px;">
+                            <a href="/slides" t-attf-style="background-color: {{object.channel_id.user_id.company_id.email_secondary_color or '#000000'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {{object.channel_id.user_id.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px;">
                                 Explore courses
                             </a>
                         </div>
@@ -124,7 +124,7 @@
                         </div>
                         <div style="padding: 16px 8px 16px 8px; text-align: center;">
                             <a t-att-href="object.website_absolute_url"
-                                t-attf-style="background-color: {{user.company_id.email_secondary_color or '#875A7B'}}; padding: 8px 16px 8px 16px;
+                                t-attf-style="background-color: {{user.company_id.email_secondary_color or '#000000'}}; padding: 8px 16px 8px 16px;
                                 text-decoration: none; color: {{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px;">
                                 View <strong t-out="object.name or ''">Document</strong></a>
                         </div>
@@ -156,7 +156,7 @@
 </div>
 <div style="margin: 32px 0px 32px 0px;">
     <a t-att-href="object.invitation_link"
-        style="background-color: #875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;">
+        style="background-color: #000000; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;">
         <t t-if="enroll_mode"> Click here to start the course </t> <t t-else=""> Click here to get started </t>
     </a>
 </div>
@@ -186,7 +186,7 @@
 </div>
 <div style="margin: 32px 0px 32px 0px;">
     <a t-att-href="object.invitation_link"
-        style="background-color: #875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;">
+        style="background-color: #000000; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;">
         <t t-if="enroll_mode"> Click here to start the course </t> <t t-else=""> Click here to get started </t>
     </a>
 </div>

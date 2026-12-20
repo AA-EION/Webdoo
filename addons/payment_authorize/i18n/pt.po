@@ -307,10 +307,10 @@ msgstr "O ID usado exclusivamente para identificar a conta com o Authorize.Net"
 #. module: payment_authorize
 #: model:ir.model.fields,help:payment_authorize.field_payment_provider__authorize_client_key
 msgid ""
-"The public client key. To generate directly from Odoo or from Authorize.Net "
+"The public client key. To generate directly from Webdoo or from Authorize.Net "
 "backend."
 msgstr ""
-"A chave pública do cliente para gerar diretamente pelo Odoo ou pelo back-end "
+"A chave pública do cliente para gerar diretamente pelo Webdoo ou pelo back-end "
 "do Authorize.Net."
 
 #. module: payment_authorize

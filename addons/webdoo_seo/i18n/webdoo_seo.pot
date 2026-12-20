@@ -1,0 +1,728 @@
+# Translation of Webdoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_seo
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webdoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 04:50+0000\n"
+"PO-Revision-Date: 2026-12-16 04:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_seo
+#: model:ir.module.module,description:base.module_webdoo_seo
+msgid ""
+"\n"
+"Search engine optimization on top of what the website already does\n"
+"==================================================================\n"
+"\n"
+"Builds on the SEO tools of the website (Optimize SEO dialog, meta fields,\n"
+"sitemap, redirects, Site Health) instead of adding a second system:\n"
+"\n"
+"* **Content analysis** in the Optimize SEO dialog: focus keyphrase (the first\n"
+"  keyword) in the URL, first paragraph and image descriptions, density,\n"
+"  length, readability (sentences, paragraphs, sections, heading order),\n"
+"  internal links and vague link texts, with a score.\n"
+"* **Automatic descriptions** from the first paragraph for pages without one.\n"
+"* **Structured data**: who publishes the site (type, presentation, address,\n"
+"  contact and other profiles), the WebSite, each page as a WebPage with its\n"
+"  dates, a breadcrumb, and the FAQ and accordion blocks as a FAQPage.\n"
+"* **Pages not found**: addresses visitors asked for that do not exist, with\n"
+"  how often, to turn them into redirects in one click.\n"
+"* **IndexNow** (off by default): tells Bing, Yandex and other engines at\n"
+"  once when a page is published.\n"
+"* **Site Health**: duplicate titles and descriptions, links to missing pages,\n"
+"  missing profiles and frequently visited missing addresses.\n"
+"\n"
+"Everything is checked on the server, nothing is sent out (except IndexNow\n"
+"when it is turned on), and every feature is an MCP tool.\n"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"%(share)s%% of the sentences have more than %(n)s words. Shorter ones are "
+"easier to read."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_health.py:0
+msgid "%s missing addresses get visits"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.xml:0
+msgid "100 when nothing is left to improve"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"A Heading %(b)s follows a Heading %(a)s. Keep heading levels in order for "
+"readers and screen readers."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"A part of the page has %(n)s words without a heading. Add subheadings about "
+"every %(max)s words."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_res_config_settings__webdoo_seo_organization_description
+#: model:ir.model.fields,field_description:webdoo_seo.field_website__webdoo_seo_organization_description
+msgid "About the organization"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_health.py:0
+msgid ""
+"Add your social links (Settings > Companies) or other profiles (Settings > "
+"Website > SEO) so search and answer engines connect them to your site."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__url
+msgid "Address"
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.res_config_settings_view_form
+msgid ""
+"Addresses visitors asked for that do not exist, to redirect them to the "
+"right page."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "An image description mentions the keyphrase."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.xml:0
+msgid "Analyze"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.xml:0
+msgid "Analyze again with the first keyword as focus keyphrase"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.xml:0
+msgid "Analyzing the page..."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.js:0
+msgid "Answer engines (AI search)"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_res_config_settings__webdoo_seo_auto_description
+#: model:ir.model.fields,field_description:webdoo_seo.field_website__webdoo_seo_auto_description
+msgid "Automatic descriptions"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.module.module,summary:base.module_webdoo_seo
+msgid ""
+"Completes the website's SEO: content analysis, structured data, pages not "
+"found, IndexNow"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.xml:0
+msgid "Content analysis"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_res_config_settings__webdoo_seo_faq_schema
+#: model:ir.model.fields,field_description:webdoo_seo.field_website__webdoo_seo_faq_schema
+msgid "Describe FAQ blocks"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "Describe at least one image with the keyphrase."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.xml:0
+msgid "Described to search engines as:"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_ir_http__display_name
+#: model:ir.model.fields,field_description:webdoo_seo.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:webdoo_seo.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_health__display_name
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_analysis__display_name
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__display_name
+#: model:ir.model.fields,field_description:webdoo_seo.field_website__display_name
+#: model:ir.model.fields,field_description:webdoo_seo.field_website_page__display_name
+#: model:ir.model.fields,field_description:webdoo_seo.field_website_published_mixin__display_name
+#: model:ir.model.fields,field_description:webdoo_seo.field_website_rewrite__display_name
+#: model:ir.model.fields,field_description:webdoo_seo.field_website_structured_data_mixin__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.constraint,message:webdoo_seo.constraint_webdoo_seo_not_found_url_uniq
+msgid "Each address is listed once per website."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_health.py:0
+msgid "Each page should say what it is about in its own words."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__first_seen
+msgid "First visit"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.js:0
+msgid "Focus keyphrase"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.xml:0
+msgid "Focus keyphrase:"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.res_config_settings_view_form
+msgid ""
+"How search and answer engines describe you: your type, a short presentation "
+"and your other profiles (one URL per line; the company's social links are "
+"added)."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,help:webdoo_seo.field_res_config_settings__webdoo_seo_organization_type
+#: model:ir.model.fields,help:webdoo_seo.field_website__webdoo_seo_organization_type
+msgid "How search engines describe the owner of the site (Schema.org type)."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_ir_http__id
+#: model:ir.model.fields,field_description:webdoo_seo.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:webdoo_seo.field_res_config_settings__id
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_health__id
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_analysis__id
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__id
+#: model:ir.model.fields,field_description:webdoo_seo.field_website__id
+#: model:ir.model.fields,field_description:webdoo_seo.field_website_page__id
+#: model:ir.model.fields,field_description:webdoo_seo.field_website_published_mixin__id
+#: model:ir.model.fields,field_description:webdoo_seo.field_website_rewrite__id
+#: model:ir.model.fields,field_description:webdoo_seo.field_website_structured_data_mixin__id
+msgid "ID"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_website__webdoo_seo_indexnow_key
+msgid "IndexNow key"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "Keyphrase density is %(density)s%%."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__last_seen
+msgid "Last visit"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"Link to other pages of your site, so visitors and search engines find them."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__referrer
+msgid "Linked from"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.js:0
+msgid "Links"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"Links that only say “click here” or “read more”: %s. Say where they go."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_health.py:0
+msgid "Links to missing pages: %s"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "Links to other pages of the site: %s."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields.selection,name:webdoo_seo.selection__website__webdoo_seo_organization_type__localbusiness
+msgid "Local business"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_not_found.py:0
+msgid "Missing page %s"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"No description of its own: Webdoo uses the first paragraph. A written one "
+"usually gets more clicks."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"No focus keyphrase. Add the words people search for as the first keyword in "
+"Optimize SEO > Keywords."
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.actions.act_window,help:webdoo_seo.webdoo_seo_not_found_action
+msgid "No missing page so far"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields.selection,name:webdoo_seo.selection__website__webdoo_seo_organization_type__ngo
+msgid "Non-profit"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_res_config_settings__webdoo_seo_indexnow
+#: model:ir.model.fields,field_description:webdoo_seo.field_website__webdoo_seo_indexnow
+msgid "Notify search engines"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,help:webdoo_seo.field_res_config_settings__webdoo_seo_organization_description
+#: model:ir.model.fields,help:webdoo_seo.field_website__webdoo_seo_organization_description
+msgid ""
+"One or two sentences about who you are, given to search and answer engines."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields.selection,name:webdoo_seo.selection__website__webdoo_seo_organization_type__onlinestore
+msgid "Online store"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields.selection,name:webdoo_seo.selection__website__webdoo_seo_organization_type__organization
+msgid "Organization"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,help:webdoo_seo.field_res_config_settings__webdoo_seo_same_as
+#: model:ir.model.fields,help:webdoo_seo.field_website__webdoo_seo_same_as
+msgid ""
+"Other pages about you, one URL per line (Wikipedia, business directories, "
+"marketplaces). The social links of the company are added automatically."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_res_config_settings__webdoo_seo_same_as
+#: model:ir.model.fields,field_description:webdoo_seo.field_website__webdoo_seo_same_as
+msgid "Other profiles"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_website_page
+msgid "Page"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_webdoo_seo_analysis
+msgid "Page SEO analysis"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_webdoo_seo_not_found
+msgid "Page not found"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.actions.act_window,name:webdoo_seo.webdoo_seo_not_found_action
+#: model:ir.ui.menu,name:webdoo_seo.webdoo_seo_not_found_menu
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.webdoo_seo_not_found_view_list
+msgid "Pages not found"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,help:webdoo_seo.field_res_config_settings__webdoo_seo_auto_description
+#: model:ir.model.fields,help:webdoo_seo.field_website__webdoo_seo_auto_description
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.res_config_settings_view_form
+msgid ""
+"Pages without a description of their own use their first paragraph in search"
+" results and when shared."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "Paragraphs over %(max)s words: %(n)s. Split them."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields.selection,name:webdoo_seo.selection__website__webdoo_seo_organization_type__person
+msgid "Person (personal site)"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields.selection,name:webdoo_seo.selection__website__webdoo_seo_organization_type__professionalservice
+msgid "Professional service"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,help:webdoo_seo.field_res_config_settings__webdoo_seo_faq_schema
+#: model:ir.model.fields,help:webdoo_seo.field_website__webdoo_seo_faq_schema
+msgid ""
+"Questions and answers of the accordion and FAQ blocks are described to "
+"search and answer engines as a FAQPage."
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.res_config_settings_view_form
+msgid ""
+"Questions and answers of the accordion and FAQ blocks are described to "
+"search and answer engines."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.js:0
+msgid "Readability"
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.webdoo_seo_not_found_view_list
+msgid "Redirect"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.module.module,shortdesc:base.module_webdoo_seo
+msgid "SEO"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_health.py:0
+msgid "Same description on %(n)s pages: %(urls)s"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_health.py:0
+msgid "Same title on %(n)s pages: %(urls)s"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields.selection,name:webdoo_seo.selection__website__webdoo_seo_organization_type__educationalorganization
+msgid "School or academy"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_health.py:0
+msgid "Search engines do not know your other profiles"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_health.py:0
+msgid ""
+"Search engines show one of them and may skip the others. Give each page its "
+"own title in Site > Optimize SEO."
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.res_config_settings_view_form
+msgid "See pages not found"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "Sentences have a comfortable length."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_webdoo_health
+msgid "Site health check"
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.res_config_settings_view_form
+msgid ""
+"Tell Bing, Yandex, Naver and other IndexNow engines right away when a page "
+"is published. Needs the website domain. Google reads the sitemap instead."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,help:webdoo_seo.field_res_config_settings__webdoo_seo_indexnow
+#: model:ir.model.fields,help:webdoo_seo.field_website__webdoo_seo_indexnow
+msgid ""
+"Tell search engines that use IndexNow (Bing, Yandex, Naver, Seznam...) right"
+" away when a page is published. Needs the site's domain. Google does not use"
+" IndexNow; it reads the sitemap."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "The URL does not contain the keyphrase."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.xml:0
+msgid "The analysis is not available for this page."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"The description has %(n)s characters; %(min)s to %(max)s show best in search"
+" results."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "The description has a good length."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"The keyphrase appears %(count)s times (%(density)s%%), which reads as "
+"keyword stuffing. Use synonyms instead."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"The keyphrase appears %(count)s times (%(density)s%%). Use it a few more "
+"times, naturally."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "The keyphrase appears in the first paragraph."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "The keyphrase is in the URL."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"The page has %(n)s words. Pages that answer a topic fully usually have "
+"%(min)s or more."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid "The page has %s words."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,help:webdoo_seo.field_webdoo_seo_not_found__referrer
+msgid "The site of the last link that led here, when the browser said so."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"The title has %(n)s characters; search results cut it after about %(max)s."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_health.py:0
+msgid ""
+"These links lead to “page not found”: %s. Fix them in Site > Optimize SEO > "
+"Broken links, or add a redirect."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.js:0
+msgid "Title and description"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_seo_analysis.py:0
+msgid ""
+"Use the keyphrase in the first paragraph, so readers and search engines see "
+"the topic at once."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_ir_ui_view
+msgid "View"
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.webdoo_seo_not_found_view_search
+msgid "Visited several times"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-python
+#: code:addons/webdoo_seo/models/webdoo_health.py:0
+msgid ""
+"Visitors and search engines keep asking for %s. Redirect them to the right "
+"page in Website > Configuration > Pages not found."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__hits
+msgid "Visits"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_website
+#: model:ir.model.fields,field_description:webdoo_seo.field_webdoo_seo_not_found__website_id
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.webdoo_seo_not_found_view_search
+msgid "Website"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_website_published_mixin
+msgid "Website Published Mixin"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_website_structured_data_mixin
+msgid "Website Structured Data Mixin"
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model,name:webdoo_seo.model_website_rewrite
+msgid "Website rewrite"
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.actions.act_window,help:webdoo_seo.webdoo_seo_not_found_action
+msgid ""
+"When visitors or search engines ask for an address that does not exist, it shows here with how often\n"
+"                it happened. Redirect it to the right page and it leaves the list."
+msgstr ""
+
+#. module: webdoo_seo
+#: model:ir.model.fields,field_description:webdoo_seo.field_res_config_settings__webdoo_seo_organization_type
+#: model:ir.model.fields,field_description:webdoo_seo.field_website__webdoo_seo_organization_type
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.res_config_settings_view_form
+msgid "Who publishes the site"
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.res_config_settings_view_form
+msgid "Who you are, in one or two sentences"
+msgstr ""
+
+#. module: webdoo_seo
+#: model_terms:ir.ui.view,arch_db:webdoo_seo.res_config_settings_view_form
+msgid "https://en.wikipedia.org/wiki/..."
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.xml:0
+msgid "none (the first keyword above becomes the focus keyphrase)"
+msgstr ""
+
+#. module: webdoo_seo
+#. odoo-javascript
+#: code:addons/webdoo_seo/static/src/seo_dialog/seo_insights.xml:0
+msgid "words"
+msgstr ""

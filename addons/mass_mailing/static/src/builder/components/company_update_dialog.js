@@ -8,25 +8,25 @@ export const FIELD_NAMES = [
         displayName: _t("X Account"),
         iconClass: "oi_x",
         name: "social_twitter",
-        placeholder: "https://twitter.com/Odoo",
+        placeholder: "https://twitter.com/YourCompany",
     },
     {
         displayName: _t("Facebook Account"),
         iconClass: "oi_facebook",
         name: "social_facebook",
-        placeholder: "https://www.facebook.com/Odoo",
+        placeholder: "https://www.facebook.com/YourCompany",
     },
     {
         displayName: _t("Github Account"),
         iconClass: "oi_github",
         name: "social_github",
-        placeholder: "https://github.com/odoo",
+        placeholder: "https://github.com/yourcompany",
     },
     {
         displayName: _t("Linkedin Account"),
         iconClass: "oi_linkedin",
         name: "social_linkedin",
-        placeholder: "https://www.linkedin.com/company/odoo",
+        placeholder: "https://www.linkedin.com/company/yourcompany",
     },
     {
         displayName: _t("Youtube Account"),
@@ -38,7 +38,7 @@ export const FIELD_NAMES = [
         displayName: _t("Instagram Account"),
         iconClass: "oi_instagram",
         name: "social_instagram",
-        placeholder: "https://www.instagram.com/explore/tags/odoo/",
+        placeholder: "https://www.instagram.com/yourcompany/",
     },
     {
         displayName: _t("Tiktok Account"),

@@ -1,3 +1,6 @@
 .o-website-btn-custo-primary {
-    @include button-variant($o-info, $o-info);
+    // Webdoo: monochrome. The navbar has the brand color (black, or white in
+    // dark mode), so the Edit button takes its contrast instead of Odoo's
+    // teal: white with black text, or near black with white text.
+    @include button-variant($o-white, $o-white);
 }

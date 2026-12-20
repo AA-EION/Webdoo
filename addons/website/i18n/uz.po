@@ -15,16 +15,16 @@ msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-08-31 18:52+0000\n"
+"PO-Revision-Date: 2026-12-07 04:35+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Uzbek <https://translate.odoo.com/projects/odoo-s19-4/website/"
+"Language-Team: Uzbek <https://translate.odoo.com/projects/odoo-20/website/"
 "uz/>\n"
 "Language: uz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_quotes_carousel_compact
@@ -481,10 +481,10 @@ msgid ""
 msgstr ""
 ".headShake { animation: headShake 1.3s ease-in-out forwards; animation-"
 "delay: 0.75s; } @keyframes headShake { 0% { transform: translateX(0) } 6.5% "
-"{ transform: translateX(-6px) rotateY(-9deg) } 18.5% { transform: "
-"translateX(5px) rotateY(7deg) } 31.5% { transform: translateX(-3px) "
-"rotateY(-5deg) } 43.5% { transform: translateX(2px) rotateY(3deg) } 50% "
-"{ transform: translateX(0) } }"
+"{ transform: translateX(-6px) rotateY(-9deg) } 18.5% { transform: translateX"
+"(5px) rotateY(7deg) } 31.5% { transform: translateX(-3px) rotateY(-5deg) } "
+"43.5% { transform: translateX(2px) rotateY(3deg) } 50% { transform: "
+"translateX(0) } }"
 
 #. module: website
 #: model:website,contact_us_link_url:website.website2
@@ -781,36 +781,30 @@ msgstr "50 m"
 #: model_terms:ir.ui.view,arch_db:website.s_cta_card
 #, fuzzy
 msgid ""
-"50,000+ companies run Odoo <br class=\"d-none d-lg-inline\"/>to grow their "
-"businesses."
+"Join the companies that <br class=\"d-none d-lg-inline\"/>grow their "
+"business with us."
 msgstr ""
-"50 000 dan ortiq kompaniya o‘z biznesini rivojlantirish uchun Odoo <br "
-"class=\"d-none d-lg-inline\"/>dan foydalanadi."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_call_to_action
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
 #, fuzzy
-msgid "50,000+ companies run Odoo to grow their businesses."
+msgid "Join the companies that grow their business with us."
 msgstr ""
-"50 000 dan ortiq kompaniya o‘z biznesini rivojlantirish uchun Odoo "
-"dasturidan foydalanadi."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_box
 #: model_terms:ir.ui.view,arch_db:website.s_cta_centered
 #, fuzzy
-msgid "50,000+ companies run Odoo<br/>to grow their businesses."
+msgid "Join the companies that<br/>grow their business with us."
 msgstr ""
-"50 000 dan ortiq kompaniya o‘z biznesini rivojlantirish uchun Odoo<br/>dan "
-"foydalanadi."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mobile
 #: model_terms:ir.ui.view,arch_db:website.s_cta_mockups
 #, fuzzy
-msgid "50,000+ companies trust Odoo."
-msgstr "50 000 dan ortiq kompaniya Odoo‘ga ishonch bildiradi."
+msgid "Companies trust us."
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.contactus
@@ -906,8 +900,8 @@ msgid ""
 "email\">info@yourcompany.example.com</a>"
 msgstr ""
 "<a class=\"o_translate_inline\" href=\"mail-"
-"to:info@yourcompany.example.com\" title=\"Xat "
-"yuborish\">info@yourcompany.example.com</a>"
+"to:info@yourcompany.example.com\" title=\"Xat yuborish\">"
+"info@yourcompany.example.com</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
@@ -916,8 +910,8 @@ msgid ""
 "<a class=\"o_translate_inline\" "
 "href=\"mailto:info@yourcompany.example.com\">info@yourcompany.example.com</a>"
 msgstr ""
-"<a class=\"o_translate_inline\" "
-"href=\"mailto:info@yourcompany.example.com\">info@yourcompany.example.com</a>"
+"<a class=\"o_translate_inline\" href=\"mailto:info@yourcompany.example.com\">"
+"info@yourcompany.example.com</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_contact_info
@@ -959,8 +953,8 @@ msgid ""
 "<a href=\"#\" class=\"btn btn-primary o_translate_inline\" "
 "role=\"button\">More details</a>"
 msgstr ""
-"<a href=\"#\" class=\"btn btn-primary o_translate_inline\" "
-"role=\"button\">Batafsil ma'lumot</a>"
+"<a href=\"#\" class=\"btn btn-primary o_translate_inline\" role=\"button\">"
+"Batafsil ma'lumot</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_image_text_full
@@ -1025,8 +1019,8 @@ msgid ""
 "<a href=\"#\" role=\"button\" class=\"btn btn-secondary "
 "o_translate_inline\">View All</a>"
 msgstr ""
-"<a href=\"#\" role=\"button\" class=\"btn btn-secondary "
-"o_translate_inline\">Barchasini ko‘rish</a>"
+"<a href=\"#\" role=\"button\" class=\"btn btn-secondary o_translate_inline\">"
+"Barchasini ko‘rish</a>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_table_of_content
@@ -1648,8 +1642,8 @@ msgid ""
 "                        </small>"
 msgstr ""
 "<small class=\"text-muted\" style=\"text-align: center;\"> Har bir mahsulot "
-"yuqori chidamlilik va samaradorlik standartlariga mos kelishi uchun<br/"
-">sinchkovlik bilan sinovdan o‘tkaziladi. </small>"
+"yuqori chidamlilik va samaradorlik standartlariga mos kelishi uchun<br/>"
+"sinchkovlik bilan sinovdan o‘tkaziladi. </small>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_attributes_vertical
@@ -2376,8 +2370,8 @@ msgid ""
 "><br/><br/><br/><br/>\n"
 "                                    </span>"
 msgstr ""
-"<span class=\"o_small-fs\">Mebel dizayni bo‘yicha mutaxassis<br/><br/><br/"
-"><br/><br/><br/><br/><br/><br/><br/><br/></span>"
+"<span class=\"o_small-fs\">Mebel dizayni bo‘yicha mutaxassis<br/><br/><br/>"
+"<br/><br/><br/><br/><br/><br/><br/><br/></span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_quotes_carousel
@@ -2524,8 +2518,8 @@ msgid ""
 "<span class=\"s_number display-1-fs\">12k</span><br/>\n"
 "                        <span class=\"h5-fs\">Useful options</span>"
 msgstr ""
-"<span class=\"s_number display-1-fs\">12k</span><br/> <span class=\"h5-"
-"fs\">Foydali imkoniyatlar</span>"
+"<span class=\"s_number display-1-fs\">12k</span><br/> <span class=\"h5-fs\">"
+"Foydali imkoniyatlar</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_numbers
@@ -2534,8 +2528,8 @@ msgid ""
 "<span class=\"s_number display-1-fs\">45%</span><br/>\n"
 "                        <span class=\"h5-fs\">More leads</span>"
 msgstr ""
-"<span class=\"s_number display-1-fs\">45%</span><br/> <span class=\"h5-"
-"fs\">Ko‘proq potensial mijozlar</span>"
+"<span class=\"s_number display-1-fs\">45%</span><br/> <span class=\"h5-fs\">"
+"Ko‘proq potensial mijozlar</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_numbers
@@ -2544,8 +2538,8 @@ msgid ""
 "<span class=\"s_number display-1-fs\">8+</span><br/>\n"
 "                        <span class=\"h5-fs\">Amazing pages</span>"
 msgstr ""
-"<span class=\"s_number display-1-fs\">8+</span><br/> <span class=\"h5-"
-"fs\">Ajoyib sahifalar</span>"
+"<span class=\"s_number display-1-fs\">8+</span><br/> <span class=\"h5-fs\">"
+"Ajoyib sahifalar</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_numbers_charts
@@ -6025,8 +6019,7 @@ msgstr "Ushbu sahifadagi sarlavha joylashuvini o‘zgartirish"
 #: code:addons/website/static/src/builder/plugins/options/header/header_navigation_option.xml:0
 #, fuzzy
 msgid "Change the burger button position/menu items alignment"
-msgstr ""
-"Burger tugmasi joylashuvi/menyu elementlari tekislanishini o‘zgartirish"
+msgstr "Burger tugmasi joylashuvi/menyu elementlari tekislanishini o‘zgartirish"
 
 #. module: website
 #. odoo-javascript
@@ -6078,10 +6071,8 @@ msgstr ""
 #, fuzzy
 msgid ""
 "Chat with us through or fill in this form to get information about anything "
-"related to Odoo apps, services, our company."
+"related to our products, services, our company."
 msgstr ""
-"Odoo ilovalar, xizmatlar, kompaniyamiz haqidagi ma'lumotlarni olish uchun "
-"biz bilan suhbatlashing yoki ushbu shaklni to‘ldiring."
 
 #. module: website
 #: model:website.configurator.feature,description:website.feature_module_live_chat
@@ -7059,8 +7050,8 @@ msgstr ""
 "etishimiz uchun serverlarimizga qaytariladi. Cookie-fayllarsiz internetdan "
 "foydalanish ancha noqulay bo‘lardi. Biz ulardan veb-saytimizdagi "
 "faoliyatingizni qo‘llab-quvvatlash uchun foydalanamiz. Masalan, sessiyangiz "
-"(qayta kirishingiz shart bo‘lmasligi uchun) yoki xarid savatingiz uchun. <br/"
-"> Cookie-fayllar, shuningdek, veb-saytimizdagi oldingi yoki joriy "
+"(qayta kirishingiz shart bo‘lmasligi uchun) yoki xarid savatingiz uchun. "
+"<br/> Cookie-fayllar, shuningdek, veb-saytimizdagi oldingi yoki joriy "
 "faoliyatingiz (tashrif buyurgan sahifalaringiz), tilingiz va mamlakatingiz "
 "asosida afzalliklaringizni tushunishimizga yordam beradi, bu esa sizga "
 "takomillashtirilgan xizmatlarni taqdim etish imkonini beradi. Biz, "
@@ -7915,12 +7906,12 @@ msgstr "Dizayn"
 #: model_terms:ir.ui.view,arch_db:website.s_table_of_content
 #, fuzzy
 msgid ""
-"Design Odoo templates easily with clean HTML and Bootstrap CSS. These "
+"Design Webdoo templates easily with clean HTML and Bootstrap CSS. These "
 "templates offer a responsive, mobile-first design, making them simple to "
 "customize and perfect for any web project, from corporate sites to personal "
 "blogs."
 msgstr ""
-"Toza HTML va Bootstrap CSS yordamida Odoo shablonlarini osonlik bilan "
+"Toza HTML va Bootstrap CSS yordamida Webdoo shablonlarini osonlik bilan "
 "yarating. Ushbu shablonlar moslashuvchan, mobil qurilmalarga yo‘naltirilgan "
 "dizaynni taklif etadi, bu ularni sozlashni osonlashtiradi va korporativ "
 "saytlardan tortib shaxsiy bloglargacha bo‘lgan har qanday veb-loyiha uchun "
@@ -9926,8 +9917,8 @@ msgid ""
 "o_nav_tabs_description opacity-75\">Add a unique perspective or detail</"
 "small>"
 msgstr ""
-"Beshinchi slayd <small class=\"oe_unbreakable o_nav_tabs_description "
-"opacity-75\">Noyob nuqtai nazar yoki tafsilotni qo‘shing</small>"
+"Beshinchi slayd <small class=\"oe_unbreakable o_nav_tabs_description opacity-"
+"75\">Noyob nuqtai nazar yoki tafsilotni qo‘shing</small>"
 
 #. module: website
 #. odoo-python
@@ -10091,8 +10082,8 @@ msgid ""
 "                                <small class=\"oe_unbreakable "
 "o_nav_tabs_description opacity-75\">A slide description</small>"
 msgstr ""
-"Birinchi slayd <small class=\"oe_unbreakable o_nav_tabs_description "
-"opacity-75\">Slayd tavsifi</small>"
+"Birinchi slayd <small class=\"oe_unbreakable o_nav_tabs_description opacity-"
+"75\">Slayd tavsifi</small>"
 
 #. module: website
 #. odoo-javascript
@@ -10763,8 +10754,8 @@ msgstr "Veb-saytga o‘tish"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.layout
 #, fuzzy
-msgid "Go to your Odoo Apps"
-msgstr "Odoo ilovalaringizga o‘ting"
+msgid "Go to your Webdoo Apps"
+msgstr "Webdoo ilovalaringizga o‘ting"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_carousel
@@ -11017,8 +11008,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/countdown.edit.xml:0
 #, fuzzy
-msgid "Happy Odoo Anniversary!"
-msgstr "Odoo yilligingiz qutlug‘ bo‘lsin!"
+msgid "Happy Anniversary!"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_avatars
@@ -13927,8 +13918,9 @@ msgid ""
 "                                        It's just one of the ways we support "
 "our members."
 msgstr ""
-"Takroriy buyurtmalarni tashkil etishning tez va oson usulini izlayapsizmi?"
-"<br/> Bu a'zolarimizni qo‘llab-quvvatlashning ko‘plab usullaridan biridir."
+"Takroriy buyurtmalarni tashkil etishning tez va oson usulini "
+"izlayapsizmi?<br/> Bu a'zolarimizni qo‘llab-quvvatlashning ko‘plab "
+"usullaridan biridir."
 
 #. module: website
 #. odoo-javascript
@@ -14676,17 +14668,8 @@ msgstr "Google qidiruv natijalari ma'lumotlarini kuzatish"
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_0
 #, fuzzy
 msgid ""
-"Monitor your visitors while they are browsing your website with the Odoo "
-"Social app. Engage with them in just a click using a live chat request or a "
-"push notification. If they have completed one of your forms, you can send "
-"them an SMS, or call them right away while they are browsing your website."
+"Monitor your visitors while they are browsing your website. If they have completed one of your forms, you can call them right away while they are browsing your website."
 msgstr ""
-"Odoo Social ilovasi yordamida tashrif buyuruvchilarning veb-saytingizda "
-"harakatlanishini kuzating. Jonli suhbat so‘rovi yoki push-bildirishnoma "
-"orqali bir marta bosish bilan ular bilan muloqotga kirishing. Agar ular "
-"shakllaringizdan birini to‘ldirgan bo‘lsa, veb-saytingizni ko‘rib "
-"chiqayotgan paytda ularga SMS yuborishingiz yoki darhol qo‘ng‘iroq "
-"qilishingiz mumkin."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_odoo_menu
@@ -15470,21 +15453,21 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/website_info_option.xml:0
 #, fuzzy
-msgid "Odoo Information"
-msgstr "Odoo haqida ma'lumot"
+msgid "Webdoo Information"
+msgstr "Webdoo haqida ma'lumot"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/builder/plugins/options/mega_menu_option.xml:0
 #, fuzzy
-msgid "Odoo Menu"
-msgstr "Odoo menyusi"
+msgid "Store Menu"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 #, fuzzy
-msgid "Odoo Version"
-msgstr "Odoo versiyasi"
+msgid "Webdoo Version"
+msgstr "Webdoo versiyasi"
 
 #. module: website
 #: model:ir.module.module,description:base.module_website
@@ -16639,8 +16622,8 @@ msgid ""
 "Paragraph with <strong>bold</strong>, <span class=\"text-muted\">muted</"
 "span> and <em>italic</em> texts"
 msgstr ""
-"<strong>Qalin</strong>, <span class=\"text-muted\">xira</span> va "
-"<em>kursiv</em> matnli paragraf"
+"<strong>Qalin</strong>, <span class=\"text-muted\">xira</span> va <em>"
+"kursiv</em> matnli paragraf"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.color_combinations_debug_view
@@ -18557,8 +18540,8 @@ msgid ""
 "Savor our fresh, local cuisine with a modern twist.<br/>Deliciously crafted "
 "for every taste!"
 msgstr ""
-"Yangi, mahalliy taomlarimizni zamonaviy usulda tayyorlanganidan lazzatlaning."
-"<br/>Har qanday didga mos tarzda mohirona tayyorlangan!"
+"Yangi, mahalliy taomlarimizni zamonaviy usulda tayyorlanganidan "
+"lazzatlaning.<br/>Har qanday didga mos tarzda mohirona tayyorlangan!"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_features
@@ -18722,12 +18705,12 @@ msgstr "Qidiruv tashrif buyuruvchisi"
 #, fuzzy
 msgid ""
 "Search in the media dialogue when you need photos to illustrate your "
-"website. Odoo's integration with Unsplash, featuring millions of royalty "
+"website. Webdoo's integration with Unsplash, featuring millions of royalty "
 "free and high quality photos, makes it possible for you to get the perfect "
 "picture, in just a few clicks."
 msgstr ""
 "Veb-saytingizni tasvirlash uchun fotosuratlar kerak bo‘lganda media muloqot "
-"oynasida qidiring. Odoo‘ning Unsplash bilan integratsiyasi millionlab bepul "
+"oynasida qidiring. Webdoo‘ning Unsplash bilan integratsiyasi millionlab bepul "
 "va yuqori sifatli fotosuratlarni taqdim etib, sizga bir necha bosish orqali "
 "mukammal rasmni topish imkonini beradi."
 
@@ -18782,8 +18765,8 @@ msgid ""
 "                                <small class=\"oe_unbreakable "
 "o_nav_tabs_description opacity-75\">What is this slide about</small>"
 msgstr ""
-"Ikkinchi slayd <small class=\"oe_unbreakable o_nav_tabs_description "
-"opacity-75\">Bu slayd nima haqida</small>"
+"Ikkinchi slayd <small class=\"oe_unbreakable o_nav_tabs_description opacity-"
+"75\">Bu slayd nima haqida</small>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
@@ -21228,8 +21211,8 @@ msgid ""
 "o_nav_tabs_description opacity-75\">Add your touch to complete the image</"
 "small>"
 msgstr ""
-"Uchinchi slayd <small class=\"oe_unbreakable o_nav_tabs_description "
-"opacity-75\">Rasmni to‘ldirish uchun o‘z hissangizni qo‘shing</small>"
+"Uchinchi slayd <small class=\"oe_unbreakable o_nav_tabs_description opacity-"
+"75\">Rasmni to‘ldirish uchun o‘z hissangizni qo‘shing</small>"
 
 #. module: website
 #: model:ir.model.fields,help:website.field_res_config_settings__favicon
@@ -21659,8 +21642,7 @@ msgstr "Maslahat: Qidiruv tizimini optimallash (SEO)"
 #: model_terms:digest.tip,tip_description:website.digest_tip_website_3
 #, fuzzy
 msgid "Tip: Use illustrations to spice up your website"
-msgstr ""
-"Maslahat: Veb-saytingizni bezash uchun illyustratsiyalardan foydalaning"
+msgstr "Maslahat: Veb-saytingizni bezash uchun illyustratsiyalardan foydalaning"
 
 #. module: website
 #: model:digest.tip,name:website.digest_tip_website_1
@@ -21752,13 +21734,13 @@ msgstr ""
 #, fuzzy
 msgid ""
 "To get more visitors, you should target keywords that are often searched in "
-"Google. With the built-in SEO tool, once you define a few keywords, Odoo "
+"Google. With the built-in SEO tool, once you define a few keywords, Webdoo "
 "will recommend you the best keywords to target. Then adapt your title and "
 "description accordingly to boost your traffic."
 msgstr ""
 "Ko‘proq tashrif buyuruvchilarni jalb qilish uchun Google'da tez-tez "
 "qidiriladigan kalit so‘zlarni maqsad qilib olishingiz kerak. O‘rnatilgan SEO "
-"vositasi yordamida bir nechta kalit so‘zlarni aniqlaganingizdan so‘ng, Odoo "
+"vositasi yordamida bir nechta kalit so‘zlarni aniqlaganingizdan so‘ng, Webdoo "
 "sizga eng yaxshi kalit so‘zlarni tavsiya qiladi. Keyin trafikni oshirish "
 "uchun sarlavha va tavsifingizni moslashtiring."
 
@@ -24142,8 +24124,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_tabs
 #, fuzzy
 msgid "Write one or two paragraphs describing your product or services."
-msgstr ""
-"Mahsulotingiz yoki xizmatingizni tavsiflovchi bir-ikki xatboshi yozing."
+msgstr "Mahsulotingiz yoki xizmatingizni tavsiflovchi bir-ikki xatboshi yozing."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_card_offset
@@ -24428,11 +24409,11 @@ msgid ""
 "                                                The website will still work "
 "if you reject or discard those cookies."
 msgstr ""
-"<a class=\"o_translate_inline\" href=\"https://"
-"optout.networkadvertising.org/?c=1\" rel=\"nofollow\">Tarmoq reklama "
-"tashabbusidan voz kechish sahifasi</a>ga tashrif buyurib, uchinchi tomon "
-"cookie fayllaridan foydalanishni bekor qilishingiz mumkin. Agar ushbu cookie "
-"fayllarni rad etsangiz yoki o‘chirsangiz ham, veb-sayt ishlashda davom etadi."
+"<a class=\"o_translate_inline\" href=\"https://optout.networkadvertising.org/"
+"?c=1\" rel=\"nofollow\">Tarmoq reklama tashabbusidan voz kechish sahifasi</a>"
+"ga tashrif buyurib, uchinchi tomon cookie fayllaridan foydalanishni bekor "
+"qilishingiz mumkin. Agar ushbu cookie fayllarni rad etsangiz yoki "
+"o‘chirsangiz ham, veb-sayt ishlashda davom etadi."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_searchbar
@@ -24505,9 +24486,9 @@ msgstr "Instagram hisobingiz"
 #: code:addons/website/static/src/builder/plugins/options/instagram_option.xml:0
 #, fuzzy
 msgid ""
-"Your Instagram page must be public to be integrated into an Odoo website."
+"Your Instagram page must be public to be integrated into a Webdoo website."
 msgstr ""
-"Odoo veb-saytiga integratsiya qilish uchun Instagram sahifangiz ochiq "
+"Webdoo veb-saytiga integratsiya qilish uchun Instagram sahifangiz ochiq "
 "bo‘lishi shart"
 
 #. module: website
@@ -24754,8 +24735,7 @@ msgstr ""
 #: code:addons/website/models/website_rewrite.py:0
 #, fuzzy
 msgid "base URL of 'URL to' should not be same as 'URL from'."
-msgstr ""
-"'URL to‘ ning asosiy manzili 'URL from' bilan bir xil bo‘lmasligi kerak"
+msgstr "'URL to‘ ning asosiy manzili 'URL from' bilan bir xil bo‘lmasligi kerak"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -25274,8 +25254,8 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 msgid ""
-"frontend_lang (Odoo)<br/>\n"
-"                                            tz (Odoo)"
+"frontend_lang (Webdoo)<br/>\n"
+"                                            tz (Webdoo)"
 msgstr ""
 
 #. module: website
@@ -25577,13 +25557,13 @@ msgstr "iPhone"
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 #, fuzzy
 msgid ""
-"im_livechat_previous_operator (Odoo)<br/>\n"
-"                                            utm_campaign (Odoo)<br/>\n"
-"                                            utm_source (Odoo)<br/>\n"
-"                                            utm_medium (Odoo)"
+"im_livechat_previous_operator (Webdoo)<br/>\n"
+"                                            utm_campaign (Webdoo)<br/>\n"
+"                                            utm_source (Webdoo)<br/>\n"
+"                                            utm_medium (Webdoo)"
 msgstr ""
-"im_livechat_previous_operator (Odoo)<br/>utm_campaign (Odoo)<br/>utm_source "
-"(Odoo)<br/>utm_medium (Odoo)"
+"im_livechat_previous_operator (Webdoo)<br/>utm_campaign (Webdoo)<br/>utm_source "
+"(Webdoo)<br/>utm_medium (Webdoo)"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -25623,11 +25603,9 @@ msgstr "info@yourcompany.example.com"
 #: model_terms:ir.ui.view,arch_db:website.show_website_info
 #, fuzzy
 msgid ""
-"instance of Odoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://www.odoo.com\">Open Source ERP</a>."
+"instance of Webdoo, the <a class=\"o_translate_inline\" target=\"_blank\" "
+"href=\"https://issensoftware.com\">open source website builder</a>."
 msgstr ""
-"Odoo ning namunasi, <a class=\"o_translate_inline\" target=\"_blank\" "
-"href=\"https://www.odoo.com\">Ochiq kodli ERP</a>."
 
 #. module: website
 #. odoo-python
@@ -25986,8 +25964,8 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.cookie_policy
 #, fuzzy
-msgid "session_id (Odoo)<br/>"
-msgstr "session_id (Odoo)<br/>"
+msgid "session_id (Webdoo)<br/>"
+msgstr "session_id (Webdoo)<br/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets

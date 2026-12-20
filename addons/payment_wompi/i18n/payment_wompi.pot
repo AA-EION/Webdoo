@@ -1,0 +1,188 @@
+# Translation of Webdoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_wompi
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webdoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 12:10+0000\n"
+"PO-Revision-Date: 2026-12-16 12:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_wompi
+#: model:payment.method,name:payment_wompi.payment_method_bancolombia
+msgid "Bancolombia"
+msgstr ""
+
+#. module: payment_wompi
+#: model:payment.method,name:payment_wompi.payment_method_card
+msgid "Card"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields,field_description:payment_wompi.field_payment_provider__code
+msgid "Code"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.module.module,summary:base.module_payment_wompi
+msgid ""
+"Colombian payment provider (Bancolombia): cards, PSE, Nequi and Bancolombia "
+"transfers."
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields,field_description:payment_wompi.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_wompi.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payment_wompi
+#: model_terms:ir.ui.view,arch_db:payment_wompi.payment_provider_form
+msgid "Events Secret"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields,field_description:payment_wompi.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_wompi.field_payment_transaction__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_wompi
+#: model_terms:ir.ui.view,arch_db:payment_wompi.payment_provider_form
+msgid ""
+"In the Wompi dashboard, set the events URL to\n"
+"                    <code>https://&lt;your site&gt;/payment/wompi/webhook</code>."
+msgstr ""
+
+#. module: payment_wompi
+#: model_terms:ir.ui.view,arch_db:payment_wompi.payment_provider_form
+msgid "Integrity Secret"
+msgstr ""
+
+#. module: payment_wompi
+#: model:payment.method,name:payment_wompi.payment_method_nequi
+msgid "Nequi"
+msgstr ""
+
+#. module: payment_wompi
+#: model:payment.method,name:payment_wompi.payment_method_pse
+msgid "PSE"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model,name:payment_wompi.model_payment_provider
+msgid "Payment Provider"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.module.module,shortdesc:base.module_payment_wompi
+msgid "Payment Provider: Wompi"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model,name:payment_wompi.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: payment_wompi
+#: model_terms:ir.ui.view,arch_db:payment_wompi.payment_provider_form
+msgid "Public Key"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields,help:payment_wompi.field_payment_provider__code
+msgid "The technical code of this payment provider."
+msgstr ""
+
+#. module: payment_wompi
+#. odoo-python
+#: code:addons/payment_wompi/models/payment_transaction.py:0
+msgid "Unknown Wompi status: %s."
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields.selection,name:payment_wompi.selection__payment_provider__code__wompi
+#: model:payment.provider,name:payment_wompi.payment_provider_wompi
+msgid "Wompi"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields,field_description:payment_wompi.field_payment_provider__wompi_events_secret
+msgid "Wompi Events Secret"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields,field_description:payment_wompi.field_payment_provider__wompi_integrity_secret
+msgid "Wompi Integrity Secret"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields,field_description:payment_wompi.field_payment_provider__wompi_public_key
+msgid "Wompi Public Key"
+msgstr ""
+
+#. module: payment_wompi
+#. odoo-python
+#: code:addons/payment_wompi/models/payment_transaction.py:0
+msgid "Wompi reported an error: %s"
+msgstr ""
+
+#. module: payment_wompi
+#. odoo-python
+#: code:addons/payment_wompi/models/payment_provider.py:0
+msgid "Wompi: use the production public key (pub_prod_…) in live mode."
+msgstr ""
+
+#. module: payment_wompi
+#. odoo-python
+#: code:addons/payment_wompi/models/payment_provider.py:0
+msgid "Wompi: use the sandbox public key (pub_test_…) in test mode."
+msgstr ""
+
+#. module: payment_wompi
+#: model_terms:payment.provider,auth_msg:payment_wompi.payment_provider_wompi
+msgid "Your payment has been authorized."
+msgstr ""
+
+#. module: payment_wompi
+#: model_terms:payment.provider,cancel_msg:payment_wompi.payment_provider_wompi
+msgid "Your payment has been cancelled."
+msgstr ""
+
+#. module: payment_wompi
+#: model_terms:payment.provider,pending_msg:payment_wompi.payment_provider_wompi
+msgid "Your payment has been processed but is waiting for approval."
+msgstr ""
+
+#. module: payment_wompi
+#: model_terms:payment.provider,done_msg:payment_wompi.payment_provider_wompi
+msgid "Your payment has been processed."
+msgstr ""
+
+#. module: payment_wompi
+#. odoo-python
+#: code:addons/payment_wompi/models/payment_transaction.py:0
+msgid "Your payment was declined by Wompi. Please try again."
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields,help:payment_wompi.field_payment_provider__wompi_public_key
+msgid "pub_test_… or pub_prod_…"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields,help:payment_wompi.field_payment_provider__wompi_events_secret
+msgid "test_events_… or prod_events_…"
+msgstr ""
+
+#. module: payment_wompi
+#: model:ir.model.fields,help:payment_wompi.field_payment_provider__wompi_integrity_secret
+msgid "test_integrity_… or prod_integrity_…"
+msgstr ""

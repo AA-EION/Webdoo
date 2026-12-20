@@ -46,18 +46,18 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-08-31 15:53+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Lithuanian <https://translate.odoo.com/projects/odoo-s19-4/"
+"PO-Revision-Date: 2026-12-06 23:03+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Lithuanian <https://translate.odoo.com/projects/odoo-20/"
 "account/lt/>\n"
 "Language: lt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=(n % 10 == 1 && (n % 100 > 19 || n % 100 < "
-"11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? "
-"1 : n % 1 != 0 ? 2: 3);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? 1 "
+": n % 1 != 0 ? 2: 3);\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__type
@@ -104,7 +104,7 @@ msgid ""
 "\n"
 "Invoicing & Payments\n"
 "====================\n"
-"The specific and easy-to-use Invoicing system in Odoo allows you to keep "
+"The specific and easy-to-use Invoicing system in Webdoo allows you to keep "
 "track of your accounting, even when you are not an accountant. It provides "
 "an easy way to follow up on your vendors and customers.\n"
 "\n"
@@ -390,10 +390,10 @@ msgstr ""
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid ""
-". The journal entries need to be computed by Odoo before being posted in "
+". The journal entries need to be computed by Webdoo before being posted in "
 "your company's currency."
 msgstr ""
-". Odoo turi apskaičiuoti žurnalo įrašus prieš paskelbiant juos jūsų įmonės "
+". Webdoo turi apskaičiuoti žurnalo įrašus prieš paskelbiant juos jūsų įmonės "
 "valiuta."
 
 #. module: account
@@ -917,8 +917,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
 "'fixed'\">%</span>"
 msgstr ""
-"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
-"'fixed'\">%</span>"
+"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == 'fixed'\">"
+"%</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_form
@@ -1419,7 +1419,7 @@ msgid ""
 "                    <tr>\n"
 "                        <td align=\"center\">\n"
 "                            <table width=\"100%\" cellpadding=\"0\" "
-"cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+"cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 "                                <tr>\n"
 "                                    <td align=\"left\" style=\"padding-left: "
@@ -1430,7 +1430,7 @@ msgid ""
 "                                    </td>\n"
 "                                    <td align=\"right\" style=\"padding-"
 "right: 16px;\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height: 2em; object-fit: contain;"
 "\" class=\"align-baseline w-auto\">\n"
 "                                    </td>\n"
@@ -1558,7 +1558,7 @@ msgid ""
 "0.12);\">\n"
 "                    <tr>\n"
 "                        <td colspan=\"2\" style=\"background:linear-"
-"gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+"gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 "padding:38px;\">\n"
 "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 "border=\"0\" style=\"width:100%;\">\n"
@@ -1570,7 +1570,7 @@ msgid ""
 "                                        <t t-else=\"\">Incoming Bill</t>\n"
 "                                    </td>\n"
 "                                    <td align=\"right\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height:30px; width:92px; object-"
 "fit:contain;\">\n"
 "                                    </td>\n"
@@ -1743,7 +1743,7 @@ msgid ""
 "                                <a t-if=\"portal_url\" t-attf-"
 "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px 14px; "
 "padding:13px 30px; min-width:210px; background:linear-"
-"gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+"gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 "target=\"_blank\">\n"
 "                                    View on Portal\n"
@@ -1821,8 +1821,8 @@ msgid ""
 "A bank account with Account Number %(number)s already exists for Partner %"
 "(partner)s, but is archived. Please unarchive it instead."
 msgstr ""
-"Banko sąskaita su numeriu %(number)s jau yra priskirta partneriui %"
-"(partner)s, bet ji yra suarchyvuota. Prašome ją išarchyvuoti."
+"Banko sąskaita su numeriu %(number)s jau yra priskirta partneriui %(partner)"
+"s, bet ji yra suarchyvuota. Prašome ją išarchyvuoti."
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
@@ -6863,10 +6863,10 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_financial_year_op__opening_date
 msgid ""
-"Date from which the accounting is managed in Odoo. It is the date of the "
+"Date from which the accounting is managed in Webdoo. It is the date of the "
 "opening entry."
 msgstr ""
-"Data, nuo kurios apskaita yra tvarkoma Odoo sistemoje. Tai yra finansinio "
+"Data, nuo kurios apskaita yra tvarkoma Webdoo sistemoje. Tai yra finansinio "
 "periodo atidarymo įrašo data."
 
 #. module: account
@@ -11496,8 +11496,7 @@ msgstr ""
 #: model:ir.model.fields,help:account.field_res_company__account_opening_journal_id
 msgid ""
 "Journal where the opening entry of this company's accounting has been posted."
-msgstr ""
-"Žurnalas, kuriame buvo įvestas šios kompanijos pradinių likučių įrašas."
+msgstr "Žurnalas, kuriame buvo įvestas šios kompanijos pradinių likučių įrašas."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_automatic_entry_wizard__journal_id
@@ -12148,7 +12147,7 @@ msgstr "Manual entry"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__inbound_payment_method_line_ids
 msgid ""
-"Manual: Get paid by any method outside of Odoo.\n"
+"Manual: Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
@@ -12158,7 +12157,7 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Rankinis: gaukite mokėjimą bet kokiu būdu ne „Odoo“..\n"
+"Rankinis: gaukite mokėjimą bet kokiu būdu ne „Webdoo“..\n"
 "Mokėjimo Tiekėjai: Kiekvienas mokėjimo tiekėjas turi savo mokėjimo būdą. "
 "Pateikite operaciją kortele naudodami mokėjimo žetoną, kurį partneris "
 "išsaugo pirkimo ar prenumeratos metu internete.\n"
@@ -12171,24 +12170,24 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__outbound_payment_method_line_ids
 msgid ""
-"Manual: Pay by any method outside of Odoo.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Manual: Pay by any method outside of Webdoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit "
 "Transfer file to your bank. Module account_sepa is necessary.\n"
 msgstr ""
-"Rankinis: mokėkite bet kokiu būdu ne „Odoo“.\n"
-"Patikrinkite: apmokėkite sąskaitas čekiu ir atsispausdinkite iš „Odoo“.\n"
+"Rankinis: mokėkite bet kokiu būdu ne „Webdoo“.\n"
+"Patikrinkite: apmokėkite sąskaitas čekiu ir atsispausdinkite iš „Webdoo“.\n"
 "SEPA kredito pervedimas: mokėkite SEPA zonoje pateikę savo bankui SEPA "
 "kredito pervedimo failą. Modulis account_sepa yra būtinas.\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12203,11 +12202,11 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment_register__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12216,11 +12215,11 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Rankinis: gaukite mokėjimą bet kokiu būdu ne „Odoo“.\n"
+"Rankinis: gaukite mokėjimą bet kokiu būdu ne „Webdoo“.\n"
 "Mokėjimo Tiekėjai: Kiekvienas mokėjimo tiekėjas turi savo mokėjimo būdą. "
 "Pateikite operaciją kortele naudodami mokėjimo žetoną, kurį partneris "
 "išsaugo pirkimo ar prenumeratos metu internete.\n"
-"Čekis: Apmokėkite sąskaitas čekiu ir atsispausdinkite jį iš Odoo.\n"
+"Čekis: Apmokėkite sąskaitas čekiu ir atsispausdinkite jį iš Webdoo.\n"
 "Grupinis Depozitas: Surinkite kelis klientų čekius vienu metu, generuodami "
 "ir pateikdami grupinį depozitą savo bankui. Reikalingas modulis "
 "account_batch_payment.\n"
@@ -13306,26 +13305,26 @@ msgstr "Spalis"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_report_expression__engine__domain
-msgid "Odoo Domain"
+msgid "Webdoo Domain"
 msgstr ""
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
 #: model_terms:ir.actions.act_window,help:account.action_credit_statement_tree
 msgid ""
-"Odoo allows you to reconcile a transaction directly with\n"
+"Webdoo allows you to reconcile a transaction directly with\n"
 "                the related sale or purchase invoices."
 msgstr ""
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_customer
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"\"Odoo\" padeda jums lengvai sekti visus su klientu susijusius veiksmus."
+"\"Webdoo\" padeda jums lengvai sekti visus su klientu susijusius veiksmus."
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier
-msgid "Odoo helps you easily track all activities related to a supplier."
+msgid "Webdoo helps you easily track all activities related to a supplier."
 msgstr ""
 
 #. module: account
@@ -13443,8 +13442,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account/models/account_move_line.py:0
 msgid "One or more lines require a 100% analytic distribution."
-msgstr ""
-"Vienai ar kelioms eilutėms reikalingas 100 % analitinis pasiskirstymas."
+msgstr "Vienai ar kelioms eilutėms reikalingas 100 % analitinis pasiskirstymas."
 
 #. module: account
 #. odoo-python
@@ -16615,7 +16613,7 @@ msgstr ""
 msgid ""
 "Send one separate email for each invoice.\n"
 "Any file extension will be accepted.\n"
-"Only PDF and XML files will be interpreted by Odoo"
+"Only PDF and XML files will be interpreted by Webdoo"
 msgstr ""
 
 #. module: account
@@ -19606,8 +19604,8 @@ msgstr ""
 #: code:addons/account/models/account_move.py:0
 msgid "This move is configured to be auto-posted on %(date)s"
 msgstr ""
-"Šis perkėlimas sukonfigūruotas taip, kad būtų paskelbtas automatiškai %"
-"(date)s"
+"Šis perkėlimas sukonfigūruotas taip, kad būtų paskelbtas automatiškai %(date)"
+"s"
 
 #. module: account
 #. odoo-python
@@ -20829,7 +20827,7 @@ msgid ""
 "Vendors bills can be pre-generated based on purchase\n"
 "                orders or receipts. This allows you to control bills\n"
 "                you receive from your vendor according to the draft\n"
-"                document in Odoo."
+"                document in Webdoo."
 msgstr ""
 
 #. module: account
@@ -21106,7 +21104,7 @@ msgstr "Bandote sudengti įrašus, kurie jau sudengti."
 #: model:ir.model.fields,help:account.field_account_journal__invoice_reference_model
 msgid ""
 "You can choose different models for each type of reference. The default one "
-"is the Odoo reference."
+"is the Webdoo reference."
 msgstr ""
 
 #. module: account

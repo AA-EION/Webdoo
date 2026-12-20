@@ -1,0 +1,36 @@
+# Unit tests of the Webdoo Orchestrator (no Docker or PostgreSQL needed).
+name: Orchestrator tests
+
+on:
+  push:
+    branches: ['20.0']
+  pull_request:
+    paths:
+      - orchestrator/**
+      - odoo/tools/webdoo_package.py
+      - odoo/tools/webdoo_signing.py
+      - odoo/tools/webdoo_mcp_policy.py
+      - odoo/tools/webdoo_version.py
+      - tools/webdoo/release_manifest.py
+      - .github/workflows/orchestrator.yml
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: cd orchestrator && python -m unittest discover -s tests -v
+      - name: release.json of this tree
+        run: |
+          python tools/webdoo/release_manifest.py --version "$(python -c "import runpy; print(runpy.run_path('odoo/release.py')['series'])").0" --out /tmp/release.json
+          python -c "import json; d = json.load(open('/tmp/release.json')); assert d['modules']['website'].startswith(d['series'] + '.')"

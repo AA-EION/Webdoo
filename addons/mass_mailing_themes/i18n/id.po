@@ -13,16 +13,16 @@ msgstr ""
 "Project-Id-Version: Odoo Server 15.5alpha1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-04 17:46+0000\n"
-"PO-Revision-Date: 2026-08-31 14:22+0000\n"
-"Last-Translator: \"Nurul Aini Akrima Sabila (nuaas)\" <nuaas@odoo.com>\n"
-"Language-Team: Indonesian <https://translate.odoo.com/projects/odoo-s19-4/"
+"PO-Revision-Date: 2026-12-07 02:12+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"Language-Team: Indonesian <https://translate.odoo.com/projects/odoo-20/"
 "mass_mailing_themes/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mass_mailing_themes
 #: model:ir.module.module,description:base.module_mass_mailing_themes
@@ -134,8 +134,8 @@ msgid ""
 "rgb(183, 191, 199);\">To unsubscribe, </font></span>"
 msgstr ""
 "<br/>\n"
-"                <span style=\"font-size: 12px;\"><font style=\"color: "
-"rgb(183, 191, 199);\">Untuk membatalkan langganan, </font></span>"
+"                <span style=\"font-size: 12px;\"><font style=\"color: rgb"
+"(183, 191, 199);\">Untuk membatalkan langganan, </font></span>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_coupon_template
@@ -154,14 +154,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
 "<font class=\"text-o-color-4\">From idea to implementation, build smarter "
-"and faster in Odoo.</font>"
+"and faster in Webdoo.</font>"
 msgstr ""
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
 "<font class=\"text-o-color-4\">Go beyond the basics and unlock the full "
-"power of Odoo's framework.</font>"
+"power of Webdoo's framework.</font>"
 msgstr ""
 
 #. module: mass_mailing_themes
@@ -204,8 +204,7 @@ msgstr "<font style=\"background-color: rgb(57, 123, 33);\">MAKANAN</font>"
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_blogging_template
 msgid "<font style=\"color: rgb(173, 173, 173);\">Unsubscribe</font>"
-msgstr ""
-"<font style=\"color: rgb(173, 173, 173);\">Berhenti Berlangganan</font>"
+msgstr "<font style=\"color: rgb(173, 173, 173);\">Berhenti Berlangganan</font>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
@@ -224,10 +223,10 @@ msgstr ""
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
-"<font style=\"color: rgb(255, 255, 255);\">Zero, zilch, nada! Odoo "
+"<font style=\"color: rgb(255, 255, 255);\">Zero, zilch, nada! Webdoo "
 "Experience is free for everyone!</font>"
 msgstr ""
-"<font style=\"color: rgb(255, 255, 255);\">Zero, zilch, nada! Odoo "
+"<font style=\"color: rgb(255, 255, 255);\">Zero, zilch, nada! Webdoo "
 "Experience gratis untuk semua orang!</font>"
 
 #. module: mass_mailing_themes
@@ -264,7 +263,7 @@ msgid ""
 "font></span>\n"
 "                            <font class=\"text-white\"><br/></font>\n"
 "                            <span class=\"display-1-fs\"><font class=\"text-"
-"white\">Odoo Experience.</font></span>"
+"white\">Webdoo Experience.</font></span>"
 msgstr ""
 
 #. module: mass_mailing_themes
@@ -442,8 +441,8 @@ msgid ""
 "<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);\">."
 "</font></span>"
 msgstr ""
-"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);\">."
-"</font></span>"
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);\">"
+".</font></span>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
@@ -464,8 +463,8 @@ msgid ""
 "<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);"
 "\">click here</font></span>"
 msgstr ""
-"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);"
-"\">klik di sini</font></span>"
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);\">"
+"klik di sini</font></span>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
@@ -473,8 +472,8 @@ msgid ""
 "<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);"
 "\">hello@musingsoftheweek.com</font></span>"
 msgstr ""
-"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);"
-"\">hello@musingsoftheweek.com</font></span>"
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);\">"
+"hello@musingsoftheweek.com</font></span>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_terms_update_template
@@ -832,9 +831,9 @@ msgstr ""
 "yang lemah) membuat grafik turnover bulanan selama 2 tahun terakhir. Saya "
 "merasa seperti bangun dari mimpi buruk. Ternyata, tidak terlalu buruk, kita "
 "hanya meningkatkan jumlah turnover bulanan sebesar 10 kali lipat selama dua "
-"tahun terakhir! Disini kami sadar bahwa OpenERP adalah maraton, bukan "
-"sprint . Hanya perkembangan 100% per tahun itu sudah ok... jika kita dapat "
-"terus berkembang secepat ini untuk beberapa tahun."
+"tahun terakhir! Disini kami sadar bahwa OpenERP adalah maraton, bukan sprint "
+". Hanya perkembangan 100% per tahun itu sudah ok... jika kita dapat terus "
+"berkembang secepat ini untuk beberapa tahun."
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_updates_template
@@ -964,12 +963,12 @@ msgstr ""
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
 msgid ""
-"Discover Odoo, the all-in-one management platform, and its apps designed to "
+"Discover Webdoo, the all-in-one management platform, and its apps designed to "
 "improve employees' daily tasks. From sales and deliveries, to logistics, "
 "marketing and accounting ; learn what are the best available options to "
 "digitize your company."
 msgstr ""
-"Temukan Odoo, platform manajemen all-in-one, dan app-nya yang dirancang "
+"Temukan Webdoo, platform manajemen all-in-one, dan app-nya yang dirancang "
 "untuk memudahkan task harian karyawan. Dari sales dan pengiriman, ke "
 "logistik, marketing dan akuntansi ; pelajari apa opsi terbaik yang tersedia "
 "untuk mendigitalisasi perusahaan Anda."
@@ -991,8 +990,8 @@ msgstr "Apakah Anda ingin menjadi partner?"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
-msgid "Do you wish to use Odoo?"
-msgstr "Apakah Anda ingin menggunakan Odoo?"
+msgid "Do you wish to use Webdoo?"
+msgstr "Apakah Anda ingin menggunakan Webdoo?"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
@@ -1186,10 +1185,10 @@ msgstr ""
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
 msgid ""
-"If you wish to evaluate Odoo while taking into account your company's "
+"If you wish to evaluate Webdoo while taking into account your company's "
 "specific needs, you can book a free appointment with one of our"
 msgstr ""
-"Jika Anda ingin mengevaluasi Odoo sambil tetap memikirkan kebutuhan spesifik "
+"Jika Anda ingin mengevaluasi Webdoo sambil tetap memikirkan kebutuhan spesifik "
 "perusahaan Anda, Anda dapat booking appointment gratis dengan salah satu"
 
 #. module: mass_mailing_themes
@@ -1221,9 +1220,8 @@ msgstr "Tahun 2013, kami memiliki 2,000,000 user di seluruh dunia"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
-msgid "In May 2014, we renamed the company and product to Odoo."
-msgstr ""
-"Mei 2014, kita menamakan ulang perusahaan dan produk kami menjadi Odoo."
+msgid "In May 2014, we renamed the company and product to Webdoo."
+msgstr "Mei 2014, kita menamakan ulang perusahaan dan produk kami menjadi Webdoo."
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_terms_update_template
@@ -1245,8 +1243,8 @@ msgstr "Instagram"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
-msgid "Interactive Odoo demo"
-msgstr "Demo interaktif Odoo"
+msgid "Interactive Webdoo demo"
+msgstr "Demo interaktif Webdoo"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_magazine_template
@@ -1283,11 +1281,11 @@ msgstr "Pelajari lebih lanjut mengenai harga kami"
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
-"Learn through workshops, product demos, and inspiring talks from Odoo "
+"Learn through workshops, product demos, and inspiring talks from Webdoo "
 "Experts and Partners."
 msgstr ""
 "Belajar melalui workshop, demo produk, dan talkshow inspirasi dari Pakar "
-"Odoo dan Partner."
+"Webdoo dan Partner."
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
@@ -1410,22 +1408,22 @@ msgstr ""
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
-msgid "Odoo Experts"
-msgstr "Odoo Experts"
+msgid "Webdoo Experts"
+msgstr "Webdoo Experts"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
 msgid ""
-"Odoo invites you on <span class=\"font-weight: bolder\">[date]</span> at "
+"Webdoo invites you on <span class=\"font-weight: bolder\">[date]</span> at "
 "<span class=\"font-weight: bolder\">[time]</span> for their infamous "
 "roadshow in <span class=\"font-weight: bolder\">[city]</span>: an event that "
 "combines learning and networking in a casual afterwork-like atmosphere."
 msgstr ""
-"Odoo mengundang Anda pada tanggal <span class=\"font-weight: "
-"bolder\">[date]</span> waktu <span class=\"font-weight: bolder\">[time]</"
-"span> untuk roadshow populer Odoo di <span class=\"font-weight: "
-"bolder\">[city]</span>: acara yang menggabungkan pembelajaran dan networking "
-"di lingkungan afterwork yang casual."
+"Webdoo mengundang Anda pada tanggal <span class=\"font-weight: bolder\">"
+"[date]</span> waktu <span class=\"font-weight: bolder\">[time]</span> untuk "
+"roadshow populer Webdoo di <span class=\"font-weight: bolder\">[city]</span>: "
+"acara yang menggabungkan pembelajaran dan networking di lingkungan afterwork "
+"yang casual."
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_blogging_template
@@ -1665,8 +1663,8 @@ msgstr "The Pivot"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
-msgid "The Rise of Odoo"
-msgstr "The Rise of Odoo"
+msgid "The Rise of Webdoo"
+msgstr "The Rise of Webdoo"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_blogging_template
@@ -1710,8 +1708,8 @@ msgstr ""
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
-msgid "The story of Odoo"
-msgstr "The story of Odoo"
+msgid "The story of Webdoo"
+msgstr "The story of Webdoo"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_terms_update_template
@@ -1756,8 +1754,8 @@ msgid ""
 msgstr ""
 "Tiga tahun kemudian, saya menyadari bahwa Anda tidak dapat merubah dunia "
 "bila Anda \"kecil\". Apalagi bila Amerika Serikat merupakan bagian dari "
-"dunia ini, di mana lebih baik menjadi BigErp(ERP besar), ketimbang "
-"TinyErp(ERP kecil). Apakah Anda dapat membayangkan seberapa kecil Anda merasa"
+"dunia ini, di mana lebih baik menjadi BigErp(ERP besar), ketimbang TinyErp"
+"(ERP kecil). Apakah Anda dapat membayangkan seberapa kecil Anda merasa"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_terms_update_template
@@ -2026,23 +2024,23 @@ msgstr "Acara kemaren di [venue] di [city] sungguh luar biasa!"
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
 msgid ""
-"You had the chance to discover Odoo during a full 3 hours, how great is "
+"You had the chance to discover Webdoo during a full 3 hours, how great is "
 "that?\n"
-"                    <br/>Now that you've seen Odoo in action and asked some "
+"                    <br/>Now that you've seen Webdoo in action and asked some "
 "questions, you likely need more information to move forward in your project "
 "and to work with us. You'll find additional points just below."
 msgstr ""
-"Anda mendapatkan kesempatan untuk mengenali Odoo selama 3 jam penuh, keren "
+"Anda mendapatkan kesempatan untuk mengenali Webdoo selama 3 jam penuh, keren "
 "kan?\n"
-"                    <br/>Sekarang setelah Anda melihat Odoo in action dan "
+"                    <br/>Sekarang setelah Anda melihat Webdoo in action dan "
 "menanyakan beberapa pertanyaan, Anda mungkin membutuhkan lebih banyak "
 "informasi untuk bergerak kedepan di project Anda dan bekerja dengan kami. "
 "Anda akan mendapatkan poin-poin tambahan di bawah."
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
-msgid "You may test Odoo for free by clicking"
-msgstr "Anda dapat mengetes Odoo dengan gratis dengan mengeklik"
+msgid "You may test Webdoo for free by clicking"
+msgstr "Anda dapat mengetes Webdoo dengan gratis dengan mengeklik"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
@@ -2072,8 +2070,8 @@ msgid ""
 "assistant</span>!"
 msgstr ""
 "Anda akan melihat <span style=\"font-weight: bolder;\">Armando</span> di "
-"sekitar dapur karena dia merupakan <span style=\"font-weight: bolder;"
-"\">asisten koki</span> yang baru!"
+"sekitar dapur karena dia merupakan <span style=\"font-weight: bolder;\">"
+"asisten koki</span> yang baru!"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_updates_template

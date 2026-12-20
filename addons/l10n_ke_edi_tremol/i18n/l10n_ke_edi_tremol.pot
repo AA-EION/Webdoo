@@ -125,7 +125,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/l10n_ke_edi_tremol/static/src/components/ke_proxy_hook.js:0
 msgid ""
-"Error trying to connect to Odoo. Check your internet connection. Error "
+"Error trying to connect to Webdoo. Check your internet connection. Error "
 "message: %s"
 msgstr ""
 

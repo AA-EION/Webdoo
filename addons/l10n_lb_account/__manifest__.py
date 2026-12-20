@@ -2,7 +2,7 @@
     "name": "Lebanon - Accounting",
     "countries": ["lb"],
     "description": """
-This is the base module to manage the accounting chart for Lebanon in Odoo.
+This is the base module to manage the accounting chart for Lebanon in Webdoo.
 ==============================================================================
 Lebanon accounting basic charts,taxes and localization.
 Activates:

@@ -23,8 +23,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-06 17:49+0000\n"
-"PO-Revision-Date: 2026-12-04 20:02+0000\n"
-"Last-Translator: \"Marta (wacm)\" <wacm@odoo.com>\n"
+"PO-Revision-Date: 2026-12-06 20:48+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Czech <https://translate.odoo.com/projects/odoo-20/base/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
@@ -64,11 +64,11 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base
 msgid ""
 "\n"
-"The kernel of Odoo, needed for all installation.\n"
+"The kernel of Webdoo, needed for all installation.\n"
 "===================================================\n"
 msgstr ""
 "\n"
-"Jádro Odoo, potřebné pro všechny instalace.\n"
+"Jádro Webdoo, potřebné pro všechny instalace.\n"
 "===================================================\n"
 
 #. module: base
@@ -163,8 +163,7 @@ msgstr ""
 msgid ""
 "%(xmlid)s is of type %(xmlid_model)s, expected a subclass of "
 "ir.actions.actions"
-msgstr ""
-"%(xmlid)s je typu %(xmlid_model)s, očekával podtřídu ir.actions.actions"
+msgstr "%(xmlid)s je typu %(xmlid_model)s, očekával podtřídu ir.actions.actions"
 
 #. module: base
 #. odoo-python
@@ -236,8 +235,8 @@ msgid ""
 "'%(value)s' does not seem to be an integer for field '%(label_property)s' "
 "property (subfield of '%%(field)s' field)."
 msgstr ""
-"'%(value)s' se nezdá být celým číslem pro vlastnost pole '%"
-"(label_property)s' (podpole pole '%%(field)s')."
+"'%(value)s' se nezdá být celým číslem pro vlastnost pole '%(label_property)"
+"s' (podpole pole '%%(field)s')."
 
 #. module: base
 #. odoo-python
@@ -646,8 +645,8 @@ msgid ""
 "<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
 "<code>timezone</code>: useful Python libraries"
 msgstr ""
-"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
-"<code>timezone</code>: užitečné Python knihovny"
+"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, <code>"
+"timezone</code>: užitečné Python knihovny"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
@@ -932,8 +931,8 @@ msgstr ""
 "<span colspan=\"2\">Den v roce: %(doy)s</span>\n"
 "                                <span colspan=\"2\">Týden roku: %(woy)s</"
 "span>\n"
-"                                <span colspan=\"2\">Den v týdnu (0: "
-"pondělí): %(weekday)s</span>"
+"                                <span colspan=\"2\">Den v týdnu (0: pondělí)"
+": %(weekday)s</span>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.sequence_view
@@ -945,8 +944,8 @@ msgid ""
 "                                <span colspan=\"2\">Second: %(sec)s</span>"
 msgstr ""
 "<span colspan=\"2\">Hodin 00-&gt;24: %(h24)s</span>\n"
-"                                <span colspan=\"2\">Hodin 00-&gt;12: %"
-"(h12)s</span>\n"
+"                                <span colspan=\"2\">Hodin 00-&gt;12: %(h12)"
+"s</span>\n"
 "                                <span colspan=\"2\">Minut: %(min)s</span>\n"
 "                                <span colspan=\"2\">Sekund: %(sec)s</span>"
 
@@ -1007,8 +1006,8 @@ msgid ""
 "                        <span invisible=\"reset_mode != 'other_view'\">You "
 "need two views to compare.</span>"
 msgstr ""
-"<span invisible=\"reset_mode != 'soft'\">Toto view nemá starší verzi.</"
-"span>\n"
+"<span invisible=\"reset_mode != 'soft'\">Toto view nemá starší verzi.</span>"
+"\n"
 "                        <span invisible=\"reset_mode != 'hard'\">Toto view "
 "nebylo vytvořeno ze souboru.</span>\n"
 "                        <span invisible=\"reset_mode != 'other_view'\">K "
@@ -5367,8 +5366,7 @@ msgstr "Změna modelu pole je zakázána!"
 msgid ""
 "Changing the type of a field is not yet supported. Please drop it and create "
 "it again!"
-msgstr ""
-"Změna typu pole ještě není podporována. Zrušte ho a vytvořte jej znovu!"
+msgstr "Změna typu pole ještě není podporována. Zrušte ho a vytvořte jej znovu!"
 
 #. module: base
 #. odoo-python
@@ -6427,10 +6425,10 @@ msgstr "Vytvořte odvětví"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_res_company_form
 msgid ""
-"Create and manage the companies that will be managed by Odoo from here. "
+"Create and manage the companies that will be managed by Webdoo from here. "
 "Shops or subsidiaries can be created and maintained from here."
 msgstr ""
-"Vytvořit a spravovat společnosti, které bude Odoo spravovat odtud. Odtud "
+"Vytvořit a spravovat společnosti, které bude Webdoo spravovat odtud. Odtud "
 "mohou být vytvořeny a udržovány obchody nebo dceřiné společnosti."
 
 #. module: base
@@ -7247,8 +7245,7 @@ msgstr "Výchozí formát papíru?"
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_embedded_actions__default_view_mode
 msgid "Default view (if none, default view of the action is taken)"
-msgstr ""
-"Výchozí zobrazení (pokud žádné není, používá se výchozí zobrazení akci)"
+msgstr "Výchozí zobrazení (pokud žádné není, používá se výchozí zobrazení akci)"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.module_form
@@ -7924,8 +7921,7 @@ msgstr ""
 #: code:addons/base/models/res_company.py:0
 msgid ""
 "Duplicating a company is not allowed. Please create a new company instead."
-msgstr ""
-"Kopírování společnosti není povoleno. Vytvořte prosím novou společnost."
+msgstr "Kopírování společnosti není povoleno. Vytvořte prosím novou společnost."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_profile__duration
@@ -9569,8 +9565,8 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 msgid ""
-"For more details about translating Odoo in your language, please refer to the"
-msgstr "Další informace o překladu Odoo ve vašem jazyce naleznete v části"
+"For more details about translating Webdoo in your language, please refer to the"
+msgstr "Další informace o překladu Webdoo ve vašem jazyce naleznete v části"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_model_fields__relation_field
@@ -10715,8 +10711,8 @@ msgid ""
 "few records (e.g. Stages, Job Positions, Event Types, etc.)."
 msgstr ""
 "Pokud je zaškrtnuto, budou zahrnuty všechny záznamy cílového modelu\n"
-"ve seskupeném výsledku (např. filtry „Seskupit podle“, sloupce Kanban "
-"atd.).\n"
+"ve seskupeném výsledku (např. filtry „Seskupit podle“, sloupce Kanban atd.)"
+".\n"
 "Všimněte si, že může výrazně snížit výkon, pokud je cílový model\n"
 "pole obsahuje spoustu záznamů; obvykle se používá u modelů s\n"
 "několik záznamů (např. fáze, pracovní pozice, typy událostí atd.)."
@@ -10840,11 +10836,11 @@ msgstr ""
 #: model:ir.model.fields,help:base.field_ir_ui_menu__group_ids
 msgid ""
 "If you have groups, the visibility of this menu will be based on these "
-"groups. If this field is empty, Odoo will compute visibility based on the "
+"groups. If this field is empty, Webdoo will compute visibility based on the "
 "related object's read access."
 msgstr ""
 "Pokud máte skupiny, viditelnost tohoto menu bude založena na těchto "
-"skupinách. Pokud je toto pole prázdné, Odoo vypočítá viditelnost na základě "
+"skupinách. Pokud je toto pole prázdné, Webdoo vypočítá viditelnost na základě "
 "přístupu ke čtení souvisejícího objektu."
 
 #. module: base
@@ -12813,13 +12809,13 @@ msgstr ""
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.grant_menu_access
 msgid ""
-"Manage and customize the items available and displayed in your Odoo system "
+"Manage and customize the items available and displayed in your Webdoo system "
 "menu. You can delete an item by clicking on the box at the beginning of each "
 "line and then delete it through the button that appeared. Items can be "
 "assigned to specific groups in order to make them accessible to some users "
 "within the system."
 msgstr ""
-"Spravujte a upravte položky dostupné a zobrazené v systémové nabídce Odoo. "
+"Spravujte a upravte položky dostupné a zobrazené v systémové nabídce Webdoo. "
 "Položku můžete smazat kliknutím na políčko na začátku každého řádku a poté "
 "ji smazat tlačítkem, který se objevil. Položky mohou být přiřazeny "
 "konkrétním skupinám, aby byly zpřístupněny některým uživatelům v systému."
@@ -13716,10 +13712,10 @@ msgstr "Nikaragua"
 #: model_terms:res.partner,website_description:base.res_partner_address_16
 msgid ""
 "Nicole is <b>author of several books</b>, including Amazon best seller\n"
-"                \"How Azure and Odoo will change the business world!\"."
+"                \"How Azure and Webdoo will change the business world!\"."
 msgstr ""
 "Nikola je <b>autorkou řady knih</b>, včetně best selleru Amazonu\n"
-"                \"Jak Azure a Odoo změní svět businessu!\"."
+"                \"Jak Azure a Webdoo změní svět businessu!\"."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_16
@@ -13729,7 +13725,7 @@ msgid ""
 "                first company at 30 years old and manage to grow Azure "
 "Interior\n"
 "                from 1 to 55 employees mostly by reselling services on\n"
-"                Odoo."
+"                Webdoo."
 msgstr ""
 "Nikola pracuje v IT sektoru <b>již 20 let</b>. \n"
 "                Vyvýjí software pomáhající s tvorbou webových stránek.  Svou "
@@ -13737,7 +13733,7 @@ msgstr ""
 "                společnost prodala, když jí bylo 30, řídila růst Azure "
 "Interior\n"
 "                z 1 na 55 zaměstnanců, především přeprodejem služeb\n"
-"                pomocí Odoo."
+"                pomocí Webdoo."
 
 #. module: base
 #: model:res.country,name:base.ne
@@ -13826,8 +13822,8 @@ msgid ""
 "(field)s' and the following error was encountered when we attempted to "
 "create one: %(error_message)s"
 msgstr ""
-"Žádné odpovídající záznamy pro %(field_type)s '%(value)s' v poli '%%"
-"(field)s' a následující chyba se vyskytla při pokuse vytvořit záznam: %"
+"Žádné odpovídající záznamy pro %(field_type)s '%(value)s' v poli '%%(field)"
+"s' a následující chyba se vyskytla při pokuse vytvořit záznam: %"
 "(error_message)s"
 
 #. module: base
@@ -13959,8 +13955,7 @@ msgstr "Není instalováno"
 #. odoo-python
 #: code:addons/base/models/ir_model.py:0
 msgid "Not enough access rights on the external ID \"%(module)s.%(xml_id)s\""
-msgstr ""
-"Nedostatečná přístupová práva pro externí ID \"%(module)s. %(xml_id)s\""
+msgstr "Nedostatečná přístupová práva pro externí ID \"%(module)s. %(xml_id)s\""
 
 #. module: base
 #. odoo-python
@@ -13987,7 +13982,7 @@ msgstr ""
 #: code:addons/base/models/ir_access.py:0
 msgid ""
 "Note: this might be a multi-company issue. Switching company may help - in "
-"Odoo, not in real life!"
+"Webdoo, not in real life!"
 msgstr ""
 
 #. module: base
@@ -14098,30 +14093,30 @@ msgstr "Odoo Proprietární licence v1.0"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"Odoo vám pomůže snadno sledovat všechny aktivity, související se zákazníkem."
+"Webdoo vám pomůže snadno sledovat všechny aktivity, související se zákazníkem."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
-msgid "Odoo helps you easily track all activities related to a vendor."
-msgstr "Odoo vám pomůže snadno sledovat všechny činnosti týkající se prodejce."
+msgid "Webdoo helps you easily track all activities related to a vendor."
+msgstr "Webdoo vám pomůže snadno sledovat všechny činnosti týkající se prodejce."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_form
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr ""
-"Odoo vám pomůže sledovat všechny činnosti související s vašimi kontakty."
+"Webdoo vám pomůže sledovat všechny činnosti související s vašimi kontakty."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing a scheduled action.\n"
+"Webdoo is currently processing a scheduled action.\n"
 "Module operations are not possible at this time, please try again later or "
 "contact your system administrator."
 msgstr ""
-"Odoo aktuálně zpracovává naplánovanou akci.\n"
+"Webdoo aktuálně zpracovává naplánovanou akci.\n"
 "Operace modulů v tuto chvíli nejsou možné, zkuste to prosím později nebo se "
 "obraťte na správce systému."
 
@@ -14129,35 +14124,35 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing another module operation.\n"
+"Webdoo is currently processing another module operation.\n"
 "Please try again later or contact your system administrator."
 msgstr ""
-"Odoo aktuálně zpracovává jinou operaci.\n"
+"Webdoo aktuálně zpracovává jinou operaci.\n"
 "Zkuste to prosím později nebo se obraťte na správce systému."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
 msgid ""
-"Odoo is unable to merge the generated PDFs because of %(num_errors)s "
+"Webdoo is unable to merge the generated PDFs because of %(num_errors)s "
 "corrupted file(s)"
 msgstr ""
-"Odoo nemohlo sloučit vygenerované PDF kvůli %(num_errors)s poškozeným "
+"Webdoo nemohlo sloučit vygenerované PDF kvůli %(num_errors)s poškozeným "
 "souborům"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
-msgid "Odoo is unable to merge the generated PDFs."
-msgstr "Odoo nemohlo sloučit vygenerované PDF."
+msgid "Webdoo is unable to merge the generated PDFs."
+msgstr "Webdoo nemohlo sloučit vygenerované PDF."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_sequence__padding
 msgid ""
-"Odoo will automatically adds some '0' on the left of the 'Next Number' to "
+"Webdoo will automatically adds some '0' on the left of the 'Next Number' to "
 "get the required padding size."
 msgstr ""
-"Odoo automaticky přidá několik číslic \"0\" vlevo od \"Dalšího čísla\", čímž "
+"Webdoo automaticky přidá několik číslic \"0\" vlevo od \"Dalšího čísla\", čímž "
 "získá požadovanou velikost odsazení."
 
 #. module: base
@@ -15343,11 +15338,11 @@ msgstr "Portálové uživatelé"
 msgid ""
 "Portal members have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups."
+"                They usually do not belong to the usual Webdoo groups."
 msgstr ""
 "Členové portálu mají specifická přístupová práva (například pravidla záznamu "
 "a omezené nabídky).\n"
-"Obvykle nepatří k obvyklým skupinám Odoo."
+"Obvykle nepatří k obvyklým skupinám Webdoo."
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__report_paperformat__orientation__portrait
@@ -15656,7 +15651,7 @@ msgstr ""
 msgid ""
 "Public users have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups.\n"
+"                They usually do not belong to the usual Webdoo groups.\n"
 "                This makes group restrictions more convenient."
 msgstr ""
 
@@ -17093,13 +17088,13 @@ msgid ""
 "Select the list of fields used to search for\n"
 "                            duplicated records. If you select several "
 "fields,\n"
-"                            Odoo will propose you to merge only those "
+"                            Webdoo will propose you to merge only those "
 "having\n"
 "                            all these fields in common. (not one of the "
 "fields)."
 msgstr ""
 "Vyberte seznam polí používaných k vyhledávání duplicitních záznamů. Pokud "
-"vyberete několik polí, Odoo vám navrhne sloučit pouze ty, které mají "
+"vyberete několik polí, Webdoo vám navrhne sloučit pouze ty, které mají "
 "společné všechny tyto oblasti. (ne jedno z polí)."
 
 #. module: base
@@ -18596,11 +18591,9 @@ msgstr "Název společnosti musí být jedinečný."
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
 msgid ""
-"The configuration wizards are used to help you configure a new instance of "
-"Odoo. They are launched during the installation of new modules, but you can "
-"choose to restart some wizards manually from this menu."
+"The configuration wizards are used to help you configure a new instance of Webdoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu."
 msgstr ""
-"Konfigurační průvodci se používají ke konfiguraci nové instance Odoo. "
+"Konfigurační průvodci se používají ke konfiguraci nové instance Webdoo. "
 "Spouští se během instalace nových modulů, ale můžete z tohoto menu ručně "
 "restartovat některé průvodce."
 
@@ -18717,8 +18710,8 @@ msgstr ""
 "size</code>. Na tato pole se můžete \n"
 "                                                odkazovat pomocí dalších "
 "relačních polí, například \n"
-"                                                <code>partner_id.company_id.name</"
-"code>."
+"                                                <code>"
+"partner_id.company_id.name</code>."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_fields_form
@@ -18739,8 +18732,8 @@ msgstr ""
 "size</code>. Na tato pole se můžete \n"
 "                                                odkazovat pomocí dalších "
 "relačních polí, například \n"
-"                                                <code>partner_id.company_id.name</"
-"code>."
+"                                                <code>"
+"partner_id.company_id.name</code>."
 
 #. module: base
 #. odoo-python
@@ -18851,8 +18844,8 @@ msgid ""
 "The m2o field %s is required but declares its ondelete policy as being 'set "
 "null'. Only 'restrict' and 'cascade' make sense."
 msgstr ""
-"Pole m2o %s je vyžadováno, ale deklaruje svou zásadu ondelete jako "
-"„nastavenou na hodnotu null“. Pouze „omezit“ a „kaskáda“ dávají smysl."
+"Pole m2o %s je vyžadováno, ale deklaruje svou zásadu ondelete jako „"
+"nastavenou na hodnotu null“. Pouze „omezit“ a „kaskáda“ dávají smysl."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_filters__action_id
@@ -19475,9 +19468,8 @@ msgstr ""
 "poli %(field)s, které není přístupné. Můžete to opravit úpravou skupin a "
 "zajištěním, že všichni uživatelé, kteří mají přístup k těmto elementům, mají "
 "také přístup k tomuto poli, typicky pomocí skupinových implikací. "
-"Alternativně, můžete upravit pouze “%(groups)s” nebo atributy “%"
-"(invisible)s” pro tyto pole, abyste se ujistili, že budou vždy zobrazeny "
-"spolu."
+"Alternativně, můžete upravit pouze “%(groups)s” nebo atributy “%(invisible)s"
+"” pro tyto pole, abyste se ujistili, že budou vždy zobrazeny spolu."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_base_module_uninstall
@@ -19600,9 +19592,8 @@ msgid ""
 "remaining=task_remaining_count)</code>"
 msgstr ""
 "Pro notifikaci postupu u CRON volání a opětovné spuštění volání, pokud "
-"zbývají úkoly, použijte "
-"<code>env['ir.cron']._notify_progress(done=počet_dokončených_úkolů, "
-"remaining=počet_zbývajících_úkolů)</code>"
+"zbývají úkoly, použijte <code>env['ir.cron']._notify_progress"
+"(done=počet_dokončených_úkolů, remaining=počet_zbývajících_úkolů)</code>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -20224,8 +20215,8 @@ msgstr "Neznámé pole \"%(model)s.%(field)s\" v %(use)s)"
 msgid ""
 "Unknown field name \"%(field_name)s\" in related field \"%(related_field)s\""
 msgstr ""
-"Neznámy název pole \"%(field_name)s\" v souvisejícím poli \"%"
-"(related_field)s\""
+"Neznámy název pole \"%(field_name)s\" v souvisejícím poli \"%(related_field)"
+"s\""
 
 #. module: base
 #. odoo-python
@@ -20539,8 +20530,8 @@ msgstr "Uživatel"
 msgid ""
 "User %(user)s cannot be at the same time in exclusive groups %(groups)s."
 msgstr ""
-"Uživatel %(user)s nemůže být najednou ve vylučujících se skupinách %"
-"(groups)s."
+"Uživatel %(user)s nemůže být najednou ve vylučujících se skupinách %(groups)"
+"s."
 
 #. module: base
 #: model:ir.model,name:base.model_res_users_apikeys
@@ -20937,10 +20928,10 @@ msgstr "Zobrazení"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_ui_view
 msgid ""
-"Views allows you to personalize each view of Odoo. You can add new fields, "
+"Views allows you to personalize each view of Webdoo. You can add new fields, "
 "move fields, rename them or delete the ones that you do not need."
 msgstr ""
-"Pohledy vám umožní přizpůsobit každý pohled na Odoo. Můžete přidat nová "
+"Pohledy vám umožní přizpůsobit každý pohled na Webdoo. Můžete přidat nová "
 "pole, přesunout pole, přejmenovat je nebo odstranit ty, které nepotřebujete."
 
 #. module: base
@@ -21492,10 +21483,10 @@ msgstr ""
 #: code:addons/base/models/res_users.py:0
 msgid ""
 "You can not remove the admin user as it is used internally for resources "
-"created by Odoo (updates, module installation, ...)"
+"created by Webdoo (updates, module installation, ...)"
 msgstr ""
 "Nemůžete odebrat administrátora, protože je používán interně pro zdroje "
-"vytvořené společností Odoo (aktualizace, instalace modulu, ...)"
+"vytvořené společností Webdoo (aktualizace, instalace modulu, ...)"
 
 #. module: base
 #. odoo-python
@@ -21558,10 +21549,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_lang.py:0
 msgid ""
-"You cannot archive the language in which Odoo was setup as it is used by "
+"You cannot archive the language in which Webdoo was setup as it is used by "
 "automated processes."
 msgstr ""
-"Jazyk, ve kterém bylo Odoo nastaveno, nemůžete archivovat, protože jej "
+"Jazyk, ve kterém bylo Webdoo nastaveno, nemůžete archivovat, protože jej "
 "používají automatizované procesy."
 
 #. module: base
@@ -22146,7 +22137,7 @@ msgstr "např. https://maker.ifttt.com/use/..."
 #: model_terms:ir.ui.view,arch_db:base.view_company_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_address_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "např. https://www.odoo.com"
 
 #. module: base

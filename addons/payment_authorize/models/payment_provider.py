@@ -43,7 +43,7 @@ class PaymentProvider(models.Model):
     )
     authorize_client_key = fields.Char(
         string="Authorize API Client Key",
-        help="The public client key. To generate directly from Odoo or from Authorize.Net backend.",
+        help="The public client key. To generate directly from Webdoo or from Authorize.Net backend.",
         copy=False,
     )
     authorize_webhook_id = fields.Char(

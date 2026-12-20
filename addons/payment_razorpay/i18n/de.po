@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-28 17:44+0000\n"
-"PO-Revision-Date: 2026-09-21 07:26+0000\n"
-"Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
+"PO-Revision-Date: 2026-12-07 01:25+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: German <https://translate.odoo.com/projects/odoo-20/"
 "payment_razorpay/de/>\n"
 "Language: de\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: payment_razorpay
 #: model:ir.module.module,summary:base.module_payment_razorpay
@@ -42,9 +42,9 @@ msgstr "Es ist ein Fehler aufgetreten"
 
 #. module: payment_razorpay
 #: model_terms:ir.ui.view,arch_db:payment_razorpay.authorization_error
-msgid "An error occurred while linking your Razorpay account with Odoo."
+msgid "An error occurred while linking your Razorpay account with Webdoo."
 msgstr ""
-"Bei der Verknüpfung Ihres Razorpay-Kontos mit Odoo ist ein Fehler "
+"Bei der Verknüpfung Ihres Razorpay-Kontos mit Webdoo ist ein Fehler "
 "aufgetreten."
 
 #. module: payment_razorpay
@@ -260,8 +260,8 @@ msgid ""
 "Razorpay credentials are missing. Please set the state back to 'Disabled' "
 "and click the \"Connect\" button to set up your account."
 msgstr ""
-"Die Razorpay-Anmeldedaten fehlen. Bitte setzen Sie den Status wieder auf "
-"„Deaktiviert“ und klicken Sie auf die Schaltfläche „Verbinden“, um Ihr Konto "
+"Die Razorpay-Anmeldedaten fehlen. Bitte setzen Sie den Status wieder auf „"
+"Deaktiviert“ und klicken Sie auf die Schaltfläche „Verbinden“, um Ihr Konto "
 "einzurichten."
 
 #. module: payment_razorpay
@@ -335,9 +335,9 @@ msgstr "Dieser Anbieter ist mit Ihrem Razorpay-Konto verknüpft."
 #. module: payment_razorpay
 #. odoo-python
 #: code:addons/payment_razorpay/models/payment_transaction.py:0
-msgid "Transactions processed by Razorpay can't be manually voided from Odoo."
+msgid "Transactions processed by Razorpay can't be manually voided from Webdoo."
 msgstr ""
-"Transaktionen, die von Razorpay verarbeitet werden, können in Odoo nicht "
+"Transaktionen, die von Razorpay verarbeitet werden, können in Webdoo nicht "
 "manuell storniert werden."
 
 #. module: payment_razorpay
@@ -371,8 +371,8 @@ msgid ""
 msgstr ""
 "Sie verwenden derzeit Anmeldedaten, um sich mit Razorpay verbinden. Diese "
 "Methode\n"
-"                    ist veraltet. Klicken Sie oben auf die Schaltfläche "
-"„Verbinden“, um die empfohlene\n"
+"                    ist veraltet. Klicken Sie oben auf die Schaltfläche „"
+"Verbinden“, um die empfohlene\n"
 "                    OAuth-Methode zu verwenden."
 
 #. module: payment_razorpay

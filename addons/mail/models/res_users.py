@@ -37,13 +37,13 @@ class ResUsers(models.Model):
     can_edit_role = fields.Boolean(compute="_compute_can_edit_role")
     notification_type = fields.Selection([
         ('email', 'By Emails'),
-        ('inbox', 'In Odoo')],
+        ('inbox', 'In Webdoo')],
         'Notification', required=True, default='email',
         compute='_compute_notification_type', inverse='_inverse_notification_type', store=True,
         user_writeable=True,
         help="How notifications for document messages and system updates are delivered:\n"
              "- By email: Notifications are sent to your email address.\n"
-             "- In Odoo: Notifications appear in your Odoo inbox.")
+             "- In Webdoo: Notifications appear in your Webdoo inbox.")
     presence_ids = fields.One2many("mail.presence", "user_id", groups="base.group_system")
     # OOO management
     out_of_office_from = fields.Datetime(user_writeable=True)

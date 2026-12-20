@@ -14,7 +14,7 @@
         <form id="key_description_form" string="Key Description">
             <label class="text-muted d-block mb-1">Key Name — your only way to identify that key</label>
             <h1 class="mb-3">
-                <input type="text" class="form-control form-control-lg border-0 px-1" placeholder='e.g. "Odoo MCP"' name="description" required="1"/>
+                <input type="text" class="form-control form-control-lg border-0 px-1" placeholder='e.g. "Webdoo MCP"' name="description" required="1"/>
             </h1>
             <div class="mb-3" t-if="scope_selection and scope_selection.length > 1">
                 <div class="d-flex flex-wrap gap-2">

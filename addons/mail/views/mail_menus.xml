@@ -64,13 +64,6 @@
         action="mail.discuss_notification_settings_action"
         sequence="10"
     />
-    <menuitem
-        id="mail.menu_call_settings"
-        name="Voice &amp; Video"
-        parent="mail.menu_discuss_user_settings"
-        action="mail.discuss_call_settings_action"
-        sequence="20"
-    />
 
     <record id="base.menu_email" model="ir.ui.menu">
         <field name="sequence">3</field>

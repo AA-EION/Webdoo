@@ -873,8 +873,8 @@ msgstr "កំណត់សំគាល់"
 
 #. module: portal
 #: model_terms:ir.ui.view,arch_db:portal.portal_record_sidebar
-msgid "Odoo Logo"
-msgstr "Odoo និមិត្តសញ្ញា"
+msgid "Webdoo Logo"
+msgstr "Webdoo និមិត្តសញ្ញា"
 
 #. module: portal
 #. odoo-python

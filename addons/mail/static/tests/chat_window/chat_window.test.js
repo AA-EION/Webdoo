@@ -109,9 +109,7 @@ test("chat window: basic rendering", async () => {
     await contains(".o-mail-ChatWindow");
     await contains(".o-mail-ChatWindow-header:text('General')");
     await contains(".o-mail-ChatWindow-header .o-mail-ChatWindow-threadAvatar");
-    await contains(".o-mail-ChatWindow-header button", { count: 5 });
-    await contains("[title='Start Call']");
-    await contains("[title='Start Video Call']");
+    await contains(".o-mail-ChatWindow-header button", { count: 3 });
     await contains("[title='Open Actions Menu']");
     await contains("[title='Fold']");
     await contains("[title*='Close Chat Window']");
@@ -119,7 +117,7 @@ test("chat window: basic rendering", async () => {
     // dropdown requires an extra delay before click (because handler is registered in useEffect)
     await contains("[title='Open Actions Menu']");
     await click("[title='Open Actions Menu']");
-    await contains(".o-dropdown-item", { count: 14 });
+    await contains(".o-dropdown-item", { count: 12 });
     await contains(".o-dropdown-item:text('Open in Discuss')");
     await contains(".o-dropdown-item:text('Attachments')");
     await contains(".o-dropdown-item:text('Pinned Messages')");
@@ -130,8 +128,6 @@ test("chat window: basic rendering", async () => {
     await contains(".o-dropdown-item:text('Rename Thread')");
     await contains(".o-dropdown-item:text('Notification Settings')");
     await contains(".o-dropdown-item:text('Add to Favorites')");
-    await contains(".o-dropdown-item:text('Voice & Video Settings')");
-    await contains(".o-dropdown-item:text('View Recordings')");
     await contains(".o-dropdown-item:text('Hide Until New Message')");
     await contains(".o-dropdown-item:text('Leave Conversation')");
 });
@@ -145,7 +141,7 @@ test("light user's chat window has no Open in Discuss action", async () => {
     await click(".o-mail-NotificationItem");
     await waitFor(".o-mail-ChatWindow .o-mail-Thread:has(:text('Welcome to #General!'))");
     await click("[title='Open Actions Menu']");
-    await waitFor(".o-dropdown-item:count(13)");
+    await waitFor(".o-dropdown-item:count(11)");
     await waitFor(".o-dropdown-item:text('Attachments')");
     await waitFor(".o-dropdown-item:text('Pinned Messages')");
     await waitFor(".o-dropdown-item:text('Members')");
@@ -155,8 +151,6 @@ test("light user's chat window has no Open in Discuss action", async () => {
     await waitFor(".o-dropdown-item:text('Rename Thread')");
     await waitFor(".o-dropdown-item:text('Notification Settings')");
     await waitFor(".o-dropdown-item:text('Add to Favorites')");
-    await waitFor(".o-dropdown-item:text('Voice & Video Settings')");
-    await waitFor(".o-dropdown-item:text('View Recordings')");
     await waitFor(".o-dropdown-item:text('Hide Until New Message')");
     await waitFor(".o-dropdown-item:text('Leave Conversation')");
 });
@@ -781,34 +775,6 @@ test("chat window with a thread: keep scroll position in message list on toggle 
     await click(".o-mail-ChatBubble");
     await contains(".o-mail-ChatWindow .o-mail-Message", { count: 30 });
     await contains(".o-mail-ChatWindow .o-mail-Thread", { scroll: 142 });
-});
-
-test("folded chat window should hide member-list and settings buttons", async () => {
-    const pyEnv = await startServer();
-    pyEnv["discuss.channel"].create({});
-    await start();
-    // Open Thread
-    await openMessagingMenu(MENU_ACTIVE_IDS.CHANNEL);
-    await click(".o-mail-NotificationItem");
-    // dropdown requires an extra delay before click (because handler is registered in useEffect)
-    await contains("[title='Open Actions Menu']");
-    await click("[title='Open Actions Menu']");
-    await contains(".o-dropdown-item:text('Members')");
-    await contains(".o-dropdown-item:text('Voice & Video Settings')");
-    await click(".o-mail-ChatWindow-header"); // click away to close the more menu
-    await contains(".o-dropdown-item:text('Members')", { count: 0 });
-    // Fold chat window
-    await click(".o-mail-ChatWindow-header [title='Fold']");
-    await contains("[title='Open Actions Menu']", { count: 0 });
-    await contains(".o-dropdown-item:text('Members')", { count: 0 });
-    await contains(".o-dropdown-item:text('Voice & Video Settings')", { count: 0 });
-    // Unfold chat window
-    await click(".o-mail-ChatBubble");
-    // dropdown requires an extra delay before click (because handler is registered in useEffect)
-    await contains("[title='Open Actions Menu']");
-    await click("[title='Open Actions Menu']");
-    await contains(".o-dropdown-item:text('Members')");
-    await contains(".o-dropdown-item:text('Voice & Video Settings')");
 });
 
 test("chat window: fold (mobile)", async () => {

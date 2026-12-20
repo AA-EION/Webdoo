@@ -261,19 +261,19 @@ test("caret color should be set to normal when remove format", async () => {
 test("caret color should be preserved when deleting a text colored with a class", async () => {
     defineStyle(`
         :root {
-            --o-color-1: rgb(113, 75, 103);
+            --o-color-1: rgb(0, 0, 0);
         }
     `);
     const { editor, el } = await setupEditor('<p><font class="text-o-color-1">ab[]</font></p>');
     deleteBackward(editor);
     deleteBackward(editor);
     let selection = editor.shared.selection.getEditableSelection();
-    expect(closestElement(selection.anchorNode)).toHaveStyle(`caret-color: rgb(113, 75, 103)`);
+    expect(closestElement(selection.anchorNode)).toHaveStyle(`caret-color: rgb(0, 0, 0)`);
     await insertText(editor, "x");
 
     selection = editor.shared.selection.getEditableSelection();
     expect(getContent(el)).toBe('<p><font class="text-o-color-1">x[]</font></p>');
-    expect(closestElement(selection.anchorNode)).toHaveStyle(`caret-color: rgb(113, 75, 103)`);
+    expect(closestElement(selection.anchorNode)).toHaveStyle(`caret-color: rgb(0, 0, 0)`);
 });
 
 test("collapsed remove-format defers color removal when the color is on an ancestor", async () => {

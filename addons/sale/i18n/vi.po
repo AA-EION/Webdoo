@@ -120,7 +120,7 @@ msgstr "<b>Gửi báo giá</b> cho tôi để xem khách hàng sẽ nhận đư�
 msgid ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
 "                    <t t-set=\"color\" t-"
-"value=\"object.company_id.email_secondary_color or '#875A7B'\"></t>\n"
+"value=\"object.company_id.email_secondary_color or '#000000'\"></t>\n"
 "                    <t t-if=\"'website_id' in object and object.website_id\" "
 "t-set=\"logo_src\" t-value=\"object.website_id.image_url(object.website_id, "
 "'logo')\"></t>\n"

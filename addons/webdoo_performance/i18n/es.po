@@ -1,0 +1,120 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_performance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: webdoo_performance
+#: model:ir.module.module,description:base.module_webdoo_performance
+msgid ""
+"\n"
+"Makes the public website faster without any external service:\n"
+"\n"
+"* Page cache: pages seen by visitors who are not signed in are rendered once\n"
+"  and served from memory. The cache is emptied as soon as a page, a menu, the\n"
+"  theme or a setting changes, and every entry expires after a few minutes\n"
+"  (5 by default) so that content coming from records is never stale for long.\n"
+"  Signed-in users, carts, forms in progress and pages with parameters are\n"
+"  never cached. Each worker keeps its own cache in memory.\n"
+"\n"
+"Images are already light without this module: uploads larger than 1920 px are\n"
+"reduced (setting base.image_autoresize_max_px), the editor saves the images it\n"
+"shows as resized WebP copies, and every image is loaded lazily.\n"
+msgstr ""
+"\n"
+"Hace más rápido el sitio web público sin ningún servicio externo:\n"
+"\n"
+"* Caché de páginas: las páginas que ven los visitantes sin sesión iniciada se generan una vez\n"
+"  y se sirven desde la memoria. La caché se vacía en cuanto cambia una página, un menú, el\n"
+"  tema o un ajuste, y cada entrada vence a los pocos minutos (5 por defecto) para que el\n"
+"  contenido que viene de registros nunca quede desactualizado por mucho tiempo.\n"
+"  Nunca se guardan en caché los usuarios con sesión, los carritos, los formularios en curso\n"
+"  ni las páginas con parámetros. Cada worker tiene su propia caché en memoria.\n"
+"\n"
+"Las imágenes ya son livianas sin este módulo: las que se suben con más de 1920 px se\n"
+"reducen (ajuste base.image_autoresize_max_px), el editor guarda las imágenes que muestra\n"
+"como copias WebP redimensionadas, y cada imagen se carga de forma diferida.\n"
+
+#. module: webdoo_performance
+#: model_terms:ir.ui.view,arch_db:webdoo_performance.res_config_settings_view_form_performance
+msgid "<span class=\"o_light_label\">minutes</span>"
+msgstr "<span class=\"o_light_label\">minutos</span>"
+
+#. module: webdoo_performance
+#: model:ir.model,name:webdoo_performance.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: webdoo_performance
+#: model:ir.model.fields,field_description:webdoo_performance.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:webdoo_performance.field_website_page__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: webdoo_performance
+#: model:ir.model.fields,help:webdoo_performance.field_res_config_settings__webdoo_page_cache_minutes
+msgid ""
+"How long a page seen by visitors stays in memory. Any change to pages, "
+"menus, theme or settings empties the cache at once. 0 turns the cache off."
+msgstr ""
+"Cuánto tiempo se guarda en memoria una página vista por visitantes. "
+"Cualquier cambio en páginas, menús, tema o ajustes vacía la caché de "
+"inmediato. 0 desactiva la caché."
+
+#. module: webdoo_performance
+#: model:ir.model.fields,field_description:webdoo_performance.field_res_config_settings__id
+#: model:ir.model.fields,field_description:webdoo_performance.field_website_page__id
+msgid "ID"
+msgstr "ID"
+
+#. module: webdoo_performance
+#: model:ir.model,name:webdoo_performance.model_website_page
+msgid "Page"
+msgstr "Página"
+
+#. module: webdoo_performance
+#: model_terms:ir.ui.view,arch_db:webdoo_performance.res_config_settings_view_form_performance
+msgid "Page cache"
+msgstr "Caché de páginas"
+
+#. module: webdoo_performance
+#: model:ir.model.fields,field_description:webdoo_performance.field_res_config_settings__webdoo_page_cache_minutes
+msgid "Page cache (minutes)"
+msgstr "Caché de páginas (minutos)"
+
+#. module: webdoo_performance
+#: model:ir.module.module,summary:base.module_webdoo_performance
+msgid "Page cache for visitors"
+msgstr "Caché de páginas para visitantes"
+
+#. module: webdoo_performance
+#: model_terms:ir.ui.view,arch_db:webdoo_performance.res_config_settings_view_form_performance
+msgid ""
+"Pages seen by visitors are served from memory. Any change to pages, menus, "
+"theme or settings empties it at once. 0 turns it off."
+msgstr ""
+"Las páginas vistas por visitantes se sirven desde la memoria. Cualquier "
+"cambio en páginas, menús, tema o ajustes la vacía de inmediato. 0 la "
+"desactiva."
+
+#. module: webdoo_performance
+#: model_terms:ir.ui.view,arch_db:webdoo_performance.res_config_settings_view_form_performance
+msgid "Speed"
+msgstr "Velocidad"
+
+#. module: webdoo_performance
+#: model:ir.module.module,shortdesc:base.module_webdoo_performance
+msgid "Website Speed"
+msgstr "Velocidad del sitio web"

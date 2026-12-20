@@ -31,11 +31,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 17:39+0000\n"
+"POT-Creation-Date: 2026-12-11 17:38+0000\n"
 "PO-Revision-Date: 2026-11-28 22:40+0000\n"
 "Last-Translator: Toma Tomov <toma.tomov@gmail.com>\n"
-"Language-Team: Bulgarian <https://translate.odoo.com/projects/odoo-20/web/"
-"bg/>\n"
+"Language-Team: Bulgarian <https://translate.odoo.com/projects/odoo-20/web/bg/"
+">\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1930,10 +1930,10 @@ msgstr "Проверете разрешенията на браузъра си"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
 msgid ""
-"Check your network connection and come back here. Odoo will load as soon as "
+"Check your network connection and come back here. Webdoo will load as soon as "
 "you're back online."
 msgstr ""
-"Проверете мрежовата си връзка и се върнете тук. Odoo ще се зареди веднага "
+"Проверете мрежовата си връзка и се върнете тук. Webdoo ще се зареди веднага "
 "щом сте отново онлайн."
 
 #. module: web
@@ -4073,7 +4073,8 @@ msgstr "Скриване на стойността"
 #: code:addons/web/static/src/views/fields/stat_info/stat_info_field.js:0
 msgid ""
 "Hide zeros to the right of the last non-zero digit, e.g. 1.20 becomes 1.2"
-msgstr "Скрива нулите вдясно от последната ненулева цифра, напр. 1.20 става 1.2"
+msgstr ""
+"Скрива нулите вдясно от последната ненулева цифра, напр. 1.20 става 1.2"
 
 #. module: web
 #. odoo-javascript
@@ -5899,14 +5900,14 @@ msgstr "Обекти"
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml:0
 #: model_terms:ir.ui.view,arch_db:web.brand_promotion_message
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Client Error"
-msgstr "Клиентска грешка на Odoo"
+msgid "Webdoo Client Error"
+msgstr "Клиентска грешка на Webdoo"
 
 #. module: web
 #. odoo-javascript
@@ -5917,14 +5918,14 @@ msgstr "Odoo Enterprise"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Error"
-msgstr "Грешка с Odoo"
+msgid "Webdoo Error"
+msgstr "Грешка с Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Network Error"
-msgstr "Мрежова грешка на Odoo"
+msgid "Webdoo Network Error"
+msgstr "Мрежова грешка на Webdoo"
 
 #. module: web
 #. odoo-javascript
@@ -5936,32 +5937,32 @@ msgstr "Odoo S.A."
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Server Error"
-msgstr "Сървърна грешка на Odoo"
+msgid "Webdoo Server Error"
+msgstr "Сървърна грешка на Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Odoo Session Expired"
-msgstr "Сесията в Odoo е изтекла"
+msgid "Webdoo Session Expired"
+msgstr "Сесията в Webdoo е изтекла"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Warning"
-msgstr "Предупреждение на Odoo"
+msgid "Webdoo Warning"
+msgstr "Предупреждение на Webdoo"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
-msgid "Odoo logo"
-msgstr "Лого на Odoo"
+msgid "Webdoo logo"
+msgstr "Лого на Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_video_scanner.js:0
-msgid "Odoo needs your authorization first."
-msgstr "Odoo първо се нуждае от вашето разрешение."
+msgid "Webdoo needs your authorization first."
+msgstr "Webdoo първо се нуждае от вашето разрешение."
 
 #. module: web
 #. odoo-javascript
@@ -6401,8 +6402,8 @@ msgstr "Реализирано от %s%s"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.login_layout
-msgid "Powered by <span>Odoo</span>"
-msgstr "Осъществено от <span>Odoo</span>"
+msgid "Powered by <span>Webdoo</span>"
+msgstr "Осъществено от <span>Webdoo</span>"
 
 #. module: web
 #. odoo-javascript
@@ -8561,7 +8562,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/views/form/form_status_indicator/form_status_indicator.xml:0
 msgid "Unable to save. Correct the issue or discard all changes"
-msgstr "Неуспешно запазване. Коригирайте проблема или отхвърлете всички промени"
+msgstr ""
+"Неуспешно запазване. Коригирайте проблема или отхвърлете всички промени"
 
 #. module: web
 #. odoo-javascript
@@ -9201,7 +9203,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/start.js:0
 msgid ""
-"You are currently using a non-secure context. As a result, some Odoo "
+"You are currently using a non-secure context. As a result, some Webdoo "
 "features may be unavailable or function improperly. For more information, "
 "please visit: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/"
 "Secure_Contexts"
@@ -9287,10 +9289,10 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
-"You need to start Odoo with at least two workers to print a pdf version of "
+"You need to start Webdoo with at least two workers to print a pdf version of "
 "the reports."
 msgstr ""
-"Трябва да стартирате Odoo с поне два работни процеса, за да отпечатате pdf "
+"Трябва да стартирате Webdoo с поне два работни процеса, за да отпечатате pdf "
 "версия на отчетите."
 
 #. module: web
@@ -9305,8 +9307,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Your Odoo session expired. The current page is about to be refreshed."
-msgstr "Вашата Odoo сесия изтече. Текущата страница ще бъде презаредена."
+msgid "Your Webdoo session expired. The current page is about to be refreshed."
+msgstr "Вашата Webdoo сесия изтече. Текущата страница ще бъде презаредена."
 
 #. module: web
 #. odoo-javascript
@@ -10863,16 +10865,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"add|anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
-"celebration|confection|delicious|dessert|edible|event|festive|food|frosting|"
-"happy birthday|holiday|new|occasion|party|pastries|pastry|patisserie|plus|"
-"slice|snack|social|special occasion|sugar|sweet|symbol|treat"
-msgstr ""
-
-#. module: web
-#. odoo-python
-#: code:addons/web/icons.py:0
-msgid ""
 "add|append|attach|attachment|binding|chain|choose|clip|communication|connect|"
 "correspondence|data|document|email|fastener|file|input|insert|link|mail|"
 "media|message|office|paper|paperclip|record|report|secure|select|send|share|"
@@ -11003,17 +10995,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"adjust|adjustments|area|aspect ratio|border|crop|crop landscape|dimensions|"
-"edit|edit tool|editing|frame|framing|horizontal|image|image editing|images|"
-"landscape|landscape mode|media|media editing|modify|orientation|outline|"
-"photo|photo editing|photos|picture|picture editing|rectangle|rectangular|"
-"reframe|resize|settings|shape|size|tool|visual|wide ratio|wide screen"
-msgstr ""
-
-#. module: web
-#. odoo-python
-#: code:addons/web/icons.py:0
-msgid ""
 "adjust|adjustments|area|boundary|clip|corners|crop|cropping|cut|edit|editing|"
 "editor|format|frame|graphic|image|images|media|modify|outline|photo|photos|"
 "picture|proportion|rectangle|reframe|resize|selection|settings|shape|size|"
@@ -11024,10 +11005,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
+"adjust|adjustments|area|crop|edit|editing|frame|image|images|landscape|photo|"
+"photos|settings|size"
+msgstr ""
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
 "adjust|adjustments|audio|balance|bars|bass|configure|control|controls|custom|"
-"customize|edit|editing|equalizer|filter|filters|instant|levels|lines|mix|"
-"modify|music|options|preferences|setting|settings|setup|slider|sliders|sound|"
-"switches|three lines|tone|treble|tune|volume"
+"customize|edit|editing|equalizer|fader|faders|filter|filters|instant|level|"
+"levels|lever|levers|lines|mix|modify|music|options|preferences|setting|"
+"settings|setup|slider|sliders|sound|switches|three lines|tone|treble|tune|"
+"volume"
 msgstr ""
 
 #. module: web
@@ -11635,6 +11625,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
+"air|air travel|aircraft|airplane|airplanes|airport|arrival|arrow|departure|"
+"direction|flight|flight mode|flights|fly|flying|flying mode|forward|icon|jet|"
+"mode|move|navigation|on|plane|planes|point|settings|signal|silhouette|sky|"
+"speed|symbol|transport|transportation|travel|trip|vehicle"
+msgstr ""
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
 "air|atmosphere|climate|cloud|cloudy|connection|environment|filled|forecast|"
 "graphic|icon|internet|meteorology|minimal|nature|network|outline|overcast|"
 "queue|rain|round|rounded|shape|simple|sky|snow|solid|symbol|temperature|ui|"
@@ -11645,12 +11645,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"ai|air|air travel|aircraft|airplane|airplanes|airport|arrival|arrow|"
-"artificial intelligence|automation|clover|departure|direction|flight|flight "
-"mode|flights|fly|flying|flying mode|forward|genai|icon|intelligence|jet|"
-"magic|mode|move|navigation|on|plane|planes|point|settings|signal|silhouette|"
-"sky|spark|sparkle|speed|star|symbol|transport|transportation|travel|trip|"
-"vehicle"
+"ai|android|artificial intelligence|assistant|automation|bot|character|"
+"chatbot|companion|computing|digital|droid|future|futuristic|games|head|icon|"
+"innovation|intelligence|interaction|interface|machine learning|mechanical|"
+"playful|robot|round eyes|smart|smart toy|square|symbol|technology|toy|virtual"
 msgstr ""
 
 #. module: web
@@ -12547,6 +12545,16 @@ msgstr "измъчен"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "anguished face"
 msgstr "измъчено лице"
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
+"anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
+"celebration|confection|delicious|dessert|edible|event|festive|food|frosting|"
+"happy birthday|holiday|occasion|party|pastries|pastry|patisserie|slice|snack|"
+"social|special occasion|sugar|sweet|treat"
+msgstr ""
 
 #. module: web
 #. odoo-python

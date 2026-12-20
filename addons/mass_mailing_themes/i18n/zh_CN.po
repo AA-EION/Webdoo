@@ -14,8 +14,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 15.5alpha1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-04 17:46+0000\n"
-"PO-Revision-Date: 2026-10-22 05:56+0000\n"
-"Last-Translator: \"Chloe Wang (chwa)\" <chwa@odoo.com>\n"
+"PO-Revision-Date: 2026-12-07 02:13+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.odoo.com/"
 "projects/odoo-20/mass_mailing_themes/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mass_mailing_themes
 #: model:ir.module.module,description:base.module_mass_mailing_themes
@@ -138,8 +138,8 @@ msgid ""
 "rgb(183, 191, 199);\">To unsubscribe, </font></span>"
 msgstr ""
 "<br/>\n"
-"                <span style=\"font-size: 12px;\"><font style=\"color: "
-"rgb(183, 191, 199);\">如要取消订阅，</font></span>"
+"                <span style=\"font-size: 12px;\"><font style=\"color: rgb"
+"(183, 191, 199);\">如要取消订阅，</font></span>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_coupon_template
@@ -158,18 +158,18 @@ msgstr "<br/>©"
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
 "<font class=\"text-o-color-4\">From idea to implementation, build smarter "
-"and faster in Odoo.</font>"
+"and faster in Webdoo.</font>"
 msgstr ""
-"<font class=\"text-o-color-4\">从想法到落地，在 Odoo 中更快、更智能地构建。</"
+"<font class=\"text-o-color-4\">从想法到落地，在 Webdoo 中更快、更智能地构建。</"
 "font>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
 "<font class=\"text-o-color-4\">Go beyond the basics and unlock the full "
-"power of Odoo's framework.</font>"
+"power of Webdoo's framework.</font>"
 msgstr ""
-"<font class=\"text-o-color-4\">超越基础功能，释放 Odoo 框架的全部能力。</"
+"<font class=\"text-o-color-4\">超越基础功能，释放 Webdoo 框架的全部能力。</"
 "font>"
 
 #. module: mass_mailing_themes
@@ -221,8 +221,7 @@ msgstr "<font style=\"color: rgb(173, 173, 173);\">取消订阅</font>"
 msgid ""
 "<font style=\"color: rgb(255, 255, 255);\">And it won't cost you a thing!</"
 "font>"
-msgstr ""
-"<font style=\"color: rgb(255, 255, 255);\">而且不会花费您任何东西!</font>"
+msgstr "<font style=\"color: rgb(255, 255, 255);\">而且不会花费您任何东西!</font>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_promotion_template
@@ -232,7 +231,7 @@ msgstr "<font style=\"color: rgb(255, 255, 255);\">退订</font>"
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
-"<font style=\"color: rgb(255, 255, 255);\">Zero, zilch, nada! Odoo "
+"<font style=\"color: rgb(255, 255, 255);\">Zero, zilch, nada! Webdoo "
 "Experience is free for everyone!</font>"
 msgstr ""
 "<font style=\"color: rgb(255, 255, 255);\">费用全免! 所有人都可以免费参加Odoo"
@@ -277,13 +276,13 @@ msgid ""
 "font></span>\n"
 "                            <font class=\"text-white\"><br/></font>\n"
 "                            <span class=\"display-1-fs\"><font class=\"text-"
-"white\">Odoo Experience.</font></span>"
+"white\">Webdoo Experience.</font></span>"
 msgstr ""
 "<span class=\"display-1-fs\"><font class=\"text-white\">欢迎参加</font></"
 "span>\n"
 "                            <font class=\"text-white\"><br/></font>\n"
 "                            <span class=\"display-1-fs\"><font class=\"text-"
-"white\">Odoo Experience。</font></span>"
+"white\">Webdoo Experience。</font></span>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
@@ -340,8 +339,7 @@ msgstr "<span class=\"font-weight: bolder\">欢迎</span>"
 msgid ""
 "<span class=\"font-weight: bolder\">[speaker] &amp; [speaker]'s conference</"
 "span>"
-msgstr ""
-"<span class=\"font-weight: bolder\">[speaker] 及 [speaker]的会议</span>"
+msgstr "<span class=\"font-weight: bolder\">[speaker] 及 [speaker]的会议</span>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_bignews_template
@@ -413,8 +411,7 @@ msgstr "<span class=\"o_small-fs\">优惠截止到本月底。</span>"
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_blogging_template
 msgid ""
 "<span class=\"oi\" data-icon=\"play_arrow\"/>&amp;nbsp;&amp;nbsp;WATCH VIDEO"
-msgstr ""
-"<span class=\"oi\" data-icon=\"play_arrow\"/>&amp;nbsp;&amp;nbsp;观看视频"
+msgstr "<span class=\"oi\" data-icon=\"play_arrow\"/>&amp;nbsp;&amp;nbsp;观看视频"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_training_template
@@ -457,8 +454,8 @@ msgid ""
 "<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);\">."
 "</font></span>"
 msgstr ""
-"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);"
-"\">。</font></span>"
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);\">"
+"。</font></span>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
@@ -496,8 +493,8 @@ msgid ""
 "<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);"
 "\">hello@musingsoftheweek.com</font></span>"
 msgstr ""
-"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);"
-"\">hello@musingsoftheweek.com</font></span>"
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, 199);\">"
+"hello@musingsoftheweek.com</font></span>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_terms_update_template
@@ -541,8 +538,8 @@ msgid ""
 "<span style=\"font-weight: bolder;\">Mark</span> will be helping our beloved "
 "HR team, he'll be taking care of your payroll, so be nice!"
 msgstr ""
-"<span style=\"font-weight: bolder;\">Mark</span>将帮助我们敬爱的人力资源团"
-"队，他将负责你的工资单，所以要对他友善！"
+"<span style=\"font-weight: bolder;\">Mark</span>将帮助我们敬爱的人力资源团队"
+"，他将负责你的工资单，所以要对他友善！"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_coffeebreak_template
@@ -722,9 +719,9 @@ msgid ""
 "much more (3000+ modules)."
 msgstr ""
 "在颠覆企业资源计划（ERP）市场之后，OpenERP 远远超越了传统ERP 供应商的范畴。整"
-"合企业活动，不再局限于销售、会计、库存和采购。在2014年6月，我们发布了第 8 "
-"版，其中包含了强大的内容管理系统（CMS）和电子商务功能、POS系统、整合商业智能"
-"引擎等等（3000 多个模块）。"
+"合企业活动，不再局限于销售、会计、库存和采购。在2014年6月，我们发布了第 8 版"
+"，其中包含了强大的内容管理系统（CMS）和电子商务功能、POS系统、整合商业智能引"
+"擎等等（3000 多个模块）。"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
@@ -849,10 +846,10 @@ msgid ""
 "understood that OpenERP is a marathon, not a sprint. Only 100% growth a year "
 "is ok... if you can keep the rhythm for several years."
 msgstr ""
-"但有一天，有人（不记得是谁了，我有点健忘）制作了一张过去两年的月度营业额图"
-"表。我就像是从噩梦中醒来一样。还好，情况并不那么糟糕，我们用了大约两年时间，"
-"把月度营业额增加了 10 倍！这时我们明白，OpenERP 是一场马拉松，而不是短跑。每"
-"年 100％ 增长就可以了⋯⋯如果你能保持这个节奏几年的话。"
+"但有一天，有人（不记得是谁了，我有点健忘）制作了一张过去两年的月度营业额图表"
+"。我就像是从噩梦中醒来一样。还好，情况并不那么糟糕，我们用了大约两年时间，把"
+"月度营业额增加了 10 倍！这时我们明白，OpenERP 是一场马拉松，而不是短跑。每年 "
+"100％ 增长就可以了⋯⋯如果你能保持这个节奏几年的话。"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_updates_template
@@ -980,12 +977,12 @@ msgstr "折扣优惠"
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
 msgid ""
-"Discover Odoo, the all-in-one management platform, and its apps designed to "
+"Discover Webdoo, the all-in-one management platform, and its apps designed to "
 "improve employees' daily tasks. From sales and deliveries, to logistics, "
 "marketing and accounting ; learn what are the best available options to "
 "digitize your company."
 msgstr ""
-"了解 Odoo：一体化管理平台，提供的多款应用程序旨在改善员工日常工作效率。从销售"
+"了解 Webdoo：一体化管理平台，提供的多款应用程序旨在改善员工日常工作效率。从销售"
 "及送货，到物流、营销和会计，了解哪些是实现公司数字化的最佳选择。"
 
 #. module: mass_mailing_themes
@@ -1005,8 +1002,8 @@ msgstr "您想成为合作伙伴吗？"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
-msgid "Do you wish to use Odoo?"
-msgstr "您想使用 Odoo 吗？"
+msgid "Do you wish to use Webdoo?"
+msgstr "您想使用 Webdoo 吗？"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
@@ -1050,8 +1047,7 @@ msgstr "了解更多"
 msgid ""
 "Find out more&amp;nbsp;<span class=\"oi\" data-icon=\"keyboard_arrow_right\"/"
 ">"
-msgstr ""
-"查找出更多&amp;nbsp;<span class=\"oi\" data-icon=\"keyboard_arrow_right\"/>"
+msgstr "查找出更多&amp;nbsp;<span class=\"oi\" data-icon=\"keyboard_arrow_right\"/>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_bignews_template
@@ -1136,9 +1132,9 @@ msgid ""
 "targeted in the business plan."
 msgstr ""
 "我签署了意向书（LOI）。那时我没有意识到，这份合约可能会让我倾家荡产（我已经养"
-"了一只狗，若失去大量资金，就会无家可归）。筹款基于公司估值，但有一个财务机"
-"制，可以根据未来 4 年的营业额对公司重新估值，让公司价值增加 980 万欧元。如果"
-"达成商业计划设定的营业额目标，我就会收到可转换成股票的认股权证。"
+"了一只狗，若失去大量资金，就会无家可归）。筹款基于公司估值，但有一个财务机制"
+"，可以根据未来 4 年的营业额对公司重新估值，让公司价值增加 980 万欧元。如果达"
+"成商业计划设定的营业额目标，我就会收到可转换成股票的认股权证。"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_magazine_template
@@ -1187,10 +1183,9 @@ msgstr "如果您希望成为合作伙伴并在 [国家/地区] 提供服务，�
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
 msgid ""
-"If you wish to evaluate Odoo while taking into account your company's "
+"If you wish to evaluate Webdoo while taking into account your company's "
 "specific needs, you can book a free appointment with one of our"
-msgstr ""
-"如果您希望评估 Odoo 效用时，兼具考虑您公司的特别需求，可以免费预约会见我们的"
+msgstr "如果您希望评估 Webdoo 效用时，兼具考虑您公司的特别需求，可以免费预约会见我们的"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_magazine_template
@@ -1220,8 +1215,8 @@ msgstr "2013 年，我们在全球拥有 200 万用户"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
-msgid "In May 2014, we renamed the company and product to Odoo."
-msgstr "2014 年 5 月，我们将公司和产品更名为 Odoo。"
+msgid "In May 2014, we renamed the company and product to Webdoo."
+msgstr "2014 年 5 月，我们将公司和产品更名为 Webdoo。"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_terms_update_template
@@ -1245,8 +1240,8 @@ msgstr "Instagram"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
-msgid "Interactive Odoo demo"
-msgstr "Odoo 互动功能演示"
+msgid "Interactive Webdoo demo"
+msgstr "Webdoo 互动功能演示"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_magazine_template
@@ -1282,7 +1277,7 @@ msgstr "了解有关我们定价的更多资料"
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_template
 msgid ""
-"Learn through workshops, product demos, and inspiring talks from Odoo "
+"Learn through workshops, product demos, and inspiring talks from Webdoo "
 "Experts and Partners."
 msgstr "通过研讨会、产品演示和来自Odoo专家和合作伙伴的鼓舞人心的讲座进行学习。"
 
@@ -1403,18 +1398,18 @@ msgstr ""
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
-msgid "Odoo Experts"
-msgstr "Odoo 专家"
+msgid "Webdoo Experts"
+msgstr "Webdoo 专家"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
 msgid ""
-"Odoo invites you on <span class=\"font-weight: bolder\">[date]</span> at "
+"Webdoo invites you on <span class=\"font-weight: bolder\">[date]</span> at "
 "<span class=\"font-weight: bolder\">[time]</span> for their infamous "
 "roadshow in <span class=\"font-weight: bolder\">[city]</span>: an event that "
 "combines learning and networking in a casual afterwork-like atmosphere."
 msgstr ""
-"Odoo 邀请您于<span class=\"font-weight: bolder\">[日期]</span><span "
+"Webdoo 邀请您于<span class=\"font-weight: bolder\">[日期]</span><span "
 "class=\"font-weight: bolder\">[时间]</span>参加在<span class=\"font-weight: "
 "bolder\">[城市]</span>举办的著名路演活动：一场学习与工作相结合、氛围如下班后"
 "一样轻松的活动。"
@@ -1424,8 +1419,7 @@ msgstr ""
 msgid ""
 "One clever use of drones is for delivering gifts — but another that's "
 "becoming popular for event safety purposes."
-msgstr ""
-"使用无人机的一个聪明方法是递送礼物——但另一种正变得流行的方法是为了活动安全。"
+msgstr "使用无人机的一个聪明方法是递送礼物——但另一种正变得流行的方法是为了活动安全。"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
@@ -1433,8 +1427,8 @@ msgid ""
 "OpenERP is now a compulsory subject for the baccalaureate in France like "
 "Word, Excel and PowerPoint"
 msgstr ""
-"与 Word、Excel 和 PowerPoint 一样，OpenERP 现在也是法国中学毕业会考的必考科"
-"目。"
+"与 Word、Excel 和 PowerPoint 一样，OpenERP 现在也是法国中学毕业会考的必考科目"
+"。"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_terms_update_template
@@ -1502,8 +1496,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_magazine_template
 msgid ""
 "Read More&amp;nbsp;<span class=\"oi\" data-icon=\"keyboard_arrow_right\"/>"
-msgstr ""
-"阅读更多&amp;nbsp;<span class=\"oi\" data-icon=\"keyboard_arrow_right\"/>"
+msgstr "阅读更多&amp;nbsp;<span class=\"oi\" data-icon=\"keyboard_arrow_right\"/>"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_bignews_template
@@ -1649,8 +1642,8 @@ msgstr "转向"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
-msgid "The Rise of Odoo"
-msgstr "冉冉升起的 Odoo"
+msgid "The Rise of Webdoo"
+msgstr "冉冉升起的 Webdoo"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_blogging_template
@@ -1664,8 +1657,8 @@ msgid ""
 "the company has seen over the last years, enabling the doubling of the "
 "commercial force and increased R&amp;D staff - already 100+ people strong."
 msgstr ""
-"新的融资将助力公司在已有出色成绩上更加腾飞，促使商业力量翻番，并增加研发人"
-"员。目前研发团队已超过100 名员工。"
+"新的融资将助力公司在已有出色成绩上更加腾飞，促使商业力量翻番，并增加研发人员"
+"。目前研发团队已超过100 名员工。"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
@@ -1689,8 +1682,8 @@ msgstr ""
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_newsletter_template
-msgid "The story of Odoo"
-msgstr "Odoo 的故事"
+msgid "The story of Webdoo"
+msgstr "Webdoo 的故事"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_terms_update_template
@@ -1714,8 +1707,8 @@ msgid ""
 "paths, management meetings, etc."
 msgstr ""
 "后来，事情变得不一样。众所周知，要处理人力资源、董事会会议、大客户合约，还要"
-"在全球东奔西走，打造分公司等繁琐事情。我们完成了沉闷无聊的工作，比如财务预"
-"算、职业道路规划、管理层会议等等。"
+"在全球东奔西走，打造分公司等繁琐事情。我们完成了沉闷无聊的工作，比如财务预算"
+"、职业道路规划、管理层会议等等。"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_updates_template
@@ -1772,10 +1765,10 @@ msgid ""
 "eCommerce, Business Intelligence and, who knows, even sky rockets or "
 "driverless cars in the future..."
 msgstr ""
-"为了向前发展，我们在 2014 年 5 月筹集了 1000 万美元，以促进市场营销和销售活"
-"动。为了支持我们的愿景，我们必须更改名称，不局限于 ERP 功能。我们需要一个能够"
-"支持我们抱负的名称，构建 CMS、电子商务、商业智能等商务解决方案。谁知道呢，未"
-"来甚至可能还有火箭或无人驾驶汽车⋯⋯"
+"为了向前发展，我们在 2014 年 5 月筹集了 1000 万美元，以促进市场营销和销售活动"
+"。为了支持我们的愿景，我们必须更改名称，不局限于 ERP 功能。我们需要一个能够支"
+"持我们抱负的名称，构建 CMS、电子商务、商业智能等商务解决方案。谁知道呢，未来"
+"甚至可能还有火箭或无人驾驶汽车⋯⋯"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_magazine_template
@@ -1867,8 +1860,7 @@ msgstr "访问"
 msgid ""
 "We changed the deal and I got the 3 million EUR. It allowed me to recruit a "
 "rocking management team."
-msgstr ""
-"我们改变了交易细节，我得到了 300 万欧元。这笔钱让我能招募一支出色的管理团队。"
+msgstr "我们改变了交易细节，我得到了 300 万欧元。这笔钱让我能招募一支出色的管理团队。"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_event_updates_template
@@ -1882,8 +1874,8 @@ msgid ""
 "This would allow us to increase our efforts in our research and development "
 "activities. As a result,"
 msgstr ""
-"我们希望从一家服务公司转型为软件发行公司。这样，我们就可以加大研发力度。结"
-"果，"
+"我们希望从一家服务公司转型为软件发行公司。这样，我们就可以加大研发力度。结果"
+"，"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template
@@ -1985,20 +1977,20 @@ msgstr "昨天在[city] [venue] 举行的活动太棒了！"
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
 msgid ""
-"You had the chance to discover Odoo during a full 3 hours, how great is "
+"You had the chance to discover Webdoo during a full 3 hours, how great is "
 "that?\n"
-"                    <br/>Now that you've seen Odoo in action and asked some "
+"                    <br/>Now that you've seen Webdoo in action and asked some "
 "questions, you likely need more information to move forward in your project "
 "and to work with us. You'll find additional points just below."
 msgstr ""
-"您有机会用整整 3 个小时了解 Odoo，是不是很棒？\n"
-"                    <br/>现在，您已了解 Odoo 的实际应用，也提出了一些问题，您"
+"您有机会用整整 3 个小时了解 Webdoo，是不是很棒？\n"
+"                    <br/>现在，您已了解 Webdoo 的实际应用，也提出了一些问题，您"
 "可能需要更多信息来推进您的项目并与我们合作。以下列出其他要点。"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow2_template
-msgid "You may test Odoo for free by clicking"
-msgstr "您可以免费测试 Odoo，请点击"
+msgid "You may test Webdoo for free by clicking"
+msgstr "您可以免费测试 Webdoo，请点击"
 
 #. module: mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:mass_mailing_themes.theme_roadshow1_template

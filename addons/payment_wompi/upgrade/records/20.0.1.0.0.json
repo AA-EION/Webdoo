@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "module": "payment_wompi",
+ "version": "20.0.1.0.0",
+ "models": {
+  "payment.provider": {
+   "fields": {
+    "code": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "wompi_events_secret": {
+     "store": true,
+     "type": "char"
+    },
+    "wompi_integrity_secret": {
+     "store": true,
+     "type": "char"
+    },
+    "wompi_public_key": {
+     "store": true,
+     "type": "char"
+    }
+   },
+   "transient": false
+  },
+  "payment.transaction": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "payment_wompi.payment_method_bancolombia": {
+   "model": "payment.method",
+   "noupdate": true
+  },
+  "payment_wompi.payment_method_card": {
+   "model": "payment.method",
+   "noupdate": true
+  },
+  "payment_wompi.payment_method_nequi": {
+   "model": "payment.method",
+   "noupdate": true
+  },
+  "payment_wompi.payment_method_pse": {
+   "model": "payment.method",
+   "noupdate": true
+  },
+  "payment_wompi.payment_provider_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi.payment_provider_wompi": {
+   "model": "payment.provider",
+   "noupdate": true
+  }
+ }
+}

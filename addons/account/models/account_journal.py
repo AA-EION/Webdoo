@@ -157,7 +157,7 @@ class AccountJournal(models.Model):
             ('number', "Numbers only (202400001)"),
         ],
         default=_default_invoice_reference_model,
-        help="You can choose different models for each type of reference. The default one is the Odoo reference.",
+        help="You can choose different models for each type of reference. The default one is the Webdoo reference.",
     )
 
     currency_id = fields.Many2one('res.currency', help='The currency used to enter statement', string="Currency")
@@ -204,7 +204,7 @@ class AccountJournal(models.Model):
         inverse_name='journal_id',
         copy=False,
         check_company=True,
-        help="Manual: Get paid by any method outside of Odoo.\n"
+        help="Manual: Get paid by any method outside of Webdoo.\n"
         "Payment Providers: Each payment provider has its own Payment Method. Request a transaction on/to a card thanks to a payment token saved by the partner when buying or subscribing online.\n"
         "Batch Deposit: Collect several customer checks at once generating and submitting a batch deposit to your bank. Module account_batch_payment is necessary.\n"
         "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your partner will have granted to you. Module account_sepa is necessary.\n"
@@ -219,7 +219,7 @@ class AccountJournal(models.Model):
         inverse_name='journal_id',
         copy=False,
         check_company=True,
-        help="Manual: Pay by any method outside of Odoo.\n"
+        help="Manual: Pay by any method outside of Webdoo.\n"
         "Check: Pay bills by check and print it from Odoo.\n"
         "SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit Transfer file to your bank. Module account_sepa is necessary.\n"
     )
@@ -525,7 +525,7 @@ class AccountJournal(models.Model):
         move_date = self.env.context.get('move_date') or fields.Date.context_today(self)
         has_tax = self.env.context.get('has_tax') or False
         for journal in self:
-            temp_move = self.env['account.move'].new({'journal_id': journal.id})
+            temp_move = self.env['account.move'].new({'journal_id': journal.id, 'move_type': 'entry'})
             journal.accounting_date = temp_move._get_accounting_date(move_date, has_tax)
 
     @api.depends('type')

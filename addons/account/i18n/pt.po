@@ -39,7 +39,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-11-25 13:52+0000\n"
+"PO-Revision-Date: 2026-12-06 23:04+0000\n"
 "Last-Translator: Cristina Paniagua Ramiro <crpan@odoo.com>\n"
 "Language-Team: Portuguese <https://translate.odoo.com/projects/odoo-20/"
 "account/pt/>\n"
@@ -103,7 +103,7 @@ msgid ""
 "\n"
 "Invoicing & Payments\n"
 "====================\n"
-"The specific and easy-to-use Invoicing system in Odoo allows you to keep "
+"The specific and easy-to-use Invoicing system in Webdoo allows you to keep "
 "track of your accounting, even when you are not an accountant. It provides "
 "an easy way to follow up on your vendors and customers.\n"
 "\n"
@@ -366,9 +366,9 @@ msgstr ""
 "- Recomenda-se o arredondamento por imposto se os seus preços não incluírem "
 "impostos. Isto minimiza os erros de arredondamento cumulativos, pois "
 "totaliza primeiro todos os montantes de imposto não arredondados e arredonda "
-"apenas uma vez o total final de impostos."
-"\\n                                                                                                                                                                                "
-"- Recomenda-se o arredondamento por linha se os seus preços incluírem "
+"apenas uma vez o total final de impostos.\\n"
+"                                                                                                                                                                                - "
+"Recomenda-se o arredondamento por linha se os seus preços incluírem "
 "impostos. Desta forma, a soma dos subtotais das linhas é igual ao total com "
 "impostos."
 
@@ -403,10 +403,10 @@ msgstr ""
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid ""
-". The journal entries need to be computed by Odoo before being posted in "
+". The journal entries need to be computed by Webdoo before being posted in "
 "your company's currency."
 msgstr ""
-". O Odoo tem de calcular os lançamentos contabilísticos antes de estes serem "
+". O Webdoo tem de calcular os lançamentos contabilísticos antes de estes serem "
 "registados na moeda da sua empresa."
 
 #. module: account
@@ -949,8 +949,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
 "'fixed'\">%</span>"
 msgstr ""
-"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
-"'fixed'\">%</span>"
+"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == 'fixed'\">"
+"%</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_form
@@ -1217,8 +1217,7 @@ msgstr "<span>5,00</span>"
 #. module: account
 #: model_terms:web_tour.tour,rainbow_man_message:account.account_tour
 msgid "<span><b>Good job!</b> You went through all steps of this tour.</span>"
-msgstr ""
-"<span><b>Muito bem!</b> Concluiu todas as etapas deste tutorial.</span>"
+msgstr "<span><b>Muito bem!</b> Concluiu todas as etapas deste tutorial.</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_payment_receipt_document
@@ -1461,7 +1460,7 @@ msgid ""
 "                    <tr>\n"
 "                        <td align=\"center\">\n"
 "                            <table width=\"100%\" cellpadding=\"0\" "
-"cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+"cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 "                                <tr>\n"
 "                                    <td align=\"left\" style=\"padding-left: "
@@ -1472,7 +1471,7 @@ msgid ""
 "                                    </td>\n"
 "                                    <td align=\"right\" style=\"padding-"
 "right: 16px;\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height: 2em; object-fit: contain;"
 "\" class=\"align-baseline w-auto\">\n"
 "                                    </td>\n"
@@ -1600,7 +1599,7 @@ msgid ""
 "0.12);\">\n"
 "                    <tr>\n"
 "                        <td colspan=\"2\" style=\"background:linear-"
-"gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+"gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 "padding:38px;\">\n"
 "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 "border=\"0\" style=\"width:100%;\">\n"
@@ -1612,7 +1611,7 @@ msgid ""
 "                                        <t t-else=\"\">Incoming Bill</t>\n"
 "                                    </td>\n"
 "                                    <td align=\"right\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height:30px; width:92px; object-"
 "fit:contain;\">\n"
 "                                    </td>\n"
@@ -1785,7 +1784,7 @@ msgid ""
 "                                <a t-if=\"portal_url\" t-attf-"
 "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px 14px; "
 "padding:13px 30px; min-width:210px; background:linear-"
-"gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+"gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 "target=\"_blank\">\n"
 "                                    View on Portal\n"
@@ -2403,8 +2402,7 @@ msgstr ""
 #: model:ir.model.fields,help:account.field_res_config_settings__account_journal_early_pay_discount_gain_account_id
 msgid ""
 "Account for the difference amount after the income discount has been granted"
-msgstr ""
-"Conta para o valor da diferença após a concessão do desconto de receita"
+msgstr "Conta para o valor da diferença após a concessão do desconto de receita"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_setup_bank_manual_config__holder_name
@@ -4255,8 +4253,7 @@ msgstr "Banco e caixa"
 #. odoo-python
 #: code:addons/account/models/account_account.py:0
 msgid "Bank & Cash accounts cannot be shared between companies."
-msgstr ""
-"As contas de Banco e Caixa não podem ser compartilhadas entre empresas."
+msgstr "As contas de Banco e Caixa não podem ser compartilhadas entre empresas."
 
 #. module: account
 #. odoo-python
@@ -4301,8 +4298,8 @@ msgid ""
 "Partner bank account number."
 msgstr ""
 "Número da Conta Bancária à qual se vai pagar a fatura. Conta bancária da "
-"Empresa se se tratar de uma Fatura de Cliente ou Nota de Crédito "
-"de Fornecedor, número de conta de um Parceiro caso contrário."
+"Empresa se se tratar de uma Fatura de Cliente ou Nota de Crédito de "
+"Fornecedor, número de conta de um Parceiro caso contrário."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_setup_bank_manual_config__l10n_us_bank_account_type
@@ -5542,9 +5539,8 @@ msgid ""
 "Comma-separated list of fields from account.move.line (Journal Item). When "
 "set, this line will generate sublines grouped by those keys."
 msgstr ""
-"Lista de campos separados por vírgulas de account.move.line (item do "
-"diário). Quando definida, essa linha gerará sub-linhas agrupadas por essas "
-"chaves."
+"Lista de campos separados por vírgulas de account.move.line (item do diário)"
+". Quando definida, essa linha gerará sub-linhas agrupadas por essas chaves."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_bank_statement_line__commercial_partner_id
@@ -6973,10 +6969,10 @@ msgstr "Exemplo de data"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_financial_year_op__opening_date
 msgid ""
-"Date from which the accounting is managed in Odoo. It is the date of the "
+"Date from which the accounting is managed in Webdoo. It is the date of the "
 "opening entry."
 msgstr ""
-"Data a partir de qual a gestão contabilística é feita no Odoo. É a data da "
+"Data a partir de qual a gestão contabilística é feita no Webdoo. É a data da "
 "primeira entrada."
 
 #. module: account
@@ -8148,8 +8144,7 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_tax_repartition_line__tag_ids_domain
 msgid "Dynamic domain used for the tag that can be set on tax"
-msgstr ""
-"Domínio dinâmico usado para o marcador que pode ser definido no imposto"
+msgstr "Domínio dinâmico usado para o marcador que pode ser definido no imposto"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_partner_view_tree
@@ -8248,8 +8243,8 @@ msgstr "Desconto por pagamento antecipado de"
 msgid ""
 "Early Payment Discount: <b>%(amount)s</b> if paid before <b>%(date)s</b>"
 msgstr ""
-"Desconto por pagamento antecipado: <b>%(amount)s</b> se pago até <b>%"
-"(date)s</b>"
+"Desconto por pagamento antecipado: <b>%(amount)s</b> se pago até <b>%(date)"
+"s</b>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
@@ -8260,8 +8255,7 @@ msgstr "Desconto por pagamento antecipado:"
 #: model:ir.model.fields,help:account.field_account_bank_statement_line__tax_totals
 #: model:ir.model.fields,help:account.field_account_move__tax_totals
 msgid "Edit Tax amounts if you encounter rounding issues."
-msgstr ""
-"Edite os valores dos impostos se encontrar problemas de arredondamento."
+msgstr "Edite os valores dos impostos se encontrar problemas de arredondamento."
 
 #. module: account
 #: model:account.account,description:account.22_account_account_us_training
@@ -10154,8 +10148,8 @@ msgid ""
 msgstr ""
 "Se definido, esse valor será usado em documentos como o rótulo de um "
 "subtotal excluindo esse grupo de imposto antes de exibi-lo. Se não for "
-"definido, o grupo de imposto será exibido após o subtotal “Valor sem "
-"impostos”."
+"definido, o grupo de imposto será exibido após o subtotal “Valor sem impostos"
+"”."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment_term__active
@@ -11268,8 +11262,7 @@ msgstr ""
 #: model:ir.model.fields,help:account.field_account_payment__reconciled_bill_ids
 #: model:ir.model.fields,help:account.field_account_payment__reconciled_invoice_ids
 msgid "Invoices whose journal items have been reconciled with these payments."
-msgstr ""
-"Faturas cujos itens de diário foram reconciliados com esses pagamentos."
+msgstr "Faturas cujos itens de diário foram reconciliados com esses pagamentos."
 
 #. module: account
 #: model:res.groups,comment:account.group_account_invoice
@@ -12374,7 +12367,7 @@ msgstr "Lançamento Manual"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__inbound_payment_method_line_ids
 msgid ""
-"Manual: Get paid by any method outside of Odoo.\n"
+"Manual: Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
@@ -12384,7 +12377,7 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Manual: pagamentos por qualquer método fora do Odoo.\n"
+"Manual: pagamentos por qualquer método fora do Webdoo.\n"
 "Provedores de pagamento: cada provedor de pagamento tem seu próprio método "
 "de pagamento. Solicite uma transação em/para um cartão graças a um token de "
 "pagamento salvo pelo usuário ao comprar ou assinar online.\n"
@@ -12397,13 +12390,13 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__outbound_payment_method_line_ids
 msgid ""
-"Manual: Pay by any method outside of Odoo.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Manual: Pay by any method outside of Webdoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit "
 "Transfer file to your bank. Module account_sepa is necessary.\n"
 msgstr ""
-"Manual: pagamento por qualquer método fora do Odoo.\n"
-"Cheque: pague contas com cheques e imprima-as do Odoo.\n"
+"Manual: pagamento por qualquer método fora do Webdoo.\n"
+"Cheque: pague contas com cheques e imprima-as do Webdoo.\n"
 "Transferência de crédito SEPA: pagamentos na zona SEPA com envio de arquivo "
 "de transferência de crédito SEPA para seu banco. O módulo account_sepa é "
 "necessário.\n"
@@ -12411,11 +12404,11 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12430,11 +12423,11 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment_register__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12443,11 +12436,11 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Manual: enviar ou receber pagamentos por qualquer método fora do Odoo.\n"
+"Manual: enviar ou receber pagamentos por qualquer método fora do Webdoo.\n"
 "Provedores de pagamento: cada provedor de pagamento tem seu próprio método "
 "de pagamento. Solicite uma transação em/para um cartão graças a um token de "
 "pagamento salvo pelo usuário ao comprar ou assinar online.\n"
-"Cheque: pague contas com cheques e imprima-as do Odoo.\n"
+"Cheque: pague contas com cheques e imprima-as do Webdoo.\n"
 "Depósito em lote: debite vários cheques de clientes de uma só vez, gerando e "
 "enviando um depósito em lote ao seu banco. É necessário o módulo "
 "account_batch_payment.\n"
@@ -13542,29 +13535,29 @@ msgstr "Outubro"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_report_expression__engine__domain
-msgid "Odoo Domain"
-msgstr "Domínio do Odoo"
+msgid "Webdoo Domain"
+msgstr "Domínio do Webdoo"
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
 #: model_terms:ir.actions.act_window,help:account.action_credit_statement_tree
 msgid ""
-"Odoo allows you to reconcile a transaction directly with\n"
+"Webdoo allows you to reconcile a transaction directly with\n"
 "                the related sale or purchase invoices."
 msgstr ""
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_customer
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"O Odoo ajuda você a rastrear facilmente todas as atividades relacionadas a "
+"O Webdoo ajuda você a rastrear facilmente todas as atividades relacionadas a "
 "um cliente."
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier
-msgid "Odoo helps you easily track all activities related to a supplier."
+msgid "Webdoo helps you easily track all activities related to a supplier."
 msgstr ""
-"Odoo ajuda-o a seguir facilmente todas as atividades relacionadas com um "
+"Webdoo ajuda-o a seguir facilmente todas as atividades relacionadas com um "
 "fornecedor."
 
 #. module: account
@@ -16902,11 +16895,11 @@ msgstr ""
 msgid ""
 "Send one separate email for each invoice.\n"
 "Any file extension will be accepted.\n"
-"Only PDF and XML files will be interpreted by Odoo"
+"Only PDF and XML files will be interpreted by Webdoo"
 msgstr ""
 "Envie um e-mail individual para cada fatura.\n"
 "Qualquer extensão de arquivo será aceita.\n"
-"Somente arquivos PDF e XML serão interpretados pelo Odoo"
+"Somente arquivos PDF e XML serão interpretados pelo Webdoo"
 
 #. module: account
 #: model:ir.actions.act_window,name:account.account_send_payment_receipt_by_email_action
@@ -17132,8 +17125,7 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_account_tag__active
 msgid "Set active to false to hide the Account Tag without removing it."
-msgstr ""
-"Marque ativo como falso para ocultar a Etiqueta de Conta sem a remover."
+msgstr "Marque ativo como falso para ocultar a Etiqueta de Conta sem a remover."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__active
@@ -18354,8 +18346,7 @@ msgstr "Valor de impostos na moeda da empresa"
 msgid ""
 "Taxes, fiscal positions, chart of accounts & legal statements for your "
 "country"
-msgstr ""
-"Impostos, posições fiscais, plano de contas e termos legais do seu país"
+msgstr "Impostos, posições fiscais, plano de contas e termos legais do seu país"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_res_company__account_enabled_tax_country_ids
@@ -18420,8 +18411,8 @@ msgstr ""
 "prefix1, year, prefix2, month, prefix3, seq, suffix.\n"
 "Os grupos de prefixo * são os separadores entre o ano, mês e o número de "
 "sequência real crescente (seq).\n"
-"e.g: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})(?"
-"P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
+"e.g: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})"
+"(?P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
 
 #. module: account
 #: model:account.account,description:account.22_account_account_us_technology
@@ -18950,9 +18941,9 @@ msgid ""
 "(expected_total)s. In order to post the invoice/bill, you can adjust its "
 "lines or the expected Total (tax inc.)."
 msgstr ""
-"O total atual é %(current_total)s, mas o total esperado é %"
-"(expected_total)s. Para lançar a fatura/conta, você pode ajustar suas linhas "
-"ou o total esperado (com impostos)."
+"O total atual é %(current_total)s, mas o total esperado é %(expected_total)"
+"s. Para lançar a fatura/conta, você pode ajustar suas linhas ou o total "
+"esperado (com impostos)."
 
 #. module: account
 #. odoo-python
@@ -19012,8 +19003,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account/models/account_payment_term.py:0
 msgid "The days added must be a number and has to be between 0 and 31."
-msgstr ""
-"O número de dias a adicionar tem de ser um valor numérico entre 0 e 31."
+msgstr "O número de dias a adicionar tem de ser um valor numérico entre 0 e 31."
 
 #. module: account
 #. odoo-python
@@ -19093,9 +19083,9 @@ msgid ""
 "validation."
 msgstr ""
 "A despesa é incluída quando uma fatura de fornecedor for validada, exceto em "
-"contabilidade anglo-saxónica com estimativas de inventório perpétuas, "
-"em cujo caso a despesa (conta de Custo de Mercadorias Vendidas) é incluída "
-"na validação da fatura do cliente."
+"contabilidade anglo-saxónica com estimativas de inventório perpétuas, em "
+"cujo caso a despesa (conta de Custo de Mercadorias Vendidas) é incluída na "
+"validação da fatura do cliente."
 
 #. module: account
 #: model:ir.model.constraint,message:account.constraint_account_report_expression_line_label_uniq
@@ -19873,8 +19863,8 @@ msgid ""
 "planned amount on each analytic account."
 msgstr ""
 "Isto permite aos contabilistas gerir orçamentos analíticos e cruzados. Assim "
-"que os orçamentos forem definidos, os gestores de projeto podem indicar "
-"o montante planeado em cada conta analítica."
+"que os orçamentos forem definidos, os gestores de projeto podem indicar o "
+"montante planeado em cada conta analítica."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_res_config_settings__module_account_batch_payment
@@ -21353,13 +21343,13 @@ msgid ""
 "Vendors bills can be pre-generated based on purchase\n"
 "                orders or receipts. This allows you to control bills\n"
 "                you receive from your vendor according to the draft\n"
-"                document in Odoo."
+"                document in Webdoo."
 msgstr ""
 "Faturas de fornecedores podem ser previamente geradas com base no pedido\n"
 "                    de compra ou em recibos. Isto possibilita controlar "
 "faturas\n"
 "                    recebidas do seu fornecedor de acordo com o documento\n"
-"                    em rascunho no Odoo."
+"                    em rascunho no Webdoo."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_config_settings__vat_check_vies
@@ -21592,15 +21582,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account/static/src/js/tours/account.js:0
 msgid "Write a customer name to <b>create one</b> or <b>see suggestions</b>."
-msgstr ""
-"Escreva o nome de cliente para <b>criá-lo</b> ou <b>veja sugestões</b>."
+msgstr "Escreva o nome de cliente para <b>criá-lo</b> ou <b>veja sugestões</b>."
 
 #. module: account
 #. odoo-javascript
 #: code:addons/account/static/src/js/tours/account.js:0
 msgid "Write here <b>your own email address</b> to test the flow."
-msgstr ""
-"Escreva aqui <b>seu próprio endereço de e-mail</b> para testar o fluxo."
+msgstr "Escreva aqui <b>seu próprio endereço de e-mail</b> para testar o fluxo."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_payment_register__writeoff_is_exchange_account
@@ -21650,10 +21638,10 @@ msgstr "Está a tentar reconciliar algumas entradas já reconciliadas!"
 #: model:ir.model.fields,help:account.field_account_journal__invoice_reference_model
 msgid ""
 "You can choose different models for each type of reference. The default one "
-"is the Odoo reference."
+"is the Webdoo reference."
 msgstr ""
 "Você pode escolher modelos diferentes para cada tipo de referência. O padrão "
-"é a referência Odoo."
+"é a referência Webdoo."
 
 #. module: account
 #. odoo-python
@@ -22064,8 +22052,8 @@ msgid ""
 "Modify your taxes first before disabling this setting."
 msgstr ""
 "Não pode desativar esta definição porque alguns dos seus impostos são de "
-"fundos de caixa. Modifique os seus impostos primeiro antes de desativar "
-"a definição."
+"fundos de caixa. Modifique os seus impostos primeiro antes de desativar a "
+"definição."
 
 #. module: account
 #. odoo-python
@@ -22194,8 +22182,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account/models/account_move.py:0
 msgid "You cannot post an entry in an archived journal (%(journal)s)"
-msgstr ""
-"Não é possível fazer um lançamento em um diário arquivado (%(journal)s)"
+msgstr "Não é possível fazer um lançamento em um diário arquivado (%(journal)s)"
 
 #. module: account
 #. odoo-python
@@ -22399,8 +22386,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account/models/res_partner_bank.py:0
 msgid "You do not have the rights to trust or un-trust accounts."
-msgstr ""
-"Você não tem permissão para tornar contas confiáveis ou não confiáveis."
+msgstr "Você não tem permissão para tornar contas confiáveis ou não confiáveis."
 
 #. module: account
 #. odoo-python
@@ -23364,7 +23350,7 @@ msgstr ""
 #~ "                    <tr>\n"
 #~ "                        <td align=\"center\">\n"
 #~ "                            <table width=\"100%\" cellpadding=\"0\" "
-#~ "cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+#~ "cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 #~ "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 #~ "                                <tr>\n"
 #~ "                                    <td align=\"left\" style=\"padding-"
@@ -23504,7 +23490,7 @@ msgstr ""
 #~ "                    <tr>\n"
 #~ "                        <td align=\"center\">\n"
 #~ "                            <table width=\"100%\" cellpadding=\"0\" "
-#~ "cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+#~ "cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 #~ "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 #~ "                                <tr>\n"
 #~ "                                    <td align=\"left\" style=\"padding-"
@@ -23641,7 +23627,7 @@ msgstr ""
 #~ "60, 0.12);\">\n"
 #~ "                    <tr>\n"
 #~ "                        <td colspan=\"2\" style=\"background:linear-"
-#~ "gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+#~ "gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 #~ "padding:38px;\">\n"
 #~ "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 #~ "border=\"0\" style=\"width:100%;\">\n"
@@ -23835,7 +23821,7 @@ msgstr ""
 #~ "                                <a t-if=\"portal_url\" t-attf-"
 #~ "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px "
 #~ "14px; padding:13px 30px; min-width:210px; background:linear-"
-#~ "gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+#~ "gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 #~ "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 #~ "target=\"_blank\">\n"
 #~ "                                    View on Portal\n"
@@ -23880,7 +23866,7 @@ msgstr ""
 #~ "60, 0.12);\">\n"
 #~ "                    <tr>\n"
 #~ "                        <td colspan=\"2\" style=\"background:linear-"
-#~ "gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+#~ "gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 #~ "padding:38px;\">\n"
 #~ "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 #~ "border=\"0\" style=\"width:100%;\">\n"
@@ -24074,7 +24060,7 @@ msgstr ""
 #~ "                                <a t-if=\"portal_url\" t-attf-"
 #~ "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px "
 #~ "14px; padding:13px 30px; min-width:210px; background:linear-"
-#~ "gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+#~ "gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 #~ "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 #~ "target=\"_blank\">\n"
 #~ "                                    Ver no portal\n"

@@ -517,10 +517,10 @@ msgstr "The capture of the transaction %s failed."
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "Захват или отмена транзакции может занять несколько минут, чтобы быть\n"
-"                    обработки в Adyen и отражения в Odoo."
+"                    обработки в Adyen и отражения в Webdoo."
 
 #. module: payment_adyen
 #. odoo-python

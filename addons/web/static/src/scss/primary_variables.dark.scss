@@ -1,0 +1,28 @@
+///
+/// Webdoo dark mode: variables loaded before primary_variables.scss in the
+/// dark bundle (web.assets_web_dark). Written for Webdoo.
+///
+/// The palette is the light one inverted: what is white becomes near black
+/// and the other way around, so the monochrome brand color (black in light
+/// mode) becomes white.
+///
+
+$o-webclient-color-scheme: dark;
+
+$o-white: #121212;
+$o-black: #FFFFFF;
+
+$o-gray-100: #1a1a1a;
+$o-gray-200: #242424;
+$o-gray-300: #333333;
+$o-gray-400: #474747;
+$o-gray-500: #6e6e6e;
+$o-gray-600: #9e9e9e;
+$o-gray-700: #c2c2c2;
+$o-gray-800: #e0e0e0;
+$o-gray-900: #f2f2f2;
+
+$o-webdoo-color: #FFFFFF;
+$o-view-background-color: #121212;
+$o-brand-lightsecondary: #242424;
+$o-form-lightsecondary: #474747;

@@ -6013,6 +6013,56 @@ test(`discard invalid value`, async () => {
     expect(`.o_field_widget[name=int_field] input`).toHaveValue("10");
 });
 
+test(`retype invalid value and save`, async () => {
+    onRpc("web_save", () => expect.step("web_save"));
+    await mountView({
+        resModel: "partner",
+        type: "form",
+        arch: `<form><field name="int_field"/></form>`,
+        resId: 1,
+    });
+    await contains(`.o_field_widget[name=int_field] input`).edit("abc", { confirm: false });
+    await contains(`.o_form_button_save`).click();
+    expect(`.o_field_invalid`).toHaveCount(1);
+    await contains(`.o_field_widget[name=int_field] input`).edit("abcd", { confirm: false });
+    expect(`.o_field_invalid`).toHaveCount(0);
+    await contains(`.o_field_widget[name=int_field] input`).edit("abc", { confirm: false });
+    await contains(`.o_form_button_save`).click();
+    expect(`.o_field_invalid`).toHaveCount(1);
+    expect(`.o_field_widget[name=int_field] input`).toHaveValue("abc");
+    expect.verifySteps([]);
+});
+
+test(`discard invalid value on new record`, async () => {
+    Partner._views = {
+        form: `<form><field name="int_field"/></form>`,
+        list: `<list><field name="int_field"/></list>`,
+        search: `<search/>`,
+    };
+    defineActions([
+        {
+            id: 1,
+            name: "Partner",
+            res_model: "partner",
+            views: [
+                [false, "list"],
+                [false, "form"],
+            ],
+        },
+    ]);
+
+    await mountWithCleanup(WebClient);
+    await getService("action").doAction(1);
+    await contains(`.o_list_button_add`).click();
+    await contains(`.o_field_widget[name=int_field] input`).edit("tralala");
+    expect(`.o_field_invalid`).toHaveCount(1);
+
+    await contains(`.o_form_button_cancel`).click();
+    expect(`.o_list_view`).toHaveCount(1);
+    expect(`.o_form_view`).toHaveCount(0);
+    expect(`.o_notification`).toHaveCount(0);
+});
+
 test(`Domain: allow empty domain on fieldInfo`, async () => {
     Partner._fields.product_id = fields.Many2one({
         relation: "product",
@@ -10049,7 +10099,7 @@ test(`form view is not broken if save operation fails`, async () => {
     await contains(`.o_form_button_save`).click();
     await animationFrame();
     expect(`.o_dialog`).toHaveCount(1);
-    expect.verifyErrors(["RPC_ERROR: Odoo Server Error"]);
+    expect.verifyErrors(["RPC_ERROR: Webdoo Server Error"]);
     expect.verifySteps(["web_save"]); // write on save (it fails, does not trigger a read)
 
     await contains(`.o_dialog .modal-footer .btn-primary`).click();
@@ -10168,7 +10218,7 @@ test("Redirect Warning full feature: additional context, action_id, leaving whil
     expect.verifySteps(["web_save"]);
 
     await waitFor(".o_error_dialog");
-    expect.verifyErrors(["RPC_ERROR: Odoo Server Error"]);
+    expect.verifyErrors(["RPC_ERROR: Webdoo Server Error"]);
 
     expect(".o_error_dialog .btn-primary").toHaveCount(1);
     expect(".o_error_dialog .btn-secondary").toHaveCount(1);
@@ -10967,7 +11017,7 @@ test(`keep editing after call_button fail`, async () => {
     };
     await contains(`button.child_ids`).click();
     expect.verifySteps(["web_save"]);
-    expect.verifyErrors(["RPC_ERROR: Odoo Server Error"]);
+    expect.verifyErrors(["RPC_ERROR: Webdoo Server Error"]);
 
     await contains(`.o_form_view .o_field_one2many .o_data_row .o_data_cell:eq(1)`).click();
     await contains(`.o_field_many2one[name="product_id"] input`).click();
@@ -11496,7 +11546,7 @@ test("resequence list lines when previous resequencing crashed", async () => {
                     expect.step("resequence onChange crash");
                     throw makeErrorFromResponse({
                         code: 200,
-                        message: "Odoo Server Error",
+                        message: "Webdoo Server Error",
                         data: {
                             name: `odoo.exceptions.${"UserError"}`,
                             debug: "traceback",

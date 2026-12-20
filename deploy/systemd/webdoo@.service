@@ -1,0 +1,35 @@
+# Webdoo, instancia %i (instalación directa). Se ajusta a CPU/RAM en cada arranque.
+[Unit]
+Description=Webdoo %i
+After=network.target webdoo-db@%i.service
+Requires=webdoo-db@%i.service
+
+[Service]
+Type=simple
+User=webdoo-%i
+Group=webdoo-%i
+Environment=WEBDOO_RUNTIME=local
+Environment=WEBDOO_INSTANCE=%i
+Environment=WEBDOO_OUTBOX=/var/lib/webdoo/%i/outbox
+EnvironmentFile=/etc/webdoo/%i/webdoo.env
+Environment=PYTHONPATH=/var/lib/webdoo/%i/pydeps/current:/opt/webdoo/%i/current/orchestrator
+RuntimeDirectory=webdoo-%i-web
+ExecStartPre=/opt/webdoo/%i/current/venv/bin/python -m webdoo_orchestrator autotune --base /etc/webdoo/%i/odoo.conf --odoo-conf /run/webdoo-%i-web/odoo.conf
+ExecStart=/opt/webdoo/%i/current/venv/bin/python /opt/webdoo/%i/current/odoo-bin -c /run/webdoo-%i-web/odoo.conf
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ReadWritePaths=/var/lib/webdoo/%i/data /var/lib/webdoo/%i/outbox /run/webdoo-%i-web
+ReadOnlyPaths=/var/lib/webdoo/%i/modules /var/lib/webdoo/%i/pydeps /opt/webdoo/%i
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

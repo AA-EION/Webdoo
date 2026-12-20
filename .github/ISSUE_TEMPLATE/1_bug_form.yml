@@ -1,54 +1,51 @@
 name: Bug
-description: Open a Bug Report on Github
+description: Report a bug in Webdoo
 title: '[20.0] module: description'
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for taking the time to open a bug report. Please make sure to search in existing issues if the issue was not already raised.
-        Also, if you think it is a standard bug, please first try to reproduce the issue on runbot (http://runbot.odoo.com/runbot - click on the blue door icon of the version row - admin/admin).
-        To speed the process, we need some information."
+        Thank you for taking the time to open a bug report. Please search the existing issues first.
+        Security problems go through a private report instead (see SECURITY.md).
   - type: checkboxes
     id: version
     attributes:
-      label: Odoo Version
-      description: In which version(s) of Odoo does your issue occur?
+      label: Webdoo version
+      description: In which version(s) of Webdoo does the issue occur?
       options:
-        - label: "18.0"
-        - label: "19.0"
         - label: "20.0"
         - label: "Other (specify)"
     validations:
       required: true
-  - type: markdown
+  - type: dropdown
+    id: deployment
     attributes:
-      value: |
-        Please describe how to reproduce the issue with clear steps.
-        - Current behaviour:
-        - Expected behaviour:
-        - Video/Screenshot link (optional):
+      label: Deployment
+      options:
+        - Docker (orchestrator)
+        - Direct install (systemd)
+        - Source checkout
+    validations:
+      required: true
   - type: textarea
     id: howtoreproduce
     attributes:
       label: Steps to Reproduce
-      description:
       placeholder: |
-        - Go to Quotations;
-        - Select one quotation and click on 'Create an Invoice';
-        
+        - Open the website editor;
+        - Drop the "Text - Image" block and click Save;
+
         Current behaviour: traceback.
-        Expected behaviour: it creates a draft invoice.
+        Expected behaviour: the page is saved.
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
       label: Log Output
-      description: Copy-paste full traceback or error message if you have some
+      description: Copy-paste the full traceback or error message, if any
       render: shell
-  - type: input
-    id: supportticket
+  - type: markdown
     attributes:
-      label: Support Ticket
-      description: Optional odoo.com/help ticket number
-      placeholder: opw-123456789
+      value: |
+        If the bug also happens in Odoo Community without Webdoo's changes, consider reporting it to Odoo as well.

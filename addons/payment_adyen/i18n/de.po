@@ -520,10 +520,10 @@ msgstr "Die Erfassung der Transaktion %s ist fehlgeschlagen."
 #: model_terms:ir.ui.view,arch_db:payment_adyen.payment_capture_wizard_view_form
 msgid ""
 "The capture or void of the transaction might take a few minutes to be\n"
-"                    processed by Adyen and reflected in Odoo."
+"                    processed by Adyen and reflected in Webdoo."
 msgstr ""
 "Die Erfassung oder Stornierung der Transaktion kann einige Minuten dauern,\n"
-"                     bis sie von Adyen verarbeitet und in Odoo wiedergegeben "
+"                     bis sie von Adyen verarbeitet und in Webdoo wiedergegeben "
 "wird."
 
 #. module: payment_adyen

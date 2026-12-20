@@ -1,0 +1,247 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_motion
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_motion
+#: model:ir.module.module,description:base.module_webdoo_motion
+msgid ""
+"\n"
+"Motion effects for the website builder\n"
+"======================================\n"
+"\n"
+"Generative backgrounds for any block (code rain, a climbing rose, a tribal\n"
+"flourish, a flow field, Truchet tiles and circuit traces), drawn on a plain\n"
+"2D canvas with the colors of the theme. Three blocks use them: Motion Hero,\n"
+"Motion Banner and Motion Split.\n"
+"\n"
+"New effects in the Animation option of any text, image, column, button or\n"
+"card: Blur, Wipe, Decode and Typewriter. A new Image effect option: Tilt on\n"
+"hover and Duotone in the theme colors.\n"
+"\n"
+"Everything is written for Webdoo from published techniques (see SOURCES.md);\n"
+"nothing is loaded from another server. The background code is only fetched\n"
+"by the pages that use it, stops while the block is off screen and stays\n"
+"still for visitors who ask for reduced motion. Without this module the\n"
+"blocks keep their normal background and the texts and images show as usual,\n"
+"so sites stay portable.\n"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.s_webdoo_motion_hero
+msgid ""
+"<a href=\"/contactus\" class=\"btn btn-primary btn-lg "
+"o_translate_inline\">Start a project</a>"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.s_webdoo_motion_split
+msgid ""
+"<a href=\"/contactus\" class=\"btn btn-primary o_translate_inline\">Visit "
+"us</a>"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Animated Background"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Beside the text"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_animate.js:0
+msgid "Blur in"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Circuit"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Climbing rose"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Code rain"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_animate.js:0
+msgid "Decode"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Duotone (theme colors)"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Flow field"
+msgstr ""
+
+#. module: webdoo_motion
+#: model:ir.module.module,summary:base.module_webdoo_motion
+msgid ""
+"Generative backgrounds and text and image effects for the website builder"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.s_webdoo_motion_split
+msgid "Grown slowly, cut this morning"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Image Effect"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.snippets
+msgid "Motion Banner"
+msgstr ""
+
+#. module: webdoo_motion
+#: model:ir.module.module,shortdesc:base.module_webdoo_motion
+msgid "Motion Effects"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.snippets
+msgid "Motion Hero"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.snippets
+msgid "Motion Split"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "None"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.s_webdoo_motion_banner
+msgid "One line about an offer, an opening or a date to remember."
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.s_webdoo_motion_banner
+msgid "Open on weekends, all year"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Placement"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.s_webdoo_motion_hero
+msgid ""
+"Say in one or two sentences what you build and for whom. The background is "
+"drawn live in your theme colors and stays out of the way of this text."
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.s_webdoo_motion_hero
+msgid "Software that ships on time"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Speed"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.s_webdoo_motion_split
+msgid ""
+"Tell the story behind what you make. The panel beside this text grows a new "
+"drawing in your theme colors each time the page opens."
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Tilt on hover"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Tribal"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Truchet tiles"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_animate.js:0
+msgid "Typewriter"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_options.xml:0
+msgid "Whole block"
+msgstr ""
+
+#. module: webdoo_motion
+#. odoo-javascript
+#: code:addons/webdoo_motion/static/src/builder/webdoo_motion_animate.js:0
+msgid "Wipe"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.snippets
+msgid "banner, pattern, truchet, tiles, animated, generative, motion, band"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.snippets
+msgid ""
+"matrix, code, rain, animated, background, generative, hero, intro, motion, "
+"canvas"
+msgstr ""
+
+#. module: webdoo_motion
+#: model_terms:ir.ui.view,arch_db:webdoo_motion.snippets
+msgid ""
+"rose, flower, plant, tribal, flow, animated, generative, illustration, "
+"motion, split"
+msgstr ""

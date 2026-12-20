@@ -163,11 +163,11 @@ msgstr "API Anahtarları"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"API Keys allow your users to access Odoo with external tools when multi-"
+"API Keys allow your users to access Webdoo with external tools when multi-"
 "factor authentication is enabled."
 msgstr ""
 "API Anahtarları, çok faktörlü kimlik doğrulama etkinleştirildiğinde "
-"kullanıcılarınızın harici araçlarla Odoo'ya erişmesine olanak tanır."
+"kullanıcılarınızın harici araçlarla Webdoo'ya erişmesine olanak tanır."
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
@@ -504,8 +504,8 @@ msgstr "OAuth Kimlik Doğrulaması"
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_partner_autocomplete
@@ -600,10 +600,10 @@ msgstr ""
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"This name will be used for the application when Odoo is installed through "
+"This name will be used for the application when Webdoo is installed through "
 "the browser."
 msgstr ""
-"Odoo tarayıcı üzerinden yüklendiğinde uygulama için bu ad kullanılacaktır."
+"Webdoo tarayıcı üzerinden yüklendiğinde uygulama için bu ad kullanılacaktır."
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_web_unsplash
@@ -649,11 +649,11 @@ msgstr "VKN/TCKN"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid ""
-"When populating your address book, Odoo provides a list of matching "
+"When populating your address book, Webdoo provides a list of matching "
 "companies. When selecting one item, the company data and logo are auto-"
 "filled."
 msgstr ""
-"Adres defterini doldururken, Odoo eşleşen şirketlerin bir listesini sunar. "
+"Adres defterini doldururken, Webdoo eşleşen şirketlerin bir listesini sunar. "
 "Bir öğe seçildiğinde, şirket verileri ve logosu otomatik olarak doldurulur."
 
 #. module: base_setup

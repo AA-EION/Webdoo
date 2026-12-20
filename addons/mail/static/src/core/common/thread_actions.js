@@ -5,7 +5,6 @@ import { registry } from "@web/core/registry";
 
 import {
     Action,
-    ACTION_TAGS,
     IS_ACTION_DEFINITION_SYM,
     IS_ACTION_GROUP_DESCRIPTION_SYM,
     useAction,
@@ -13,7 +12,6 @@ import {
 } from "@mail/core/common/action";
 import { RenameThreadPlugin } from "@mail/core/common/rename_thread_plugin";
 import { SearchMessagesPanel } from "@mail/core/common/search_messages_panel";
-import { MeetingChat } from "@mail/discuss/call/common/meeting_chat";
 import { useMaybePlugin } from "@mail/utils/common/hooks";
 
 export const threadActionsRegistry = registry.category("mail.thread/actions");
@@ -99,27 +97,6 @@ registerThreadAction("search-messages", {
                 },
             },
         }),
-});
-registerThreadAction("meeting-chat", {
-    actionPanelComponent: MeetingChat,
-    actionPanelOuterClass: "bg-100 border",
-    badge: ({ thread }) => thread.isUnread,
-    badgeIcon: ({ channel }) => !channel.importantCounter && "circle",
-    badgeIconClass: ({ channel }) =>
-        !channel.importantCounter && "oi-filled o-text-white opacity-75",
-    badgeText: ({ channel }) => channel.importantCounter || undefined,
-    btnAttrs: { "data-available-offline": true },
-    condition: ({ owner }) => owner.env.inMeetingView,
-    icon: "forum",
-    name: _t("Chat"),
-    sequence: 30,
-    tags: ({ channel }) => {
-        const tags = [];
-        if (channel.importantCounter) {
-            tags.push(ACTION_TAGS.IMPORTANT_BADGE);
-        }
-        return tags;
-    },
 });
 
 export class ThreadAction extends Action {

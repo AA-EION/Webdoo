@@ -8,7 +8,7 @@ from . import test_account_move_duplicate
 from . import test_account_move_entry
 from . import test_account_move_date_algorithm
 from . import test_account_inalterable_hash
-from . import test_account_journal
+# Webdoo: test_account_journal y test_account_incoming_supplier_invoice importan test_mail (podado)
 from . import test_account_account
 from . import test_account_tax
 from . import test_account_to_check
@@ -48,7 +48,6 @@ from . import test_portal_attachment
 from . import test_portal_invoice
 from . import test_tax_report
 from . import test_transfer_wizard
-from . import test_account_incoming_supplier_invoice
 from . import test_payment_term
 from . import test_account_payment_items
 from . import test_account_payment_register

@@ -1,0 +1,389 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_upgrade
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_upgrade
+#: model:ir.module.module,description:base.module_webdoo_upgrade
+msgid ""
+"\n"
+"* Upload a Webdoo backup and restore it; backups of older series are migrated\n"
+"  with OpenUpgrade, one series at a time. Only Webdoo backups are accepted.\n"
+"* Prepare the move to the next series: every extra module needs a package for\n"
+"  that series (downloaded from its source or uploaded as a zip), and its\n"
+"  database changes must be declared (upgrade/records and migrations/).\n"
+"* The Webdoo Orchestrator does the work: backup, OpenUpgrade, smoke test and\n"
+"  automatic rollback.\n"
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid ""
+"A Webdoo backup holds exactly manifest.json, db.dump and filestore.tar.gz."
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__file
+msgid "Backup (.tar)"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields.selection,name:webdoo_upgrade.selection__webdoo_upgrade_plan_line__status__download
+msgid "Can be downloaded"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_backup_restore_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_upgrade_plan_view_form
+msgid "Close"
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid "Confirm that the current site will be replaced."
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__create_uid
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__create_uid
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__create_date
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__create_date
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__current_series
+msgid "Current Series"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__has_records
+msgid "Declares its changes"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__display_name
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__display_name
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_upgrade_plan_view_form
+msgid "Download available packages"
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_upgrade_plan.py:0
+msgid "Every extra module needs a package for Webdoo %s first."
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__filename
+msgid "Filename"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__confirm
+msgid "I understand that the current site will be replaced"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__id
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__id
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__id
+msgid "ID"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__installed_version
+msgid "Installed Version"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__write_uid
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__write_uid
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__write_date
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__write_date
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__managed
+msgid "Managed"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__module
+msgid "Module"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model,name:webdoo_upgrade.model_webdoo_upgrade_plan_line
+msgid "Module in an upgrade plan"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_upgrade_plan_view_form
+msgid ""
+"Modules that do not come with Webdoo need a package for the new series. Webdoo downloads it\n"
+"                    from the module's source when there is one; otherwise upload its zip.\n"
+"                    A backup is taken first and everything is rolled back if the upgrade fails."
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__package_id
+msgid "Package"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__plan_id
+msgid "Plan"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model,name:webdoo_upgrade.model_webdoo_upgrade_plan
+msgid "Plan the move to a new Webdoo series"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__ready
+#: model:ir.model.fields.selection,name:webdoo_upgrade.selection__webdoo_upgrade_plan_line__status__ready
+msgid "Ready"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__records_problems
+msgid "Records Problems"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_upgrade_plan_view_form
+msgid "Refresh"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_backup_restore_view_form
+msgid "Restore"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.module.module,summary:base.module_webdoo_upgrade
+msgid "Restore Webdoo backups and move to new Webdoo series with OpenUpgrade"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model,name:webdoo_upgrade.model_webdoo_backup_restore
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_backup_restore_view_form
+msgid "Restore a Webdoo backup"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.actions.act_window,name:webdoo_upgrade.action_webdoo_backup_restore
+#: model:ir.ui.menu,name:webdoo_upgrade.menu_webdoo_backup_restore
+msgid "Restore a backup"
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid ""
+"Restoring backups needs the Webdoo Orchestrator (Docker or direct install)."
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid "Restoring the backup of %(instance)s (Webdoo %(series)s)."
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__source_id
+msgid "Source"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_upgrade_plan_view_form
+msgid "Start upgrade"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan_line__status
+msgid "Status"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__summary
+msgid "Summary"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_upgrade_plan__target_series
+msgid "Target Series"
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid "The backup does not say which Webdoo series it comes from."
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid "The backup is corrupted (%s)."
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid "The backup is incomplete (%s)."
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid ""
+"The backup is too large to upload here; restore it with the orchestrator "
+"CLI."
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid "The backup manifest is not valid JSON."
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,help:webdoo_upgrade.field_webdoo_upgrade_plan_line__has_records
+msgid "The module ships upgrade/records snapshots of its database changes"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_upgrade_plan_view_form
+msgid ""
+"The site will be offline during the upgrade. A backup is taken first. "
+"Continue?"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_backup_restore_view_form
+msgid "The site will stop while the backup is restored. Continue?"
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid ""
+"This backup comes from Webdoo %(backup)s, newer than this Webdoo "
+"(%(current)s)."
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid "This file is not a Webdoo backup."
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid "This is not a Webdoo backup."
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid ""
+"This looks like an Odoo backup (zip). Webdoo only restores Webdoo backups."
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.actions.act_window,name:webdoo_upgrade.action_webdoo_upgrade_plan
+#: model:ir.ui.menu,name:webdoo_upgrade.menu_webdoo_upgrade_plan
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_upgrade_plan_view_form
+msgid "Upgrade Webdoo"
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_upgrade_plan.py:0
+msgid "Upgrade to %s"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_upgrade_plan_view_form
+msgid ""
+"Upgrades are run by the Webdoo Orchestrator. In development mode, use "
+"OpenUpgrade by hand."
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_upgrade_plan.py:0
+msgid "Upgrades need the Webdoo Orchestrator (Docker or direct install)."
+msgstr ""
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_upgrade_plan.py:0
+msgid "Upload %(module)s for Webdoo %(series)s"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_backup_restore_view_form
+msgid ""
+"Upload a backup made by Webdoo (a .tar with manifest.json, db.dump and filestore.tar.gz).\n"
+"                    Backups of older Webdoo series are migrated with OpenUpgrade. Odoo backups are not accepted."
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields.selection,name:webdoo_upgrade.selection__webdoo_upgrade_plan_line__status__upload
+msgid "Upload its zip"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_upgrade_plan_view_form
+msgid "Upload zip"
+msgstr ""
+
+#. module: webdoo_upgrade
+#: model:ir.module.module,shortdesc:base.module_webdoo_upgrade
+msgid "Webdoo Upgrade"
+msgstr ""

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="webdoo_backend.Dashboard">
+        <div class="o_webdoo_dashboard o_action h-100 overflow-auto bg-view">
+            <div class="container py-4" t-if="this.state.data">
+                <t t-set="d" t-value="this.state.data"/>
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                    <div class="flex-grow-1">
+                        <h1 class="h3 mb-1" t-out="d.website.name"/>
+                        <a class="text-muted" t-att-href="d.website.url" target="_blank" t-out="d.website.url"/>
+                    </div>
+                    <button class="btn btn-primary" t-on-click="() => this.editSite()">Edit the website</button>
+                    <button class="btn btn-secondary" t-on-click="() => this.open('website.action_website_pages_list')">Pages</button>
+                    <button t-if="d.is_admin" class="btn btn-secondary" t-on-click="() => this.open('website.action_website_configuration')">Settings</button>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="o_webdoo_card card h-100"><div class="card-body">
+                            <div class="text-muted small">Page views, last 7 days</div>
+                            <div class="display-6" t-out="d.traffic.views"/>
+                            <div t-if="this.trend !== null" t-attf-class="small {{ this.trend >= 0 ? 'text-success' : 'text-danger' }}">
+                                <t t-out="this.trend >= 0 ? '+' : ''"/><t t-out="this.trend"/>% vs previous week
+                            </div>
+                        </div></div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="o_webdoo_card card h-100"><div class="card-body">
+                            <div class="text-muted small">Visitors, last 7 days</div>
+                            <div class="display-6" t-out="d.traffic.visitors"/>
+                        </div></div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="o_webdoo_card card h-100"><div class="card-body">
+                            <div class="text-muted small">Pages</div>
+                            <div class="display-6" t-out="d.pages.published"/>
+                            <div class="small text-muted"><t t-out="d.pages.draft"/> not published</div>
+                        </div></div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3" t-if="d.forms">
+                        <div class="o_webdoo_card card h-100" role="button" t-on-click="() => this.open('webdoo_forms.action_webdoo_form_submission')"><div class="card-body">
+                            <div class="text-muted small">New form submissions</div>
+                            <div class="display-6" t-out="d.forms.new"/>
+                            <div class="small text-muted"><t t-out="d.forms.week"/> this week</div>
+                        </div></div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3" t-if="d.shop">
+                        <div class="o_webdoo_card card h-100"><div class="card-body">
+                            <div class="text-muted small">Orders, last 7 days</div>
+                            <div class="display-6" t-out="d.shop.orders"/>
+                            <div class="small text-muted" t-foreach="d.shop.amounts" t-as="a" t-key="a_index">
+                                <t t-out="a.currency"/> <t t-out="a.total.toFixed(2)"/>
+                            </div>
+                        </div></div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <div class="o_webdoo_card card h-100"><div class="card-body">
+                            <h2 class="h6">Most visited pages</h2>
+                            <p t-if="!d.traffic.top_pages.length" class="text-muted mb-0">No visits yet this week.</p>
+                            <table t-else="" class="table table-sm mb-0">
+                                <tr t-foreach="d.traffic.top_pages" t-as="p" t-key="p.url">
+                                    <td class="text-truncate" style="max-width: 20rem;"><a t-att-href="p.url" target="_blank" t-out="p.url"/></td>
+                                    <td class="text-end" t-out="p.views"/>
+                                </tr>
+                            </table>
+                            <t t-if="d.traffic.sources and d.traffic.sources.length">
+                                <h2 class="h6 mt-3">Where visitors come from</h2>
+                                <table class="table table-sm mb-0">
+                                    <tr t-foreach="d.traffic.sources" t-as="src" t-key="src.name">
+                                        <td t-out="src.name"/>
+                                        <td class="text-end" t-out="src.views"/>
+                                    </tr>
+                                </table>
+                            </t>
+                            <p t-if="d.traffic.cookieless" class="small text-muted mt-2 mb-0">
+                                Counted without cookies. <a href="#" t-on-click.prevent="() => this.open('webdoo_analytics.action_webdoo_analytics')">All visits</a>
+                            </p>
+                        </div></div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="o_webdoo_card card h-100"><div class="card-body">
+                            <h2 class="h6">AI engine</h2>
+                            <p class="mb-2" t-out="d.ai.status"/>
+                            <p t-if="d.ai.pending_tasks" class="mb-2">
+                                <t t-out="d.ai.pending_tasks"/> AI tasks are waiting for your agent.
+                                <a href="#" t-on-click.prevent="() => this.open('webdoo_ai.webdoo_ai_task_action')">See them</a>
+                            </p>
+                            <button t-if="d.is_admin" class="btn btn-secondary btn-sm" t-on-click="() => this.openAiEngine()">
+                                <t t-if="d.ai.mode === 'none'">Choose the AI engine</t><t t-else="">Change</t>
+                            </button>
+                            <hr/>
+                            <h2 class="h6">Maintenance</h2>
+                            <p class="mb-1" t-if="d.updates">
+                                <t t-out="d.updates"/> module updates ready.
+                                <a href="#" t-on-click.prevent="() => this.open('webdoo_modules.action_webdoo_module_package')">Review</a>
+                            </p>
+                            <p class="mb-1" t-if="d.health">
+                                Site health: <t t-out="d.health.issues"/> issues to fix.
+                                <a href="#" t-on-click.prevent="() => this.open('webdoo_health.action_webdoo_health')">Check</a>
+                            </p>
+                            <p class="mb-1" t-if="d.backup and d.backup.managed">
+                                Last backup: <t t-out="d.backup.last or 'never'"/>.
+                                <a href="#" t-on-click.prevent="() => this.open('webdoo_orchestrator.action_webdoo_backup')">Backups</a>
+                            </p>
+                            <p class="mb-0 text-muted" t-if="!d.updates and !d.health and !d.backup">Everything is up to date.</p>
+                        </div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

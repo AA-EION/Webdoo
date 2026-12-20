@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_webdoo_seo_not_found_designer,webdoo.seo.not_found designer,webdoo.seo.not_found,website.group_website_designer,crud,

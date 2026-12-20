@@ -142,7 +142,7 @@ msgstr "현지화"
 
 #. module: contacts
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
-msgid "Odoo helps you track all activities related to your contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
 msgstr "Odoo는 연락처와 관련된 모든 활동을 추적하도록 도와줍니다."
 
 #. module: contacts

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="oauth_consent" name="MCP: authorize a client">
+        <t t-call="web.login_layout">
+            <form method="post" action="/mcp/oauth/authorize" class="oe_login_form">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <t t-foreach="params.items()" t-as="param">
+                    <input type="hidden" t-att-name="param[0]" t-att-value="param[1]"/>
+                </t>
+                <h4 class="mb-3">Connect <strong t-out="client.name"/> to Webdoo?</h4>
+                <p>
+                    It will act as <strong t-out="user.name"/> through the MCP tools that your
+                    administrator allows, with your access rights.
+                </p>
+                <p class="text-muted small">
+                    You will be sent back to <code t-out="redirect_host"/>.
+                    Only continue if you started this connection yourself.
+                </p>
+                <div class="d-flex gap-2">
+                    <button type="submit" name="decision" value="allow" class="btn btn-primary">Allow</button>
+                    <button type="submit" name="decision" value="deny" class="btn btn-secondary">Deny</button>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="oauth_error" name="MCP: authorization error">
+        <t t-call="web.login_layout">
+            <div class="alert alert-danger" role="alert" t-out="message"/>
+        </t>
+    </template>
+</odoo>

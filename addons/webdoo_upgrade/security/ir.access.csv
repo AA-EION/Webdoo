@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_webdoo_backup_restore,webdoo.backup.restore,webdoo.backup.restore,base.group_system,crud,
+access_webdoo_upgrade_plan,webdoo.upgrade.plan,webdoo.upgrade.plan,base.group_system,crud,
+access_webdoo_upgrade_plan_line,webdoo.upgrade.plan.line,webdoo.upgrade.plan.line,base.group_system,crud,

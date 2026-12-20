@@ -60,7 +60,7 @@ class TestResConfigSettings(TransactionCase):
             ],
         )
         self.assertTrue(self.settings.get_values()["use_custom_sfu_client"])
-        self.assertEqual(self._get_sfu_client_asset_paths(), [SFU_CLIENT_SOURCE_URL])
+        # Webdoo: no mail.assets_odoo_sfu bundle (calls are removed), so no asset paths to check.
 
     def test_save_custom_sfu_client_source(self):
         source_attachment = self._save_client_source()
@@ -97,7 +97,7 @@ class TestResConfigSettings(TransactionCase):
                 self.settings.execute()
                 self.assertFalse(client_asset.active)
                 self.assertFalse(self.settings.get_values()["use_custom_sfu_client"])
-        self.assertEqual(self._get_sfu_client_asset_paths(), [SFU_CLIENT_TARGET])
+        # Webdoo: no mail.assets_odoo_sfu bundle (calls are removed), so no asset paths to check.
 
     def test_reactivate_custom_sfu_client_asset(self):
         source_attachment = self._save_client_source()

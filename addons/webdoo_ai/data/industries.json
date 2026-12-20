@@ -1,0 +1,608 @@
+[
+{
+"id": 1,
+"label": "Restaurant",
+"synonyms": "food|dining|bistro|eatery|cafeteria",
+"hitCountOrder": 1
+},
+{
+"id": 2,
+"label": "Coffee shop",
+"synonyms": "cafe|coffee|espresso bar|tea house",
+"hitCountOrder": 2
+},
+{
+"id": 3,
+"label": "Bakery",
+"synonyms": "pastry|bread|cake shop|patisserie",
+"hitCountOrder": 3
+},
+{
+"id": 4,
+"label": "Bar",
+"synonyms": "pub|cocktail bar|brewery|wine bar",
+"hitCountOrder": 4
+},
+{
+"id": 5,
+"label": "Catering",
+"synonyms": "events food|banquet|food service",
+"hitCountOrder": 5
+},
+{
+"id": 6,
+"label": "Food truck",
+"synonyms": "street food|mobile food",
+"hitCountOrder": 6
+},
+{
+"id": 7,
+"label": "Hotel",
+"synonyms": "lodging|inn|resort|motel|hostel",
+"hitCountOrder": 7
+},
+{
+"id": 8,
+"label": "Bed and breakfast",
+"synonyms": "guest house|b&b|homestay",
+"hitCountOrder": 8
+},
+{
+"id": 9,
+"label": "Travel agency",
+"synonyms": "tours|travel|trips|tourism",
+"hitCountOrder": 9
+},
+{
+"id": 10,
+"label": "Tour guide",
+"synonyms": "excursions|city tours|guided tours",
+"hitCountOrder": 10
+},
+{
+"id": 11,
+"label": "Real estate agency",
+"synonyms": "realtor|property|homes|apartments|rentals",
+"hitCountOrder": 11
+},
+{
+"id": 12,
+"label": "Architecture firm",
+"synonyms": "architect|architectural design",
+"hitCountOrder": 12
+},
+{
+"id": 13,
+"label": "Interior design",
+"synonyms": "decorator|home decor|interior architecture",
+"hitCountOrder": 13
+},
+{
+"id": 14,
+"label": "Construction company",
+"synonyms": "builder|contractor|renovation|remodeling",
+"hitCountOrder": 14
+},
+{
+"id": 15,
+"label": "Plumber",
+"synonyms": "plumbing|pipes|water heater",
+"hitCountOrder": 15
+},
+{
+"id": 16,
+"label": "Electrician",
+"synonyms": "electrical|wiring|lighting installation",
+"hitCountOrder": 16
+},
+{
+"id": 17,
+"label": "Cleaning services",
+"synonyms": "cleaning|janitorial|housekeeping|maid",
+"hitCountOrder": 17
+},
+{
+"id": 18,
+"label": "Landscaping",
+"synonyms": "gardening|lawn care|garden design",
+"hitCountOrder": 18
+},
+{
+"id": 19,
+"label": "Moving company",
+"synonyms": "movers|relocation|removals",
+"hitCountOrder": 19
+},
+{
+"id": 20,
+"label": "Car repair",
+"synonyms": "auto repair|mechanic|garage|car service",
+"hitCountOrder": 20
+},
+{
+"id": 21,
+"label": "Car dealership",
+"synonyms": "cars|used cars|auto sales|vehicles",
+"hitCountOrder": 21
+},
+{
+"id": 22,
+"label": "Car rental",
+"synonyms": "vehicle rental|rent a car",
+"hitCountOrder": 22
+},
+{
+"id": 23,
+"label": "Taxi and transport",
+"synonyms": "transport|chauffeur|shuttle|logistics",
+"hitCountOrder": 23
+},
+{
+"id": 24,
+"label": "Law firm",
+"synonyms": "lawyer|attorney|legal services|notary",
+"hitCountOrder": 24
+},
+{
+"id": 25,
+"label": "Accounting firm",
+"synonyms": "accountant|bookkeeping|tax|audit",
+"hitCountOrder": 25
+},
+{
+"id": 26,
+"label": "Consulting",
+"synonyms": "consultant|business consulting|advisory",
+"hitCountOrder": 26
+},
+{
+"id": 27,
+"label": "Marketing agency",
+"synonyms": "advertising|digital marketing|social media agency|branding",
+"hitCountOrder": 27
+},
+{
+"id": 28,
+"label": "Web agency",
+"synonyms": "web design|web development|software house",
+"hitCountOrder": 28
+},
+{
+"id": 29,
+"label": "Software company",
+"synonyms": "saas|app|startup|technology",
+"hitCountOrder": 29
+},
+{
+"id": 30,
+"label": "IT services",
+"synonyms": "computer repair|it support|managed services|cybersecurity",
+"hitCountOrder": 30
+},
+{
+"id": 31,
+"label": "Insurance",
+"synonyms": "insurance agent|broker",
+"hitCountOrder": 31
+},
+{
+"id": 32,
+"label": "Financial advisor",
+"synonyms": "wealth management|investments|financial planning",
+"hitCountOrder": 32
+},
+{
+"id": 33,
+"label": "Bank",
+"synonyms": "credit union|lending|loans",
+"hitCountOrder": 33
+},
+{
+"id": 34,
+"label": "Recruitment agency",
+"synonyms": "staffing|headhunter|hr agency|jobs",
+"hitCountOrder": 34
+},
+{
+"id": 35,
+"label": "Coworking space",
+"synonyms": "shared office|office rental",
+"hitCountOrder": 35
+},
+{
+"id": 36,
+"label": "Photographer",
+"synonyms": "photography|photo studio|wedding photographer",
+"hitCountOrder": 36
+},
+{
+"id": 37,
+"label": "Videographer",
+"synonyms": "video production|filmmaker|film studio",
+"hitCountOrder": 37
+},
+{
+"id": 38,
+"label": "Graphic designer",
+"synonyms": "design studio|illustrator|creative studio",
+"hitCountOrder": 38
+},
+{
+"id": 39,
+"label": "Musician",
+"synonyms": "band|singer|artist|music",
+"hitCountOrder": 39
+},
+{
+"id": 40,
+"label": "Music school",
+"synonyms": "music lessons|piano lessons|guitar lessons",
+"hitCountOrder": 40
+},
+{
+"id": 41,
+"label": "Art gallery",
+"synonyms": "gallery|art dealer|exhibitions",
+"hitCountOrder": 41
+},
+{
+"id": 42,
+"label": "Artist",
+"synonyms": "painter|sculptor|artisan|crafts",
+"hitCountOrder": 42
+},
+{
+"id": 43,
+"label": "Museum",
+"synonyms": "exhibition|heritage|cultural center",
+"hitCountOrder": 43
+},
+{
+"id": 44,
+"label": "Theater",
+"synonyms": "theatre|performing arts|cinema",
+"hitCountOrder": 44
+},
+{
+"id": 45,
+"label": "Event planner",
+"synonyms": "events|event management|party planner",
+"hitCountOrder": 45
+},
+{
+"id": 46,
+"label": "Wedding planner",
+"synonyms": "weddings|bridal",
+"hitCountOrder": 46
+},
+{
+"id": 47,
+"label": "Florist",
+"synonyms": "flowers|flower shop|bouquets",
+"hitCountOrder": 47
+},
+{
+"id": 48,
+"label": "Clothing store",
+"synonyms": "fashion|apparel|boutique|clothes",
+"hitCountOrder": 48
+},
+{
+"id": 49,
+"label": "Jewelry store",
+"synonyms": "jewellery|jeweler|watches",
+"hitCountOrder": 49
+},
+{
+"id": 50,
+"label": "Shoe store",
+"synonyms": "shoes|footwear|sneakers",
+"hitCountOrder": 50
+},
+{
+"id": 51,
+"label": "Furniture store",
+"synonyms": "furniture|home furnishings",
+"hitCountOrder": 51
+},
+{
+"id": 52,
+"label": "Electronics store",
+"synonyms": "electronics|gadgets|phones|computers",
+"hitCountOrder": 52
+},
+{
+"id": 53,
+"label": "Bookstore",
+"synonyms": "books|library|book shop",
+"hitCountOrder": 53
+},
+{
+"id": 54,
+"label": "Toy store",
+"synonyms": "toys|games|kids store",
+"hitCountOrder": 54
+},
+{
+"id": 55,
+"label": "Pet shop",
+"synonyms": "pets|pet supplies|pet store",
+"hitCountOrder": 55
+},
+{
+"id": 56,
+"label": "Veterinarian",
+"synonyms": "vet|animal clinic|pet care",
+"hitCountOrder": 56
+},
+{
+"id": 57,
+"label": "Pet grooming",
+"synonyms": "dog grooming|pet salon",
+"hitCountOrder": 57
+},
+{
+"id": 58,
+"label": "Grocery store",
+"synonyms": "supermarket|market|organic food|deli",
+"hitCountOrder": 58
+},
+{
+"id": 59,
+"label": "Wine shop",
+"synonyms": "wine|liquor store|spirits",
+"hitCountOrder": 59
+},
+{
+"id": 60,
+"label": "Online store",
+"synonyms": "ecommerce|e-commerce|web shop|shop",
+"hitCountOrder": 60
+},
+{
+"id": 61,
+"label": "Hair salon",
+"synonyms": "hairdresser|barber|barbershop|hair stylist",
+"hitCountOrder": 61
+},
+{
+"id": 62,
+"label": "Beauty salon",
+"synonyms": "beauty|nails|spa|makeup|esthetician",
+"hitCountOrder": 62
+},
+{
+"id": 63,
+"label": "Spa",
+"synonyms": "wellness|massage|sauna",
+"hitCountOrder": 63
+},
+{
+"id": 64,
+"label": "Tattoo studio",
+"synonyms": "tattoo|piercing",
+"hitCountOrder": 64
+},
+{
+"id": 65,
+"label": "Gym",
+"synonyms": "fitness|fitness center|crossfit|health club",
+"hitCountOrder": 65
+},
+{
+"id": 66,
+"label": "Yoga studio",
+"synonyms": "yoga|pilates|meditation",
+"hitCountOrder": 66
+},
+{
+"id": 67,
+"label": "Personal trainer",
+"synonyms": "coach|fitness coach|training",
+"hitCountOrder": 67
+},
+{
+"id": 68,
+"label": "Sports club",
+"synonyms": "football club|tennis club|sports",
+"hitCountOrder": 68
+},
+{
+"id": 69,
+"label": "Dentist",
+"synonyms": "dental clinic|orthodontist",
+"hitCountOrder": 69
+},
+{
+"id": 70,
+"label": "Doctor",
+"synonyms": "medical practice|clinic|physician|general practitioner",
+"hitCountOrder": 70
+},
+{
+"id": 71,
+"label": "Hospital",
+"synonyms": "medical center|healthcare",
+"hitCountOrder": 71
+},
+{
+"id": 72,
+"label": "Pharmacy",
+"synonyms": "drugstore|chemist",
+"hitCountOrder": 72
+},
+{
+"id": 73,
+"label": "Physiotherapist",
+"synonyms": "physical therapy|rehabilitation|chiropractor",
+"hitCountOrder": 73
+},
+{
+"id": 74,
+"label": "Psychologist",
+"synonyms": "therapist|counseling|mental health|psychotherapy",
+"hitCountOrder": 74
+},
+{
+"id": 75,
+"label": "Optician",
+"synonyms": "optometrist|glasses|eyewear",
+"hitCountOrder": 75
+},
+{
+"id": 76,
+"label": "Nutritionist",
+"synonyms": "dietitian|nutrition|diet",
+"hitCountOrder": 76
+},
+{
+"id": 77,
+"label": "Senior care",
+"synonyms": "elderly care|nursing home|home care",
+"hitCountOrder": 77
+},
+{
+"id": 78,
+"label": "Childcare",
+"synonyms": "daycare|nursery|babysitting|kindergarten",
+"hitCountOrder": 78
+},
+{
+"id": 79,
+"label": "School",
+"synonyms": "education|academy|college|high school",
+"hitCountOrder": 79
+},
+{
+"id": 80,
+"label": "University",
+"synonyms": "higher education|campus",
+"hitCountOrder": 80
+},
+{
+"id": 81,
+"label": "Online courses",
+"synonyms": "e-learning|training|courses|tutoring",
+"hitCountOrder": 81
+},
+{
+"id": 82,
+"label": "Language school",
+"synonyms": "languages|english school|translation",
+"hitCountOrder": 82
+},
+{
+"id": 83,
+"label": "Driving school",
+"synonyms": "driving lessons|driving instructor",
+"hitCountOrder": 83
+},
+{
+"id": 84,
+"label": "Nonprofit organization",
+"synonyms": "ngo|charity|foundation|association",
+"hitCountOrder": 84
+},
+{
+"id": 85,
+"label": "Church",
+"synonyms": "religious|parish|temple|mosque|synagogue",
+"hitCountOrder": 85
+},
+{
+"id": 86,
+"label": "Political campaign",
+"synonyms": "politics|candidate|party",
+"hitCountOrder": 86
+},
+{
+"id": 87,
+"label": "Government",
+"synonyms": "city hall|municipality|public services",
+"hitCountOrder": 87
+},
+{
+"id": 88,
+"label": "Manufacturer",
+"synonyms": "manufacturing|factory|industrial|production",
+"hitCountOrder": 88
+},
+{
+"id": 89,
+"label": "Agriculture",
+"synonyms": "farm|farming|agribusiness|coffee farm",
+"hitCountOrder": 89
+},
+{
+"id": 90,
+"label": "Energy",
+"synonyms": "solar|renewable energy|solar panels",
+"hitCountOrder": 90
+},
+{
+"id": 91,
+"label": "Printing services",
+"synonyms": "print shop|printing|signage",
+"hitCountOrder": 91
+},
+{
+"id": 92,
+"label": "Security services",
+"synonyms": "security|guards|alarm systems",
+"hitCountOrder": 92
+},
+{
+"id": 93,
+"label": "Blog",
+"synonyms": "personal blog|writer|journalist|magazine",
+"hitCountOrder": 93
+},
+{
+"id": 94,
+"label": "Portfolio",
+"synonyms": "personal website|resume|cv|freelancer",
+"hitCountOrder": 94
+},
+{
+"id": 95,
+"label": "Podcast",
+"synonyms": "podcaster|radio|broadcast",
+"hitCountOrder": 95
+},
+{
+"id": 96,
+"label": "Community",
+"synonyms": "club|association|membership|network",
+"hitCountOrder": 96
+},
+{
+"id": 97,
+"label": "Gaming",
+"synonyms": "video games|esports|game studio",
+"hitCountOrder": 97
+},
+{
+"id": 98,
+"label": "Craft brewery",
+"synonyms": "beer|brewing|craft beer",
+"hitCountOrder": 98
+},
+{
+"id": 99,
+"label": "Hostel",
+"synonyms": "backpackers|budget lodging",
+"hitCountOrder": 99
+},
+{
+"id": 100,
+"label": "Camping",
+"synonyms": "campsite|glamping|outdoor",
+"hitCountOrder": 100
+},
+{
+"id": 101,
+"label": "Real estate developer",
+"synonyms": "property development|housing projects",
+"hitCountOrder": 101
+}
+]

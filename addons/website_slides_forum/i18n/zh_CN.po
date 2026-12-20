@@ -390,8 +390,8 @@ msgstr "显示课程给"
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
 msgid ""
 "The goal of this site is create a relevant knowledge base that would answer "
-"questions related to Odoo."
-msgstr "该站点的目标是创建一个相关的知识库来回答与 Odoo 相关的问题。"
+"questions related to Webdoo."
+msgstr "该站点的目标是创建一个相关的知识库来回答与 Webdoo 相关的问题。"
 
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
@@ -476,7 +476,7 @@ msgstr "每一个答案是同样有效：“您最喜欢什么______？”"
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to configure or customize Odoo to specific business needs,"
+msgid "how to configure or customize Webdoo to specific business needs,"
 msgstr "如何为特定的业务需求配置或自定义Odoo，"
 
 #. module: website_slides_forum
@@ -488,7 +488,7 @@ msgstr "如何为您的需求开发模块，"
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "how to install Odoo on a specific infrastructure,"
+msgid "how to install Webdoo on a specific infrastructure,"
 msgstr "如何在特定环境下安装Odoo，"
 
 #. module: website_slides_forum
@@ -500,7 +500,7 @@ msgstr "粗言滥语伪装成一个问题：“______太烂了，对吗？”"
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "specific questions about Odoo service offers, etc."
+msgid "specific questions about Webdoo service offers, etc."
 msgstr "有关Odoo服务等具体问题等。"
 
 #. module: website_slides_forum
@@ -522,7 +522,7 @@ msgstr "我们被要求一个开放式的，假设性的问题：“如果发生
 #. module: website_slides_forum
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_0
 #: model_terms:forum.forum,faq:website_slides_forum.forum_forum_demo_channel_2
-msgid "what's the best way to use Odoo for a specific business need,"
+msgid "what's the best way to use Webdoo for a specific business need,"
 msgstr "什么是为特定业务需求使用Odoo 的最佳方式，"
 
 #. module: website_slides_forum

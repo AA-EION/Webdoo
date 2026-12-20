@@ -76,6 +76,10 @@ class IrHttp(models.AbstractModel):
         }
 
     def color_scheme(self):
+        # Webdoo: dark mode is chosen per browser with the color_scheme cookie
+        # (see the "Dark mode" switch in the user menu).
+        if request and request.httprequest.cookies.get('color_scheme') == 'dark':
+            return "dark"
         return "light"
 
     @api.model

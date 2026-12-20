@@ -38,8 +38,8 @@ msgstr "<span class=\"button\" id=\"button_open_report\">➔ Mở báo cáo</spa
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
-msgid "<span class=\"odoo_link_text\">Odoo</span>"
-msgstr "<span class=\"odoo_link_text\">Odoo</span>"
+msgid "<span class=\"odoo_link_text\">Webdoo</span>"
+msgstr "<span class=\"odoo_link_text\">Webdoo</span>"
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
@@ -494,8 +494,8 @@ msgstr "Mô tả mẹo"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
-msgstr "Mẹo: Máy tính trong Odoo"
+msgid "Tip: A calculator in Webdoo"
+msgstr "Mẹo: Máy tính trong Webdoo"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_1
@@ -531,8 +531,8 @@ msgstr "Mẹo: Đẩy nhanh quy trình làm việc bằng phím tắt"
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
-msgstr "Mẹo: Máy tính trong Odoo"
+msgid "Tip: A calculator in Webdoo"
+msgstr "Mẹo: Máy tính trong Webdoo"
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_1
@@ -638,8 +638,8 @@ msgstr "Bạn đã hủy đăng ký thành công khỏi:<br/>"
 
 #. module: digest
 #: model:digest.digest,name:digest.digest_digest_default
-msgid "Your Odoo Periodic Digest"
-msgstr "Tóm tắt định kỳ Odoo của bạn"
+msgid "Your Webdoo Periodic Digest"
+msgstr "Tóm tắt định kỳ Webdoo của bạn"
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_digest_view_form

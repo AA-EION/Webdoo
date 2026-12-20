@@ -150,8 +150,8 @@ msgstr "Localisation"
 
 #. module: contacts
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
-msgid "Odoo helps you track all activities related to your contacts."
-msgstr "Odoo vous aide à suivre toutes les activités liées à vos contacts."
+msgid "Webdoo helps you track all activities related to your contacts."
+msgstr "Webdoo vous aide à suivre toutes les activités liées à vos contacts."
 
 #. module: contacts
 #: model:ir.model,name:contacts.model_res_users

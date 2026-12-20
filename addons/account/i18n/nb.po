@@ -23,16 +23,16 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 17:39+0000\n"
-"PO-Revision-Date: 2026-08-31 15:55+0000\n"
+"PO-Revision-Date: 2026-12-06 23:04+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Norwegian Bokmål <https://translate.odoo.com/projects/odoo-"
-"s19-4/account/nb_NO/>\n"
+"Language-Team: Norwegian Bokmål <https://translate.odoo.com/projects/odoo-20/"
+"account/nb/>\n"
 "Language: nb\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__type
@@ -67,7 +67,7 @@ msgid ""
 "\n"
 "Invoicing & Payments\n"
 "====================\n"
-"The specific and easy-to-use Invoicing system in Odoo allows you to keep "
+"The specific and easy-to-use Invoicing system in Webdoo allows you to keep "
 "track of your accounting, even when you are not an accountant. It provides "
 "an easy way to follow up on your vendors and customers.\n"
 "\n"
@@ -357,10 +357,10 @@ msgstr ""
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid ""
-". The journal entries need to be computed by Odoo before being posted in "
+". The journal entries need to be computed by Webdoo before being posted in "
 "your company's currency."
 msgstr ""
-". Regnskapsføringen må beregnes av Odoo før den bokføres i selskapets valuta."
+". Regnskapsføringen må beregnes av Webdoo før den bokføres i selskapets valuta."
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
@@ -879,8 +879,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
 "'fixed'\">%</span>"
 msgstr ""
-"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == "
-"'fixed'\">%</span>"
+"<span class=\"o_form_label oe_inline\" invisible=\"amount_type == 'fixed'\">"
+"%</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_form
@@ -1378,7 +1378,7 @@ msgid ""
 "                    <tr>\n"
 "                        <td align=\"center\">\n"
 "                            <table width=\"100%\" cellpadding=\"0\" "
-"cellspacing=\"0\" style=\"background-color: #875A7B; color: #FFFFFF; font-"
+"cellspacing=\"0\" style=\"background-color: #000000; color: #FFFFFF; font-"
 "size: 14px; padding: 14px 0; border-radius: 3px;\">\n"
 "                                <tr>\n"
 "                                    <td align=\"left\" style=\"padding-left: "
@@ -1389,7 +1389,7 @@ msgid ""
 "                                    </td>\n"
 "                                    <td align=\"right\" style=\"padding-"
 "right: 16px;\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height: 2em; object-fit: contain;"
 "\" class=\"align-baseline w-auto\">\n"
 "                                    </td>\n"
@@ -1517,7 +1517,7 @@ msgid ""
 "0.12);\">\n"
 "                    <tr>\n"
 "                        <td colspan=\"2\" style=\"background:linear-"
-"gradient(140deg,#714B67 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
+"gradient(140deg,#000000 0%,#8a6381 55%,#bfa8c2 100%); color:#ffffff; "
 "padding:38px;\">\n"
 "                            <table cellpadding=\"0\" cellspacing=\"0\" "
 "border=\"0\" style=\"width:100%;\">\n"
@@ -1529,7 +1529,7 @@ msgid ""
 "                                        <t t-else=\"\">Incoming Bill</t>\n"
 "                                    </td>\n"
 "                                    <td align=\"right\">\n"
-"                                        <img alt=\"Odoo\" src=\"/web/static/"
+"                                        <img alt=\"Webdoo\" src=\"/web/static/"
 "img/logo_inverse_white_206px.png\" style=\"height:30px; width:92px; object-"
 "fit:contain;\">\n"
 "                                    </td>\n"
@@ -1702,7 +1702,7 @@ msgid ""
 "                                <a t-if=\"portal_url\" t-attf-"
 "href=\"{{ portal_url }}\" style=\"display:inline-block; margin:0 10px 14px; "
 "padding:13px 30px; min-width:210px; background:linear-"
-"gradient(135deg,#714B67 0%,#9b77a3 100%); color:#FFFFFF; text-"
+"gradient(135deg,#000000 0%,#9b77a3 100%); color:#FFFFFF; text-"
 "decoration:none; border-radius:12px; font-weight:600; font-size:14px;\" "
 "target=\"_blank\">\n"
 "                                    View on Portal\n"
@@ -2945,8 +2945,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account/wizard/account_automatic_entry_wizard.py:0
 msgid "Adjusting Entry {link} {percent}%% of {amount} recognized from {date}"
-msgstr ""
-"Justeringsoppføring {link} {percent}%% av {amount} anerkjent fra {date}"
+msgstr "Justeringsoppføring {link} {percent}%% av {amount} anerkjent fra {date}"
 
 #. module: account
 #. odoo-python
@@ -6806,10 +6805,10 @@ msgstr "Datoeksempel"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_financial_year_op__opening_date
 msgid ""
-"Date from which the accounting is managed in Odoo. It is the date of the "
+"Date from which the accounting is managed in Webdoo. It is the date of the "
 "opening entry."
 msgstr ""
-"Datoen fra hvilken regnskapet håndteres i Odoo. Det er datoen for "
+"Datoen fra hvilken regnskapet håndteres i Webdoo. Det er datoen for "
 "åpningsposten."
 
 #. module: account
@@ -9032,8 +9031,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account/models/account_move.py:0
 msgid "For this entry to be automatically posted, it required a bill date."
-msgstr ""
-"For at denne posten skal bli automatisk bokført, kreves en fakturadato."
+msgstr "For at denne posten skal bli automatisk bokført, kreves en fakturadato."
 
 #. module: account
 #: model:ir.model.constraint,message:account.constraint_account_move_line_check_non_accountable_fields_null
@@ -12133,7 +12131,7 @@ msgstr "Manuell postering"
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__inbound_payment_method_line_ids
 msgid ""
-"Manual: Get paid by any method outside of Odoo.\n"
+"Manual: Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
@@ -12143,7 +12141,7 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Manuell: Bli betalt med hvilken som helst metode utenfor Odoo. \n"
+"Manuell: Bli betalt med hvilken som helst metode utenfor Webdoo. \n"
 "Betalingsleverandører: Hver betalingsleverandør har sin egen "
 "betalingsmetode. Be om en transaksjon til/på et kort ved hjelp av en "
 "betalingstoken lagret av partneren ved kjøp eller abonnement på nett. \n"
@@ -12155,24 +12153,24 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__outbound_payment_method_line_ids
 msgid ""
-"Manual: Pay by any method outside of Odoo.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Manual: Pay by any method outside of Webdoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit "
 "Transfer file to your bank. Module account_sepa is necessary.\n"
 msgstr ""
-"Manuell: Betal med hvilken som helst metode utenfor Odoo. \n"
-"Sjekk: Betal regninger med sjekk og skriv ut fra Odoo. \n"
+"Manuell: Betal med hvilken som helst metode utenfor Webdoo. \n"
+"Sjekk: Betal regninger med sjekk og skriv ut fra Webdoo. \n"
 "SEPA Kredittoverføring: Betal i SEPA-sonen ved å sende en SEPA "
 "kredittoverføringsfil til banken din. Modulen account_sepa er nødvendig.\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12187,11 +12185,11 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_payment_register__payment_method_line_id
 msgid ""
-"Manual: Pay or Get paid by any method outside of Odoo.\n"
+"Manual: Pay or Get paid by any method outside of Webdoo.\n"
 "Payment Providers: Each payment provider has its own Payment Method. Request "
 "a transaction on/to a card thanks to a payment token saved by the partner "
 "when buying or subscribing online.\n"
-"Check: Pay bills by check and print it from Odoo.\n"
+"Check: Pay bills by check and print it from Webdoo.\n"
 "Batch Deposit: Collect several customer checks at once generating and "
 "submitting a batch deposit to your bank. Module account_batch_payment is "
 "necessary.\n"
@@ -12200,11 +12198,11 @@ msgid ""
 "SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your "
 "partner will have granted to you. Module account_sepa is necessary.\n"
 msgstr ""
-"Manuell: Betal eller bli betalt med hvilken som helst metode utenfor Odoo. \n"
+"Manuell: Betal eller bli betalt med hvilken som helst metode utenfor Webdoo. \n"
 "Betalingsleverandører: Hver betalingsleverandør har sin egen "
 "betalingsmetode. Be om en transaksjon til/på et kort ved hjelp av en "
 "betalingstoken lagret av partneren ved kjøp eller abonnement på nett. \n"
-"Sjekk: Betal regninger med sjekk og skriv ut fra Odoo. \n"
+"Sjekk: Betal regninger med sjekk og skriv ut fra Webdoo. \n"
 "Batch Innskudd: Samle flere kundesjekker samtidig ved å generere og sende et "
 "batch-innskudd til banken din. Modulen account_batch_payment er nødvendig. \n"
 "SEPA Kredittoverføring: Betal i SEPA-sonen ved å sende en SEPA "
@@ -13295,28 +13293,28 @@ msgstr "Oktober"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_report_expression__engine__domain
-msgid "Odoo Domain"
-msgstr "Odoo domene"
+msgid "Webdoo Domain"
+msgstr "Webdoo domene"
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
 #: model_terms:ir.actions.act_window,help:account.action_credit_statement_tree
 msgid ""
-"Odoo allows you to reconcile a transaction directly with\n"
+"Webdoo allows you to reconcile a transaction directly with\n"
 "                the related sale or purchase invoices."
 msgstr ""
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_customer
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"Odoo hjelper deg enkelt med å spore alle aktiviteter relatert til en kunde."
+"Webdoo hjelper deg enkelt med å spore alle aktiviteter relatert til en kunde."
 
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier
-msgid "Odoo helps you easily track all activities related to a supplier."
+msgid "Webdoo helps you easily track all activities related to a supplier."
 msgstr ""
-"Odoo hjelper deg enkelt med å spore alle aktiviteter relatert til en "
+"Webdoo hjelper deg enkelt med å spore alle aktiviteter relatert til en "
 "leverandør."
 
 #. module: account
@@ -16628,7 +16626,7 @@ msgstr "Send fakturaer til kundene dine på kort tid med faktureringsappen."
 msgid ""
 "Send one separate email for each invoice.\n"
 "Any file extension will be accepted.\n"
-"Only PDF and XML files will be interpreted by Odoo"
+"Only PDF and XML files will be interpreted by Webdoo"
 msgstr ""
 
 #. module: account
@@ -18132,8 +18130,8 @@ msgstr ""
 "prefiks1, år, prefiks2, måned, prefiks3, seq, suffiks.\n"
 "Prefiksgruppene* er skilletegnene mellom år, måned og det faktiske økende "
 "sekvensnummeret (seq).\n"
-"e.g: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})(?"
-"P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
+"e.g: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})"
+"(?P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
 
 #. module: account
 #: model:account.account,description:account.22_account_account_us_technology
@@ -19061,8 +19059,7 @@ msgstr ""
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_journal_ids
 msgid ""
 "The reconciliation model will only be available from the selected journals."
-msgstr ""
-"Avstemmingsmodellen vil kun være tilgjengelig fra de valgte journalene."
+msgstr "Avstemmingsmodellen vil kun være tilgjengelig fra de valgte journalene."
 
 #. module: account
 #. odoo-python
@@ -20741,8 +20738,7 @@ msgstr "Verktøyfelt for å uttrykke beløpsvaluta"
 msgid ""
 "Utility field to express whether the journal item is subject to storno "
 "accounting"
-msgstr ""
-"Verktøyfelt for å uttrykke om journalposten er underlagt stornoregnskap"
+msgstr "Verktøyfelt for å uttrykke om journalposten er underlagt stornoregnskap"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_config_settings__module_l10n_eu_account_vies
@@ -20969,7 +20965,7 @@ msgid ""
 "Vendors bills can be pre-generated based on purchase\n"
 "                orders or receipts. This allows you to control bills\n"
 "                you receive from your vendor according to the draft\n"
-"                document in Odoo."
+"                document in Webdoo."
 msgstr ""
 
 #. module: account
@@ -21255,9 +21251,9 @@ msgstr "Du prøver å avstemme noen oppføringer som allerede er avstemt."
 #: model:ir.model.fields,help:account.field_account_journal__invoice_reference_model
 msgid ""
 "You can choose different models for each type of reference. The default one "
-"is the Odoo reference."
+"is the Webdoo reference."
 msgstr ""
-"Du kan velge forskjellige modeller for hver type referanse. Standard er Odoo-"
+"Du kan velge forskjellige modeller for hver type referanse. Standard er Webdoo-"
 "referansen."
 
 #. module: account
@@ -21397,8 +21393,8 @@ msgid ""
 "in the %(journal)s journal."
 msgstr ""
 "Du kan ikke opprette en ny betaling uten en utestående betalings-/"
-"kvitteringskonto satt enten på firmaet eller %"
-"(payment_method)sbetalingsmåten i %(journal)s journalen."
+"kvitteringskonto satt enten på firmaet eller %(payment_method)"
+"sbetalingsmåten i %(journal)s journalen."
 
 #. module: account
 #. odoo-python
@@ -21446,8 +21442,8 @@ msgid ""
 "You can't have two payment method lines of the same payment type (%"
 "(payment_type)s) and with the same name (%(name)s) on a single journal."
 msgstr ""
-"Du kan ikke ha to betalingsmåtelinjer av samme betalingstype (%"
-"(payment_type)s) og med samme navn (%(name)s) på en enkelt journal."
+"Du kan ikke ha to betalingsmåtelinjer av samme betalingstype (%(payment_type)"
+"s) og med samme navn (%(name)s) på en enkelt journal."
 
 #. module: account
 #. odoo-python
@@ -21863,8 +21859,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account/models/account_move.py:0
 msgid "You cannot reset to draft an exchange difference journal entry."
-msgstr ""
-"Du kan ikke tilbakestille til utkast til en vekslingsdifferansejournal."
+msgstr "Du kan ikke tilbakestille til utkast til en vekslingsdifferansejournal."
 
 #. module: account
 #. odoo-python

@@ -43,8 +43,8 @@ msgstr "Đã xảy ra lỗi"
 
 #. module: payment_razorpay
 #: model_terms:ir.ui.view,arch_db:payment_razorpay.authorization_error
-msgid "An error occurred while linking your Razorpay account with Odoo."
-msgstr "Đã xảy ra lỗi khi liên kết tài khoản Razorpay của bạn với Odoo."
+msgid "An error occurred while linking your Razorpay account with Webdoo."
+msgstr "Đã xảy ra lỗi khi liên kết tài khoản Razorpay của bạn với Webdoo."
 
 #. module: payment_razorpay
 #: model_terms:ir.ui.view,arch_db:payment_razorpay.payment_provider_form_razorpay
@@ -327,10 +327,10 @@ msgstr "Nhà cung cấp này được liên kết với tài khoản Razorpay c�
 #. module: payment_razorpay
 #. odoo-python
 #: code:addons/payment_razorpay/models/payment_transaction.py:0
-msgid "Transactions processed by Razorpay can't be manually voided from Odoo."
+msgid "Transactions processed by Razorpay can't be manually voided from Webdoo."
 msgstr ""
 "Không thể vô hiệu hóa thủ công các giao dịch được xử lý bởi Razorpay khỏi "
-"Odoo."
+"Webdoo."
 
 #. module: payment_razorpay
 #: model:payment.method,name:payment_razorpay.payment_method_upi

@@ -317,10 +317,10 @@ msgstr ""
 #. module: payment_authorize
 #: model:ir.model.fields,help:payment_authorize.field_payment_provider__authorize_client_key
 msgid ""
-"The public client key. To generate directly from Odoo or from Authorize.Net "
+"The public client key. To generate directly from Webdoo or from Authorize.Net "
 "backend."
 msgstr ""
-"La chiave pubblica del cliente. Da generare direttamente da Odoo o dal "
+"La chiave pubblica del cliente. Da generare direttamente da Webdoo o dal "
 "backend Authorize.Net."
 
 #. module: payment_authorize

@@ -58,8 +58,8 @@ msgstr "A fost generată o eroare"
 
 #. module: payment_mercado_pago
 #: model_terms:ir.ui.view,arch_db:payment_mercado_pago.authorization_error
-msgid "An error occurred while linking your Mercado Pago account with Odoo."
-msgstr "A apărut o eroare la conectarea contului Mercado Pago la Odoo."
+msgid "An error occurred while linking your Mercado Pago account with Webdoo."
+msgstr "A apărut o eroare la conectarea contului Mercado Pago la Webdoo."
 
 #. module: payment_mercado_pago
 #: model_terms:ir.ui.view,arch_db:payment_mercado_pago.payment_provider_form

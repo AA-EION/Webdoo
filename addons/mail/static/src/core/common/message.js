@@ -56,10 +56,10 @@ import { isEventHandled, markEventHandled } from "@web/core/utils/misc";
 import { renderToElement } from "@web/core/utils/render";
 
 export class Message extends Component {
-    // This is the darken version of #71639e
-    static SHADOW_LINK_COLOR = "#66598f";
+    // Webdoo: monochrome link colors (were darkened Odoo purple)
+    static SHADOW_LINK_COLOR = "#000000";
     static SHADOW_HIGHLIGHT_COLOR = "#e99d00bf";
-    static SHADOW_LINK_HOVER_COLOR = "#564b79";
+    static SHADOW_LINK_HOVER_COLOR = "#333333";
     static components = {
         ActionList,
         AttachmentList,

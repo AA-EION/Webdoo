@@ -19,11 +19,7 @@
     </div>
 </t>
 
-<t t-name="mail.WelcomePage.callPreview">
-    <div class="w-100 py-2">
-        <CallPreview activateCamera="this.state.activateCamera" activateMicrophone="this.state.activateMicrophone" onSettingsChanged="(settings) => this.onCallSettingsChanged(settings)" hasSettingsAtBottom="true"/>
-    </div>
-</t>
+<t t-name="mail.WelcomePage.callPreview"/>
 
 <t t-name="mail.WelcomePage.core">
     <div t-att-class="this.ui.isSmall ? 'd-flex flex-column gap-1' : ''">

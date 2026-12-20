@@ -1,0 +1,29 @@
+# Every commit of a pull request must carry "Signed-off-by:" matching its author
+# (Developer Certificate of Origin, see CONTRIBUTING.md).
+name: DCO
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  dco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check Signed-off-by
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          # Commits from before the DCO was adopted are not checked.
+          for c in $(git rev-list --no-merges --since=2026-12-17T00:00:00Z "$BASE..$HEAD"); do
+            author="$(git log -1 --format='%an <%ae>' "$c")"
+            if ! git log -1 --format=%B "$c" | grep -qF "Signed-off-by: $author"; then
+              echo "::error::$(git log -1 --format='%h %s' "$c") has no 'Signed-off-by: $author'"
+              missing=1
+            fi
+          done
+          [ "$missing" = 0 ] || { echo "Sign off with: git commit --amend -s (or git rebase --signoff)"; exit 1; }

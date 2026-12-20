@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-06 17:41+0000\n"
-"PO-Revision-Date: 2026-12-03 09:12+0000\n"
+"PO-Revision-Date: 2026-12-07 16:33+0000\n"
 "Last-Translator: Mads Søndergaard <msn@edora.dk>\n"
 "Language-Team: Danish <https://translate.odoo.com/projects/odoo-20/"
 "gamification/da/>\n"
@@ -32,7 +32,7 @@ msgid ""
 "Gamification process\n"
 "====================\n"
 "The Gamification module provides ways to evaluate and motivate the users of "
-"Odoo.\n"
+"Webdoo.\n"
 "\n"
 "The users can be evaluated using goals and numerical objectives to reach.\n"
 "**Goals** are assigned through **challenges** to evaluate and compare "
@@ -44,7 +44,7 @@ msgid ""
 "\n"
 "Both goals and badges are flexibles and can be adapted to a large range of "
 "modules and actions. When installed, this module creates easy goals to help "
-"new users to discover Odoo and configure their user profile.\n"
+"new users to discover Webdoo and configure their user profile.\n"
 msgstr ""
 "\n"
 "Gamificeringsproces\n"
@@ -63,7 +63,7 @@ msgstr ""
 "\n"
 "Både mål og badges er fleksible og kan tilpasses en lang række moduler og "
 "handlinger. Når modulet er installeret, opretter det nemme mål, der hjælper "
-"nye brugere med at lære Odoo at kende og konfigurere deres brugerprofil.\n"
+"nye brugere med at lære Webdoo at kende og konfigurere deres brugerprofil.\n"
 
 #. module: gamification
 #: model:ir.model.fields,field_description:gamification.field_gamification_challenge__user_count
@@ -113,7 +113,7 @@ msgid ""
 "                        <t t-set=\"url\" t-value=\"data['url']\"></t>\n"
 "                        <t t-set=\"label\" t-value=\"data['label']\"></t>\n"
 "                        <a t-att-href=\"url\" t-attf-style=\"background-"
-"color: {{object.company_id.email_secondary_color or '#875A7B'}}; padding: "
+"color: {{object.company_id.email_secondary_color or '#000000'}}; padding: "
 "8px 16px 8px 16px; text-decoration: none; color: "
 "{{object.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 "font-size:13px; display: flex; max-width: fit-content; margin-bottom: 8px;\" "
@@ -169,7 +169,7 @@ msgstr ""
 "                        <t t-set=\"url\" t-value=\"data['url']\"></t>\n"
 "                        <t t-set=\"label\" t-value=\"data['label']\"></t>\n"
 "                        <a t-att-href=\"url\" t-attf-style=\"background-"
-"color: {{object.company_id.email_secondary_color or '#875A7B'}}; padding: "
+"color: {{object.company_id.email_secondary_color or '#000000'}}; padding: "
 "8px 16px 8px 16px; text-decoration: none; color: {"
 "{object.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 "font-size:13px; display: flex; max-width: fit-content; margin-bottom: 8px;\" "
@@ -3246,8 +3246,7 @@ msgstr "Du ved hvad du snakker om. Folk lærer af dig."
 #. module: gamification
 #: model_terms:gamification.karma.rank,description:gamification.rank_bachelor
 msgid "You love learning things. Curiosity is a good way to progress."
-msgstr ""
-"Du elsker at lære ting. Nysgerrighed er en effektiv vej til fremskridt."
+msgstr "Du elsker at lære ting. Nysgerrighed er en effektiv vej til fremskridt."
 
 #. module: gamification
 #: model_terms:gamification.karma.rank,description:gamification.rank_student
@@ -3275,8 +3274,7 @@ msgstr "dage"
 #: model_terms:ir.ui.view,arch_db:gamification.gamification_karma_rank_view_form
 msgid ""
 "e.g. A Master Chief knows quite everything on the forum! You cannot beat him!"
-msgstr ""
-"f.eks. en Master Chief ved næsten alt på et forum! Du kan ikke slå ham!"
+msgstr "f.eks. en Master Chief ved næsten alt på et forum! Du kan ikke slå ham!"
 
 #. module: gamification
 #: model_terms:ir.ui.view,arch_db:gamification.goal_definition_form_view
@@ -3331,7 +3329,7 @@ msgstr "genopfrisk"
 #. module: gamification
 #: model_terms:ir.ui.view,arch_db:gamification.goal_form_view
 msgid "than the target."
-msgstr "end målsætningen,"
+msgstr "end målsætningen,."
 
 #. module: gamification
 #: model_terms:ir.ui.view,arch_db:gamification.badge_kanban_view

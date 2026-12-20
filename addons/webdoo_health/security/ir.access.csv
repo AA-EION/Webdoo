@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_webdoo_health_designer,webdoo.health designer,webdoo.health,website.group_website_designer,crud,
+access_webdoo_health_line_designer,webdoo.health.line designer,webdoo.health.line,website.group_website_designer,crud,

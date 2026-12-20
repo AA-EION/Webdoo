@@ -38,7 +38,7 @@ msgid ""
 "Module for defining analytic accounting object.\n"
 "===============================================\n"
 "\n"
-"In Odoo, analytic accounts are linked to general accounts but are treated\n"
+"In Webdoo, analytic accounts are linked to general accounts but are treated\n"
 "totally independently. So, you can enter various different analytic "
 "operations\n"
 "that have no counterpart in the general financial accounts.\n"
@@ -593,7 +593,7 @@ msgstr "Ha be van jelölve, akkor néhány üzenetnél kézbesítési hiba lépe
 #: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action
 #: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action_entries
 msgid ""
-"In Odoo, sales orders and projects are implemented using\n"
+"In Webdoo, sales orders and projects are implemented using\n"
 "                analytic accounts. You can track costs and revenues to "
 "analyse\n"
 "                your margins easily."

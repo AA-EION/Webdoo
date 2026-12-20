@@ -313,10 +313,10 @@ msgstr "ID chỉ được sử dụng để xác định tài khoản với Auth
 #. module: payment_authorize
 #: model:ir.model.fields,help:payment_authorize.field_payment_provider__authorize_client_key
 msgid ""
-"The public client key. To generate directly from Odoo or from Authorize.Net "
+"The public client key. To generate directly from Webdoo or from Authorize.Net "
 "backend."
 msgstr ""
-"Mã khóa khách hàng công khai. Để tạo trực tiếp từ Odoo hoặc từ back-end "
+"Mã khóa khách hàng công khai. Để tạo trực tiếp từ Webdoo hoặc từ back-end "
 "Authorize.Net."
 
 #. module: payment_authorize

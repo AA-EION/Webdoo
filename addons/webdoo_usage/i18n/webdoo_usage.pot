@@ -1,0 +1,258 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_usage
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:36+0000\n"
+"PO-Revision-Date: 2026-12-15 23:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_usage
+#: model:ir.module.module,description:base.module_webdoo_usage
+msgid ""
+"\n"
+"Measures what this Webdoo instance uses every day (database and file storage,\n"
+"pages, users, visitors and page views) and keeps a history. Administrators can\n"
+"set limits; Webdoo warns as usage gets close and refuses to go past a hard\n"
+"limit (new pages, users or files).\n"
+"\n"
+"The metrics are also available to the MCP server (``usage_report``) and, signed\n"
+"with the orchestrator secret, at ``/webdoo/usage.json`` for monitoring.\n"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,help:webdoo_usage.field_webdoo_usage_limit__value
+msgid "0 means no limit"
+msgstr ""
+
+#. module: webdoo_usage
+#. odoo-python
+#: code:addons/webdoo_usage/models/webdoo_usage.py:0
+msgid "<p>%(label)s: %(current)s of %(value)s.</p>"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model,name:webdoo_usage.model_ir_attachment
+msgid "Attachment"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__create_uid
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__create_date
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__current
+msgid "Current"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__db_mb
+#: model:ir.model.fields.selection,name:webdoo_usage.selection__webdoo_usage_limit__metric__db_mb
+msgid "Database (MB)"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__date
+msgid "Date"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:webdoo_usage.field_res_users__display_name
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__display_name
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__display_name
+#: model:ir.model.fields,field_description:webdoo_usage.field_website_page__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__filestore_mb
+#: model:ir.model.fields.selection,name:webdoo_usage.selection__webdoo_usage_limit__metric__filestore_mb
+msgid "Files (MB)"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__hard
+msgid "Hard"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_ir_attachment__id
+#: model:ir.model.fields,field_description:webdoo_usage.field_res_users__id
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__id
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__id
+#: model:ir.model.fields,field_description:webdoo_usage.field_website_page__id
+msgid "ID"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__modules
+#: model:ir.model.fields.selection,name:webdoo_usage.selection__webdoo_usage_limit__metric__modules
+msgid "Installed modules"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__internal_users
+msgid "Internal Users"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields.selection,name:webdoo_usage.selection__webdoo_usage_limit__metric__internal_users
+msgid "Internal users"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__write_uid
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__write_date
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: webdoo_usage
+#: model_terms:ir.ui.view,arch_db:webdoo_usage.webdoo_usage_view_list
+msgid "Measure now"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__metric
+msgid "Metric"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.constraint,message:webdoo_usage.constraint_webdoo_usage_limit_metric_unique
+msgid "One limit per metric."
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.constraint,message:webdoo_usage.constraint_webdoo_usage_date_unique
+msgid "One snapshot per day."
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model,name:webdoo_usage.model_website_page
+msgid "Page"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__pageviews_30d
+#: model:ir.model.fields.selection,name:webdoo_usage.selection__webdoo_usage_limit__metric__pageviews_30d
+msgid "Page views (30 days)"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__pages
+msgid "Pages"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__portal_users
+msgid "Portal Users"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields.selection,name:webdoo_usage.selection__webdoo_usage_limit__metric__portal_users
+msgid "Portal users"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,help:webdoo_usage.field_webdoo_usage_limit__hard
+msgid "Refuse new pages, users or files past this limit. Otherwise only warn."
+msgstr ""
+
+#. module: webdoo_usage
+#. odoo-python
+#: code:addons/webdoo_usage/models/webdoo_usage.py:0
+msgid ""
+"This site reached its limit of %(label)s (%(value)s). Ask the administrator."
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.actions.act_window,name:webdoo_usage.action_webdoo_usage
+#: model:ir.ui.menu,name:webdoo_usage.menu_webdoo_usage
+msgid "Usage"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.actions.act_window,name:webdoo_usage.action_webdoo_usage_limit
+#: model:ir.ui.menu,name:webdoo_usage.menu_webdoo_usage_limit
+msgid "Usage limits"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.module.module,summary:base.module_webdoo_usage
+msgid ""
+"Usage metrics (database, files, pages, users, traffic) and optional limits"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__ratio
+msgid "Used (%)"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model,name:webdoo_usage.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage_limit__value
+msgid "Value"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields,field_description:webdoo_usage.field_webdoo_usage__visitors_30d
+#: model:ir.model.fields.selection,name:webdoo_usage.selection__webdoo_usage_limit__metric__visitors_30d
+msgid "Visitors (30 days)"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.module.module,shortdesc:base.module_webdoo_usage
+msgid "Webdoo Usage"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model,name:webdoo_usage.model_webdoo_usage_limit
+msgid "Webdoo usage limit"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model,name:webdoo_usage.model_webdoo_usage
+msgid "Webdoo usage snapshot"
+msgstr ""
+
+#. module: webdoo_usage
+#. odoo-python
+#: code:addons/webdoo_usage/models/webdoo_usage.py:0
+msgid "Webdoo usage: %(label)s at %(ratio)s%%"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.actions.server,name:webdoo_usage.ir_cron_webdoo_usage_ir_actions_server
+msgid "Webdoo: measure usage"
+msgstr ""
+
+#. module: webdoo_usage
+#: model:ir.model.fields.selection,name:webdoo_usage.selection__webdoo_usage_limit__metric__pages
+msgid "Website pages"
+msgstr ""

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<!-- The theme's own pictures (tools/webdoo/theme_art.py) for the website picture keys. -->
+<odoo>
+<record id="image_landscape_xl_1" model="theme.ir.attachment">
+    <field name="key">website.landscape_xl_1</field>
+    <field name="name">website.landscape_xl_1</field>
+    <field name="url">/theme_marea/static/src/img/landscape_xl_1.webp</field>
+</record>
+<record id="image_landscape_md_5" model="theme.ir.attachment">
+    <field name="key">website.landscape_md_5</field>
+    <field name="name">website.landscape_md_5</field>
+    <field name="url">/theme_marea/static/src/img/landscape_md_5.webp</field>
+</record>
+<record id="image_portrait_lg_3" model="theme.ir.attachment">
+    <field name="key">website.portrait_lg_3</field>
+    <field name="name">website.portrait_lg_3</field>
+    <field name="url">/theme_marea/static/src/img/portrait_lg_3.webp</field>
+</record>
+<record id="image_portrait_lg_2" model="theme.ir.attachment">
+    <field name="key">website.portrait_lg_2</field>
+    <field name="name">website.portrait_lg_2</field>
+    <field name="url">/theme_marea/static/src/img/portrait_lg_2.webp</field>
+</record>
+<record id="image_ultrawide_lg_1" model="theme.ir.attachment">
+    <field name="key">website.ultrawide_lg_1</field>
+    <field name="name">website.ultrawide_lg_1</field>
+    <field name="url">/theme_marea/static/src/img/ultrawide_lg_1.webp</field>
+</record>
+<record id="image_ultrawide_lg_4" model="theme.ir.attachment">
+    <field name="key">website.ultrawide_lg_4</field>
+    <field name="name">website.ultrawide_lg_4</field>
+    <field name="url">/theme_marea/static/src/img/ultrawide_lg_4.webp</field>
+</record>
+<record id="image_ultrawide_lg_2" model="theme.ir.attachment">
+    <field name="key">website.ultrawide_lg_2</field>
+    <field name="name">website.ultrawide_lg_2</field>
+    <field name="url">/theme_marea/static/src/img/ultrawide_lg_2.webp</field>
+</record>
+<record id="image_set_2_square_md_3" model="theme.ir.attachment">
+    <field name="key">website.set_2_square_md_3</field>
+    <field name="name">website.set_2_square_md_3</field>
+    <field name="url">/theme_marea/static/src/img/set_2_square_md_3.webp</field>
+</record>
+</odoo>

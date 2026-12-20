@@ -15,8 +15,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~18.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 17:39+0000\n"
-"PO-Revision-Date: 2026-11-26 07:33+0000\n"
+"POT-Creation-Date: 2026-12-11 17:38+0000\n"
+"PO-Revision-Date: 2026-12-06 22:19+0000\n"
 "Last-Translator: \"Tony Ng (ngto)\" <ngto@odoo.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.odoo.com/"
 "projects/odoo-20/web/zh_Hant/>\n"
@@ -1988,7 +1988,7 @@ msgstr "請檢查你的瀏覽器權限"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
 msgid ""
-"Check your network connection and come back here. Odoo will load as soon as "
+"Check your network connection and come back here. Webdoo will load as soon as "
 "you're back online."
 msgstr "檢查你的網絡連接，然後返回此處。一旦恢復網絡連接，Odoo將立即載入。"
 
@@ -5923,13 +5923,13 @@ msgstr "物件"
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml:0
 #: model_terms:ir.ui.view,arch_db:web.brand_promotion_message
-msgid "Odoo"
-msgstr "Odoo"
+msgid "Webdoo"
+msgstr "Webdoo"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Client Error"
+msgid "Webdoo Client Error"
 msgstr "Odoo客戶端錯誤"
 
 #. module: web
@@ -5941,14 +5941,14 @@ msgstr "Odoo 企業版"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Error"
+msgid "Webdoo Error"
 msgstr "Odoo錯誤"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Network Error"
-msgstr "Odoo 網絡錯誤"
+msgid "Webdoo Network Error"
+msgstr "Webdoo 網絡錯誤"
 
 #. module: web
 #. odoo-javascript
@@ -5960,32 +5960,32 @@ msgstr "Odoo S.A."
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Server Error"
-msgstr "Odoo 伺服器錯誤"
+msgid "Webdoo Server Error"
+msgstr "Webdoo 伺服器錯誤"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Odoo Session Expired"
+msgid "Webdoo Session Expired"
 msgstr "操作時段過期"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Warning"
+msgid "Webdoo Warning"
 msgstr "Odoo警告"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
-msgid "Odoo logo"
-msgstr "Odoo 標誌"
+msgid "Webdoo logo"
+msgstr "Webdoo 標誌"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_video_scanner.js:0
-msgid "Odoo needs your authorization first."
-msgstr "Odoo 首先需要你的授權。"
+msgid "Webdoo needs your authorization first."
+msgstr "Webdoo 首先需要你的授權。"
 
 #. module: web
 #. odoo-javascript
@@ -6414,8 +6414,8 @@ msgstr "由 %s%s 驅動"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.login_layout
-msgid "Powered by <span>Odoo</span>"
-msgstr "由 <span>Odoo</span> 驅動"
+msgid "Powered by <span>Webdoo</span>"
+msgstr "由 <span>Webdoo</span> 驅動"
 
 #. module: web
 #. odoo-javascript
@@ -9197,7 +9197,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/start.js:0
 msgid ""
-"You are currently using a non-secure context. As a result, some Odoo "
+"You are currently using a non-secure context. As a result, some Webdoo "
 "features may be unavailable or function improperly. For more information, "
 "please visit: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/"
 "Secure_Contexts"
@@ -9280,7 +9280,7 @@ msgstr "開啟動態佔位符選擇器之前，需要先選擇一個模型。"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
-"You need to start Odoo with at least two workers to print a pdf version of "
+"You need to start Webdoo with at least two workers to print a pdf version of "
 "the reports."
 msgstr "您需要至少使用兩個工人來啟動Odoo以列印報表的pdf版本。"
 
@@ -9296,8 +9296,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Your Odoo session expired. The current page is about to be refreshed."
-msgstr "你的 Odoo 操作時段已過期。本頁面即將自動重新載入。"
+msgid "Your Webdoo session expired. The current page is about to be refreshed."
+msgstr "你的 Webdoo 操作時段已過期。本頁面即將自動重新載入。"
 
 #. module: web
 #. odoo-javascript
@@ -11308,20 +11308,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"add|anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
-"celebration|confection|delicious|dessert|edible|event|festive|food|frosting|"
-"happy birthday|holiday|new|occasion|party|pastries|pastry|patisserie|plus|"
-"slice|snack|social|special occasion|sugar|sweet|symbol|treat"
-msgstr ""
-"add|anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
-"celebration|confection|delicious|dessert|edible|event|festive|food|frosting|"
-"happy birthday|holiday|new|occasion|party|pastries|pastry|patisserie|plus|"
-"slice|snack|social|special occasion|sugar|sweet|symbol|treat"
-
-#. module: web
-#. odoo-python
-#: code:addons/web/icons.py:0
-msgid ""
 "add|append|attach|attachment|binding|chain|choose|clip|communication|connect|"
 "correspondence|data|document|email|fastener|file|input|insert|link|mail|"
 "media|message|office|paper|paperclip|record|report|secure|select|send|share|"
@@ -11498,21 +11484,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"adjust|adjustments|area|aspect ratio|border|crop|crop landscape|dimensions|"
-"edit|edit tool|editing|frame|framing|horizontal|image|image editing|images|"
-"landscape|landscape mode|media|media editing|modify|orientation|outline|"
-"photo|photo editing|photos|picture|picture editing|rectangle|rectangular|"
-"reframe|resize|settings|shape|size|tool|visual|wide ratio|wide screen"
-msgstr ""
-"調整|調整|區域|長寬比|邊框|裁剪|橫向裁剪|維度|編輯|編輯工具|編輯中|框架|構圖|"
-"水平|圖片|圖片編輯|圖片|橫向|橫向模式|媒體|媒體編輯|修改|方向|輪廓|照片|照片"
-"編輯|照片|圖片|圖片編輯|矩形|長方形|重新構圖|調整大小|設定|形狀|尺寸|工具|視"
-"覺|寬比例|寬螢幕"
-
-#. module: web
-#. odoo-python
-#: code:addons/web/icons.py:0
-msgid ""
 "adjust|adjustments|area|boundary|clip|corners|crop|cropping|cut|edit|editing|"
 "editor|format|frame|graphic|image|images|media|modify|outline|photo|photos|"
 "picture|proportion|rectangle|reframe|resize|selection|settings|shape|size|"
@@ -11526,14 +11497,20 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"adjust|adjustments|audio|balance|bars|bass|configure|control|controls|custom|"
-"customize|edit|editing|equalizer|filter|filters|instant|levels|lines|mix|"
-"modify|music|options|preferences|setting|settings|setup|slider|sliders|sound|"
-"switches|three lines|tone|treble|tune|volume"
+"adjust|adjustments|area|crop|edit|editing|frame|image|images|landscape|photo|"
+"photos|settings|size"
 msgstr ""
-"調整|調整|音訊|平衡|長條圖|低音|配置|控制|控制項|自訂|自訂|編輯|編輯中|等化"
-"器|濾鏡|濾鏡|即時|音量等級|資料行|混音|修改|音樂|選項|偏好設定|設定|設定|設"
-"定|滑桿|滑桿|聲音|開關|三條線|音調|高音|調整|音量"
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
+"adjust|adjustments|audio|balance|bars|bass|configure|control|controls|custom|"
+"customize|edit|editing|equalizer|fader|faders|filter|filters|instant|level|"
+"levels|lever|levers|lines|mix|modify|music|options|preferences|setting|"
+"settings|setup|slider|sliders|sound|switches|three lines|tone|treble|tune|"
+"volume"
+msgstr ""
 
 #. module: web
 #. odoo-python
@@ -12300,6 +12277,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
+"air|air travel|aircraft|airplane|airplanes|airport|arrival|arrow|departure|"
+"direction|flight|flight mode|flights|fly|flying|flying mode|forward|icon|jet|"
+"mode|move|navigation|on|plane|planes|point|settings|signal|silhouette|sky|"
+"speed|symbol|transport|transportation|travel|trip|vehicle"
+msgstr ""
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
 "air|atmosphere|climate|cloud|cloudy|connection|environment|filled|forecast|"
 "graphic|icon|internet|meteorology|minimal|nature|network|outline|overcast|"
 "queue|rain|round|rounded|shape|simple|sky|snow|solid|symbol|temperature|ui|"
@@ -12313,17 +12300,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"ai|air|air travel|aircraft|airplane|airplanes|airport|arrival|arrow|"
-"artificial intelligence|automation|clover|departure|direction|flight|flight "
-"mode|flights|fly|flying|flying mode|forward|genai|icon|intelligence|jet|"
-"magic|mode|move|navigation|on|plane|planes|point|settings|signal|silhouette|"
-"sky|spark|sparkle|speed|star|symbol|transport|transportation|travel|trip|"
-"vehicle"
+"ai|android|artificial intelligence|assistant|automation|bot|character|"
+"chatbot|companion|computing|digital|droid|future|futuristic|games|head|icon|"
+"innovation|intelligence|interaction|interface|machine learning|mechanical|"
+"playful|robot|round eyes|smart|smart toy|square|symbol|technology|toy|virtual"
 msgstr ""
-"AI 人工智慧|空氣|空中旅行|飛機|飛機|飛機|機場|抵達|箭頭|AI 人工智慧|自動化|三"
-"葉草|出發|方向|飛行|飛行模式|航班|飛翔|飛行|飛行模式|向前|生成式 AI|圖示|智"
-"慧|噴射機|魔術|模式|移動|導覽|開啟|飛機|飛機|點|設定|訊號|剪影|天空|閃光|閃"
-"爍|速度|星星|符號|運輸|交通|旅行|行程|車輛"
 
 #. module: web
 #. odoo-javascript
@@ -13439,6 +13420,16 @@ msgstr "痛苦"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "anguished face"
 msgstr "痛苦表情"
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
+"anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
+"celebration|confection|delicious|dessert|edible|event|festive|food|frosting|"
+"happy birthday|holiday|occasion|party|pastries|pastry|patisserie|slice|snack|"
+"social|special occasion|sugar|sweet|treat"
+msgstr ""
 
 #. module: web
 #. odoo-python
@@ -35114,6 +35105,55 @@ msgstr "秘"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "空"
 msgstr "空"
+
+#~ msgid ""
+#~ "add|anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
+#~ "celebration|confection|delicious|dessert|edible|event|festive|food|"
+#~ "frosting|happy birthday|holiday|new|occasion|party|pastries|pastry|"
+#~ "patisserie|plus|slice|snack|social|special occasion|sugar|sweet|symbol|"
+#~ "treat"
+#~ msgstr ""
+#~ "add|anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
+#~ "celebration|confection|delicious|dessert|edible|event|festive|food|"
+#~ "frosting|happy birthday|holiday|new|occasion|party|pastries|pastry|"
+#~ "patisserie|plus|slice|snack|social|special occasion|sugar|sweet|symbol|"
+#~ "treat"
+
+#~ msgid ""
+#~ "adjust|adjustments|area|aspect ratio|border|crop|crop landscape|"
+#~ "dimensions|edit|edit tool|editing|frame|framing|horizontal|image|image "
+#~ "editing|images|landscape|landscape mode|media|media editing|modify|"
+#~ "orientation|outline|photo|photo editing|photos|picture|picture editing|"
+#~ "rectangle|rectangular|reframe|resize|settings|shape|size|tool|visual|wide "
+#~ "ratio|wide screen"
+#~ msgstr ""
+#~ "調整|調整|區域|長寬比|邊框|裁剪|橫向裁剪|維度|編輯|編輯工具|編輯中|框架|構"
+#~ "圖|水平|圖片|圖片編輯|圖片|橫向|橫向模式|媒體|媒體編輯|修改|方向|輪廓|照"
+#~ "片|照片編輯|照片|圖片|圖片編輯|矩形|長方形|重新構圖|調整大小|設定|形狀|尺"
+#~ "寸|工具|視覺|寬比例|寬螢幕"
+
+#~ msgid ""
+#~ "adjust|adjustments|audio|balance|bars|bass|configure|control|controls|"
+#~ "custom|customize|edit|editing|equalizer|filter|filters|instant|levels|"
+#~ "lines|mix|modify|music|options|preferences|setting|settings|setup|slider|"
+#~ "sliders|sound|switches|three lines|tone|treble|tune|volume"
+#~ msgstr ""
+#~ "調整|調整|音訊|平衡|長條圖|低音|配置|控制|控制項|自訂|自訂|編輯|編輯中|等"
+#~ "化器|濾鏡|濾鏡|即時|音量等級|資料行|混音|修改|音樂|選項|偏好設定|設定|設"
+#~ "定|設定|滑桿|滑桿|聲音|開關|三條線|音調|高音|調整|音量"
+
+#~ msgid ""
+#~ "ai|air|air travel|aircraft|airplane|airplanes|airport|arrival|arrow|"
+#~ "artificial intelligence|automation|clover|departure|direction|flight|"
+#~ "flight mode|flights|fly|flying|flying mode|forward|genai|icon|"
+#~ "intelligence|jet|magic|mode|move|navigation|on|plane|planes|point|"
+#~ "settings|signal|silhouette|sky|spark|sparkle|speed|star|symbol|transport|"
+#~ "transportation|travel|trip|vehicle"
+#~ msgstr ""
+#~ "AI 人工智慧|空氣|空中旅行|飛機|飛機|飛機|機場|抵達|箭頭|AI 人工智慧|自動"
+#~ "化|三葉草|出發|方向|飛行|飛行模式|航班|飛翔|飛行|飛行模式|向前|生成式 AI|"
+#~ "圖示|智慧|噴射機|魔術|模式|移動|導覽|開啟|飛機|飛機|點|設定|訊號|剪影|天"
+#~ "空|閃光|閃爍|速度|星星|符號|運輸|交通|旅行|行程|車輛"
 
 #~ msgid "option.label"
 #~ msgstr "option.label"

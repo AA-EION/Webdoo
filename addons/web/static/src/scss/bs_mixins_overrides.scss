@@ -31,7 +31,7 @@ $enable-deprecation-messages: false !default;
 }
 
 @function mute-color($color) {
-    @return scale-color($color, $alpha: -30%);
+    @return scale-color($color, $alpha: -20%);  // Webdoo: -30% in Odoo, too faint for WCAG AA on tinted backgrounds
 }
 
 // This placeholder regroups the rules that will apply on all elements with a

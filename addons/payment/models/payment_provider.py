@@ -99,7 +99,7 @@ class PaymentProvider(models.Model):
     )
     support_refund = fields.Selection(
         string="Refund",
-        help="Refund is a feature allowing to refund customers directly from the payment in Odoo.",
+        help="Refund is a feature allowing to refund customers directly from the payment in Webdoo.",
         selection=[
             ("none", "Unsupported"),
             ("full_only", "Full Only"),
@@ -124,7 +124,7 @@ class PaymentProvider(models.Model):
     )
     capture_manually = fields.Boolean(
         string="Capture Amount Manually",
-        help="Capture the amount from Odoo, when the delivery is completed. Use this if you want to"
+        help="Capture the amount from Webdoo, when the delivery is completed. Use this if you want to"
         " charge your customers cards only when you are sure you can ship the goods to them.",
     )
     company_id = fields.Many2one(

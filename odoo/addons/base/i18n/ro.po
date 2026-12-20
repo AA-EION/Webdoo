@@ -21,7 +21,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-06 17:49+0000\n"
-"PO-Revision-Date: 2026-12-05 18:33+0000\n"
+"PO-Revision-Date: 2026-12-08 11:25+0000\n"
 "Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-20/base/"
 "ro/>\n"
@@ -73,11 +73,11 @@ msgstr ""
 #: model:ir.module.module,description:base.module_base
 msgid ""
 "\n"
-"The kernel of Odoo, needed for all installation.\n"
+"The kernel of Webdoo, needed for all installation.\n"
 "===================================================\n"
 msgstr ""
 "\n"
-"Nucleul Odoo, necesar pentru toată instalarea.\n"
+"Nucleul Webdoo, necesar pentru toată instalarea.\n"
 "===================================================\n"
 
 #. module: base
@@ -366,8 +366,8 @@ msgstr "- domain ="
 #: code:addons/base/models/ir_ui_view.py:0
 msgid "- element “%(node)s” is shown in the view for groups: %(groups)s"
 msgstr ""
-"- elementul “%(node)s” este afișat în vizualizare pentru grupurile: %"
-"(groups)s"
+"- elementul “%(node)s” este afișat în vizualizare pentru grupurile: %(groups)"
+"s"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.report_irmodeloverview
@@ -718,7 +718,7 @@ msgid ""
 "icon=\"key\" title=\"Login\" invisible=\"login == email\"/>"
 msgstr ""
 "<i class=\"oi oi-filled d-none d-md-block\" data-icon=\"mail\" "
-"title=\"Autentificare / Email\" invisible=\"login != email\"/>\n"
+"title=\"Autentificare / E-mail\" invisible=\"login != email\"/>\n"
 "                                    <i class=\"oi d-none d-md-block\" data-"
 "icon=\"key\" title=\"Autentificare\" invisible=\"login == email\"/>"
 
@@ -922,9 +922,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.res_lang_form
 msgid "<span class=\"o_stat_text\">Activate and Translate</span>"
-msgstr ""
-"<span class=\"o_form_label\">Vă recomandăm să reîncărcați fila meniului "
-"pentru a afișa noile meniuri (Ctrl+T, apoi Ctrl+R).\"</span>"
+msgstr "<span class=\"o_stat_text\">Activează și traduce</span>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -1108,8 +1106,8 @@ msgid ""
 "                                </span>"
 msgstr ""
 "<span invisible=\"update_field_id != False or evaluation_type != 'value'\" "
-"class=\"o_actions_server_set_a_value text-muted\">Setați o valoare...</"
-"span>\n"
+"class=\"o_actions_server_set_a_value text-muted\">Setați o valoare...</span>"
+"\n"
 "                                <span invisible=\"evaluation_type != "
 "'equation'\">\n"
 "la această expresie Python:\n"
@@ -6584,10 +6582,10 @@ msgstr "Creați o Industrie"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_res_company_form
 msgid ""
-"Create and manage the companies that will be managed by Odoo from here. "
+"Create and manage the companies that will be managed by Webdoo from here. "
 "Shops or subsidiaries can be created and maintained from here."
 msgstr ""
-"De aici puteți crea și gestiona companiile administrate în Odoo, precum și "
+"De aici puteți crea și gestiona companiile administrate în Webdoo, precum și "
 "magazine sau filiale."
 
 #. module: base
@@ -7513,8 +7511,8 @@ msgid ""
 "Demo data should only be used on test databases!\n"
 "                             Once they are loaded, they cannot be removed!"
 msgstr ""
-"Datele demo trebuie folosite numai în bazele de date de testare! Odată ce "
-"sunt încărcate, nu pot fi îndepărtate!"
+"Datele demonstrative trebuie folosite numai în bazele de date de testare!\n"
+"                             După ce sunt încărcate, nu pot fi șterse!"
 
 #. module: base
 #: model:ir.model,name:base.model_ir_demo_failure
@@ -7847,8 +7845,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
 msgid "Display an option on related documents to print this report"
-msgstr ""
-"Afișează o opțiune pe documentele aferente pentru a tipări acest raport"
+msgstr "Afișează o opțiune pe documentele aferente pentru a tipări acest raport"
 
 #. module: base
 #. odoo-python
@@ -7994,8 +7991,8 @@ msgid ""
 "Domain on non-relational field \"%(name)s\" makes no sense (domain:%"
 "(domain)s)"
 msgstr ""
-"Domeniul pe câmpul non-relațional \"%(name)s\" nu are sens (domeniu:%"
-"(domain)s)"
+"Domeniul pe câmpul non-relațional \"%(name)s\" nu are sens (domeniu:%(domain)"
+"s)"
 
 #. module: base
 #: model:res.country,name:base.dm
@@ -9765,9 +9762,9 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 msgid ""
-"For more details about translating Odoo in your language, please refer to the"
+"For more details about translating Webdoo in your language, please refer to the"
 msgstr ""
-"Pentru mai multe detalii despre traducerea Odoo în limba dvs., vă rugăm să "
+"Pentru mai multe detalii despre traducerea Webdoo în limba dvs., vă rugăm să "
 "consultați"
 
 #. module: base
@@ -9843,7 +9840,7 @@ msgstr "Format"
 #: model:ir.model.fields,help:base.field_res_partner__email_formatted
 #: model:ir.model.fields,help:base.field_res_users__email_formatted
 msgid "Format email address \"Name <email@domain>\""
-msgstr "Format adresă de email \"Name <email@domain>\""
+msgstr "Formatul adresei de e-mail „Name <email@domain>”"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner__email_formatted
@@ -11076,11 +11073,11 @@ msgstr ""
 #: model:ir.model.fields,help:base.field_ir_ui_menu__group_ids
 msgid ""
 "If you have groups, the visibility of this menu will be based on these "
-"groups. If this field is empty, Odoo will compute visibility based on the "
+"groups. If this field is empty, Webdoo will compute visibility based on the "
 "related object's read access."
 msgstr ""
 "Dacă selectați grupuri, vizibilitatea acestui meniu va depinde de ele. Dacă "
-"lăsați câmpul necompletat, Odoo va stabili vizibilitatea pe baza drepturilor "
+"lăsați câmpul necompletat, Webdoo va stabili vizibilitatea pe baza drepturilor "
 "de citire asupra obiectului asociat."
 
 #. module: base
@@ -11566,7 +11563,7 @@ msgid ""
 "Invalid %(use)s: “%(expr)s”\n"
 "%(error)s"
 msgstr ""
-"%(use)s invalid: „%(expr)s”\n"
+"%(use)s nevalidă: „%(expr)s”\n"
 "%(error)s"
 
 #. module: base
@@ -11606,7 +11603,7 @@ msgid ""
 "\n"
 " %(error)s"
 msgstr ""
-"Context invalid: „%(expr)s” nu este o expresie Python validă. \n"
+"Context nevalid: „%(expr)s” nu este o expresie Python validă. \n"
 "\n"
 " %(error)s"
 
@@ -11642,7 +11639,7 @@ msgstr "Domeniu nevalid %(domain)s: %(error)s"
 #. odoo-python
 #: code:addons/base/models/ir_default.py:0
 msgid "Invalid field %(model)s.%(field)s"
-msgstr "Câmp invalid %(model)s.%(field)s"
+msgstr "Câmpul %(model)s.%(field)s nu este valid"
 
 #. module: base
 #. odoo-python
@@ -11659,8 +11656,8 @@ msgid ""
 "Invalid inherit mode. Module \"%(module)s\" and template name \"%"
 "(template_name)s\""
 msgstr ""
-"Mod de moștenire invalid. Modul „%(module)s” și nume șablon „%"
-"(template_name)s”"
+"Mod de moștenire invalid. Modul „%(module)s” și nume șablon „%(template_name)"
+"s”"
 
 #. module: base
 #: model:ir.model.constraint,message:base.constraint_ir_ui_view_inheritance_mode
@@ -13082,14 +13079,14 @@ msgstr "Gestionare domenii"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.grant_menu_access
 msgid ""
-"Manage and customize the items available and displayed in your Odoo system "
+"Manage and customize the items available and displayed in your Webdoo system "
 "menu. You can delete an item by clicking on the box at the beginning of each "
 "line and then delete it through the button that appeared. Items can be "
 "assigned to specific groups in order to make them accessible to some users "
 "within the system."
 msgstr ""
 "Gestionați și personalizați elementele disponibile în meniul sistemului "
-"Odoo. Pentru a șterge un element, bifați caseta de la începutul rândului și "
+"Webdoo. Pentru a șterge un element, bifați caseta de la începutul rândului și "
 "apoi apăsați butonul care apare. Elementele pot fi atribuite unor grupuri "
 "pentru a le face accesibile anumitor utilizatori ai sistemului."
 
@@ -13991,11 +13988,11 @@ msgstr "Nicaragua"
 #: model_terms:res.partner,website_description:base.res_partner_address_16
 msgid ""
 "Nicole is <b>author of several books</b>, including Amazon best seller\n"
-"                \"How Azure and Odoo will change the business world!\"."
+"                \"How Azure and Webdoo will change the business world!\"."
 msgstr ""
 "Nicole este <b>autoarea mai multor cărți</b>, printre care bestsellerul "
 "Amazon\n"
-"                „How Azure and Odoo will change the business world!”."
+"                „How Azure and Webdoo will change the business world!”."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_16
@@ -14005,7 +14002,7 @@ msgid ""
 "                first company at 30 years old and manage to grow Azure "
 "Interior\n"
 "                from 1 to 55 employees mostly by reselling services on\n"
-"                Odoo."
+"                Webdoo."
 msgstr ""
 "Nicole lucrează în sectorul IT <b>de 20 de ani</b>. Ea\n"
 "                dezvoltă software care ajută la crearea de site-uri web.  Și-"
@@ -14014,7 +14011,7 @@ msgstr ""
 "Interior\n"
 "                de la 1 la 55 de angajați, în principal prin revânzarea de "
 "servicii\n"
-"                Odoo."
+"                Webdoo."
 
 #. module: base
 #: model:res.country,name:base.ne
@@ -14104,9 +14101,9 @@ msgid ""
 "(field)s' and the following error was encountered when we attempted to "
 "create one: %(error_message)s"
 msgstr ""
-"Nu s-a găsit nicio înregistrare de potrivire pentru %(field_type)s '%"
-"(value)s' în câmpul '%%(field)s' și a apărut următoarea eroare când am "
-"încercat să creăm una: %(error_message)s"
+"Nu s-a găsit nicio înregistrare de potrivire pentru %(field_type)s '%(value)"
+"s' în câmpul '%%(field)s' și a apărut următoarea eroare când am încercat să "
+"creăm una: %(error_message)s"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.open_module_tree
@@ -14270,10 +14267,10 @@ msgstr "Notă: formatul așteptat este %(expected_format)s"
 #: code:addons/base/models/ir_access.py:0
 msgid ""
 "Note: this might be a multi-company issue. Switching company may help - in "
-"Odoo, not in real life!"
+"Webdoo, not in real life!"
 msgstr ""
 "Notă: aceasta ar putea fi o problemă multi-companie. Schimbarea companiei "
-"poate ajuta - în Odoo, nu în viața reală!"
+"poate ajuta - în Webdoo, nu în viața reală!"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_groups__comment
@@ -14385,31 +14382,31 @@ msgstr "Odoo Proprietary License v1.0"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
-msgid "Odoo helps you easily track all activities related to a customer."
+msgid "Webdoo helps you easily track all activities related to a customer."
 msgstr ""
-"Odoo vă ajută să urmăriți cu ușurință toate activitățile legate de un client."
+"Webdoo vă ajută să urmăriți cu ușurință toate activitățile legate de un client."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
-msgid "Odoo helps you easily track all activities related to a vendor."
+msgid "Webdoo helps you easily track all activities related to a vendor."
 msgstr ""
-"Odoo vă ajută să urmăriți cu ușurință toate activitățile legate de un "
+"Webdoo vă ajută să urmăriți cu ușurință toate activitățile legate de un "
 "furnizor."
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_form
-msgid "Odoo helps you track all activities related to your contacts."
-msgstr "Odoo vă ajută să urmăriți toate activitățile legate de contactele dvs."
+msgid "Webdoo helps you track all activities related to your contacts."
+msgstr "Webdoo vă ajută să urmăriți toate activitățile legate de contactele dvs."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing a scheduled action.\n"
+"Webdoo is currently processing a scheduled action.\n"
 "Module operations are not possible at this time, please try again later or "
 "contact your system administrator."
 msgstr ""
-"Odoo procesează în prezent o acțiune programată.\n"
+"Webdoo procesează în prezent o acțiune programată.\n"
 " Operațiunile modulului nu sunt posibile în acest moment, vă rugăm să "
 "încercați din nou mai târziu sau să contactați administratorul de sistem."
 
@@ -14417,10 +14414,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_module.py:0
 msgid ""
-"Odoo is currently processing another module operation.\n"
+"Webdoo is currently processing another module operation.\n"
 "Please try again later or contact your system administrator."
 msgstr ""
-"Odoo procesează în prezent o altă operațiune a modulului.\n"
+"Webdoo procesează în prezent o altă operațiune a modulului.\n"
 "Vă rugăm să încercați din nou mai târziu sau să contactați administratorul "
 "de sistem."
 
@@ -14428,25 +14425,25 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
 msgid ""
-"Odoo is unable to merge the generated PDFs because of %(num_errors)s "
+"Webdoo is unable to merge the generated PDFs because of %(num_errors)s "
 "corrupted file(s)"
 msgstr ""
-"Odoo nu poate îmbina fișierele PDF generate, deoarece a găsit fișiere "
+"Webdoo nu poate îmbina fișierele PDF generate, deoarece a găsit fișiere "
 "deteriorate (%(num_errors)s)"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions_report.py:0
-msgid "Odoo is unable to merge the generated PDFs."
-msgstr "Odoo nu poate îmbina fișierele PDF generate."
+msgid "Webdoo is unable to merge the generated PDFs."
+msgstr "Webdoo nu poate îmbina fișierele PDF generate."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_sequence__padding
 msgid ""
-"Odoo will automatically adds some '0' on the left of the 'Next Number' to "
+"Webdoo will automatically adds some '0' on the left of the 'Next Number' to "
 "get the required padding size."
 msgstr ""
-"Odoo va adăuga automat unele \"0\"-uri în partea stângă a \"Numărului "
+"Webdoo va adăuga automat unele \"0\"-uri în partea stângă a \"Numărului "
 "Următor 'pentru a obține lungimea cerută."
 
 #. module: base
@@ -14555,15 +14552,15 @@ msgstr ""
 "Se aplică numai dacă această vizualizare moștenește o altă vizualizare "
 "(inherit_id nu este False/Null).\n"
 "\n"
-"* dacă este o extensie (implicit), atunci când se solicită această "
-"vizualizare, se caută cea mai apropiată vizualizare primară (prin inherit_id)"
-", apoi se aplică toate vizualizările care o moștenesc și au același model ca "
-"această vizualizare\n"
-"* dacă este primară, se rezolvă complet cea mai apropiată vizualizare "
-"primară (chiar dacă folosește un model diferit de cel al acestei vizualizări)"
-", apoi se aplică specificațiile de moștenire ale acestei vizualizări "
-"(<xpath/>), iar rezultatul este folosit ca și cum ar fi arhitectura reală a "
-"acestei vizualizări\n"
+"* dacă este o extensie (implicit) și se solicită această vizualizare, se "
+"caută cea mai apropiată vizualizare principală\n"
+"(prin inherit_id), apoi se caută toate vizualizările care o moștenesc\n"
+"și folosesc același model ca această vizualizare\n"
+"* dacă este o vizualizare principală, se rezolvă complet cea mai apropiată "
+"vizualizare principală\n"
+"(chiar dacă folosește un alt model), apoi se aplică regulile de moștenire\n"
+"ale acestei vizualizări (<xpath/>)\n"
+"și rezultatul este folosit ca arhitectura efectivă a acestei vizualizări.\n"
 
 #. module: base
 #. odoo-python
@@ -15601,8 +15598,8 @@ msgid ""
 "Please configure an email on the current user to simulate sending an email "
 "message via this outgoing server"
 msgstr ""
-"Vă rugăm să configurați un e-mail pe utilizatorul actual pentru a simula "
-"trimiterea unui mesaj de e-mail prin intermediul acestui server de ieșire"
+"Vă rugăm să configurați o adresă de e-mail pentru utilizatorul curent, ca să "
+"puteți simula trimiterea unui mesaj prin acest server de ieșire"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.demo_force_install_form
@@ -15649,11 +15646,11 @@ msgstr "Utilizatori Portal"
 msgid ""
 "Portal members have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups."
+"                They usually do not belong to the usual Webdoo groups."
 msgstr ""
 "Membrii portalului au drepturi de acces specifice (de exemplu, reguli de "
 "înregistrare și meniuri restricționate).\n"
-"                De obicei, aceștia nu fac parte din grupurile standard Odoo."
+"                De obicei, aceștia nu fac parte din grupurile standard Webdoo."
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__report_paperformat__orientation__portrait
@@ -15964,12 +15961,12 @@ msgstr "Utilizator public"
 msgid ""
 "Public users have specific access rights (such as record rules and "
 "restricted menus).\n"
-"                They usually do not belong to the usual Odoo groups.\n"
+"                They usually do not belong to the usual Webdoo groups.\n"
 "                This makes group restrictions more convenient."
 msgstr ""
 "Utilizatorii publici au drepturi de acces specifice (cum ar fi reguli de "
 "înregistrare și meniuri restricționate).\n"
-"                De obicei, nu aparțin grupurilor Odoo obișnuite.\n"
+"                De obicei, nu aparțin grupurilor Webdoo obișnuite.\n"
 "                Acest lucru face restricțiile de grup mai convenabile."
 
 #. module: base
@@ -16964,8 +16961,7 @@ msgstr "Port SMTP"
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_mail_server__smtp_port
 msgid "SMTP Port. Usually 465 for SSL, and 25 or 587 for other cases."
-msgstr ""
-"Port SMTP. De obicei 465 pentru SSL, și 25 sau 587 în celelalte cazuri."
+msgstr "Port SMTP. De obicei 465 pentru SSL, și 25 sau 587 în celelalte cazuri."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_mail_server__smtp_host
@@ -17359,8 +17355,7 @@ msgstr "Eticheta de căutare poate conține un singur panou de căutare"
 #. odoo-python
 #: code:addons/base/models/ir_ui_view.py:0
 msgid "Searchpanel item with select multi cannot have a domain."
-msgstr ""
-"Elementul panoului de căutare cu select multi nu poate avea un domeniu."
+msgstr "Elementul panoului de căutare cu select multi nu poate avea un domeniu."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_company__secondary_color
@@ -17416,13 +17411,13 @@ msgid ""
 "Select the list of fields used to search for\n"
 "                            duplicated records. If you select several "
 "fields,\n"
-"                            Odoo will propose you to merge only those "
+"                            Webdoo will propose you to merge only those "
 "having\n"
 "                            all these fields in common. (not one of the "
 "fields)."
 msgstr ""
 "Selectați lista de câmpuri utilizate pentru a căuta înregistrări duplicate.\n"
-"                            Dacă selectați mai multe câmpuri, Odoo vă va "
+"                            Dacă selectați mai multe câmpuri, Webdoo vă va "
 "propune\n"
 "                            să le combinați doar pe acelea care au toate "
 "aceste\n"
@@ -18819,8 +18814,9 @@ msgid ""
 "Where B = National bank code, S = Branch code, C = Account No, k = Check "
 "digit"
 msgstr ""
-"IBAN-ul nu pare să fi corect. Trebuie să introduceți ceva de genul %s Unde B "
-"= Codul de banca, S = Cod domeniu, C= Număr cont, k = sumă control"
+"IBAN-ul nu pare corect. Ar fi trebuit să introduceți o valoare de forma %s\n"
+"Unde B = codul bancar național, S = codul sucursalei, C = numărul contului, "
+"k = cifra de control"
 
 #. module: base
 #. odoo-python
@@ -18958,11 +18954,9 @@ msgstr "Numele companiei trebuie să fie unic!"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
 msgid ""
-"The configuration wizards are used to help you configure a new instance of "
-"Odoo. They are launched during the installation of new modules, but you can "
-"choose to restart some wizards manually from this menu."
+"The configuration wizards are used to help you configure a new instance of Webdoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu."
 msgstr ""
-"Asistenții de configurare vă ajută să configurați o instanță Odoo nouă. "
+"Asistenții de configurare vă ajută să configurați o instanță Webdoo nouă. "
 "Aceștia sunt lansați la instalarea modulelor noi, dar îi puteți reporni "
 "manual din acest meniu."
 
@@ -19042,9 +19036,12 @@ msgid ""
 "to each record with a dictionary-like\n"
 "                                                assignment."
 msgstr ""
-"Câmpul <strong>Compute</strong> conține codul Python pentru calculul valorii "
-"câmpului dintr-un set de înregistrări. Valoarea câmpului trebuie să fie "
-"atribuită fiecărei înregistrări cu o atribuire asemănătoare unui dicționar."
+"Câmpul <strong>Compute</strong> conține cod Python pentru\n"
+"                                                calcularea valorii câmpului "
+"pentru un set de înregistrări. Valoarea\n"
+"                                                câmpului trebuie atribuită "
+"fiecărei înregistrări printr-o\n"
+"                                                atribuire de tip dicționar."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_fields_form
@@ -19056,9 +19053,12 @@ msgid ""
 "record with a dictionary-like\n"
 "                                    assignment."
 msgstr ""
-"Câmpul <strong>Compute</strong> conține codul Python pentru calculul valorii "
-"câmpului dintr-un set de înregistrări. Valoarea câmpului trebuie să fie "
-"atribuită fiecărei înregistrări cu o atribuire asemănătoare unui dicționar."
+"Câmpul <strong>Compute</strong> conține cod Python pentru\n"
+"                                    calcularea valorii câmpului pentru un "
+"set de înregistrări. Valoarea\n"
+"                                    câmpului trebuie atribuită fiecărei "
+"înregistrări printr-o\n"
+"                                    atribuire de tip dicționar."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_form
@@ -20005,9 +20005,8 @@ msgid ""
 "remaining=task_remaining_count)</code>"
 msgstr ""
 "Pentru a notifica progresul pentru apelul CRON și a reiniția un apel dacă "
-"mai sunt sarcini rămase, folosiți "
-"<code>env['ir.cron']._notify_progress(done=task_done_count, "
-"remaining=task_remaining_count)</code>"
+"mai sunt sarcini rămase, folosiți <code>env['ir.cron']._notify_progress"
+"(done=task_done_count, remaining=task_remaining_count)</code>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -20337,20 +20336,20 @@ msgid ""
 "- 'Multi Actions': define an action that triggers several other server "
 "actions\n"
 msgstr ""
-"Tipul acțiunii de server. Sunt disponibile următoarele tipuri:\n"
-"- „Actualizare înregistrare”: actualizează valorile unei înregistrări\n"
-"- „Creare activitate”: creează o activitate (Discuss)\n"
-"- „Trimitere e-mail”: publică un mesaj, o notă sau trimite un e-mail "
-"(Discuss)\n"
-"- „Trimitere SMS”: trimite SMS-uri și le înregistrează în documente (SMS); - "
-"„Adăugare/eliminare urmăritori”: adaugă sau elimină urmăritori de la o "
-"înregistrare (Discuss)\n"
-"- „Creare înregistrare”: creează o înregistrare nouă cu valori noi\n"
-"- „Executare cod”: execută un bloc de cod Python\n"
-"- „Trimitere notificare webhook”: trimite o solicitare POST către un sistem "
-"extern (webhook)\n"
-"- „Acțiuni multiple”: definește o acțiune care declanșează mai multe acțiuni "
-"de server\n"
+"Tipul acțiunii de server. Sunt disponibile următoarele valori:\n"
+"- „Actualizează o înregistrare”: actualizează valorile unei înregistrări\n"
+"- „Creează activitate”: creează o activitate (Discuții)\n"
+"- „Trimite e-mail”: publică un mesaj sau o notă ori trimite un e-mail "
+"(Discuții)\n"
+"- „Trimite SMS”: trimite SMS-uri și le înregistrează în documente (SMS) – „"
+"Adaugă/elimină urmăritori”: adaugă sau elimină urmăritori dintr-o "
+"înregistrare (Discuții)\n"
+"- „Creează înregistrare”: creează o înregistrare cu valori noi\n"
+"- „Execută cod”: execută un bloc de cod Python\n"
+"- „Trimite notificare webhook”: trimite o solicitare POST către un sistem "
+"extern (Webhook)\n"
+"- „Acțiuni multiple”: definește o acțiune care declanșează mai multe alte "
+"acțiuni de server\n"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_model_constraint__type
@@ -20415,7 +20414,7 @@ msgstr "Atașamentul URL (%s) nu ar trebui migrat local."
 #: model:ir.model.fields,help:base.field_ir_actions_server__webhook_url
 #: model:ir.model.fields,help:base.field_ir_cron__webhook_url
 msgid "URL to send the POST request to."
-msgstr "URL la care se trimite cererea POST."
+msgstr "URL-ul la care se trimite cererea POST."
 
 #. module: base
 #: model:res.country,name:base.um
@@ -20719,8 +20718,8 @@ msgstr ""
 #: code:addons/base/models/ir_ui_view.py:0
 msgid "Unsearchable field “%(field)s” in path “%(field_path)s” in %(use)s)"
 msgstr ""
-"Câmp imposibil de căutat \"%(field)s\" în calea \"%(field_path)s\" din %"
-"(use)s)"
+"Câmp imposibil de căutat \"%(field)s\" în calea \"%(field_path)s\" din %(use)"
+"s)"
 
 #. module: base
 #. odoo-python
@@ -21380,10 +21379,10 @@ msgstr "Vizualizări"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_ui_view
 msgid ""
-"Views allows you to personalize each view of Odoo. You can add new fields, "
+"Views allows you to personalize each view of Webdoo. You can add new fields, "
 "move fields, rename them or delete the ones that you do not need."
 msgstr ""
-"Vizualizările vă permit să personalizați fiecare vizualizare Odoo. Puteți "
+"Vizualizările vă permit să personalizați fiecare vizualizare Webdoo. Puteți "
 "adăuga câmpuri noi, le puteți muta sau redenumi și le puteți șterge pe cele "
 "de care nu aveți nevoie."
 
@@ -21952,10 +21951,10 @@ msgstr ""
 #: code:addons/base/models/res_users.py:0
 msgid ""
 "You can not remove the admin user as it is used internally for resources "
-"created by Odoo (updates, module installation, ...)"
+"created by Webdoo (updates, module installation, ...)"
 msgstr ""
 "Nu puteți elimina utilizatorul administrator, deoarece este utilizat intern "
-"pentru resursele create de Odoo (actualizări, instalarea modulului, ...)"
+"pentru resursele create de Webdoo (actualizări, instalarea modulului, ...)"
 
 #. module: base
 #. odoo-python
@@ -22019,10 +22018,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_lang.py:0
 msgid ""
-"You cannot archive the language in which Odoo was setup as it is used by "
+"You cannot archive the language in which Webdoo was setup as it is used by "
 "automated processes."
 msgstr ""
-"Nu puteți arhiva limba în care a fost configurat Odoo, deoarece este "
+"Nu puteți arhiva limba în care a fost configurat Webdoo, deoarece este "
 "folosită de procese automate."
 
 #. module: base
@@ -22619,7 +22618,7 @@ msgstr "e.g. https://maker.ifttt.com/use/..."
 #: model_terms:ir.ui.view,arch_db:base.view_company_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_address_form
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
-msgid "e.g. https://www.odoo.com"
+msgid "e.g. https://www.example.com"
 msgstr "e.g. https://www.odoo.com"
 
 #. module: base

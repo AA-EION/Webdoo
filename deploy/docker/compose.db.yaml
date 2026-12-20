@@ -1,0 +1,34 @@
+# Postgres propio de la instancia (por defecto). Nunca se usa el del servidor:
+# este contenedor solo está en la red interna y no publica puertos.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: webdoo-${WEBDOO_INSTANCE}-db
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      webdoo.instance: ${WEBDOO_INSTANCE}
+      webdoo.role: db
+    entrypoint: ["/webdoo/postgres-autotune.sh"]
+    environment:
+      POSTGRES_USER: ${DB_USER:-webdoo}
+      POSTGRES_DB: ${DB_NAME:-webdoo}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    shm_size: 256m
+    mem_limit: ${POSTGRES_MEMORY:-1g}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-autotune.sh:/webdoo/postgres-autotune.sh:ro
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-webdoo} -d ${DB_NAME:-webdoo}"]
+      interval: 10s
+      retries: 10
+
+  web:
+    depends_on:
+      db: {condition: service_healthy}
+
+volumes:
+  pgdata: {name: "webdoo_${WEBDOO_INSTANCE_ID}_pgdata"}

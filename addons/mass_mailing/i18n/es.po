@@ -21,8 +21,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-06 17:38+0000\n"
-"PO-Revision-Date: 2026-12-01 09:15+0000\n"
-"Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
+"PO-Revision-Date: 2026-12-07 00:34+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-20/"
 "mass_mailing/es/>\n"
 "Language: es\n"
@@ -100,8 +100,8 @@ msgid ""
 "\"This company transformed our business. Their solutions are innovative and "
 "reliable\""
 msgstr ""
-"«Esta empresa transformó la nuestra. Sus soluciones son innovadoras y "
-"fiables»"
+"«Esta empresa transformó la nuestra. Sus soluciones son innovadoras y fiables"
+"»"
 
 #. module: mass_mailing
 #. odoo-javascript
@@ -3565,8 +3565,8 @@ msgstr "Intégralo con tus aplicaciones favoritas."
 #. module: mass_mailing
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/snippets/mass_mailing_text_snippets.xml:0
-msgid "Interactive Odoo demo"
-msgstr "Demostración interactiva de Odoo"
+msgid "Interactive Webdoo demo"
+msgstr "Demostración interactiva de Webdoo"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_invalid
@@ -4414,8 +4414,8 @@ msgid ""
 "\">Customer Service</span>"
 msgstr ""
 "Michael Fletcher<br/>\n"
-"                   <span style=\"font-size: 12px; font-weight: bolder;"
-"\">Servicio al cliente</span>"
+"                   <span style=\"font-size: 12px; font-weight: bolder;\">"
+"Servicio al cliente</span>"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_missing
@@ -4690,10 +4690,10 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailing_lists
 msgid ""
 "No need to import mailing lists, you can send mailings to contacts saved in "
-"other Odoo apps."
+"other Webdoo apps."
 msgstr ""
 "No hay necesidad de importar las listas de correos, puede enviar correos a "
-"contactos que estén guardados en otras aplicaciones de Odoo."
+"contactos que estén guardados en otras aplicaciones de Webdoo."
 
 #. module: mass_mailing
 #. odoo-javascript
@@ -7112,11 +7112,11 @@ msgstr "Utilizar lista de exclusión"
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__mass_mailing_outgoing_mail_server
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 msgid ""
-"Use a specific mail server in priority. Otherwise Odoo relies on the first "
+"Use a specific mail server in priority. Otherwise Webdoo relies on the first "
 "outgoing mail server available (based on their sequencing) as it does for "
 "normal mails."
 msgstr ""
-"Use un servidor de correo específico con prioridad. De lo contrario, Odoo "
+"Use un servidor de correo específico con prioridad. De lo contrario, Webdoo "
 "depende en el primer servidor de correo de salida disponible (según su "
 "secuencia) como lo hace para los correos normales."
 
@@ -7175,8 +7175,8 @@ msgid ""
 "                    From here, you'll be able to overview the rate of "
 "replies, clicks, bounces..."
 msgstr ""
-"Utilice este menú para llevar seguimiento de los resultados de sus correos."
-"<br>\n"
+"Utilice este menú para llevar seguimiento de los resultados de sus "
+"correos.<br>\n"
 "                    Desde aquí podrá consultar la tasa de respuestas, clics, "
 "rebote..."
 
@@ -7497,8 +7497,7 @@ msgstr "Ya no forma parte de nuestra lista de correo."
 #. odoo-python
 #: code:addons/mass_mailing/controllers/main.py:0
 msgid "You are no longer part of our services and will not be contacted again."
-msgstr ""
-"Ya no forma parte de nuestros servicios y no lo volveremos a contactar."
+msgstr "Ya no forma parte de nuestros servicios y no lo volveremos a contactar."
 
 #. module: mass_mailing
 #. odoo-python
@@ -7559,11 +7558,11 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailings_from_campaign
 msgid ""
 "You don't need to import your mailing lists, you can easily\n"
-"                send emails<br> to any contact saved in other Odoo apps."
+"                send emails<br> to any contact saved in other Webdoo apps."
 msgstr ""
 "No necesita importar sus listas de correo, puede fácilmente\n"
 "                 enviar correos electrónicos<br> a cualquier contacto "
-"guardado en otras aplicaciones de Odoo."
+"guardado en otras aplicaciones de Webdoo."
 
 #. module: mass_mailing
 #. odoo-python

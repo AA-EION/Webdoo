@@ -11,7 +11,7 @@
             </field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
-                    Buy Odoo Enterprise now to get more providers.
+                    Install a delivery module to get more providers.
                 </p>
             </field>
         </record>

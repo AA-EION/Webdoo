@@ -29,7 +29,7 @@ from odoo.addons.website.tools import (
     text_from_html,
 )
 from odoo.addons.portal.controllers.portal import pager
-from odoo.addons.iap.tools import iap_tools
+from odoo.tools import webdoo_rpc as iap_tools  # Webdoo: sin depender de iap
 from odoo.exceptions import AccessError, MissingError, UserError, ValidationError
 from odoo.fields import Domain
 from odoo.http import request

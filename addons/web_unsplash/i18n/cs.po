@@ -81,11 +81,11 @@ msgstr ""
 #: model:ir.module.module,description:base.module_web_unsplash
 msgid ""
 "Explore the free high-resolution image library of Unsplash.com and find "
-"images to use in Odoo. An Unsplash search bar is added to the image library "
+"images to use in Webdoo. An Unsplash search bar is added to the image library "
 "modal."
 msgstr ""
 "Prozkoumejte bezplatnou knihovnu obrázků ve vysokém rozlišení společnosti "
-"Unsplash.com a najděte snímky, které lze použít v aplikaci Odoo. Do modu "
+"Unsplash.com a najděte snímky, které lze použít v aplikaci Webdoo. Do modu "
 "knihovny obrázků je přidána vyhledávací lišta Unsplash."
 
 #. module: web_unsplash

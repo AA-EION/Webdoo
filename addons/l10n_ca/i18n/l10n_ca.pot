@@ -19,7 +19,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_l10n_ca
 msgid ""
 "\n"
-"This is the module to manage the Canadian accounting chart in Odoo.\n"
+"This is the module to manage the Canadian accounting chart in Webdoo.\n"
 "===========================================================================================\n"
 "\n"
 "Canadian accounting charts and localizations.\n"

@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_webdoo_mcp_tool_system,webdoo.mcp.tool system,webdoo.mcp.tool,base.group_system,r,
+access_webdoo_mcp_policy_system,webdoo.mcp.policy system,webdoo.mcp.policy,base.group_system,crud,
+access_webdoo_mcp_oauth_client_system,webdoo.mcp.oauth.client system,webdoo.mcp.oauth.client,base.group_system,crud,
+access_webdoo_mcp_token_system,webdoo.mcp.token system,webdoo.mcp.token,base.group_system,rud,
+access_webdoo_mcp_call_system,webdoo.mcp.call system,webdoo.mcp.call,base.group_system,r,

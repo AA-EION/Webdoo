@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="robots" inherit_id="website.robots" name="AI crawlers in robots.txt">
+        <xpath expr="//t[@id='robots_module_rules']" position="after"><t t-out="website._webdoo_aeo_robots_rules()"/></xpath>
+    </template>
+
+    <!-- Tell AI assistants where the Markdown version of a page is -->
+    <template id="layout" inherit_id="website.layout" name="Markdown version of pages">
+        <xpath expr="//script[@type='application/ld+json']" position="after">
+            <t t-if="website.webdoo_aeo_markdown and main_object and main_object._name == 'website.page' and main_object.sudo().website_indexed">
+                <link rel="alternate" type="text/markdown"
+                      t-att-href="'/index.md' if main_object.url == '/' else main_object.url.rstrip('/') + '.md'"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

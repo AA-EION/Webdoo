@@ -628,7 +628,7 @@ class IrModuleModule(models.Model):
             self.env.cr.execute("LOCK ir_module_module IN EXCLUSIVE MODE")
         except psycopg2.OperationalError:
             self.env.cr.rollback()
-            raise UserError(_("Odoo is currently processing another module operation.\n"
+            raise UserError(_("Webdoo is currently processing another module operation.\n"
                                "Please try again later or contact your system administrator."))
 
         try:
@@ -638,7 +638,7 @@ class IrModuleModule(models.Model):
             self.env.cr.execute("SELECT FROM ir_cron FOR UPDATE")
         except psycopg2.OperationalError:
             self.env.cr.rollback()
-            raise UserError(_("Odoo is currently processing a scheduled action.\n"
+            raise UserError(_("Webdoo is currently processing a scheduled action.\n"
                               "Module operations are not possible at this time, "
                               "please try again later or contact your system administrator."))
         function(self)

@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_backend",
+ "version": "20.0.1.0.0",
+ "models": {
+  "discuss.channel": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "discuss.channel.member": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "ir.module.module": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "publisher_warranty.contract": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "res.config.settings": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": true
+  },
+  "webdoo.dashboard": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "website": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "webdoo_backend.action_webdoo_dashboard": {
+   "model": "ir.actions.client",
+   "noupdate": false
+  },
+  "webdoo_backend.menu_webdoo_dashboard": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_backend.theme_view_search_origin": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

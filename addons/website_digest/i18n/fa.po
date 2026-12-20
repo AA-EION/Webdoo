@@ -1,0 +1,177 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * website_digest
+#
+# Translators:
+# Sahar Daraye <sahar.daraye.1369@gmail.com>, 2023
+# M.Hossein S.Farvashani <Farvashani@gmail.com>, 2023
+# Maziar Niaki <maziarmn@gmail.com>, 2023
+# سید محمد آذربرا <mohammadazarbara98@gmail.com>, 2023
+# Zahed Alfak <tamass4116@gmail.com>, 2023
+# ghasem yaghoubi <y.ghasem@gmail.com>, 2023
+# Faraz Sadri Alamdari <ifarazir@gmail.com>, 2023
+# Hamid Darabi, 2023
+# Arash Tarighati <arash.tgi@gmail.com>, 2023
+# Farid Hariri <fhari1234@gmail.com>, 2023
+# Mohsen Mohammadi <iammohsen.123@gmail.com>, 2023
+# Mostafa Barmshory <mostafa.barmshory@gmail.com>, 2023
+# Ali Reza Feizi Derakhshi, 2023
+# fardin mardani, 2023
+# Hamed Mohammadi <hamed@dehongi.com>, 2023
+# Martin Trigaux, 2023
+# Hanna Kheradroosta, 2023
+# Mohammad Tahmasebi <hit.tah75@gmail.com>, 2023
+# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Odoo Translation Bot <c3p@odoo.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 17:39+0000\n"
+"PO-Revision-Date: 2026-12-12 16:36+0000\n"
+"Last-Translator: mohammad saeedian <saeedian.moh@gmail.com>\n"
+"Language-Team: Persian <https://translate.odoo.com/projects/odoo-20/website/fa/>\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: website_digest
+#: model:ir.model,name:website_digest.model_digest_digest
+msgid "Digest"
+msgstr "خلاصه گزارش"
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__display_name
+msgid "Display Name"
+msgstr "نام نمایشی"
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__id
+msgid "ID"
+msgstr "شناسه"
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__kpi_website_track_count_value
+msgid "Kpi Website Track Count Value"
+msgstr "مقدار شاخص تعداد ردیابی وب‌سایت"
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__kpi_website_visitor_count_value
+msgid "Kpi Website Visitor Count Value"
+msgstr "مقدار شاخص تعداد بازدیدکنندگان وب‌سایت"
+
+#. module: website_digest
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_0
+msgid ""
+"Monitor your visitors while they are browsing your website. If they have "
+"completed one of your forms, you can call them right away while they are "
+"browsing your website."
+msgstr ""
+
+#. module: website_digest
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_4
+msgid ""
+"More than 90 shapes exist and their colors are picked to match your Theme."
+msgstr ""
+"بیش از ۹۰ شکل وجود دارد و رنگ‌های آن‌ها به گونه‌ای انتخاب شده‌ است که با تم "
+"شما هماهنگ باشد."
+
+#. module: website_digest
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_3
+msgid ""
+"Not only can you search for royalty-free illustrations, their colors are "
+"also converted so that they always fit your Theme."
+msgstr ""
+"نه تنها می‌توانید به جستجوی تصاویر بدون حق امتیاز بپردازید، بلکه رنگ‌های "
+"آنها نیز تبدیل می‌شوند تا همیشه با تم شما هماهنگ باشند."
+
+#. module: website_digest
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_1
+msgid ""
+"Search in the media dialogue when you need photos to illustrate your "
+"website. Webdoo's integration with Unsplash, featuring millions of royalty "
+"free and high quality photos, makes it possible for you to get the perfect "
+"picture, in just a few clicks."
+msgstr ""
+"در گفتگوی رسانه جستجو کنید زمانی که به عکس‌هایی برای به تصویر کشیدن وبسایت "
+"خود نیاز دارید. یکپارچه‌سازی Webdoo با Unsplash، شامل میلیون‌ها عکس رایگان و"
+" با کیفیت بالا، به شما امکان می‌دهد تا تنها با چند کلیک عکس ایده‌آل خود را "
+"پیدا کنید."
+
+#. module: website_digest
+#: model:digest.tip,name:website_digest.digest_tip_website_4
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_4
+msgid "Tip: Add shapes to energize your Website"
+msgstr "نکته: با افزودن اشکال به وب‌سایت خود، آن را پرانرژی کنید"
+
+#. module: website_digest
+#: model:digest.tip,name:website_digest.digest_tip_website_0
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_0
+msgid "Tip: Engage with visitors to convert them into leads"
+msgstr "نکته: با بازدیدکنندگان تعامل کنید تا آن‌ها را به سرنخ تبدیل کنید"
+
+#. module: website_digest
+#: model:digest.tip,name:website_digest.digest_tip_website_2
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_2
+msgid "Tip: Search Engine Optimization (SEO)"
+msgstr "نکته: بهینه‌سازی موتور جستجو (SEO)"
+
+#. module: website_digest
+#: model:digest.tip,name:website_digest.digest_tip_website_3
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_3
+msgid "Tip: Use illustrations to spice up your website"
+msgstr "نکته: از تصاویر برای جذاب‌تر کردن وب‌سایت خود استفاده کنید"
+
+#. module: website_digest
+#: model:digest.tip,name:website_digest.digest_tip_website_1
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_1
+msgid "Tip: Use royalty-free photos"
+msgstr "نکته: از عکس‌های بدون حق امتیاز استفاده کنید"
+
+#. module: website_digest
+#: model_terms:digest.tip,tip_description:website_digest.digest_tip_website_2
+msgid ""
+"To get more visitors, you should target keywords that are often searched in "
+"Google. With the built-in SEO tool, once you define a few keywords, Webdoo "
+"will recommend you the best keywords to target. Then adapt your title and "
+"description accordingly to boost your traffic."
+msgstr ""
+"برای جذب بازدیدکنندگان بیشتر، باید کلمات کلیدی را هدف قرار دهید که اغلب در "
+"گوگل جستجو می‌شوند. با ابزار SEO داخلی، زمانی که چند کلمه کلیدی تعریف کنید، "
+"Webdoo بهترین کلمات کلیدی را برای هدف‌گیری به شما پیشنهاد می‌دهد. سپس عنوان "
+"و توضیحات خود را مطابق با آن برای افزایش ترافیک خود تطبیق دهید."
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__kpi_website_track_count
+msgid "Tracked Page Views"
+msgstr "بازدیدهای ردیابی‌شده صفحه"
+
+#. module: website_digest
+#: model:ir.model.fields,field_description:website_digest.field_digest_digest__kpi_website_visitor_count
+msgid "Visitors"
+msgstr "بازدید کنندگان"
+
+#. module: website_digest
+#: model:ir.module.module,description:base.module_website_digest
+msgid ""
+"Webdoo moves the digest integration out of `website`, so a site does not "
+"need `digest`, `resource` and their data unless both are installed."
+msgstr ""
+
+#. module: website_digest
+#: model_terms:ir.ui.view,arch_db:website_digest.digest_digest_view_form
+msgid "Website"
+msgstr "تارنما"
+
+#. module: website_digest
+#: model:ir.module.module,shortdesc:base.module_website_digest
+msgid "Website Digest"
+msgstr ""
+
+#. module: website_digest
+#: model:ir.module.module,summary:base.module_website_digest
+msgid "Website KPIs (visitors, page views) in the periodic digest emails"
+msgstr ""

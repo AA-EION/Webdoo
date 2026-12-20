@@ -37,7 +37,7 @@ msgstr ""
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_mail_main
-msgid "<span class=\"odoo_link_text\">Odoo</span>"
+msgid "<span class=\"odoo_link_text\">Webdoo</span>"
 msgstr ""
 
 #. module: digest
@@ -488,7 +488,7 @@ msgstr "Tipin təsviri"
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
+msgid "Tip: A calculator in Webdoo"
 msgstr ""
 
 #. module: digest
@@ -525,7 +525,7 @@ msgstr ""
 
 #. module: digest
 #: model:digest.tip,name:digest.digest_tip_digest_2
-msgid "Tip: A calculator in Odoo"
+msgid "Tip: A calculator in Webdoo"
 msgstr ""
 
 #. module: digest
@@ -625,8 +625,8 @@ msgstr ""
 
 #. module: digest
 #: model:digest.digest,name:digest.digest_digest_default
-msgid "Your Odoo Periodic Digest"
-msgstr "Odoo Periyodik Xülasəsi"
+msgid "Your Webdoo Periodic Digest"
+msgstr "Webdoo Periyodik Xülasəsi"
 
 #. module: digest
 #: model_terms:ir.ui.view,arch_db:digest.digest_digest_view_form

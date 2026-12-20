@@ -1,0 +1,310 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_collections",
+ "version": "20.0.1.0.0",
+ "models": {
+  "webdoo.collection": {
+   "fields": {
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "is_published": {
+     "store": false,
+     "type": "boolean"
+    },
+    "item_count": {
+     "store": false,
+     "type": "integer"
+    },
+    "item_ids": {
+     "relation": "webdoo.collection.item",
+     "store": true,
+     "type": "one2many"
+    },
+    "layout": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "translate": true,
+     "type": "char"
+    },
+    "page_id": {
+     "relation": "website.controller.page",
+     "store": true,
+     "type": "many2one"
+    },
+    "sequence": {
+     "store": true,
+     "type": "integer"
+    },
+    "url": {
+     "store": false,
+     "type": "char"
+    },
+    "website_id": {
+     "relation": "website",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "webdoo.collection.item": {
+   "fields": {
+    "can_publish": {
+     "store": false,
+     "type": "boolean"
+    },
+    "collection_id": {
+     "relation": "webdoo.collection",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "content": {
+     "store": true,
+     "translate": true,
+     "type": "html"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "date": {
+     "store": true,
+     "type": "date"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "image_1024": {
+     "store": true,
+     "type": "binary"
+    },
+    "image_128": {
+     "store": true,
+     "type": "binary"
+    },
+    "image_1920": {
+     "store": true,
+     "type": "binary"
+    },
+    "image_256": {
+     "store": true,
+     "type": "binary"
+    },
+    "image_512": {
+     "store": true,
+     "type": "binary"
+    },
+    "is_published": {
+     "store": true,
+     "type": "boolean"
+    },
+    "is_seo_optimized": {
+     "store": true,
+     "type": "boolean"
+    },
+    "link_label": {
+     "store": true,
+     "translate": true,
+     "type": "char"
+    },
+    "link_url": {
+     "store": true,
+     "type": "char"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "translate": true,
+     "type": "char"
+    },
+    "publish_on": {
+     "store": true,
+     "type": "datetime"
+    },
+    "published_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "seo_name": {
+     "store": true,
+     "translate": true,
+     "type": "char"
+    },
+    "sequence": {
+     "store": true,
+     "type": "integer"
+    },
+    "summary": {
+     "store": true,
+     "translate": true,
+     "type": "text"
+    },
+    "tags": {
+     "store": true,
+     "type": "char"
+    },
+    "website_absolute_url": {
+     "store": false,
+     "type": "char"
+    },
+    "website_id": {
+     "relation": "website",
+     "store": true,
+     "type": "many2one"
+    },
+    "website_meta_description": {
+     "store": true,
+     "translate": true,
+     "type": "text"
+    },
+    "website_meta_keywords": {
+     "store": true,
+     "translate": true,
+     "type": "char"
+    },
+    "website_meta_og_img": {
+     "store": true,
+     "type": "char"
+    },
+    "website_meta_title": {
+     "store": true,
+     "translate": true,
+     "type": "char"
+    },
+    "website_published": {
+     "store": false,
+     "type": "boolean"
+    },
+    "website_url": {
+     "store": false,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "webdoo_collections.access_webdoo_collection_designer": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_collections.access_webdoo_collection_item_designer": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_collections.access_webdoo_collection_item_public": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_collections.access_webdoo_collection_public": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_collections.action_webdoo_collection": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_collections.action_webdoo_collection_item": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_collections.item_content": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_collections.listing_content": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_collections.menu_webdoo_collections": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_collections.model_inherit__webdoo_collection_item__image_mixin": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_collections.model_inherit__webdoo_collection_item__website_published_mixin": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_collections.model_inherit__webdoo_collection_item__website_seo_metadata": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_collections.webdoo_collection_item_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_collections.webdoo_collection_item_view_kanban": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_collections.webdoo_collection_item_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_collections.webdoo_collection_item_view_search": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_collections.webdoo_collection_view_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_collections.webdoo_collection_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}
