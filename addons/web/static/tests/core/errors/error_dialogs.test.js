@@ -348,7 +348,7 @@ test("SessionExpiredDialog", async () => {
     expect(".o_dialog").toHaveCount(1);
     expect("header .modal-title").toHaveText("Webdoo Session Expired");
     expect("main p").toHaveText(
-        "Your Odoo session expired. The current page is about to be refreshed."
+        "Your Webdoo session expired. The current page is about to be refreshed."
     );
     expect(".o_dialog footer button").toHaveText("Close");
     await click(".o_dialog footer button");
