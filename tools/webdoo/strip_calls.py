@@ -25,6 +25,7 @@ PATHS = [
     "static/src/discuss/core/public_web/discuss_content_patch.js",
     "static/src/discuss/core/public_web/discuss_content_patch.xml",
     "static/tests/discuss/call",
+    "static/tests/core/common/update_19_4_mobile.test.js",
     "static/tests/discuss/voice_message",
     "static/tests/gif_picker",
     "static/tests/tours/discuss_call_invitation_tour.js",

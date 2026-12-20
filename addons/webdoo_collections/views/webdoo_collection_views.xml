@@ -42,7 +42,7 @@
                         </group>
                         <group>
                             <field name="url" invisible="not page_id" widget="url"/>
-                            <field name="page_id" invisible="1"/>
+                            <field name="page_id" invisible="1"/> <!-- Needed by the conditions of this view -->
                             <field name="website_id" groups="website.group_multi_website"/>
                         </group>
                     </group>

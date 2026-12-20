@@ -30,7 +30,6 @@ import { advanceTime, mockDate } from "@odoo/hoot-mock";
 import {
     Command,
     getService,
-    mockService,
     onRpc,
     serverState,
 } from "@web/../tests/web_test_helpers";
@@ -38,7 +37,6 @@ import {
 import { deserializeDateTime } from "@web/core/l10n/dates";
 import { rpc } from "@web/core/network/rpc";
 import { getOrigin } from "@web/core/utils/urls";
-import { range } from "@web/core/utils/numbers";
 
 describe.current.tags("desktop");
 defineMailModels();
@@ -86,87 +84,6 @@ test("default thread rendering", async () => {
         ".o-mail-MessagingMenuItem:has(.o-mail-NotificationItem.o-active):has(:text('Demo'))"
     );
     await contains(".o-mail-Thread:has(:text('Demo'))");
-});
-
-test("sidebar: can open chat actions", async () => {
-    const pyEnv = await startServer();
-    const partnerId = pyEnv["res.partner"].create({ name: "Demo" });
-    pyEnv["discuss.channel"].create({
-        channel_member_ids: [
-            Command.create({ partner_id: serverState.partnerId, channel_role: "owner" }),
-            Command.create({ partner_id: partnerId }),
-        ],
-        channel_type: "chat",
-    });
-    await start();
-    await openDiscuss();
-    await contains(".o-mail-MessagingMenuItem");
-    await contains(".o-mail-MessagingMenuItem:has(:text('Demo'))");
-    await contains(".o-mail-MessagingMenuItem img[alt='Thread Image']");
-    await click("[title='Chat Actions']");
-    await waitFor(".o-dropdown-item:count(8)", { timeout: 3000 });
-    await waitFor(".o-mail-ActionList-group:count(4)");
-    const group = range(0, 4).map((i) => `.o-mail-ActionList-group:eq(${i})`);
-    await waitFor(`${group[0]} .o-dropdown-item:count(2)`);
-    await waitFor(`${group[0]} .o-dropdown-item:eq(0):text('Start Video Call')`);
-    await waitFor(`${group[0]} .o-dropdown-item:eq(1):text('Start Call')`);
-    await waitFor(`${group[1]} .o-dropdown-item:count(2)`);
-    await waitFor(`${group[1]} .o-dropdown-item:eq(0):text('Invite People')`);
-    await waitFor(`${group[1]} .o-dropdown-item:eq(1):text('Add to Favorites')`);
-    await waitFor(`${group[2]} .o-dropdown-item:count(3)`);
-    await waitFor(`${group[2]} .o-dropdown-item:eq(0):text('Mute Conversation')`);
-    await waitFor(`${group[2]} .o-dropdown-item:eq(1):text('View Recordings')`);
-    await waitFor(`${group[2]} .o-dropdown-item:eq(2):text('Advanced Settings')`);
-    await waitFor(`${group[3]} .o-dropdown-item:count(1)`);
-    await waitFor(`${group[3]} .o-dropdown-item:text('Hide Until New Message')`);
-    await contains(".o-mail-MessagingMenuItem .badge", { count: 0 });
-    await click(".o-mail-DiscussApp-sidebar");
-    await contains(".o-dropdown-item", { count: 0 });
-    // Can also right-click to see messaging menu item actions
-    await rightClick(".o-mail-MessagingMenuItem");
-    await contains(".o-mail-MessagingMenuItem[data-right-clicking]");
-    await waitFor(".o-dropdown-item:count(8)");
-});
-
-test("sidebar: dispatch recording action", async () => {
-    const pyEnv = await startServer();
-    const partnerId = pyEnv["res.partner"].create({ name: "Demo" });
-    const channelId = pyEnv["discuss.channel"].create({
-        channel_member_ids: [
-            Command.create({ partner_id: serverState.partnerId, channel_role: "owner" }),
-            Command.create({ partner_id: partnerId }),
-        ],
-        channel_type: "chat",
-    });
-    const expectedAction = {
-        type: "ir.actions.act_window",
-        res_model: "discuss.call.history",
-        views: [[false, "form"]],
-        res_id: 42,
-    };
-    onRpc("discuss.channel", "action_view_recordings", ({ args }) => {
-        expect(args).toEqual([[channelId]]);
-        expect.step("action_view_recordings");
-        return expectedAction;
-    });
-    mockService("action", {
-        doAction(action) {
-            if (action.res_model !== "discuss.call.history") {
-                return super.doAction(...arguments);
-            }
-            expect(action).toEqual(expectedAction);
-            expect.step("doAction");
-        },
-    });
-    await start();
-    await openDiscuss();
-    await click("[title='Chat Actions']");
-    const recordingGroup = ".o-mail-ActionList-group:eq(2)";
-    await waitFor(`${recordingGroup} .o-dropdown-item:eq(0):text('Mute Conversation')`);
-    await waitFor(`${recordingGroup} .o-dropdown-item:eq(1):text('View Recordings')`);
-    await waitFor(`${recordingGroup} .o-dropdown-item:eq(2):text('Advanced Settings')`);
-    await click(`${recordingGroup} .o-dropdown-item:eq(1)`);
-    await expect.waitForSteps(["action_view_recordings", "doAction"]);
 });
 
 test("sidebar: open pinned channel", async () => {
@@ -371,37 +288,6 @@ test("Can unpin chat channel", async () => {
     await click("[title='Chat Actions']");
     await click(".o-dropdown-item:text('Hide Until New Message')");
     await contains(".o-mail-MessagingMenuItem:has(:text('Mitchell Admin'))", { count: 0 });
-});
-
-test("No 'Hide Until New Message' on conversation with self in call", async () => {
-    const pyEnv = await startServer();
-    const partnerId = pyEnv["res.partner"].create({ name: "Partner1" });
-    const channelId = pyEnv["discuss.channel"].create({
-        channel_type: "chat",
-        channel_member_ids: [
-            Command.create({ partner_id: serverState.partnerId }),
-            Command.create({ partner_id: partnerId }),
-        ],
-    });
-    const [memberId] = pyEnv["discuss.channel.member"].search([
-        ["partner_id", "=", partnerId],
-        ["channel_id", "=", channelId],
-    ]);
-    pyEnv["discuss.channel.rtc.session"].create({
-        channel_id: channelId,
-        channel_member_id: memberId,
-    });
-    await start();
-    await openDiscuss(channelId);
-    await click("button[title='Join Call']");
-    await contains(".o-discuss-Call.o-selfInCall");
-    await click("[title='Chat Actions']");
-    await contains(".o-dropdown-item:text('Invite People')");
-    await contains(".o-dropdown-item:text('Hide Until New Message')", { count: 0 });
-    await click("button[title='Disconnect']");
-    await contains(".o-discuss-Call.o-selfInCall", { count: 0 });
-    await click("[title='Chat Actions']");
-    await contains(".o-dropdown-item:text('Hide Until New Message')");
 });
 
 test("opening a hidden channel re-pins it", async () => {
@@ -809,30 +695,6 @@ test("preview of a conversation shows its whole name and its description", async
     ).toHaveCount(1);
     const nameEl = queryOne(".o-mail-ThreadPreview-name");
     expect(nameEl.scrollWidth).toBe(nameEl.clientWidth);
-});
-
-test("hovering the call participants of a conversation does not show its preview", async () => {
-    const pyEnv = await startServer();
-    const channelId = pyEnv["discuss.channel"].create({ name: "General" });
-    pyEnv["discuss.channel.rtc.session"].create({
-        channel_id: channelId,
-        channel_member_id: pyEnv["discuss.channel.member"].create({
-            channel_id: channelId,
-            partner_id: pyEnv["res.partner"].create({ name: "Demo" }),
-        }),
-    });
-    await start();
-    await openDiscuss(MENU_ACTIVE_IDS.CHANNEL);
-    await waitFor(
-        ".o-mail-MessagingMenuItem:has(:text('General')) .o-mail-MessagingMenuCallParticipants:count(1)"
-    );
-    await hover(".o-mail-MessagingMenuCallParticipants");
-    await advanceTime(PEEK_DELAY);
-    await animationFrame();
-    expect(".o-mail-ThreadPreview").toHaveCount(0);
-    await hover(".o-mail-MessagingMenuItem:has(:text('General')) .o-mail-NotificationItem");
-    await advanceTime(PEEK_DELAY);
-    await waitFor(".o-mail-ThreadPreview:count(1)");
 });
 
 test("clicking a conversation of the sidebar closes its preview and shows none while it is open", async () => {

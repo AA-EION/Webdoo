@@ -133,6 +133,12 @@ every merge, it has two parts:
 | `addons/mail/static/tests/messaging_menu/messaging_menu_tab.test.js` | No "create new meeting" test |
 | `addons/mail/tests/discuss/test_discuss_action.py`, `test_discuss_channel_as_guest.py` | No tests that join a call |
 | `addons/mail/tests/discuss/test_rtc.py` | No call invitation tour (`discuss_call_invitation.js` is removed with calls; the test hung under `freeze_time`) |
+| `addons/mail/static/src/discuss/core/public/discuss_app/client_action_patch.xml` | The welcome page's Join button calls `closeWelcomePage` (Odoo's `requestCloseWelcomePage` came with calls; without it the public channel page crashed) |
+| `addons/mail/static/src/discuss/core/web/thread_actions.js` | No "View Recordings" action (there are no calls to record) |
+| `addons/mail/views/mail_menus.xml`, `addons/mail/data/ir_actions_data.xml` | No "Voice & Video" settings menu and action (their client action is removed with calls) |
+| `addons/mail/static/tests/tours/discuss_configuration_tour.js`, `discuss_channel_as_guest_tour.js` | No steps on the Voice & Video settings or the call button |
+| `addons/mail/tests/discuss/test_ui.py` | No meeting view tour test (its tours are removed with calls) |
+| `addons/mail/static/tests/chat_window/chat_window.test.js`, `discuss_app/discuss.test.js`, `discuss_app/sidebar.test.js`, `core/common/upgrade_19_1.test.js`, `messaging_menu/messaging_menu.test.js` | No tests of call buttons, call settings, recordings or voice messages; counts of header buttons and actions without them; the tab title and notification texts say Webdoo |
 | `addons/mail/models/res_config_settings.py` | No change: the SFU/Twilio settings stay inert (no client uses them) |
 | `.dockerignore` | No `static/tests` (22 MB of JS tests and tours; only the test bundles use them) |
 

@@ -22,10 +22,6 @@ registry.category("web_tour.tours").add("discuss_channel_as_guest_tour.js", {
             run: "click",
         },
         {
-            content: "Check that we are on not in a call",
-            trigger: "button[name='call']",
-        },
-        {
             content: "Check that we are on channel page",
             trigger: ".o-mail-Thread",
             run: "press ctrl+k",

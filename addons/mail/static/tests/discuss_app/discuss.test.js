@@ -681,9 +681,7 @@ test("basic top bar rendering", async () => {
     await openDiscuss(MENU_ACTIVE_IDS.CHANNEL);
     await click(".o-mail-NotificationItem:has(:text('General'))");
     await contains(".o-mail-DiscussContent-threadName", { value: "General" });
-    await contains(".o-mail-DiscussContent-header button", { count: 8 });
-    await contains(".o-mail-DiscussContent-header button[title='Start Video Call']");
-    await contains(".o-mail-DiscussContent-header button[title='Start Call']");
+    await contains(".o-mail-DiscussContent-header button", { count: 6 });
     await contains(".o-mail-DiscussContent-header button[title='Notification Settings']");
     await contains(".o-mail-DiscussContent-header button[title='Search Messages']");
     await contains(".o-mail-DiscussContent-header button[title='Threads']");
@@ -1498,7 +1496,7 @@ test("out-of-focus notif takes new inbox messages into account", async () => {
     const pyEnv = await startServer();
     patchWithCleanup(document, {
         set title(newTitle) {
-            if (newTitle === "(1) Odoo") {
+            if (newTitle === "(1) Webdoo") {
                 expect.step(newTitle);
             }
         },
@@ -1524,7 +1522,7 @@ test("out-of-focus notif takes new inbox messages into account", async () => {
             thread_model: "res.partner",
         })
     );
-    await expect.waitForSteps(["(1) Odoo"]);
+    await expect.waitForSteps(["(1) Webdoo"]);
 });
 
 test("out-of-focus notif respects push subscription eligibility", async () => {
@@ -1572,7 +1570,7 @@ test("out-of-focus notif on needaction message in group chat contributes only on
     const pyEnv = await startServer();
     patchWithCleanup(document, {
         set title(newTitle) {
-            if (newTitle === "(1) Odoo") {
+            if (newTitle === "(1) Webdoo") {
                 expect.step(newTitle);
             }
         },
@@ -1605,7 +1603,7 @@ test("out-of-focus notif on needaction message in group chat contributes only on
         })
     );
     await contains(".o-mail-MessagingMenu-tab:has(:text('Chats')) .badge:text(1)");
-    await expect.waitForSteps(["(1) Odoo"]);
+    await expect.waitForSteps(["(1) Webdoo"]);
 });
 
 test("inbox notifs shouldn't play sound nor open chat bubble", async () => {

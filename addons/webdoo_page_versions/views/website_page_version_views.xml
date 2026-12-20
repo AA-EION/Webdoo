@@ -85,7 +85,7 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="before">
                 <header>
-                    <field name="webdoo_is_draft" invisible="1"/>
+                    <field name="webdoo_is_draft" invisible="1"/> <!-- Needed by the conditions of this view -->
                     <button name="action_webdoo_edit_draft" type="object" string="Edit as draft" invisible="webdoo_is_draft"
                         help="Prepare changes in a hidden copy of this page, and publish them when they are ready."/>
                     <button name="action_webdoo_publish_draft" type="object" string="Publish draft" class="btn-primary"

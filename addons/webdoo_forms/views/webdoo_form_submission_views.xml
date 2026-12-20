@@ -13,7 +13,7 @@
                 <field name="website_id" groups="website.group_multi_website"/>
                 <field name="webhook_state" optional="hide" widget="badge"
                        decoration-success="webhook_state == 'sent'" decoration-danger="webhook_state == 'failed'"/>
-                <field name="is_read" column_invisible="1"/>
+                <field name="is_read" column_invisible="1"/> <!-- Needed by the conditions of this view -->
             </list>
         </field>
     </record>
@@ -31,7 +31,7 @@
                             invisible="webhook_state not in ('failed', 'pending')"/>
                 </header>
                 <sheet>
-                    <field name="active" invisible="1"/>
+                    <field name="active" invisible="1"/> <!-- Needed by the conditions of this view -->
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
                     <group>
@@ -44,8 +44,8 @@
                             <field name="create_date" string="Date"/>
                             <field name="website_id" groups="website.group_multi_website"/>
                             <field name="form_model" invisible="not form_model"/>
-                            <field name="res_id" invisible="1"/>
-                            <field name="is_read" invisible="1"/>
+                            <field name="res_id" invisible="1"/> <!-- Needed by the conditions of this view -->
+                            <field name="is_read" invisible="1"/> <!-- Needed by the conditions of this view -->
                             <field name="webhook_state" invisible="webhook_state == 'none'"/>
                             <field name="webhook_error" invisible="not webhook_error"/>
                         </group>

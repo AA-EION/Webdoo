@@ -12,7 +12,7 @@
                 <field name="installed_version"/>
                 <field name="latest_version"/>
                 <field name="next_series_version"/>
-                <field name="update_available" column_invisible="1"/>
+                <field name="update_available" column_invisible="1"/> <!-- Needed for the Download button -->
                 <field name="last_check"/>
                 <field name="last_error" decoration-danger="last_error"/>
                 <button name="action_check" type="object" string="Check" icon="refresh"/>

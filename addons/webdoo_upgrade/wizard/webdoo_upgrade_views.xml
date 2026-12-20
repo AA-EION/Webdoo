@@ -11,7 +11,7 @@
                 </p>
                 <group>
                     <field name="file" filename="filename"/>
-                    <field name="filename" invisible="1"/>
+                    <field name="filename" invisible="1"/> <!-- Needed by the conditions of this view -->
                     <field name="confirm"/>
                 </group>
                 <footer>
@@ -41,8 +41,8 @@
                 <group>
                     <field name="current_series"/>
                     <field name="target_series"/>
-                    <field name="managed" invisible="1"/>
-                    <field name="ready" invisible="1"/>
+                    <field name="managed" invisible="1"/> <!-- Needed by the conditions of this view -->
+                    <field name="ready" invisible="1"/> <!-- Needed by the conditions of this view -->
                 </group>
                 <p class="text-muted">
                     Modules that do not come with Webdoo need a package for the new series. Webdoo downloads it

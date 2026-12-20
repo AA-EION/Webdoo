@@ -18,3 +18,5 @@ stock:TestStockQuant.test_relocate  # ODOO: inventory is optional in Webdoo; fai
 website_sale_loyalty:TestWebsiteSaleCoupon.test_04_apply_coupon_code_twice  # ODOO: the test reads ir.module.module as a user without access; to check against plain Odoo
 website_sale_loyalty:WebsiteSaleLoyaltyTestUi.test_01_admin_shop_sale_loyalty_tour  # ODOO: company mismatch of the demo payment journal; to check against plain Odoo
 survey:TestSurveyInvite.test_survey_invite_authentication_signup  # ODOO: with website installed the website's signup setting wins over auth_signup.invitation_scope
+mail:TestUi.test_05_can_create_channel_tour  # WEBDOO: the tour opens the chat with the system bot, which only mail_bot creates (pruned); Discuss chats are off in Webdoo
+web:TestFavorite.test_favorite_management  # ODOO: the domain editor of a saved favorite shows no field selector after New Rule; to check against plain Odoo

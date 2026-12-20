@@ -5,11 +5,11 @@
         <field name="model">webdoo.ai.engine</field>
         <field name="arch" type="xml">
             <form string="AI engine" create="false" delete="false">
-                <field name="provider" invisible="1"/>
-                <field name="connected" invisible="1"/>
-                <field name="oauth_pending" invisible="1"/>
-                <field name="needs_base_url" invisible="1"/>
-                <field name="chatgpt_paste" invisible="1"/>
+                <field name="provider" invisible="1"/> <!-- Needed by the conditions of this view -->
+                <field name="connected" invisible="1"/> <!-- Needed by the conditions of this view -->
+                <field name="oauth_pending" invisible="1"/> <!-- Needed by the conditions of this view -->
+                <field name="needs_base_url" invisible="1"/> <!-- Needed by the conditions of this view -->
+                <field name="chatgpt_paste" invisible="1"/> <!-- Needed by the conditions of this view -->
                 <sheet>
                     <div class="oe_title">
                         <h1>AI engine</h1>
