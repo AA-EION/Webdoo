@@ -1,0 +1,541 @@
+# Translation of Webdoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_aeo
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webdoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 11:16+0000\n"
+"PO-Revision-Date: 2026-12-16 11:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: webdoo_aeo
+#: model:ir.module.module,description:base.module_webdoo_aeo
+msgid ""
+"\n"
+"Answer engine optimization\n"
+"==========================\n"
+"\n"
+"Helps AI search and assistants (ChatGPT search, Claude, Perplexity, Gemini,\n"
+"Copilot...) read, understand and cite the site, on top of the website's own\n"
+"llms.txt and robots.txt and of webdoo_seo:\n"
+"\n"
+"* **Automatic llms.txt** from the published pages, blog posts, products and\n"
+"  events while the written one is empty, and **llms-full.txt** with the whole\n"
+"  text of the site in Markdown.\n"
+"* **Markdown version of every page** (its address plus ``.md``), announced in\n"
+"  the page head.\n"
+"* **AI crawlers**: ask training crawlers and, separately, answer engines to\n"
+"  stay away, with robots.txt rules that keep the other robots' rules intact.\n"
+"* **Answer-engine checks** in the Optimize SEO dialog: question headings\n"
+"  answered right below, FAQ, lists and tables, concrete facts, freshness.\n"
+"* **Site Health**: blocked answer engines, no llms.txt, no summary, no page\n"
+"  about you.\n"
+"\n"
+"Nothing is sent to any service, and every feature is an MCP tool.\n"
+msgstr ""
+"\n"
+"Optimización para motores de respuesta\n"
+"======================================\n"
+"\n"
+"Ayuda a las búsquedas con IA y a los asistentes (búsqueda de ChatGPT, Claude,\n"
+"Perplexity, Gemini, Copilot...) a leer, entender y citar el sitio, sobre el\n"
+"llms.txt y el robots.txt del propio sitio y sobre webdoo_seo:\n"
+"\n"
+"* **llms.txt automático** a partir de las páginas, entradas de blog,\n"
+"  productos y eventos publicados mientras el escrito esté vacío, y\n"
+"  **llms-full.txt** con todo el texto del sitio en Markdown.\n"
+"* **Versión Markdown de cada página** (su dirección más ``.md``), anunciada en\n"
+"  el encabezado de la página.\n"
+"* **Rastreadores de IA**: pide a los rastreadores de entrenamiento y, por\n"
+"  separado, a los motores de respuesta que no entren, con reglas de\n"
+"  robots.txt que respetan las reglas de los demás robots.\n"
+"* **Revisiones para motores de respuesta** en el diálogo Optimizar SEO:\n"
+"  títulos en forma de pregunta respondidos justo debajo, preguntas\n"
+"  frecuentes, listas y tablas, datos concretos, actualidad.\n"
+"* **Salud del sitio**: motores de respuesta bloqueados, sin llms.txt, sin\n"
+"  resumen, sin página sobre ti.\n"
+"\n"
+"No se envía nada a ningún servicio y cada función es una herramienta MCP.\n"
+
+#. module: webdoo_aeo
+#: model:ir.module.module,shortdesc:base.module_webdoo_aeo
+msgid "AI Answers (AEO)"
+msgstr "Respuestas de IA (AEO)"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_health.py:0
+msgid "AI answer engines are blocked"
+msgstr "Los motores de respuesta con IA están bloqueados"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid ""
+"AI answer engines are blocked in Settings, so they will not cite this page."
+msgstr ""
+"Los motores de respuesta con IA están bloqueados en Ajustes, así que no "
+"citarán esta página."
+
+#. module: webdoo_aeo
+#: model:ir.model.fields.selection,name:webdoo_aeo.selection__webdoo_health_line__category__aeo
+msgid "AI answers"
+msgstr "Respuestas de IA"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_health.py:0
+msgid ""
+"AI assistants use /llms.txt to understand the site. Turn on the automatic "
+"one or write it in Settings > Website."
+msgstr ""
+"Los asistentes de IA usan /llms.txt para entender el sitio. Enciende el "
+"automático o escríbelo en Ajustes > Sitio web."
+
+#. module: webdoo_aeo
+#: model_terms:ir.ui.view,arch_db:webdoo_aeo.res_config_settings_view_form
+msgid "AI crawlers"
+msgstr "Rastreadores de IA"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid ""
+"Add a list or a table (steps, features, prices): assistants reuse them in "
+"answers."
+msgstr ""
+"Añade una lista o una tabla (pasos, características, precios): los "
+"asistentes las reutilizan en sus respuestas."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_health.py:0
+msgid ""
+"An “About us” page helps search and answer engines know who is behind the "
+"site and trust it."
+msgstr ""
+"Una página “Sobre nosotros” ayuda a los buscadores y motores de respuesta a "
+"saber quién está detrás del sitio y a confiar en él."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid ""
+"Answer each question heading in the first sentences below it, in %(max)s "
+"words or fewer (%(done)s of %(n)s do)."
+msgstr ""
+"Responde cada título en forma de pregunta en las primeras oraciones debajo "
+"de él, en %(max)s palabras o menos (lo hacen %(done)s de %(n)s)."
+
+#. module: webdoo_aeo
+#: model_terms:ir.ui.view,arch_db:webdoo_aeo.res_config_settings_view_form
+msgid ""
+"Answer engines (ChatGPT search, Claude, Perplexity...) cite and link your "
+"pages. Training crawlers collect them to train models. Blocking is a request"
+" in robots.txt that the big companies follow."
+msgstr ""
+"Los motores de respuesta (búsqueda de ChatGPT, Claude, Perplexity...) citan "
+"y enlazan tus páginas. Los rastreadores de entrenamiento las recogen para "
+"entrenar modelos. Bloquear es una petición en robots.txt que las grandes "
+"empresas respetan."
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,help:webdoo_aeo.field_res_config_settings__webdoo_aeo_block_training
+#: model:ir.model.fields,help:webdoo_aeo.field_website__webdoo_aeo_block_training
+msgid ""
+"Ask AI companies not to use the site to train their models (robots.txt). "
+"Answer engines can still cite and link it."
+msgstr ""
+"Pide a las empresas de IA que no usen el sitio para entrenar sus modelos "
+"(robots.txt). Los motores de respuesta aún pueden citarlo y enlazarlo."
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,help:webdoo_aeo.field_res_config_settings__webdoo_aeo_block_answer
+#: model:ir.model.fields,help:webdoo_aeo.field_website__webdoo_aeo_block_answer
+msgid ""
+"Ask AI search and assistants not to read the site. They will not cite or "
+"link it."
+msgstr ""
+"Pide a las búsquedas con IA y a los asistentes que no lean el sitio. No lo "
+"citarán ni lo enlazarán."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid "Assistants can read the page as Markdown and find it in llms.txt."
+msgstr ""
+"Los asistentes pueden leer la página en Markdown y encontrarla en llms.txt."
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,field_description:webdoo_aeo.field_res_config_settings__webdoo_aeo_llms_auto
+#: model:ir.model.fields,field_description:webdoo_aeo.field_website__webdoo_aeo_llms_auto
+msgid "Automatic llms.txt"
+msgstr "llms.txt automático"
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,field_description:webdoo_aeo.field_res_config_settings__webdoo_aeo_block_answer
+#: model:ir.model.fields,field_description:webdoo_aeo.field_website__webdoo_aeo_block_answer
+msgid "Block AI answer engines"
+msgstr "Bloquear los motores de respuesta con IA"
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,field_description:webdoo_aeo.field_res_config_settings__webdoo_aeo_block_training
+#: model:ir.model.fields,field_description:webdoo_aeo.field_website__webdoo_aeo_block_training
+msgid "Block AI training"
+msgstr "Bloquear el entrenamiento de IA"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "Blog posts"
+msgstr "Entradas de blog"
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,field_description:webdoo_aeo.field_webdoo_health_line__category
+msgid "Category"
+msgstr "Categoría"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_health.py:0
+msgid ""
+"ChatGPT search, Claude, Perplexity and other assistants are asked not to "
+"read the site, so they will not cite or link it. Change it in Settings > "
+"Website."
+msgstr ""
+"Se pide a la búsqueda de ChatGPT, Claude, Perplexity y otros asistentes que "
+"no lean el sitio, así que no lo citarán ni lo enlazarán. Cámbialo en Ajustes"
+" > Sitio web."
+
+#. module: webdoo_aeo
+#: model:ir.model,name:webdoo_aeo.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,field_description:webdoo_aeo.field_ir_http__display_name
+#: model:ir.model.fields,field_description:webdoo_aeo.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:webdoo_aeo.field_webdoo_health__display_name
+#: model:ir.model.fields,field_description:webdoo_aeo.field_webdoo_health_line__display_name
+#: model:ir.model.fields,field_description:webdoo_aeo.field_webdoo_seo_analysis__display_name
+#: model:ir.model.fields,field_description:webdoo_aeo.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "Email: %s"
+msgstr "Correo: %s"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "Events"
+msgstr "Eventos"
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,help:webdoo_aeo.field_res_config_settings__webdoo_aeo_markdown
+#: model:ir.model.fields,help:webdoo_aeo.field_website__webdoo_aeo_markdown
+msgid ""
+"Every published page is also available as plain Markdown (add .md to its "
+"address), which AI assistants read more reliably than HTML."
+msgstr ""
+"Cada página publicada también está disponible en Markdown simple (añade .md "
+"a su dirección), que los asistentes de IA leen con más fiabilidad que el "
+"HTML."
+
+#. module: webdoo_aeo
+#: model_terms:ir.ui.view,arch_db:webdoo_aeo.res_config_settings_view_form
+msgid ""
+"Every published page is also served as plain Markdown (its address plus "
+".md), which AI assistants read more reliably."
+msgstr ""
+"Cada página publicada también se sirve en Markdown simple (su dirección más "
+".md), que los asistentes de IA leen con más fiabilidad."
+
+#. module: webdoo_aeo
+#: model:ir.module.module,summary:base.module_webdoo_aeo
+msgid ""
+"Get the site found and quoted by AI search and assistants: llms.txt, "
+"Markdown pages, AI crawlers"
+msgstr ""
+"Haz que las búsquedas con IA y los asistentes encuentren y citen el sitio: "
+"llms.txt, páginas en Markdown, rastreadores de IA"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid ""
+"Give concrete facts (figures, dates, prices, sizes): answers cite pages that"
+" have them."
+msgstr ""
+"Da datos concretos (cifras, fechas, precios, tamaños): las respuestas citan "
+"las páginas que los tienen."
+
+#. module: webdoo_aeo
+#: model:ir.model,name:webdoo_aeo.model_ir_http
+msgid "HTTP Routing"
+msgstr "Enrutamiento HTTP"
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,field_description:webdoo_aeo.field_ir_http__id
+#: model:ir.model.fields,field_description:webdoo_aeo.field_res_config_settings__id
+#: model:ir.model.fields,field_description:webdoo_aeo.field_webdoo_health__id
+#: model:ir.model.fields,field_description:webdoo_aeo.field_webdoo_health_line__id
+#: model:ir.model.fields,field_description:webdoo_aeo.field_webdoo_seo_analysis__id
+#: model:ir.model.fields,field_description:webdoo_aeo.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: webdoo_aeo
+#: model_terms:ir.ui.view,arch_db:webdoo_aeo.res_config_settings_view_form
+msgid ""
+"LLMs.txt tells AI assistants what the site is about and where its content "
+"is. While it is empty, Webdoo writes it from the published pages (see "
+"Automatic llms.txt)."
+msgstr ""
+"LLMs.txt le dice a los asistentes de IA de qué trata el sitio y dónde está "
+"su contenido. Mientras esté vacío, Webdoo lo escribe a partir de las páginas"
+" publicadas (ver llms.txt automático)."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "Location: %s"
+msgstr "Ubicación: %s"
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,field_description:webdoo_aeo.field_res_config_settings__webdoo_aeo_markdown
+#: model:ir.model.fields,field_description:webdoo_aeo.field_website__webdoo_aeo_markdown
+msgid "Markdown versions of pages"
+msgstr "Versiones Markdown de las páginas"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid ""
+"No heading asks a question. Phrase some subheadings as the questions people "
+"ask (“How long does shipping take?”), or add a FAQ block: assistants quote "
+"pages that answer questions."
+msgstr ""
+"Ningún título hace una pregunta. Escribe algunos subtítulos como las "
+"preguntas que la gente hace (“¿Cuánto tarda el envío?”), o añade un bloque "
+"de preguntas frecuentes: los asistentes citan las páginas que responden "
+"preguntas."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_health.py:0
+msgid "No llms.txt"
+msgstr "Sin llms.txt"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_health.py:0
+msgid "No page about you"
+msgstr "No hay una página sobre ti"
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,help:webdoo_aeo.field_res_config_settings__webdoo_aeo_llms_auto
+#: model:ir.model.fields,help:webdoo_aeo.field_website__webdoo_aeo_llms_auto
+msgid ""
+"Off by default, so that an empty llms.txt answers 404 as in Odoo. When on "
+"and llms.txt is empty, Webdoo writes it from the published pages, posts, "
+"products and events, and also serves llms-full.txt with their whole text."
+msgstr ""
+"Apagado por defecto, para que un llms.txt vacío responda 404 como en Odoo. "
+"Encendido y con llms.txt vacío, Webdoo lo escribe a partir de las páginas, "
+"entradas, productos y eventos publicados, y también sirve llms-full.txt con "
+"todo su texto."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "Optional"
+msgstr "Opcional"
+
+#. module: webdoo_aeo
+#: model:ir.model,name:webdoo_aeo.model_webdoo_seo_analysis
+msgid "Page SEO analysis"
+msgstr "Análisis SEO de la página"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "Pages"
+msgstr "Páginas"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "Phone: %s"
+msgstr "Teléfono: %s"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "Products"
+msgstr "Productos"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid "Question headings answered right below: %(n)s of %(n)s."
+msgstr ""
+"Títulos en forma de pregunta respondidos justo debajo: %(n)s de %(n)s."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid "Questions of the FAQ blocks described to answer engines: %s."
+msgstr ""
+"Preguntas de los bloques de preguntas frecuentes descritas a los motores de "
+"respuesta: %s."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_health.py:0
+msgid "Say what the site is about"
+msgstr "Di de qué trata el sitio"
+
+#. module: webdoo_aeo
+#: model_terms:ir.ui.view,arch_db:webdoo_aeo.res_config_settings_view_form
+msgid "See llms.txt"
+msgstr "Ver llms.txt"
+
+#. module: webdoo_aeo
+#: model:ir.model,name:webdoo_aeo.model_webdoo_health
+msgid "Site health check"
+msgstr "Revisión de la salud del sitio"
+
+#. module: webdoo_aeo
+#: model:ir.model,name:webdoo_aeo.model_webdoo_health_line
+msgid "Site health issue"
+msgstr "Problema de salud del sitio"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "Sitemap"
+msgstr "Mapa del sitio"
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,field_description:webdoo_aeo.field_res_config_settings__webdoo_aeo_summary
+#: model:ir.model.fields,field_description:webdoo_aeo.field_website__webdoo_aeo_summary
+msgid "Summary for AI assistants"
+msgstr "Resumen para asistentes de IA"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid ""
+"The FAQ blocks are not described to answer engines (Settings > Website > "
+"Describe FAQ blocks)."
+msgstr ""
+"Los bloques de preguntas frecuentes no se describen a los motores de "
+"respuesta (Ajustes > Sitio web > Describir los bloques de preguntas "
+"frecuentes)."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid ""
+"The content has not changed in over a year. Review it: answer engines prefer"
+" recent pages."
+msgstr ""
+"El contenido no ha cambiado en más de un año. Revísalo: los motores de "
+"respuesta prefieren páginas recientes."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid "The page gives concrete figures."
+msgstr "La página da cifras concretas."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid "The page has lists or tables, which assistants reuse easily."
+msgstr ""
+"La página tiene listas o tablas, que los asistentes reutilizan con "
+"facilidad."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid ""
+"The page is hidden from search engines (not indexed), so answer engines skip"
+" it too."
+msgstr ""
+"La página está oculta para los buscadores (no indexada), así que los motores"
+" de respuesta también la omiten."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_seo_analysis.py:0
+msgid "Turn on Markdown versions of pages so assistants read it reliably."
+msgstr ""
+"Enciende las versiones Markdown de las páginas para que los asistentes la "
+"lean con fiabilidad."
+
+#. module: webdoo_aeo
+#: model:ir.model,name:webdoo_aeo.model_website
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: webdoo_aeo
+#: model_terms:ir.ui.view,arch_db:webdoo_aeo.res_config_settings_view_form
+msgid "What the site is about, in two or three sentences"
+msgstr "De qué trata el sitio, en dos o tres oraciones"
+
+#. module: webdoo_aeo
+#: model:ir.model.fields,help:webdoo_aeo.field_res_config_settings__webdoo_aeo_summary
+#: model:ir.model.fields,help:webdoo_aeo.field_website__webdoo_aeo_summary
+msgid "What the site is about, in two or three sentences. It opens llms.txt."
+msgstr "De qué trata el sitio, en dos o tres oraciones. Abre el llms.txt."
+
+#. module: webdoo_aeo
+#: model_terms:ir.ui.view,arch_db:webdoo_aeo.res_config_settings_view_form
+msgid ""
+"While llms.txt is empty, write it from the published pages, posts, products "
+"and events, and serve llms-full.txt with their whole text."
+msgstr ""
+"Mientras llms.txt esté vacío, escribirlo a partir de las páginas, entradas, "
+"productos y eventos publicados, y servir llms-full.txt con todo su texto."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "Whole text of the site"
+msgstr "Todo el texto del sitio"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/webdoo_health.py:0
+msgid ""
+"Write a short summary for AI assistants (Settings > Website > Automatic "
+"llms.txt), or a description for the homepage."
+msgstr ""
+"Escribe un resumen corto para los asistentes de IA (Ajustes > Sitio web > "
+"llms.txt automático), o una descripción para la página de inicio."
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "event.event"
+msgstr "event.event"
+
+#. module: webdoo_aeo
+#. odoo-python
+#: code:addons/webdoo_aeo/models/website.py:0
+msgid "product.template"
+msgstr "product.template"
