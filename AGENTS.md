@@ -225,7 +225,7 @@ Goals, in rough order of how often they decide a trade-off:
 | `tools/webdoo/` | Maintenance tooling: pruning, upstream sync, rebrand, themes and their QA (see its README) |
 | `doc/webdoo/` | Product and developer docs: `modules.md`, `module-guidelines.md`, `mcp.md`, `seo.md`, `deploy.md`, `releases.md`, `themes.md`, `motion.md`, `3d.md`, `media.md` |
 | `skills/` | Odoo's agent skills plus `webdoo-modules`; copy into `.agents/skills/` or `.claude/skills/` to use them |
-| `.github/workflows/` | `dco.yml`, `docker.yml` (build, compose smoke test, publish to ghcr), `install.yml`, `orchestrator.yml` (unit tests), `release.yml` (cut `v20.0.N`), `sync-upstream.yml` (Odoo fixes every two weeks), `tests.yml` (check_patches, check_compat, `webdoo check`, Odoo's test_lint, tests of Webdoo modules and of the Odoo modules Webdoo changes, install/uninstall/reinstall) |
+| `.github/workflows/` | `dco.yml`, `docker.yml` (build, compose smoke test, publish to ghcr), `install.yml`, `orchestrator.yml` (unit tests), `release.yml` (cut `v20.0.N`), `orchestrator-release.yml` (tag `orchestrator-vX.Y.Z` and publish the orchestrator), `sync-upstream.yml` (Odoo fixes every two weeks), `tests.yml` (check_patches, check_compat, `webdoo check`, Odoo's test_lint, tests of Webdoo modules and of the Odoo modules Webdoo changes, install/uninstall/reinstall) |
 
 ## 4. Working in the repository
 

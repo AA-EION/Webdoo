@@ -1,0 +1,88 @@
+# Releases the Webdoo Orchestrator: tag orchestrator-vX.Y.Z and images
+# webdoo-orchestrator:X.Y.Z and :latest.
+#
+# Run it from Actions > Orchestrator release > Run workflow, on the branch of
+# the newest series (20.0 today). It checks that the version is the one in
+# orchestrator/webdoo_orchestrator/__init__.py and newer than every earlier
+# orchestrator tag (so `latest` never moves back), runs the orchestrator's unit
+# tests, tags the commit and publishes the image with docker.yml in the same
+# run. A tag pushed with GITHUB_TOKEN starts no other workflow, which is why
+# publishing is called from here instead of from the tag push. Pushing the tag
+# by hand still works (docker.yml runs on orchestrator-v* tags).
+# See doc/webdoo/releases.md.
+name: Orchestrator release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version X.Y.Z (empty = __version__ of the orchestrator on this branch)
+        type: string
+        default: ''
+
+concurrency:
+  group: orchestrator-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Orchestrator tests
+    uses: ./.github/workflows/orchestrator.yml
+
+  tag:
+    name: Check version and tag
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Version
+        id: v
+        env:
+          WANTED: ${{ inputs.version }}
+        run: |
+          set -eu
+          echo "$GITHUB_REF_NAME" | grep -Eq '^[0-9]+\.0$' || { echo "::error::run this on a series branch (20.0), not $GITHUB_REF_NAME"; exit 1; }
+          code=$(python3 -c "import re; print(re.search(r\"__version__ = '([^']+)'\", open('orchestrator/webdoo_orchestrator/__init__.py').read()).group(1))")
+          version="${WANTED:-$code}"
+          echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::version must be X.Y.Z, got '$version'"; exit 1; }
+          [ "$version" = "$code" ] || { echo "::error::asked for $version but __version__ is $code: raise __version__ and merge first"; exit 1; }
+          git rev-parse -q --verify "refs/tags/orchestrator-v$version" >/dev/null && { echo "::error::orchestrator-v$version exists"; exit 1; }
+          last=$(git tag -l 'orchestrator-v*' | sed 's/^orchestrator-v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          if [ -n "$last" ]; then
+            [ "$(printf '%s\n%s\n' "$last" "$version" | sort -V | tail -1)" = "$version" ] || { echo "::error::$version is not newer than $last"; exit 1; }
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Orchestrator $version (previous: ${last:-none})"
+
+      - name: Tag
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "orchestrator-v$VERSION" -m "Webdoo Orchestrator $VERSION"
+          git push origin "orchestrator-v$VERSION"
+
+  publish:
+    name: Publish
+    needs: tag
+    uses: ./.github/workflows/docker.yml
+    with:
+      orchestrator: ${{ needs.tag.outputs.version }}
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+      attestations: write
