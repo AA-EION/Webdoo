@@ -62,6 +62,13 @@ which gets no updates from the orchestrator.
 
 Pushing a tag `v20.0.N` by hand publishes the same way.
 
+Before Webdoo's public launch, the newest release can be cut again over itself:
+run `Release` with `version` set to it (for example `20.0.0`) and `replace`
+checked. The workflow deletes that release and its tag, tags the current
+commit and publishes the images, assets and release again under the same
+version. Never use it once sites run that release: they pin images by digest,
+and `release.json` would no longer describe what they run.
+
 `release.json` (written by `tools/webdoo/release_manifest.py`):
 
 ```json

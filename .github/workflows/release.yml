@@ -20,6 +20,10 @@ on:
         description: Exact version (empty = next number of the series)
         type: string
         default: ''
+      replace:
+        description: Replace the newest release of this version (only before Webdoo's public launch; deletes its tag and release and publishes them again)
+        type: boolean
+        default: false
 
 concurrency:
   group: release-${{ github.ref }}
@@ -52,11 +56,20 @@ jobs:
         id: v
         env:
           WANTED: ${{ inputs.version }}
+          REPLACE: ${{ inputs.replace }}
         run: |
           set -eu
           series=$(python3 -c "import runpy; print(runpy.run_path('odoo/release.py')['series'])")
           [ "$GITHUB_REF_NAME" = "$series" ] || { echo "::error::run this on the series branch $series"; exit 1; }
           last=$(git tag -l "v$series.*" | sed 's/^v//' | grep -E '^[0-9]{2}\.[0-9]\.[0-9]+$' | sort -V | tail -1)
+          replace=false
+          if [ "$REPLACE" = true ]; then
+            # Only the newest release can be replaced, and only by itself: the
+            # update test then starts from the release before it.
+            [ -n "$WANTED" ] && [ "$WANTED" = "$last" ] || { echo "::error::replace needs version = the newest release ($last)"; exit 1; }
+            replace=true
+            last=$(git tag -l "v$series.*" | sed 's/^v//' | grep -E '^[0-9]{2}\.[0-9]\.[0-9]+$' | grep -vx "$WANTED" | sort -V | tail -1)
+          fi
           if [ -n "$WANTED" ]; then version="$WANTED"
           elif [ -n "$last" ]; then version="$series.$(( ${last##*.} + 1 ))"
           else version="$series.0"; fi
@@ -64,8 +77,11 @@ jobs:
           if [ -n "$last" ]; then
             python3 -c "import sys; sys.path.insert(0, 'odoo/tools'); import webdoo_version as v; assert v.key('$version') > v.key('$last'), 'not newer than $last'"
           fi
-          git rev-parse -q --verify "refs/tags/v$version" >/dev/null && { echo "::error::v$version exists"; exit 1; }
+          if [ "$replace" = false ]; then
+            git rev-parse -q --verify "refs/tags/v$version" >/dev/null && { echo "::error::v$version exists"; exit 1; }
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "replace=$replace" >> "$GITHUB_OUTPUT"
           echo "previous=$last" >> "$GITHUB_OUTPUT"
           echo "Webdoo $version (previous: ${last:-none})"
 
@@ -126,8 +142,17 @@ jobs:
         env:
           VERSION: ${{ steps.v.outputs.version }}
           SECURITY: ${{ inputs.security }}
+          REPLACE: ${{ steps.v.outputs.replace }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          if [ "$REPLACE" = true ]; then
+            # The images webdoo:$VERSION are pushed again by docker.yml; the
+            # release and its assets are created again there too.
+            gh release delete "v$VERSION" --yes 2>/dev/null || true
+            git push origin --delete "refs/tags/v$VERSION" || true
+            git tag -d "v$VERSION" || true
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           message="Webdoo $VERSION"
