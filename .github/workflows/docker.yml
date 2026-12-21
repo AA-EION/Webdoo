@@ -9,8 +9,9 @@
 # Rama de la serie: publica los builds de desarrollo (y el orquestador como `edge`).
 # Release de Webdoo (etiqueta v20.0.N, o llamado desde release.yml): publica
 # webdoo:20.0.N con WEBDOO_VERSION adentro y adjunta release.json, el código
-# fuente, el compose y el kit al release. Etiqueta orchestrator-vX.Y.Z: publica
-# webdoo-orchestrator:X.Y.Z y :latest. Ver doc/webdoo/releases.md.
+# fuente, el compose y el kit al release. Etiqueta orchestrator-vX.Y.Z (o llamado
+# desde orchestrator-release.yml): publica webdoo-orchestrator:X.Y.Z y :latest.
+# Ver doc/webdoo/releases.md.
 name: Docker images
 
 on:
@@ -22,7 +23,11 @@ on:
       release:
         description: Webdoo release to publish (20.0.N); its tag v20.0.N must exist
         type: string
-        required: true
+        default: ''
+      orchestrator:
+        description: Orchestrator release to publish (X.Y.Z); its tag orchestrator-vX.Y.Z must exist
+        type: string
+        default: ''
   pull_request:
     paths:
       - Dockerfile
@@ -52,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.release && format('refs/tags/v{0}', inputs.release) || '' }}
+          ref: ${{ inputs.release && format('refs/tags/v{0}', inputs.release) || inputs.orchestrator && format('refs/tags/orchestrator-v{0}', inputs.orchestrator) || '' }}
 
       - uses: docker/setup-buildx-action@v4
 
@@ -152,6 +157,7 @@ jobs:
       - id: k
         env:
           INPUT_RELEASE: ${{ inputs.release }}
+          INPUT_ORCHESTRATOR: ${{ inputs.orchestrator }}
         run: |
           release="" orchestrator=""
           case "$GITHUB_REF" in
@@ -159,9 +165,13 @@ jobs:
             refs/tags/v*) release="${GITHUB_REF#refs/tags/v}" ;;
           esac
           [ -n "$INPUT_RELEASE" ] && release="$INPUT_RELEASE"
+          [ -n "$INPUT_ORCHESTRATOR" ] && orchestrator="$INPUT_ORCHESTRATOR"
+          [ -n "$release" ] && [ -n "$orchestrator" ] && { echo "::error::publish a Webdoo release or an orchestrator release, not both"; exit 1; }
           if [ -n "$release" ]; then
             echo "$release" | grep -Eq '^[0-9]{2}\.[0-9]\.[0-9]+$' || { echo "::error::bad release $release"; exit 1; }
             echo "ref=refs/tags/v$release" >> "$GITHUB_OUTPUT"
+          elif [ -n "$INPUT_ORCHESTRATOR" ]; then
+            echo "ref=refs/tags/orchestrator-v$orchestrator" >> "$GITHUB_OUTPUT"
           else
             echo "ref=$GITHUB_REF" >> "$GITHUB_OUTPUT"
           fi

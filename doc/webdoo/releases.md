@@ -132,7 +132,13 @@ There is no `webdoo:latest`. The orchestrator has its own version
 (`orchestrator/webdoo_orchestrator/__init__.py`) and its own tags
 `orchestrator-vX.Y.Z`; one orchestrator serves every series, so a fix release
 of an old series never moves its `latest` back. To release it, raise
-`__version__`, merge, and push the tag `orchestrator-vX.Y.Z`.
+`__version__`, merge, then run **Actions > Orchestrator release > Run
+workflow** on the newest series branch (`orchestrator-release.yml`). It checks
+that the version equals `__version__` and is newer than every earlier
+`orchestrator-v*` tag, runs the orchestrator's unit tests, creates the tag
+`orchestrator-vX.Y.Z` and publishes `webdoo-orchestrator:X.Y.Z` and `:latest`
+in the same run (a tag pushed by a workflow starts no other workflow). Pushing
+the tag by hand still publishes too.
 
 ## How the orchestrator updates a site
 
