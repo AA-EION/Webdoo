@@ -83,6 +83,15 @@ jobs:
           cache-from: type=gha,scope=webdoo-orchestrator
           cache-to: type=gha,scope=webdoo-orchestrator,mode=max
 
+      - name: Keep the images of this build
+        run: |
+          # The orchestrator follows `latest` on ghcr.io from its first minute: here it
+          # would replace the one under test with the published one.
+          docker pull -q postgres:16-alpine
+          docker pull -q ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
+          echo '127.0.0.1 ghcr.io' | sudo tee -a /etc/hosts
+          if docker pull -q ghcr.io/aa-eion/webdoo-orchestrator:latest; then echo "ghcr.io still answers"; exit 1; fi
+
       - name: Deploy with docker compose
         working-directory: deploy/docker
         run: |
@@ -126,8 +135,6 @@ jobs:
               | docker build -q -t "ghcr.io/aa-eion/webdoo:$v" -
           done
           docker tag webdoo-orchestrator:ci ghcr.io/aa-eion/webdoo-orchestrator:latest
-          docker pull -q postgres:16-alpine
-          docker pull -q ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
           sh install.sh --docker --yes --no-pull --version 20.0.0 --instance smoke --port 8079 \
             --compose deploy/webdoo-compose.yaml --dir "$RUNNER_TEMP/webdoo-smoke"
           curl -fsS http://127.0.0.1:8079/web/health
