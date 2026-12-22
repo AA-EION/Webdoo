@@ -14,7 +14,8 @@ listed in [PATCHES.md](PATCHES.md).
 | `rebrand.py` | "Odoo" to "Webdoo" in visible texts and translations, purple to black, Webdoo links in translations; idempotent |
 | `strip_calls.py` | Removes calls, video calls, voice messages and GIFs from `mail` |
 | `monochrome.py` | Turns the app icons and purple SVGs grey (needs Pillow) |
-| `orchestrator_e2e.sh` | On a throwaway Docker site: update, automatic rollback of a broken release and restore of a backup |
+| `orchestrator_e2e.sh` | On a throwaway site (Docker or direct install): update, automatic rollback of a broken release and restore of a backup |
+| `orchestrator_self_update_e2e.sh` | On a throwaway Docker site: the orchestrator replaces itself, and stays when the new image is broken |
 | `smoke_test.sh` | Installs every kept module in a new database and fails on errors |
 | `themes.py`, `theme_art.py` | Generate the Webdoo themes and their pictures (see `doc/webdoo/themes.md`) |
 | `theme_previews.py`, `theme_screenshots.js`, `theme_qa.py`, `theme_qa.js` | Theme previews, screenshots and visual checks on real sites (WCAG AA contrast, text over pictures and shapes; desktop and phone) |

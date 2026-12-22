@@ -296,6 +296,18 @@ class TestEngine(OrchestratorCase):
         self.assertIn('pg_restore', [c[0] for c in self.runner.calls])
         self.assertIsNone(self.engine().recover())
 
+    def test_one_job_at_a_time_among_processes(self):
+        """The command line and the server are different processes over the same state."""
+        command_line, server = self.engine(), self.engine()
+        command_line.jobs.save({'id': 'aa', 'state': 'running', 'recovery': {'backup': 'x'}})
+        with command_line.jobs.running:
+            self.assertTrue(server.jobs.running.locked())
+            self.assertIsNone(server.recover(), 'a live job of another process is not interrupted')
+            self.assertEqual(server.jobs.get('aa')['state'], 'running')
+            with self.assertRaisesRegex(guards.GuardError, 'another job'):
+                server.backup()
+        self.assertFalse(server.jobs.running.locked())
+
     def test_restoring_a_backup_keeps_a_way_back(self):
         engine = self.engine()
         backup = engine.backup()['result']

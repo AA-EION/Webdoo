@@ -245,7 +245,8 @@ Goals, in rough order of how often they decide a trade-off:
   old CSS.
 - Orchestrator: `python -m unittest` in `orchestrator/`, and
   `tools/webdoo/orchestrator_e2e.sh` against a real Docker site (update,
-  automatic rollback, restore); CI runs both.
+  automatic rollback, restore; also the direct install, with `systemd`) and
+  `tools/webdoo/orchestrator_self_update_e2e.sh`; CI runs them all.
 - Python libraries: `requirements.txt` raises the ones with known
   vulnerabilities over Odoo's pins; run `pip-audit` after a merge.
 - Docker: CI builds the image and runs the whole compose stack on every pull

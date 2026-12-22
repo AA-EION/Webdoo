@@ -9,14 +9,18 @@ el JSON-RPC del cliente web: los métodos privados no se pueden llamar.
 import re
 
 from odoo import release
-from odoo.orm.domains import CONDITION_OPERATORS
 from odoo.service.model import call_kw
 from odoo.tools import webdoo_runtime
 from odoo.tools.translate import html_translate
 
 from . import mcp_tool
 
-DOMAIN_OPERATORS = CONDITION_OPERATORS | {'==', '<>'}
+# An operator that is not here only makes the check of a domain stricter.
+DOMAIN_OPERATORS = {
+    '=', '!=', '==', '<>', '=?', '<', '>', '<=', '>=', 'in', 'not in', 'any', 'not any', 'any!', 'not any!',
+    'like', 'not like', 'ilike', 'not ilike', '=like', 'not =like', '=ilike', 'not =ilike',
+    'child_of', 'parent_of', 'access',
+}
 MAX_LIMIT = 500
 DEFAULT_LIMIT = 80
 

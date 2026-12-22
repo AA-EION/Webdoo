@@ -38,6 +38,8 @@ on:
       - install.sh
       - orchestrator/**
       - tools/webdoo/orchestrator_e2e.sh
+      - tools/webdoo/orchestrator_self_update_e2e.sh
+      - install.ps1
       - odoo/**
       - addons/**
       - .github/workflows/docker.yml
@@ -145,6 +147,20 @@ jobs:
 
       - name: Orchestrator updates, rolls back and restores a real site
         run: tools/webdoo/orchestrator_e2e.sh smoke 8079 20.0.0 20.0.1 20.0.2
+
+      - name: Orchestrator replaces itself
+        run: |
+          docker run -d --name registry -p 127.0.0.1:5000:5000 registry:2
+          tools/webdoo/orchestrator_self_update_e2e.sh smoke localhost:5000/webdoo-orchestrator
+
+      - name: Windows installer (the same script, on PowerShell for Linux)
+        shell: pwsh
+        run: |
+          ./install.ps1 -Instance winsite -Port 8089 -Version 20.0.0 -Yes -NoPull `
+            -Compose deploy/webdoo-compose.yaml -Dir "$env:RUNNER_TEMP/webdoo-winsite"
+          $code = (Invoke-WebRequest http://127.0.0.1:8089/web/login).StatusCode
+          if ($code -ne 200) { throw "login page: $code" }
+          docker compose --project-directory "$env:RUNNER_TEMP/webdoo-winsite" down -v
 
       - name: Logs of the single-file compose
         if: always()

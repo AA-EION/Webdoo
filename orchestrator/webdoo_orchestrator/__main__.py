@@ -86,6 +86,7 @@ def main(argv=None):
         'update': lambda: engine.update(args.version),
     }
     result = actions[args.command]()
+    engine.restart_if_pending()    # direct install: the server takes the new version's code
     print(json.dumps(result, indent=1, default=str))  # noqa: T201
     return 1 if isinstance(result, dict) and result.get('state') == 'failed' else 0
 

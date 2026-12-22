@@ -1,26 +1,41 @@
 #!/bin/sh
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 #
-# Real test of the orchestrator on a running Docker deployment:
+# Real test of the orchestrator on a running deployment:
 # a minor update, a failed update that must roll back, and going back to a backup.
 #
-#   tools/webdoo/orchestrator_e2e.sh INSTANCE PORT FROM TO BROKEN
+#   tools/webdoo/orchestrator_e2e.sh INSTANCE PORT FROM TO BROKEN [systemd]
 #
 # FROM is the release that runs now; TO and BROKEN are local images
-# ghcr.io/aa-eion/webdoo:<release> (BROKEN is one that cannot start).
+# ghcr.io/aa-eion/webdoo:<release> (BROKEN is one that cannot start). With
+# "systemd" (direct install, run as root) they are folders of
+# /opt/webdoo/INSTANCE/releases.
 # It writes in the deployment: only for throwaway sites.
 set -eu
 INSTANCE="$1" PORT="$2" FROM="$3" TO="$4" BROKEN="$5"
 ORCH="webdoo-$INSTANCE-orchestrator" WEB="webdoo-$INSTANCE-web"
 
-fail() { echo "FAILED: $*" >&2; docker logs --tail 60 "$ORCH" >&2; exit 1; }
-image() { docker inspect -f '{{.Config.Image}}' "$WEB"; }
-orch() { docker exec -i "$ORCH" python3 -m webdoo_orchestrator "$@"; }
+if [ "${6:-docker}" = systemd ]; then
+    logs() { journalctl --no-pager -n 60 -u "webdoo-orchestrator@$INSTANCE" -u "webdoo@$INSTANCE"; }
+    image() { echo "webdoo:$(basename "$(readlink "/opt/webdoo/$INSTANCE/current")")"; }
+    python() {
+        WEBDOO_ORCHESTRATOR_CONFIG="/etc/webdoo/$INSTANCE/orchestrator.toml" \
+            PYTHONPATH="/opt/webdoo/$INSTANCE/current/orchestrator" "/opt/webdoo/$INSTANCE/current/venv/bin/python" "$@"
+    }
+    admin_password() { cat "/etc/webdoo/$INSTANCE/admin_password"; }
+else
+    logs() { docker logs --tail 60 "$ORCH"; }
+    image() { docker inspect -f '{{.Config.Image}}' "$WEB"; }
+    python() { docker exec -i "$ORCH" python3 "$@"; }
+    admin_password() { docker exec "$WEB" cat /run/secrets/admin_password; }
+fi
+fail() { echo "FAILED: $*" >&2; logs >&2; exit 1; }
+orch() { python -m webdoo_orchestrator "$@"; }
 healthy() { curl -fsS -o /dev/null "http://127.0.0.1:$PORT/web/health" && curl -fsS -o /dev/null "http://127.0.0.1:$PORT/web/login"; }
 
 # A release known to the orchestrator, with one module that changed since the installed one.
 known() {
-    docker exec -i "$ORCH" python3 - "$1" <<'PY'
+    python - "$1" <<'PY'
 import json, os, sys, time
 from webdoo_orchestrator import config
 from webdoo_orchestrator.storage import Postgres
@@ -41,7 +56,7 @@ login() {
         --data-urlencode login=admin --data-urlencode "password=$1" "http://127.0.0.1:$PORT/web/login"
     rm -f "$jar"
 }
-password="$(docker exec "$WEB" cat /run/secrets/admin_password)"
+password="$(admin_password)"
 [ "$(login admin)" = 200 ] || fail "admin/admin can sign in"
 [ "$(login "$password")" = 303 ] || fail "the generated password cannot sign in"
 

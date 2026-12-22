@@ -35,10 +35,16 @@ function Ask($question) {
     $answer = Read-Host "? $question [y/N]"
     return $answer -match '^(y|yes|s|si)$'
 }
+# Windows PowerShell 5.1 turns what a program writes to stderr into an error that
+# stops the script when its output is redirected.
+function Test-Command([scriptblock]$command) {
+    $ErrorActionPreference = "Continue"
+    & $command *> $null
+    return $LASTEXITCODE -eq 0
+}
 function Test-Docker {
     if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { return $false }
-    docker info *> $null
-    return $LASTEXITCODE -eq 0
+    return Test-Command { docker info }
 }
 
 Write-Host "Webdoo installer " -NoNewline -ForegroundColor White
@@ -81,8 +87,7 @@ if (-not (Test-Docker)) {
         Fail "Docker Desktop is required: https://docs.docker.com/desktop/setup/install/windows-install/"
     }
 }
-docker compose version *> $null
-if ($LASTEXITCODE -ne 0) { Fail "Docker Compose v2 is required (docker compose); update Docker Desktop" }
+if (-not (Test-Command { docker compose version })) { Fail "Docker Compose v2 is required (docker compose); update Docker Desktop" }
 $dockerVersion = docker version --format '{{.Server.Version}}'
 Info "Docker $dockerVersion running"
 # Updates recreate containers on several networks, which Docker allows since version 25.
@@ -124,6 +129,7 @@ try {
     }
 } finally { Pop-Location }
 
+$ErrorActionPreference = "Continue"
 $master = docker run --rm -v "webdoo_${Instance}_secrets:/s:ro" --network none --entrypoint cat postgres:16-alpine /s/admin_password 2>$null
 
 Write-Host ""

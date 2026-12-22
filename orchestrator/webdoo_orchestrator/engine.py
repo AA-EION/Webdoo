@@ -1,5 +1,6 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 """Planes, actualizaciones, cambios de serie y vuelta atrás."""
+import fcntl
 import json
 import logging
 import os
@@ -44,6 +45,42 @@ def _orchestrator_key(value):
     return tuple(int(x) for x in str(value).split('.')[:3] if x.isdigit())
 
 
+class RunningLock:
+    """One job at a time among every process of the instance: ``serve`` and the command
+    line (``docker exec ... update``). The system frees it if the process dies."""
+
+    def __init__(self, path):
+        self.path = path
+        self.file = None
+
+    def acquire(self, blocking=False):
+        file = open(self.path, 'a')  # noqa: SIM115  open while the job runs
+        try:
+            fcntl.flock(file, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
+        except BlockingIOError:
+            file.close()
+            return False
+        self.file = file
+        return True
+
+    def release(self):
+        file, self.file = self.file, None
+        file.close()
+
+    def locked(self):
+        if self.acquire():
+            self.release()
+            return False
+        return True
+
+    def __enter__(self):
+        self.acquire(blocking=True)
+        return self
+
+    def __exit__(self, *exc):
+        self.release()
+
+
 class JobStore:
     """Trabajos en ``state_dir/jobs``; uno a la vez, en un hilo."""
 
@@ -51,7 +88,7 @@ class JobStore:
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         self.lock = threading.Lock()
-        self.running = threading.Lock()
+        self.running = RunningLock(self.root / '.lock')
 
     def _path(self, job_id):
         return guards.inside(self.root, f'{job_id}.json')
@@ -109,6 +146,8 @@ class JobStore:
 
         Devuelve el ``recovery`` del más nuevo que ya había parado el sitio.
         """
+        if self.running.locked():   # another process is running one: it is not interrupted
+            return None
         recovery = None
         for path in sorted(self.root.glob('*.json'), key=lambda p: p.stat().st_mtime):
             job = json.loads(path.read_text())
@@ -641,7 +680,7 @@ class Engine:
             _logger.exception('could not remove old Webdoo versions')
         self.restart_pending = True
 
-    def _restart_if_pending(self, now=None):
+    def restart_if_pending(self, now=None):
         if self.restart_pending and not self.jobs.running.locked():
             self.restart_pending = False
             self.driver.restart_self()
@@ -653,7 +692,7 @@ class Engine:
         """Lo que corre el programador de ``serve`` cada pocos minutos."""
         now = now or time.time()
         for task in (self.cleanup_self, self.scheduled_backup, self.scheduled_check, self.reconcile,
-                     self._restart_if_pending):
+                     self.restart_if_pending):
             try:
                 task(now)
             except Exception:  # noqa: BLE001  un fallo no detiene a los demás
