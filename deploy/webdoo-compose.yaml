@@ -86,7 +86,7 @@ services:
         exec docker-entrypoint.sh postgres \
           -c shared_buffers="$${shared}MB" -c effective_cache_size="$${cache}MB" \
           -c maintenance_work_mem="$${maint}MB" -c work_mem="$${work}MB" \
-          -c max_connections=100 -c listen_addresses='*'
+          -c max_connections=100 -c max_locks_per_transaction=256 -c listen_addresses='*'
     environment:
       POSTGRES_USER: webdoo
       POSTGRES_DB: webdoo

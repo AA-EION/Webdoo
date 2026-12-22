@@ -109,4 +109,6 @@ def postgres_options(tuning):
         f"work_mem = '{tuning.pg_work_mem_mb}MB'\n"
         f"maintenance_work_mem = '{tuning.pg_maintenance_work_mem_mb}MB'\n"
         f"max_connections = {tuning.pg_max_connections}\n"
+        # pg_dump and module updates lock hundreds of tables in one transaction.
+        "max_locks_per_transaction = 256\n"
     )

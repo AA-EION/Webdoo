@@ -14,4 +14,4 @@ work=$((mb / 300)); [ "$work" -lt 4 ] && work=4
 exec docker-entrypoint.sh postgres \
     -c shared_buffers="${shared}MB" -c effective_cache_size="${cache}MB" \
     -c maintenance_work_mem="${maint}MB" -c work_mem="${work}MB" \
-    -c max_connections="${PG_MAX_CONNECTIONS:-100}" -c listen_addresses='*' "$@"
+    -c max_connections="${PG_MAX_CONNECTIONS:-100}" -c max_locks_per_transaction=256 -c listen_addresses='*' "$@"

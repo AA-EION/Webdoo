@@ -120,6 +120,15 @@ def install_packages(gen, packages):
     return meta
 
 
+# Each table on its own, then what is left (views, sequences, functions).
+EMPTY_SCHEMA = b"""SET client_min_messages = warning;
+SELECT format('DROP TABLE IF EXISTS public.%I CASCADE', tablename) FROM pg_tables WHERE schemaname = 'public'
+\\gexec
+DROP SCHEMA IF EXISTS public CASCADE;
+CREATE SCHEMA public;
+"""
+
+
 class Postgres:
     """pg_dump / pg_restore / psql contra la base de la instancia."""
 
@@ -169,10 +178,14 @@ class Postgres:
         No usa ``pg_restore --clean`` (falla con dependencias entre tablas) ni
         necesita permiso para crear bases: sirve también con un Postgres
         externo donde la instancia solo es dueña de su base.
+
+        Not in one transaction: that locks thousands of tables and indexes at once,
+        more than ``max_locks_per_transaction`` allows on a small server. A restore
+        cut halfway is started again from the backup.
         """
-        self.runner(['psql', '-X', '-q', '-v', 'ON_ERROR_STOP=1', '-1', '-c',
-                     'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'], env=self.env(), timeout=600)
-        self.runner(['pg_restore', '--no-owner', '--no-acl', '--single-transaction', '--exit-on-error',
+        self.runner(['psql', '-X', '-q', '-v', 'ON_ERROR_STOP=1', '-f', '-'], env=self.env(), timeout=1800,
+                    input_data=EMPTY_SCHEMA)
+        self.runner(['pg_restore', '--no-owner', '--no-acl', '--exit-on-error',
                      f'--dbname={self.config.database}', str(path)], env=self.env(), timeout=6 * 3600)
 
 

@@ -25,6 +25,9 @@ from .. import guards
 from ..storage import run
 from .base import Driver
 
+# With sbin: ``runuser`` lives there.
+PATH = '/usr/sbin:/usr/bin:/sbin:/bin'
+
 
 class SystemdDriver(Driver):
 
@@ -65,7 +68,7 @@ class SystemdDriver(Driver):
                      '--load', 'base,web,openupgrade_framework']
         argv += ['--stop-after-init', '--no-http']
         env = {
-            'PATH': '/usr/bin:/bin',
+            'PATH': PATH,
             'PYTHONPATH': str(Path(self.config.pydeps_dir) / 'current'),
             'WEBDOO_RUNTIME': 'local', 'WEBDOO_INSTANCE': self.config.instance, 'WEBDOO_JOB': '1',
         }
@@ -123,7 +126,7 @@ class SystemdDriver(Driver):
             if (code / 'WEBDOO_VERSION').read_text().strip() != version:
                 raise guards.GuardError(f'the source tarball is not Webdoo {version}')
             python = shutil.which('python3') or '/usr/bin/python3'
-            env = {'PATH': '/usr/bin:/bin', 'HOME': str(work)}
+            env = {'PATH': PATH, 'HOME': str(work)}
             self.runner([python, '-m', 'venv', str(code / 'venv')], env=env, timeout=600)
             pip = str(code / 'venv' / 'bin' / 'pip')
             self.runner([pip, 'install', '--no-cache-dir', '--upgrade', 'pip', 'wheel'], env=env, timeout=1800)
