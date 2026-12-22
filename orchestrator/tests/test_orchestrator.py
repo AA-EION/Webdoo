@@ -18,9 +18,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from webdoo_orchestrator import autotune, guards  # noqa: E402
 from webdoo_orchestrator.api import make_handler  # noqa: E402
-from webdoo_orchestrator.config import Config, Postgres  # noqa: E402
+from webdoo_orchestrator.config import Config, Postgres, Systemd  # noqa: E402
 from webdoo_orchestrator.drivers.base import Driver  # noqa: E402
 from webdoo_orchestrator.drivers.docker import DockerDriver  # noqa: E402
+from webdoo_orchestrator.drivers.systemd import SystemdDriver  # noqa: E402
 from webdoo_orchestrator.engine import Engine  # noqa: E402
 from webdoo_orchestrator.shared import signing  # noqa: E402
 from webdoo_orchestrator.storage import Generations  # noqa: E402
@@ -657,6 +658,25 @@ class TestDockerPull(OrchestratorCase):
         self.config.docker.allow_pull = False
         with self.assertRaisesRegex(guards.GuardError, 'turned off'):
             driver.pull('ghcr.io/aa-eion/webdoo:20.0.4')
+
+
+class TestSystemdDriver(OrchestratorCase):
+    def test_an_update_runs_the_modules_of_the_new_version(self):
+        root = self.tmp / 'root'
+        (root / 'releases' / '20.0.2').mkdir(parents=True)
+        self.config.systemd = Systemd(unit='webdoo@acme.service', user='webdoo-acme', root=str(root),
+                                      odoo_config='/etc/webdoo/acme/odoo.conf')
+        calls = []
+
+        def runner(argv, env=None, timeout=0):
+            calls.append((argv, env))
+            return b''
+        SystemdDriver(self.config, runner).run_odoo(['-u', 'website'], version='20.0.2')
+        argv, env = calls[0]
+        self.assertIn('/usr/sbin', env['PATH'].split(':'), 'runuser is there')
+        addons = argv[argv.index('--addons-path') + 1].split(',')
+        self.assertEqual(addons[:2], [f'{root}/releases/20.0.2/addons', f'{root}/releases/20.0.2/odoo/addons'])
+        self.assertFalse([a for a in argv if '/current/' in a and 'modules' not in a])
 
 
 if __name__ == '__main__':

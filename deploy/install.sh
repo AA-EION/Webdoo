@@ -163,7 +163,7 @@ password_file = "$ETC/db_password"
 unit = "webdoo@$INSTANCE.service"
 user = "$USER_NAME"
 root = "$ROOT"
-odoo_config = "/run/webdoo-$INSTANCE-web/odoo.conf"
+odoo_config = "$ETC/odoo.conf"
 CONF
 chown root:"$USER_NAME" "$ETC"/*
 chmod 0640 "$ETC"/*

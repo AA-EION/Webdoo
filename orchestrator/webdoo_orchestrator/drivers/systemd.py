@@ -56,13 +56,21 @@ class SystemdDriver(Driver):
     def has_series(self, series, upgrade=False):
         return (self._release(series, upgrade) / 'odoo-bin').exists()
 
+    def _addons(self, release):
+        paths = [release / 'addons', release / 'odoo' / 'addons', Path(self.config.modules_dir) / 'current']
+        if (release / 'openupgrade_framework').is_dir():
+            paths.insert(0, release)
+        return [str(path) for path in paths]
+
     def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600, version=None, release=None):
         if version and not upgrade:
             series = version
         release = self._release(series, upgrade) if (series or upgrade) else (self.root / 'current')
         argv = ['runuser', '-u', self.config.systemd.user, '--',
                 str(release / 'venv' / 'bin' / 'python'), str(release / 'odoo-bin'),
-                '-c', self.config.systemd.odoo_config, *args]
+                '-c', self.config.systemd.odoo_config,
+                # The configuration names ``current``, which is still the old version here.
+                '--addons-path', ','.join(self._addons(release)), *args]
         if upgrade:
             argv += ['--upgrade-path', str(release / 'openupgrade_scripts' / 'scripts'),
                      '--load', 'base,web,openupgrade_framework']
