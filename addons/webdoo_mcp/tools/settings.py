@@ -2,7 +2,7 @@
 """Ajustes: la pantalla de Ajustes completa (de todo módulo instalado), la empresa
 y el servidor de correo saliente."""
 from . import mcp_tool
-from .core import SECRET_FIELD_RE
+from .core import SECRET_FIELD_RE, settings_gates
 
 COMPANY_FIELDS = ['name', 'email', 'phone', 'website', 'vat', 'street', 'street2', 'city', 'zip',
                   'state_id', 'country_id', 'currency_id', 'company_details', 'report_footer']
@@ -26,15 +26,7 @@ def _settings_fields(env):
 
 
 def _settings_gates(env, args):
-    gates = set()
-    for name in (args.get('values') or {}):
-        if name.startswith('module_'):
-            gates.add('code')
-        if name.startswith('group_'):
-            gates.add('users')
-        if SECRET_FIELD_RE.search(name):
-            gates.add('secrets')
-    return gates
+    return settings_gates(args.get('values') or {})
 
 
 @mcp_tool('settings_get', readonly=True, title="Get settings",

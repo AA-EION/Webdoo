@@ -1,12 +1,13 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+import re
 from datetime import UTC, datetime
 
 from odoo import _lt, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import webdoo_runtime
 
-LABELS = {'manual': _lt("By hand"), 'scheduled': _lt("Scheduled"), 'pre-apply': _lt("Before an update"),
-          'pre-upgrade': _lt("Before a series upgrade"), 'pre-rollback': _lt("Before a restore")}
+LABELS = {'manual': _lt("By hand"), 'scheduled': _lt("Scheduled"), 'before-apply': _lt("Before an update"),
+          'before-upgrade': _lt("Before a series upgrade"), 'before-rollback': _lt("Before a restore")}
 
 
 class WebdooBackup(models.Model):
@@ -27,7 +28,10 @@ class WebdooBackup(models.Model):
     @api.depends('label')
     def _compute_kind(self):
         for backup in self:
-            backup.kind = str(LABELS[backup.label]) if backup.label in LABELS else backup.label
+            label = backup.label or ''
+            if not LABELS.get(label) and re.match(r'before-\d', label):  # before-20.0.3
+                label = 'before-apply' if label.count('.') > 1 else 'before-upgrade'
+            backup.kind = str(LABELS[label]) if label in LABELS else backup.label
 
     @api.model
     def _sync(self, backups):

@@ -83,7 +83,11 @@ if (-not (Test-Docker)) {
 }
 docker compose version *> $null
 if ($LASTEXITCODE -ne 0) { Fail "Docker Compose v2 is required (docker compose); update Docker Desktop" }
-Info ("Docker " + (docker version --format '{{.Server.Version}}') + " running")
+$dockerVersion = docker version --format '{{.Server.Version}}'
+Info "Docker $dockerVersion running"
+# Updates recreate containers on several networks, which Docker allows since version 25.
+$dockerMajor = 0
+if ([int]::TryParse(("$dockerVersion" -split '\.')[0], [ref]$dockerMajor) -and $dockerMajor -lt 25) { Fail "Docker 25 or newer is required: update Docker Desktop and run this again" }
 
 # -- deploy -----------------------------------------------------------------
 if (-not $Dir) { $Dir = Join-Path $HOME "webdoo\$Instance" }
@@ -127,7 +131,8 @@ Write-Host "  Webdoo is ready  " -ForegroundColor White
 Write-Host ""
 Write-Host "    Open:             http://localhost:$Port" -ForegroundColor White
 Write-Host "    Files:            $Dir (cd there for docker compose ps, logs, down)"
-Write-Host "    Master password:  $master"
+Write-Host "    User:             admin"
+Write-Host "    Password:         $master"
 Write-Host ""
 Write-Host "    Put a reverse proxy with TLS in front before publishing the site." -ForegroundColor DarkGray
 Write-Host "    Docs: https://github.com/$Repo/blob/$Series/doc/webdoo/deploy.md" -ForegroundColor DarkGray

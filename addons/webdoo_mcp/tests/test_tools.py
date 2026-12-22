@@ -96,3 +96,76 @@ class TestWebdooMcpTools(TransactionCase):
     def test_call_method_refuses_private_methods(self):
         with self.assertRaises(AccessError):
             TOOLS['call_method'].func(self.env, 'res.partner', '_compute_display_name', ids=[1])
+
+    def _gates(self, tool, **arguments):
+        return TOOLS[tool].required_gates(self.env, arguments)
+
+    def test_gates_see_every_way_to_name_a_secret(self):
+        """Reading, filtering and sorting by a secret field all need ``secrets``."""
+        for arguments in (
+            {'domain': [['password', '=like', 'a%']]},
+            {'domain': ['|', ['name', '=', 'x'], ['user_ids.password', '!=', False]]},
+            {'domain': [['user_ids', 'any', [['password', '=like', 'a%']]]]},
+            {'order': 'name, signup_token desc'},
+            {'fields': ['name', 'signup_token']},
+        ):
+            with self.subTest(arguments=arguments):
+                self.assertIn('secrets', self._gates('search_read', model='res.partner', **arguments))
+        for args, kwargs in (
+            ([['name', 'api_key']], {}),
+            ([], {'fields': ['api_key']}),
+            ([[['api_key', '=like', 'a%']]], {}),
+            ([], {'specification': {'user_ids': {'fields': {'password': {}}}}}),
+            ([], {'groupby': ['api_key:day']}),
+        ):
+            with self.subTest(args=args, kwargs=kwargs):
+                self.assertIn('secrets', self._gates('call_method', model='res.partner', method='read',
+                                                     args=args, kwargs=kwargs))
+        self.assertFalse(self._gates('search_read', model='res.partner', fields=['name'], order='name desc, id',
+                                     domain=[['name', 'ilike', 'my password']]))
+        self.assertFalse(self._gates('call_method', model='res.partner', method='message_post',
+                                     kwargs={'body': 'Reset your password, please'}))
+
+    def test_gates_follow_nested_commands(self):
+        """Changing users, code or files through another record needs the same permissions."""
+        command = [0, 0, {'login': 'x', 'password': 'y'}]
+        values = {'name': 'x', 'user_ids': [command]}
+        self.assertLessEqual({'users', 'secrets'}, self._gates('create_record', model='res.partner', values=values))
+        self.assertLessEqual({'users', 'secrets'}, self._gates(
+            'call_method', model='res.partner', method='create', args=[[values]]))
+        self.assertIn('users', self._gates(
+            'call_method', model='res.partner', method='create', args=[{'name': 'x'}],
+            kwargs={'context': {'default_user_ids': [command]}}))
+        self.assertIn('users', self._gates('update_records', model='res.partner', ids=[1],
+                                           values={'child_ids': [[1, 5, {'user_ids': [[4, 2]]}]]}))
+        self.assertIn('irreversible', self._gates('update_records', model='res.partner', ids=[1],
+                                                  values={'child_ids': [[2, 5]]}))
+        self.assertIn('users', self._gates('call_method', model='res.partner', method='load',
+                                           args=[['name', 'user_ids/login'], [['a', 'b']]]))
+        self.assertFalse(self._gates('update_records', model='res.partner', ids=[1],
+                                     values={'child_ids': [[1, 5, {'name': 'x'}]], 'category_id': [[6, 0, [1]]]}))
+
+    def test_gates_of_the_settings_screen(self):
+        self.assertIn('code', self._gates('create_record', model='res.config.settings', values={'module_x': True}))
+        self.assertIn('users', self._gates('call_method', model='res.config.settings', method='create',
+                                           args=[{'group_x': True}]))
+
+    def test_nested_editor_content_is_refused(self):
+        page = self.env['website.page'].search([], limit=1)
+        with self.assertRaisesRegex(ValueError, 'visual editor'):
+            TOOLS['update_records'].func(self.env, 'ir.ui.view', page.view_id.ids,
+                                         {'page_ids': [[1, page.id, {'arch': '<p/>'}]]})
+        with self.assertRaisesRegex(ValueError, 'visual editor'):
+            TOOLS['call_method'].func(self.env, 'website.page', 'load', args=[['.id', 'arch'], [[str(page.id), '<p/>']]])
+
+    def test_secrets_are_never_returned(self):
+        """AGENTS.md 2.6: only whether a secret is set, also with the ``secrets`` permission."""
+        Param = self.env['ir.config_parameter']
+        Param.set_str('webdoo_test.api_key', 'S3CRET')
+        param = Param.search([('key', '=', 'webdoo_test.api_key')])
+        read = TOOLS['read_records'].func(self.env, 'ir.config_parameter', param.ids, ['key', 'value'])
+        self.assertEqual(read['records'][0]['value'], '(set)')
+        call = TOOLS['call_method'].func(self.env, 'ir.config_parameter', 'get_str', args=['webdoo_test.api_key'])
+        self.assertEqual(call['result'], '(set)')
+        read = TOOLS['call_method'].func(self.env, 'ir.config_parameter', 'read', ids=param.ids)
+        self.assertNotIn('S3CRET', str(read))

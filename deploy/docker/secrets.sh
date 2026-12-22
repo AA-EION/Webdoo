@@ -12,4 +12,4 @@ done
 # protege los secretos en el servidor es la carpeta, que solo abre su dueño.
 chmod 0700 secrets
 chmod 0444 secrets/*
-echo "Secrets in $(pwd)/secrets"
+echo "Secrets in $(pwd)/secrets. Sign in as admin with the password in secrets/admin_password"

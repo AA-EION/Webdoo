@@ -9,6 +9,7 @@ import sys
 import threading
 import time
 import traceback
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -76,8 +77,11 @@ class JobStore:
                'created': int(time.time()), 'steps': [], 'error': None, 'result': None}
         self.save(job)
 
-        def step(name):
+        def step(name, recovery=None):
+            """``recovery``: a qué volver si el orquestador muere a partir de este paso."""
             job['steps'].append({'name': name, 'started': int(time.time())})
+            if recovery:
+                job['recovery'] = recovery
             self.save(job)
             _logger.info('job %s: %s', job['id'], name)
 
@@ -100,6 +104,21 @@ class JobStore:
             target()
         return job
 
+    def interrupted(self):
+        """Cierra los trabajos que quedaron a medias (reinicio del servidor o del orquestador).
+
+        Devuelve el ``recovery`` del más nuevo que ya había parado el sitio.
+        """
+        recovery = None
+        for path in sorted(self.root.glob('*.json'), key=lambda p: p.stat().st_mtime):
+            job = json.loads(path.read_text())
+            if job['state'] == 'running':
+                recovery = job.get('recovery') or recovery
+                job.update(state='failed', ended=int(time.time()),
+                           error='the orchestrator stopped while this job was running')
+                self.save(job)
+        return recovery
+
 
 class Engine:
 
@@ -116,6 +135,7 @@ class Engine:
         self.postgres = Postgres(config, runner)
         self.backups = Backups(config, self.postgres, runner)
         self.jobs = JobStore(self.state_dir / 'jobs')
+        self.restart_pending = False
 
     def ensure_initialized(self):
         """Primera ejecución: generaciones vacías para que Webdoo arranque."""
@@ -133,10 +153,40 @@ class Engine:
                 _logger.warning('the deployment asks for Webdoo %s but this site runs %s: versions only '
                                 'change through the orchestrator (update from Settings > Webdoo)',
                                 self.config.version, state['version'])
-        try:
-            self.driver.cleanup_self()
-        except Exception:  # noqa: BLE001
-            _logger.exception('could not remove the previous orchestrator container')
+
+    def recover(self):
+        """Al arrancar ``serve``: si un cambio quedó a medias, vuelve al respaldo que tomó."""
+        recovery = self.jobs.interrupted()
+        if not recovery:
+            return None
+        _logger.warning('a change was interrupted: restoring backup %s', recovery['backup'])
+
+        def job(step):
+            # A job that is still writing would spoil the restored database.
+            self.driver.cleanup_jobs()
+            self._wait_postgres()
+            self._rollback(step, {'id': recovery['backup']}, recovery['generations'],
+                           series=recovery['series'], version=recovery['version'])
+            return {'restored': recovery['backup']}
+
+        return self.jobs.start('recover', job, {'backup': recovery['backup']}, self.background)
+
+    def _wait_postgres(self, timeout=300):
+        deadline = time.time() + timeout
+        while True:
+            try:
+                return self.postgres.query('SELECT 1')
+            except RuntimeError:
+                if time.time() > deadline:
+                    raise
+                time.sleep(5)
+
+    def _recovery(self, backup, generations):
+        return {'backup': backup['id'], 'generations': generations,
+                'series': self.series(), 'version': self.version()}
+
+    def _backup(self, label, generations, protect=()):
+        return self.backups.create(label, self.series(), generations, version=self.version(), protect=protect)
 
     # -- estado ----------------------------------------------------------
     def _state(self):
@@ -231,21 +281,26 @@ class Engine:
         packages = []
         for item in plan['packages']:
             path = guards.inside(self.config.outbox_dir, f'{item["sha256"]}.zip')
-            info = webdoo_package.inspect_zip(path, series=plan['series'])
+            # Read once: what is checked is what gets extracted, even if the
+            # file changes meanwhile (Webdoo can write in the outbox).
+            data = path.read_bytes()
+            info = webdoo_package.inspect_zip(data, series=plan['series'])
             if info.sha256 != item['sha256']:
                 raise guards.GuardError(f'package {item["module"]} changed since the plan')
-            packages.append((path, info))
+            packages.append((data, info))
         meta = install_packages(new_modules, packages)
         new_pydeps = None
         current_python = self.pydeps.read_meta().get('python', [])
         if sorted(meta['python']) != sorted(current_python):
             new_pydeps = self.pydeps.create(copy_current=False)
+            if problems := webdoo_package.requirement_problems(meta['python']):
+                raise guards.GuardError('; '.join(problems))
             if meta['python']:
                 argv = [sys.executable, '-m', 'pip', 'install', '--no-cache-dir', '--disable-pip-version-check',
                         '--no-input', '--target', str(new_pydeps)]
                 if self.config.pip_only_binary:
                     argv.append('--only-binary=:all:')
-                self.runner([*argv, *meta['python']], env={'PATH': os.environ.get('PATH', ''), 'HOME': '/tmp'},
+                self.runner([*argv, '--', *meta['python']], env={'PATH': os.environ.get('PATH', ''), 'HOME': '/tmp'},
                             timeout=1800)
             self.pydeps.write_meta(new_pydeps, {'modules': {}, 'python': meta['python']})
         return new_modules, new_pydeps
@@ -257,11 +312,26 @@ class Engine:
             try:
                 with urllib.request.urlopen(self.config.health_url, timeout=10) as response:  # noqa: S310
                     if response.status == 200:
-                        return True
+                        break
             except Exception as e:  # noqa: BLE001
                 last = e
             time.sleep(3)
-        raise RuntimeError(f'Webdoo did not become healthy: {last}')
+        else:
+            raise RuntimeError(f'Webdoo did not become healthy: {last}')
+        self._check_pages()
+        return True
+
+    def _check_pages(self):
+        """La salud solo dice que el proceso responde: la portada y el acceso tampoco pueden dar error."""
+        base = self.config.health_url.removesuffix('/web/health')
+        for path in ('/', '/web/login'):
+            try:
+                urllib.request.urlopen(base + path, timeout=120).close()  # noqa: S310
+            except urllib.error.HTTPError as e:
+                if e.code >= 500:
+                    raise RuntimeError(f'{path} answers with error {e.code}') from e
+            except OSError as e:
+                _logger.info('could not check %s: %s', path, e)   # p. ej. redirige al dominio público
 
     def _rollback(self, step, backup, generations, series=None, version=None):
         step('rollback')
@@ -301,7 +371,7 @@ class Engine:
             self.postgres.check_owned(self.config.instance)
             step('backup')
             previous = self._generations()
-            backup = self.backups.create('before-apply', self.series(), previous)
+            backup = self._backup('before-apply', previous)
             step('prepare modules')
             new_modules, new_pydeps = self._new_generations(plan)
             installed = set(self.postgres.installed_modules())
@@ -309,7 +379,7 @@ class Engine:
             to_update = [n for n in names if n in installed]
             to_install = [n for n in names if n not in installed]
             try:
-                step('stop')
+                step('stop', self._recovery(backup, previous))
                 self.driver.stop_web()
                 self.modules.activate(new_modules.name)
                 if new_pydeps:
@@ -377,13 +447,13 @@ class Engine:
                 self.driver.prepare_version(target_version, release)
             step('backup')
             previous = self._generations()
-            backup = self.backups.create(f'before-{target_version or target}', current, previous)
+            backup = self._backup(f'before-{target_version or target}', previous)
             new_modules = new_pydeps = None
             if plan:
                 step('prepare modules')
                 new_modules, new_pydeps = self._new_generations(plan)
             try:
-                step('stop')
+                step('stop', self._recovery(backup, previous))
                 self.driver.stop_web()
                 if new_modules:
                     self.modules.activate(new_modules.name)
@@ -406,6 +476,8 @@ class Engine:
             except Exception:
                 self._rollback(step, backup, previous, series=current, version=current_version)
                 raise
+            if target_version:
+                self._after_switch({current_version, target_version})
             return {'from': current_version or current, 'to': target_version or target, 'backup': backup['id']}
 
         return self.jobs.start('upgrade', job, {'target': target_version or target, 'plan': plan_id}, self.background)
@@ -422,8 +494,9 @@ class Engine:
                 return item
         raise guards.GuardError(f'Webdoo {version} is not a known release; check for updates first')
 
-    @staticmethod
-    def _check_orchestrator(release):
+    def _check_orchestrator(self, release):
+        if self.config.mode == 'systemd':
+            return                     # viaja con cada versión de Webdoo (``restart_self``)
         needed = release.get('min_orchestrator') or '0'
         if _orchestrator_key(needed) > _orchestrator_key(__version__):
             raise guards.GuardError(f'Webdoo {release["version"]} needs orchestrator {needed} '
@@ -536,10 +609,10 @@ class Engine:
             self.driver.prepare_version(version, release)
             step('backup')
             previous = self._generations()
-            backup = self.backups.create(f'before-{version}', self.series(), previous)
+            backup = self._backup(f'before-{version}', previous)
             to_update = self._changed_modules(release)
             try:
-                step('stop')
+                step('stop', self._recovery(backup, previous))
                 self.driver.stop_web()
                 if to_update:
                     step('update database')
@@ -555,14 +628,32 @@ class Engine:
             except Exception:
                 self._rollback(step, backup, previous, version=current)
                 raise
+            self._after_switch({current, version})
             return {'from': current, 'to': version, 'updated': to_update, 'backup': backup['id']}
 
         return self.jobs.start('update', job, {'version': version}, self.background)
 
+    def _after_switch(self, keep):
+        """Limpieza tras un cambio de versión correcto; un fallo aquí no lo deshace."""
+        try:
+            self.driver.cleanup_versions({v for v in keep if v})
+        except Exception:  # noqa: BLE001
+            _logger.exception('could not remove old Webdoo versions')
+        self.restart_pending = True
+
+    def _restart_if_pending(self, now=None):
+        if self.restart_pending and not self.jobs.running.locked():
+            self.restart_pending = False
+            self.driver.restart_self()
+
+    def cleanup_self(self, now=None):
+        self.driver.cleanup_self()
+
     def scheduled_tasks(self, now=None):
         """Lo que corre el programador de ``serve`` cada pocos minutos."""
         now = now or time.time()
-        for task in (self.scheduled_backup, self.scheduled_check, self.reconcile):
+        for task in (self.cleanup_self, self.scheduled_backup, self.scheduled_check, self.reconcile,
+                     self._restart_if_pending):
             try:
                 task(now)
             except Exception:  # noqa: BLE001  un fallo no detiene a los demás
@@ -578,11 +669,16 @@ class Engine:
             return None
         if now - (updates.get('failed') or 0) < 3600:
             return None                # sin red o sin GitHub: se reintenta en una hora
+        # Nunca durante un trabajo: reemplazarse lo mataría a medias.
+        if not self.jobs.running.acquire(blocking=False):
+            return None
         try:
             if self.driver.self_update():
                 return 'replaced'      # el orquestador nuevo sigue desde aquí
         except Exception:  # noqa: BLE001  sin la imagen nueva se sigue con esta
             _logger.exception('the orchestrator could not update itself')
+        finally:
+            self.jobs.running.release()
         try:
             result = self.check_updates()
         except Exception:
@@ -614,14 +710,16 @@ class Engine:
         _logger.warning('the web container does not run Webdoo %s: putting it back', version)
         self.driver.prepare_version(version, release)
         self.driver.stop_web()
-        self.driver.switch_version(version, release)
-        self.driver.start_web()
+        try:
+            self.driver.switch_version(version, release)
+        finally:
+            self.driver.start_web()
         return version
 
     def backup(self, label='manual'):
         def job(step):
             step('backup')
-            return self.backups.create(label, self.series(), self._generations())
+            return self._backup(label, self._generations())
         return self.jobs.start('backup', job, {'label': label}, self.background)
 
     def scheduled_backup(self, now=None):  # noqa: D401
@@ -637,39 +735,64 @@ class Engine:
         last = max((b.get('created') or 0 for b in self.backups.list()), default=0)
         if now - last < hours * 3600:
             return None
+        if not last and not self._installed():
+            return None                # primer arranque: el sitio todavía se está instalando
         try:
             return self.backup('scheduled')
         except guards.GuardError:
             return None
 
+    def _installed(self):
+        try:
+            with urllib.request.urlopen(self.config.health_url, timeout=10) as response:  # noqa: S310
+                return response.status == 200
+        except OSError:
+            return False
+
     def rollback(self, backup_id):
         _folder, manifest = self.backups.get(backup_id)
-        current = self.series()
+        if manifest.get('instance') != self.config.instance:
+            raise guards.GuardError('backup of another instance')
+        current, running = self.series(), self.version()
         hops = self._hops(manifest['series'], current)
-        if hops is None:
-            raise guards.GuardError('this backup is from a newer series than this instance')
+        source = manifest.get('version')
+        if hops is None or (source and running and not hops and versions.key(source) > versions.key(running)):
+            raise guards.GuardError(f'this backup is from Webdoo {source or manifest["series"]}, newer than the '
+                                    'one this site runs; update Webdoo first')
         for series in hops:
             if not self.driver.has_series(series, upgrade=True):
                 raise guards.GuardError(f'OpenUpgrade for {series} is not available on this server')
 
         def job(step):
-            step('stop')
-            self.driver.stop_web()
-            gens = (manifest.get('generations') or {}) if not hops else {}
-            if gens.get('modules') and (Path(self.config.modules_dir) / gens['modules']).is_dir():
-                self.modules.activate(gens['modules'])
-            if gens.get('pydeps') and (Path(self.config.pydeps_dir) / gens['pydeps']).is_dir():
-                self.pydeps.activate(gens['pydeps'])
-            step('restore')
-            self.backups.restore(backup_id)
-            for series in hops:
-                step(f'openupgrade {series}')
-                self.driver.run_odoo(['-d', self.config.postgres.database, '-u', 'all'], series=series, upgrade=True)
-            step('start')
-            self.driver.start_web()
-            step('smoke test')
-            self.smoke()
-            return {'restored': backup_id}
+            step('backup')
+            previous = self._generations()
+            backup = self._backup('before-rollback', previous, protect=(backup_id,))
+            try:
+                step('stop', self._recovery(backup, previous))
+                self.driver.stop_web()
+                gens = (manifest.get('generations') or {}) if not hops else {}
+                if gens.get('modules') and (Path(self.config.modules_dir) / gens['modules']).is_dir():
+                    self.modules.activate(gens['modules'])
+                if gens.get('pydeps') and (Path(self.config.pydeps_dir) / gens['pydeps']).is_dir():
+                    self.pydeps.activate(gens['pydeps'])
+                step('restore')
+                self.backups.restore(backup_id)
+                for series in hops:
+                    step(f'openupgrade {series}')
+                    self.driver.run_odoo(['-d', self.config.postgres.database, '-u', 'all'], series=series,
+                                         upgrade=True)
+                if not hops and source != running:
+                    # La base es de otro release: se pone al día con el código que corre.
+                    step('update database')
+                    self.driver.run_odoo(['-d', self.config.postgres.database, '-u', 'all'])
+                step('start')
+                self.driver.start_web()
+                step('smoke test')
+                self.smoke()
+            except Exception:
+                self._rollback(step, backup, previous)
+                raise
+            return {'restored': backup_id, 'backup': backup['id']}
 
         return self.jobs.start('rollback', job, {'backup': backup_id}, self.background)
 

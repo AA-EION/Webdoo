@@ -72,6 +72,7 @@ def main(argv=None):
     engine = Engine(cfg, make_driver(cfg), background=args.command == 'serve')
     if args.command == 'serve':
         engine.ensure_initialized()
+        engine.recover()
         serve(engine, cfg.secret(), cfg.listen)
         return 0
     actions = {

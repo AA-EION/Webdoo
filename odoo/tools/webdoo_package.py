@@ -43,6 +43,14 @@ MANIFEST_NAME = 'webdoo-manifest.json'
 MODULE_RE = re.compile(r'^[a-z][a-z0-9_]{1,63}$')
 VERSION_RE = re.compile(r'^(\d+\.\d+)\.\d+\.\d+\.\d+$')
 SHA256_RE = re.compile(r'^[0-9a-f]{64}$')
+# A name with versions, extras and markers. No URLs, paths, "git+" or options:
+# these strings reach pip in the orchestrator.
+_PY_VERSION = r'(?:===|~=|==|!=|<=|>=|<|>)\s*[A-Za-z0-9.*+!_-]+'
+REQUIREMENT_RE = re.compile(
+    r'[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?'
+    r'(?: *\[[A-Za-z0-9._, -]+\])?'
+    rf'(?: *\(?{_PY_VERSION}(?: *, *{_PY_VERSION})*\)?)?'
+    r'(?: *;[A-Za-z0-9_.\'"<>=!~ (),-]+)?')
 
 MAX_ZIP_BYTES = 100 * 1024 * 1024
 MAX_UNCOMPRESSED_BYTES = 500 * 1024 * 1024
@@ -129,6 +137,14 @@ def _check_member(info, errors):
     mode = info.external_attr >> 16
     if mode and stat.S_ISLNK(mode):
         errors.append(f'symbolic links are not allowed: {info.filename}')
+
+
+def requirement_problems(requirements):
+    """Why ``external_dependencies['python']`` cannot be given to pip (empty if it can)."""
+    if not isinstance(requirements, (list, tuple)):
+        return ["external_dependencies['python'] must be a list"]
+    return [f'invalid Python requirement {req!r}: only a package name and its versions are allowed, e.g. "requests>=2"'
+            for req in requirements if not isinstance(req, str) or not REQUIREMENT_RE.fullmatch(req)]
 
 
 def _load_shared(name):
@@ -264,7 +280,11 @@ def inspect_zip(source, series=None, module=None, webdoo_version=None, require_v
         if not isinstance(depends, list) or not all(isinstance(d, str) for d in depends):
             errors.append('depends must be a list of module names')
             depends = []
-        python = (manifest.get('external_dependencies') or {}).get('python', [])
+        external = manifest.get('external_dependencies') or {}
+        python = external.get('python') or [] if isinstance(external, dict) else None
+        if problems := requirement_problems(python):
+            errors += problems
+            python = []
         errors += _mcp_problems(archive, root, python)
         webdoo = manifest.get('webdoo') or {}
         if not isinstance(webdoo, dict):
@@ -307,6 +327,8 @@ def validate_release_manifest(data):
     for key in ('depends', 'python'):
         if not isinstance(data.get(key, []), list):
             errors.append(f'{key} must be a list')
+        elif key == 'python':
+            errors += requirement_problems(data.get(key, []))
     if series and 'versions' in data:
         errors += compat_problems(data['versions'], series)
     if errors:

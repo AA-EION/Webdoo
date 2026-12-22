@@ -204,4 +204,4 @@ runuser -u "$USER_NAME" -- env WEBDOO_INSTANCE="$INSTANCE" WEBDOO_RUNTIME=local 
 systemctl enable --now "webdoo@$INSTANCE.service"
 echo
 echo "Webdoo $INSTANCE runs on http://127.0.0.1:$PORT (put a TLS reverse proxy in front)."
-echo "Admin master password: $ETC/admin_password"
+echo "Sign in as admin with the password in $ETC/admin_password (also the master password)"

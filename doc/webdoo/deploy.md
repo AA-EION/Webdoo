@@ -65,8 +65,12 @@ stack with the web editor or with this repository and the compose path
 `deploy/webdoo-compose.yaml`. Variables: `WEBDOO_INSTANCE` (letters and digits),
 `WEBDOO_VERSION`, `WEBDOO_PORT`, `WEBDOO_BIND` (`0.0.0.0` by default; use
 `127.0.0.1` behind a reverse proxy), `WEBDOO_MEMORY`, `WEBDOO_CPUS`,
-`POSTGRES_MEMORY`. Master password:
+`POSTGRES_MEMORY`. The first start gives the user `admin` a generated password
+(also the master password of the server); there is no default one:
 `docker run --rm -v webdoo_<instance>_secrets:/s:ro alpine cat /s/admin_password`.
+
+Webdoo needs Docker 25 or newer (API 1.44): older versions cannot create a
+container on several networks, which updates do.
 
 ### Deploy kit
 
@@ -89,9 +93,9 @@ Security:
 - Every service runs with a read-only root filesystem, no Linux capabilities
   and `no-new-privileges` (PostgreSQL keeps the minimum it needs).
 - The orchestrator never sees the Docker socket. It talks to a socket proxy
-  that only allows container operations (no exec, images, volumes, networks
-  or build). On top of that it only touches containers labelled
-  `webdoo.instance=<instance>` and only mounts volumes named
+  that only allows container operations and image pulls (no exec, volumes,
+  networks or build). On top of that it only pulls Webdoo's own images and only
+  touches containers labelled `webdoo.instance=<instance>` and only mounts volumes named
   `webdoo_<instance>_*`; jobs run as the unprivileged Webdoo user.
 - Webdoo mounts its modules and Python dependencies read-only; it only writes
   its data and an *outbox* folder, from which the orchestrator reads packages
@@ -167,7 +171,14 @@ The orchestrator backs up the site every `backup_every_hours` (24 by default,
 (Webdoo > Backups > Back up now). It keeps the last `keep_backups` (10). Each
 backup in Webdoo > Backups has a Restore button: the orchestrator backs up the
 current state, stops the site, restores the database, files and module
-generation of that backup, and starts the site again.
+generation of that backup, and starts the site again. If the backup is from
+another release of the series, the database is updated to the one that runs; if
+anything fails, the site goes back to how it was.
+
+If the server or the orchestrator stops in the middle of a change, the
+orchestrator restores the backup taken before that change when it starts again.
+After a successful update it removes the images of releases older than the
+previous one.
 
 ## Moving to a new series
 

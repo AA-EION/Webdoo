@@ -1,11 +1,15 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 """Servidor MCP (streamable HTTP, sin estado) y servidor de autorización OAuth 2.1."""
+import base64
+import binascii
 import json
 import logging
 import re
 import time
 from datetime import timedelta
 from urllib.parse import urlencode, urlsplit
+
+import psycopg2.errors
 
 from odoo import fields, http
 from odoo.exceptions import (
@@ -16,6 +20,7 @@ from odoo.exceptions import (
     ValidationError,
 )
 from odoo.http import request
+from odoo.sql_db import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
 from odoo.tools import json_default
 
 from odoo.addons.webdoo_mcp.prompts import installed_prompts
@@ -23,7 +28,16 @@ from odoo.addons.webdoo_mcp.tools import Tool
 
 _logger = logging.getLogger(__name__)
 
-PROTOCOL_VERSIONS = ('2025-11-25', '2025-06-18', '2025-03-26')
+# Since 2026-07-28 there is no `initialize` handshake: every request says its
+# version in `_meta` and headers repeat part of the body. Older clients still
+# open with `initialize`; both are served on the same address.
+MODERN_VERSION = '2026-07-28'
+LEGACY_VERSIONS = ('2025-11-25', '2025-06-18', '2025-03-26')
+PROTOCOL_VERSIONS = (MODERN_VERSION, *LEGACY_VERSIONS)
+META = 'io.modelcontextprotocol/'
+NAMED_METHODS = {'tools/call', 'prompts/get'}
+CACHEABLE_METHODS = {'server/discover', 'tools/list', 'prompts/list'}
+CACHE_MS = 5 * 60 * 1000
 SERVER_NAME = 'webdoo'
 MAX_BODY = 32 * 1024 * 1024
 MAX_REDIRECT_URIS = 10
@@ -32,8 +46,23 @@ FORBIDDEN_SCHEMES = {'javascript', 'data', 'file', 'vbscript', 'about', 'blob'}
 SCHEME_RE = re.compile(r'^[a-z][a-z0-9+.-]*$')
 LOOPBACK = {'localhost', '127.0.0.1', '[::1]', '::1'}
 
+INSTRUCTIONS = (
+    "Webdoo website builder. Tools run as the signed-in user, with their access rights, and do what "
+    "the user does in the visual editor, saved the same way. Use website_list_pages, "
+    "website_list_areas and website_list_blocks to see what can be edited, website_list_block_types "
+    "and website_insert_block to add blocks from the catalog, website_set_text, "
+    "website_set_rich_text, website_set_image, website_set_link, website_set_animation and "
+    "website_set_block_options to change them (website_list_option_values), website_set_video, "
+    "website_set_map and the website_*_form tools for videos, maps and forms, and "
+    "website_set_embed_code for own HTML in an Embed Code block. There is no tool to write a page's HTML directly. Use website_get_design "
+    "and website_set_design for colors, fonts, header and footer, website_list_themes for themes, "
+    "settings_get for every setting. Use server_info, list_models and the generic record tools "
+    "only for data that no specific tool covers; they cannot change editor content."
+)
+
 # Errores JSON-RPC
 PARSE_ERROR, INVALID_REQUEST, METHOD_NOT_FOUND, INVALID_PARAMS = -32700, -32600, -32601, -32602
+HEADER_MISMATCH, UNSUPPORTED_VERSION = -32020, -32022
 
 
 def _json(data, status=200, headers=None):
@@ -41,6 +70,16 @@ def _json(data, status=200, headers=None):
     base = {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'}
     base.update(headers or {})
     return request.make_response(body, headers=list(base.items()), status=status)
+
+
+def _header_value(value):
+    """A mirrored header, decoded when it comes as ``=?base64?...?=``."""
+    if value and value.startswith('=?base64?') and value.endswith('?='):
+        try:
+            return base64.b64decode(value[9:-2], validate=True).decode()
+        except (binascii.Error, UnicodeDecodeError):
+            return None
+    return value
 
 
 def _oauth_error(error, description=None, status=400):
@@ -310,9 +349,6 @@ class WebdooMcp(http.Controller):
             return request.make_response('', headers=[('Allow', 'POST')], status=405)
         if not self._origin_ok():
             return _json({'error': 'forbidden origin'}, status=403)
-        version = request.httprequest.headers.get('MCP-Protocol-Version')
-        if version and version not in PROTOCOL_VERSIONS:
-            return _json({'error': f'unsupported MCP-Protocol-Version {version}'}, status=400)
         user, client = self._authenticate()
         if not user:
             return self._unauthorized()
@@ -325,35 +361,82 @@ class WebdooMcp(http.Controller):
         if not isinstance(message, dict) or message.get('jsonrpc') != '2.0' or 'method' not in message:
             # JSON-RPC por lotes no existe desde la revisión 2025-06-18.
             return _json(self._error(None, INVALID_REQUEST, 'invalid request'), status=400)
+        if not isinstance(message.get('params') or {}, dict):
+            return _json(self._error(message.get('id'), INVALID_PARAMS, 'params must be an object'), status=400)
+        modern, error = self._protocol_era(message)
+        if error:
+            return _json(error, status=400)
         if 'id' not in message:
             return request.make_response('', status=202)  # notificación
         request.update_env(user=user.id, context=dict(request.env.context, lang=user.lang))
-        return _json(self._dispatch(request.env, client, message))
+        if not modern:
+            return _json(self._dispatch(request.env, client, message))
+        answer = self._dispatch_modern(request.env, client, message)
+        unknown = answer.get('error', {}).get('code') == METHOD_NOT_FOUND
+        return _json(answer, status=404 if unknown else 200)
 
-    def _error(self, msg_id, code, text):
-        return {'jsonrpc': '2.0', 'id': msg_id, 'error': {'code': code, 'message': text}}
+    def _error(self, msg_id, code, text, data=None):
+        error = {'code': code, 'message': text}
+        if data:
+            error['data'] = data
+        return {'jsonrpc': '2.0', 'id': msg_id, 'error': error}
+
+    def _protocol_era(self, message):
+        """``(modern, error)``: whether the request follows revision 2026-07-28
+        (its version comes in ``_meta``) or an older one, and the JSON-RPC error
+        if its version is unknown or its headers do not match its body."""
+        headers, msg_id = request.httprequest.headers, message.get('id')
+        params = message.get('params') or {}
+        meta = params.get('_meta') if isinstance(params.get('_meta'), dict) else {}
+        declared, header = meta.get(f'{META}protocolVersion'), headers.get('MCP-Protocol-Version')
+        for version in (declared, header):
+            if version and version not in PROTOCOL_VERSIONS:
+                return False, self._error(msg_id, UNSUPPORTED_VERSION, 'Unsupported protocol version',
+                                          {'supported': list(PROTOCOL_VERSIONS), 'requested': version})
+        if MODERN_VERSION not in (declared, header):
+            return False, None
+        if 'id' not in message:
+            return True, None  # the headers of notifications are not defined
+        expected = {'MCP-Protocol-Version': declared, 'Mcp-Method': message['method']}
+        if message['method'] in NAMED_METHODS:
+            expected['Mcp-Name'] = params.get('name')
+        for name, value in expected.items():
+            sent = _header_value(headers.get(name))
+            if not value or sent != value:
+                return True, self._error(msg_id, HEADER_MISMATCH,
+                                         f'Header mismatch: {name} header value {sent!r} does not match body value {value!r}')
+        return True, None
+
+    def _server_info(self, env):
+        version = env['ir.module.module'].sudo().search([('name', '=', 'webdoo_mcp')]).latest_version or ''
+        return {'name': SERVER_NAME, 'title': 'Webdoo', 'version': version}
+
+    def _dispatch_modern(self, env, client, message):
+        method = message['method']
+        if method in ('initialize', 'ping'):
+            return self._error(message['id'], METHOD_NOT_FOUND, f'method not found: {method}')
+        if method == 'server/discover':
+            answer = {'jsonrpc': '2.0', 'id': message['id'], 'result': {
+                'supportedVersions': list(PROTOCOL_VERSIONS), 'capabilities': {'tools': {}, 'prompts': {}},
+                'instructions': INSTRUCTIONS}}
+        else:
+            answer = self._dispatch(env, client, message)
+        if 'result' in answer:
+            answer['result'].update(resultType='complete', _meta={f'{META}serverInfo': self._server_info(env)})
+            if method in CACHEABLE_METHODS:
+                # what a user sees depends on their permissions
+                answer['result'].update(ttlMs=CACHE_MS, cacheScope='private')
+        return answer
 
     def _dispatch(self, env, client, message):
         msg_id, method, params = message['id'], message['method'], message.get('params') or {}
         if method == 'initialize':
             asked = params.get('protocolVersion')
             return {'jsonrpc': '2.0', 'id': msg_id, 'result': {
-                'protocolVersion': asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
+                'protocolVersion': asked if asked in LEGACY_VERSIONS else LEGACY_VERSIONS[0],
                 'capabilities': {'tools': {'listChanged': False}, 'prompts': {'listChanged': False}},
-                'serverInfo': {'name': SERVER_NAME, 'title': 'Webdoo', 'version': env['ir.module.module'].sudo().search(
-                    [('name', '=', 'webdoo_mcp')]).latest_version or ''},
-                'instructions': (
-                    "Webdoo website builder. Tools run as the signed-in user, with their access rights, and do what "
-                    "the user does in the visual editor, saved the same way. Use website_list_pages, "
-                    "website_list_areas and website_list_blocks to see what can be edited, website_list_block_types "
-                    "and website_insert_block to add blocks from the catalog, website_set_text, "
-                    "website_set_rich_text, website_set_image, website_set_link, website_set_animation and "
-                    "website_set_block_options to change them (website_list_option_values), website_set_video, "
-                    "website_set_map and the website_*_form tools for videos, maps and forms, and "
-                    "website_set_embed_code for own HTML in an Embed Code block. There is no tool to write a page's HTML directly. Use website_get_design "
-                    "and website_set_design for colors, fonts, header and footer, website_list_themes for themes, "
-                    "settings_get for every setting. Use server_info, list_models and the generic record tools "
-                    "only for data that no specific tool covers; they cannot change editor content."),
+                'serverInfo': self._server_info(env),
+                'instructions': INSTRUCTIONS,
             }}
         if method == 'ping':
             return {'jsonrpc': '2.0', 'id': msg_id, 'result': {}}
@@ -394,6 +477,10 @@ class WebdooMcp(http.Controller):
             with env.cr.savepoint():
                 result = tool.func(env, **arguments)
                 env.flush_all()
+        except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY:
+            raise  # Odoo runs the whole request again, as it does for the web client
+        except psycopg2.IntegrityError as e:
+            error = env._("The operation cannot be completed: %s", env['base']._sql_error_to_message(e))
         except (AccessDenied, AccessError) as e:
             error = f'Access denied: {e}'
         except (UserError, ValidationError, MissingError, ValueError, KeyError, TypeError) as e:

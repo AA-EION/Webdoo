@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlencode, urlparse
 import requests
 
 from odoo import _, api, fields, models, modules
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.webdoo_ai import providers as P
 
@@ -178,8 +178,15 @@ class WebdooAiEngine(models.Model):
             engine = self.sudo().create({})
         return engine
 
+    def _check_internal(self):
+        """These methods answer RPC calls: a visitor with an account must not
+        read the engine's status nor spend the site's AI credit."""
+        if not self.env.su and not self.env.user._is_internal():
+            raise AccessError(_("Only internal users can use the AI engine."))
+
     @api.model
     def get_status(self):
+        self._check_internal()
         engine = self._get()
         ask = engine.mode == 'none' and (ASK_SETUP_IN_TESTS or not modules.module.current_test)
         return {'mode': engine.mode, 'connected': engine.connected, 'status': engine.status,
@@ -188,6 +195,7 @@ class WebdooAiEngine(models.Model):
 
     @api.model
     def action_open(self):
+        self._check_internal()
         engine = self._get()
         return {
             'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': engine.id,
@@ -298,6 +306,7 @@ class WebdooAiEngine(models.Model):
         ``apply_to``: ``(registro, campo)`` donde el agente debe escribir el
         resultado al completar la tarea.
         """
+        self._check_internal()
         engine = self._get()
         if engine.mode == 'none':
             raise UserError(_("Set up the AI engine first (Website > Configuration > AI engine)."))

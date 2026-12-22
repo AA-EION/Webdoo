@@ -24,6 +24,7 @@ from .shared import signing
 
 _logger = logging.getLogger(__name__)
 MAX_BODY = 1024 * 1024
+SCHEDULER_DELAY = 20     # let the ``docker compose up`` that started this finish with the web container
 SCHEDULER_SECONDS = 60   # reconcile each minute; backups and update checks gate themselves
 
 
@@ -68,14 +69,14 @@ def make_handler(engine, secret):
 
         def _body(self):
             length = int(self.headers.get('Content-Length') or 0)
-            if length > MAX_BODY:
+            if not 0 <= length <= MAX_BODY:
                 raise guards.GuardError('request too large')
             return self.rfile.read(length) if length else b''
 
         def _handle(self):
             try:
                 body = self._body()
-            except guards.GuardError as e:
+            except (guards.GuardError, ValueError) as e:
                 return self._send(413, {'error': str(e)})
             if self.command == 'GET' and self.path == '/v1/health':
                 return self._send(200, {'status': 'ok'})
@@ -138,6 +139,7 @@ def serve(engine, secret, listen):
     _logger.info('webdoo-orchestrator for %s listening on %s', engine.config.instance, listen)
 
     def scheduler():
+        time.sleep(SCHEDULER_DELAY)
         while True:
             try:
                 engine.scheduled_tasks()

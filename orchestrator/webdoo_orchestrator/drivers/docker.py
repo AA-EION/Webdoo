@@ -21,7 +21,10 @@ from urllib.parse import quote, urlsplit
 from .. import guards
 from .base import Driver
 
-API = '/v1.43'
+# 1.44 (Docker 25) is the first API that creates a container on several networks,
+# which the web container and the orchestrator itself need.
+API = '/v1.44'
+MIN_DOCKER = '25'
 
 
 class _UnixConnection(http.client.HTTPConnection):
@@ -57,6 +60,8 @@ class DockerAPI:
             data = response.read()
         finally:
             conn.close()
+        if response.status == 400 and b'is too new' in data:
+            raise RuntimeError(f'Webdoo needs Docker {MIN_DOCKER} or newer: {data[:300].decode(errors="replace")}')
         if response.status not in ok:
             raise RuntimeError(f'docker {method} {path}: {response.status} {data[:500].decode(errors="replace")}')
         if raw:
@@ -138,6 +143,12 @@ class DockerDriver(Driver):
             if mount.get('Type') == 'volume':
                 mounts.append({'Type': 'volume', 'Source': guards.check_volume(self.instance, mount['Name']),
                                'Target': mount['Destination'], 'ReadOnly': not mount.get('RW', False)})
+            elif mount.get('Destination', '').startswith('/run/secrets/'):
+                # The deploy kit mounts each secret as a file; without them the job cannot open the database.
+                mounts.append({'Type': 'bind', 'Source': mount['Source'], 'Target': mount['Destination'],
+                               'ReadOnly': True})
+        # Every network of the web container: the database is on one of them (the
+        # internal one, or the outgoing one for a dedicated external server).
         networks = list((web.get('NetworkSettings') or {}).get('Networks') or {})
         return {
             'Image': image,
@@ -157,6 +168,7 @@ class DockerDriver(Driver):
                 'Privileged': False,
                 'AutoRemove': False,
             },
+            'NetworkingConfig': {'EndpointsConfig': {name: {} for name in networks}},
         }
 
     def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600, version=None, release=None):
@@ -181,6 +193,10 @@ class DockerDriver(Driver):
         if 'Traceback' in logs or ' CRITICAL ' in logs:
             raise RuntimeError(f'odoo-bin reported errors:\n{logs[-4000:]}')
         return logs
+
+    def cleanup_jobs(self):
+        for container in self._labelled('job'):
+            self.api.request('DELETE', f'/containers/{container["Id"]}?force=1', ok=(204, 404))
 
     def switch_series(self, series):
         """Recrea el contenedor web con la imagen de ``series`` (builds de desarrollo)."""
@@ -249,10 +265,27 @@ class DockerDriver(Driver):
         return self._web()['Config']['Image']
 
     # -- recrear contenedores ------------------------------------------------
-    @staticmethod
-    def _clone_spec(container, image):
-        config = {k: container['Config'].get(k) for k in ('Env', 'Cmd', 'Entrypoint', 'User', 'Labels',
-                                                           'ExposedPorts', 'WorkingDir', 'Healthcheck')}
+    def _clone_spec(self, container, image):
+        """Same container with another image.
+
+        What the old image set (environment, command, health check...) is left
+        out, so that the new image brings its own; what the deployment set stays.
+        """
+        try:
+            old = self.api.request('GET', f'/images/{quote(container["Image"], safe="")}/json').get('Config') or {}
+        except RuntimeError:       # the old image is gone: copy everything
+            old = {}
+        config = {}
+        for key in ('Cmd', 'Entrypoint', 'User', 'ExposedPorts', 'WorkingDir', 'Healthcheck'):
+            value = container['Config'].get(key)
+            if value and value != old.get(key):
+                config[key] = value
+        # Setting an entrypoint drops the command of the image: keep the one that runs now.
+        if 'Entrypoint' in config and container['Config'].get('Cmd'):
+            config['Cmd'] = container['Config']['Cmd']
+        config['Env'] = [e for e in container['Config'].get('Env') or [] if e not in (old.get('Env') or [])]
+        config['Labels'] = {k: v for k, v in (container['Config'].get('Labels') or {}).items()
+                            if (old.get('Labels') or {}).get(k) != v}
         config['Image'] = image
         config['HostConfig'] = container['HostConfig']
         config['NetworkingConfig'] = {'EndpointsConfig': {
@@ -260,9 +293,9 @@ class DockerDriver(Driver):
             for net, data in ((container.get('NetworkSettings') or {}).get('Networks') or {}).items()}}
         return config
 
-    def _drop_prev(self, role, name):
+    def _drop_prev(self, role, name, running=True):
         for old in self._labelled(role):
-            if f'/{name}-prev' in old.get('Names', []):
+            if f'/{name}-prev' in old.get('Names', []) and (running or old.get('State') != 'running'):
                 self.api.request('DELETE', f'/containers/{old["Id"]}?force=1', ok=(204, 404))
 
     def _recreate_web(self, image):
@@ -292,9 +325,27 @@ class DockerDriver(Driver):
         return inspect
 
     def cleanup_self(self):
-        """Al arrancar: borra el orquestador anterior que dejó una autoactualización."""
+        """Borra el orquestador anterior que dejó una autoactualización.
+
+        Solo si ya se detuvo: mientras corre está comprobando que este arranque
+        bien, y es quien vuelve atrás si no lo hace.
+        """
         if self.config.docker.orchestrator_container:
-            self._drop_prev('orchestrator', self.config.docker.orchestrator_container)
+            self._drop_prev('orchestrator', self.config.docker.orchestrator_container, running=False)
+
+    def cleanup_versions(self, keep):
+        """Después de un cambio de versión que salió bien: borra el contenedor web anterior y las
+        imágenes de Webdoo más viejas que todas las de ``keep`` (más de 1 GB cada una).
+        """
+        oldest = min(map(guards.versions.key, keep))
+        self._drop_prev('web', self.config.docker.web_container)
+        repo = self.config.docker.image_repo
+        for image in self.api.request('GET', '/images/json') or []:
+            for ref in image.get('RepoTags') or []:
+                name, _colon, tag = ref.rpartition(':')
+                if name == repo and guards.versions.is_version(tag) and guards.versions.key(tag) < oldest:
+                    # 409: another site on this server uses it.
+                    self.api.request('DELETE', f'/images/{quote(ref, safe="")}', ok=(200, 404, 409))
 
     def self_update(self, wait=90):
         """Baja ``<repo>:latest`` y, si cambió, se recrea con esa imagen.
@@ -337,6 +388,6 @@ class DockerDriver(Driver):
             finally:
                 self.api.request('POST', f'/containers/{current["Id"]}/rename?name={name}')
             raise
-        # El nuevo borra a este (``cleanup_self``) en su próximo arranque o vuelta del programador.
+        # El nuevo borra a este (``cleanup_self``) en la siguiente vuelta de su programador.
         self.api.request('POST', f'/containers/{current["Id"]}/stop?t=10', timeout=60)
         return True

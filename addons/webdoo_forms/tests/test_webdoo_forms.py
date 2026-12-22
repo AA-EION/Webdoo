@@ -104,3 +104,21 @@ class TestWebdooForms(HttpCase):
             sub._send_webhook()
         self.assertEqual(sub.webhook_state, 'failed')
         self.assertIn('down', sub.webhook_error)
+
+    def test_visitor_form_wakes_the_webhook_cron(self):
+        """The public user cannot send the webhook itself: the cron does it at once."""
+        self.env['ir.config_parameter'].sudo().set_str('webdoo_forms.webhook_url', 'https://hooks.example.com/forms')
+        cron = self.env.ref('webdoo_forms.ir_cron_retry_form_webhooks')
+        triggers = self.env['ir.cron.trigger'].sudo()
+        triggers.search([('cron_id', '=', cron.id)]).unlink()
+        self._post()
+        self.assertEqual(self.Sub.search([], limit=1).webhook_state, 'pending')
+        self.assertTrue(triggers.search_count([('cron_id', '=', cron.id)]))
+
+    def test_rate_limit_forgets_old_visitors(self):
+        now = time.monotonic()
+        with form_ctrl._hits_lock:
+            for number in range(10001):
+                form_ctrl._hits[f'old-{number}'].append(now - form_ctrl.RATE_WINDOW - 1)
+        form_ctrl._rate_limited('new')
+        self.assertEqual(list(form_ctrl._hits), ['new'])

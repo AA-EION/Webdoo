@@ -141,3 +141,14 @@ class SystemdDriver(Driver):
 
     def cleanup_self(self):
         return None
+
+    def cleanup_versions(self, keep):
+        oldest = min(map(guards.versions.key, keep))
+        for path in (self.root / 'releases').iterdir():
+            if guards.versions.is_version(path.name) and guards.versions.key(path.name) < oldest:
+                shutil.rmtree(path, ignore_errors=True)
+
+    def restart_self(self):
+        # Su unidad corre ``current/orchestrator``: al reiniciarse toma el código de la versión nueva.
+        self.runner(['systemctl', '--no-block', 'restart', f'webdoo-orchestrator@{self.config.instance}.service'],
+                    timeout=60)

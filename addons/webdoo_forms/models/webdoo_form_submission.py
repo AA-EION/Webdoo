@@ -73,15 +73,9 @@ class WebdooFormSubmission(models.Model):
         if form_model != 'mail.mail':  # "Send an email" already wrote to the company
             sub._notify_owner()
         if webhook:
-            # después del commit: un webhook lento no frena la respuesta al visitante
-            sub_id, dbname = sub.id, self.env.cr.dbname
-
-            @self.env.cr.postcommit.add
-            def _send():
-                from odoo.modules.registry import Registry  # noqa: PLC0415
-                with Registry(dbname).cursor() as cr:
-                    env = api.Environment(cr, self.env.uid, {})
-                    env['webdoo.form.submission'].browse(sub_id)._send_webhook()
+            # The cron sends it right after the commit, in its own process: a
+            # slow webhook does not hold the answer to the visitor.
+            self.env.ref('webdoo_forms.ir_cron_retry_form_webhooks').sudo()._trigger()
         return sub
 
     def _owner_email(self):

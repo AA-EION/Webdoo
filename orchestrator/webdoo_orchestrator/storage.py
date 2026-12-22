@@ -107,11 +107,11 @@ def install_packages(gen, packages):
     gen = Path(gen)
     meta = json.loads((gen / '.webdoo-generation.json').read_text()) if (gen / '.webdoo-generation.json').exists() \
         else {'modules': {}, 'python': []}
-    for zip_path, info in packages:
+    for data, info in packages:
         target = guards.inside(gen, info.module)
         if target.exists():
             shutil.rmtree(target)
-        webdoo_package.safe_extract(zip_path, gen, module=info.module)
+        webdoo_package.safe_extract(data, gen, module=info.module)
         meta['modules'][info.module] = {'version': info.version, 'sha256': info.sha256}
         if info.versions:
             meta['modules'][info.module]['versions'] = info.versions
@@ -195,7 +195,7 @@ class Backups:
                 result.append(json.loads(manifest.read_text()))
         return result
 
-    def create(self, label, series, generations):
+    def create(self, label, series, generations, version=None, protect=()):
         stamp = time.strftime('%Y%m%dT%H%M%S')
         backup_id, n = f'{stamp}-{label}', 1
         while (self.root / backup_id).exists():  # dos respaldos en el mismo segundo
@@ -211,7 +211,7 @@ class Backups:
                     tar.add(filestore, arcname='filestore')
             manifest = {
                 'format': BACKUP_FORMAT, 'schemaVersion': BACKUP_SCHEMA, 'id': backup_id,
-                'instance': self.config.instance, 'series': series, 'label': label,
+                'instance': self.config.instance, 'series': series, 'version': version, 'label': label,
                 'database': self.config.postgres.database, 'created': int(time.time()),
                 'modules': self.postgres.installed_modules(),
                 'generations': generations,
@@ -221,7 +221,7 @@ class Backups:
         except Exception:
             shutil.rmtree(folder, ignore_errors=True)
             raise
-        self.prune()
+        self.prune(protect={backup_id, *protect})
         return manifest
 
     def get(self, backup_id):
@@ -263,7 +263,8 @@ class Backups:
                 os.chown(path, owner.st_uid, owner.st_gid, follow_symlinks=False)
         return manifest
 
-    def prune(self):
+    def prune(self, protect=()):
         backups = sorted(p for p in self.root.iterdir() if (p / 'manifest.json').exists())
         for path in backups[:-self.config.keep_backups]:
-            shutil.rmtree(path)
+            if path.name not in protect:
+                shutil.rmtree(path)
