@@ -50,7 +50,7 @@ tzdata; sys_platform == 'win32'  # no version pinning to keep it updated, assume
 urllib3==2.8.1  # Webdoo: security fixes
 vobject==0.9.6.1 ; python_version < '3.14'
 vobject==0.9.9 ; python_version >= '3.14'  # (Resolute)
-Werkzeug==3.1.9  # Webdoo: security fixes
+Werkzeug==3.1.8  # Webdoo: security fixes; 3.1.9 only fixes Windows servers (PYSEC-2026-4312) and drops cookies with spaces or JSON, such as the consent of the cookie bar
 xlrd==2.0.1 ; python_version >= '3.12'
 XlsxWriter==3.1.9 ; python_version >= '3.12'
 zeep==4.3.3  # Webdoo: security fixes
