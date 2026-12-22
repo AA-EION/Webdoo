@@ -89,7 +89,16 @@ jobs:
           # would replace the one under test with the published one.
           docker pull -q postgres:16-alpine
           docker pull -q ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
-          echo '127.0.0.1 ghcr.io' | sudo tee -a /etc/hosts
+          # /etc/hosts alone is not enough: the daemon can keep a resolved address or
+          # reach ghcr.io over IPv6. Reject every address of ghcr.io as well.
+          for ip in $(getent ahosts ghcr.io | awk '{print $1}' | sort -u); do
+            case "$ip" in
+              *:*) sudo ip6tables -I OUTPUT -d "$ip" -j REJECT; sudo ip6tables -I FORWARD -d "$ip" -j REJECT ;;
+              *) sudo iptables -I OUTPUT -d "$ip" -j REJECT; sudo iptables -I DOCKER-USER -d "$ip" -j REJECT 2>/dev/null || true ;;
+            esac
+          done
+          printf '127.0.0.1 ghcr.io\n::1 ghcr.io\n' | sudo tee -a /etc/hosts
+          sudo systemctl restart docker
           if docker pull -q ghcr.io/aa-eion/webdoo-orchestrator:latest; then echo "ghcr.io still answers"; exit 1; fi
 
       - name: Deploy with docker compose
