@@ -15,6 +15,12 @@ from odoo.tools.translate import html_translate
 
 from . import mcp_tool
 
+# An operator that is not here only makes the check of a domain stricter.
+DOMAIN_OPERATORS = {
+    '=', '!=', '==', '<>', '=?', '<', '>', '<=', '>=', 'in', 'not in', 'any', 'not any', 'any!', 'not any!',
+    'like', 'not like', 'ilike', 'not ilike', '=like', 'not =like', '=ilike', 'not =ilike',
+    'child_of', 'parent_of', 'access',
+}
 MAX_LIMIT = 500
 DEFAULT_LIMIT = 80
 
@@ -23,21 +29,27 @@ SECRET_MODELS = {
     'ir.config_parameter', 'res.users.apikeys', 'res.users.apikeys.description',
     'webdoo.mcp.token', 'webdoo.mcp.oauth.code', 'webdoo.mcp.oauth.client',
     'ir.mail_server', 'fetchmail.server', 'auth.totp.device', 'auth.passkey.key',
-    'payment.provider', 'payment.token', 'webdoo.module.source',
+    'payment.provider', 'payment.token', 'webdoo.module.source', 'webdoo.ai.engine',
 }
 SECRET_FIELD_RE = re.compile(r'(password|passwd|secret|token|api_?key|private_key|smtp_pass|totp)', re.I)
 # Modelos que definen quién puede hacer qué.
 USER_MODELS = {
     'res.users', 'res.groups', 'ir.access', 'ir.rule', 'res.users.apikeys',
     'webdoo.mcp.policy', 'webdoo.mcp.oauth.client', 'webdoo.mcp.token',
-    'res.users.settings', 'res.groups.privilege',
+    'res.users.settings', 'res.groups.privilege', 'res.device', 'res.device.log',
+    'change.password.wizard', 'change.password.user', 'change.password.own',
+    'portal.wizard', 'portal.wizard.user',
+    'base_import.import',  # imports into any model
 }
 # Modelos cuyo contenido se ejecuta o se sirve como código.
 CODE_MODELS = {
     'ir.ui.view', 'ir.actions.server', 'ir.cron', 'ir.asset', 'ir.model', 'ir.model.fields',
     'ir.ui.menu', 'ir.actions.act_window', 'ir.actions.report', 'ir.module.module',
     'base.automation', 'website.controller.page', 'ir.filters', 'mail.template',
-    'webdoo.module.package',
+    'webdoo.module.package', 'webdoo.module.upload', 'webdoo.upgrade.plan', 'webdoo.backup.restore',
+    'ir.model.data', 'ir.actions.actions', 'ir.actions.client', 'ir.actions.act_url', 'ir.actions.todo',
+    'ir.embedded.actions', 'theme.ir.ui.view', 'theme.ir.asset', 'base.module.update', 'base.module.uninstall',
+    'base.language.import', 'base_import.import',
 }
 CODE_FIELDS = {'website': {'custom_code_head', 'custom_code_footer', 'robots_txt'}}
 FILE_MODELS = {'ir.attachment', 'base_import.import'}
@@ -47,8 +59,10 @@ FILE_MODELS = {'ir.attachment', 'base_import.import'}
 ARCH_FIELDS = {'arch', 'arch_db', 'arch_base', 'arch_fs', 'arch_prev', 'arch_updated'}
 EDITOR_METHODS = {'save', 'save_embedded_field', 'save_oe_structure', 'replace_arch_section', 'save_snippet',
                   'delete_snippet', 'rename_snippet', 'reset_arch', '_save_oe_structure_hook'}
+# Methods that take field names in a list or a string instead of a dict of values.
+FIELD_NAME_WRITERS = {'load', 'update_field_translations', 'web_update_field_translations'}
 IRREVERSIBLE_METHOD_RE = re.compile(
-    r'(^unlink$|uninstall|^action_(delete|cancel|archive)|purge|^button_immediate_install$|^button_upgrade$)')
+    r'(^unlink$|uninstall|^action_(delete|cancel|archive)|purge|restore|rollback|^button_immediate_install$|^button_upgrade$)')
 
 
 def _model(env, name):
@@ -68,6 +82,7 @@ def editor_only_fields(env, model_name, field_names):
     """Campos de ``field_names`` que solo el editor visual cambia (``ValueError`` si hay)."""
     if model_name not in env or not field_names:
         return
+    field_names = [name.removeprefix('default_') for name in field_names]
     model = env[model_name]
     blocked = []
     for name in field_names:
@@ -96,52 +111,191 @@ def _values_of_call(args, kwargs):
     return found
 
 
+def nested_values(env, model_name, values):
+    """``(model, values, deletes)`` of the records that ``values`` also changes
+    through x2many commands, at any depth: writing ``user_ids`` on a contact
+    writes users, so it needs what writing users needs."""
+    if model_name not in env or not isinstance(values, dict):
+        return
+    model = env[model_name]
+    for name, value in values.items():
+        field = model._fields.get(name.removeprefix('default_') if name not in model._fields else name)
+        if not field or field.type not in ('one2many', 'many2many') or not isinstance(value, (list, tuple)):
+            continue
+        # Linking only changes the linked records when they hold the other side.
+        owned = field.type == 'one2many' or bool(env.registry.field_inverses[field])
+        for command in value:
+            if not isinstance(command, (list, tuple)) or not command:
+                continue
+            sub_values = command[2] if len(command) > 2 and isinstance(command[2], dict) else {}
+            if command[0] in (0, 1, 2) or owned:
+                yield field.comodel_name, sub_values, command[0] == 2
+                yield from nested_values(env, field.comodel_name, sub_values)
+
+
+def check_editor_only(env, model_name, values):
+    """``editor_only_fields`` for ``values`` and for the records nested in it."""
+    editor_only_fields(env, model_name, list(values))
+    for sub_model, sub_values, _deletes in nested_values(env, model_name, values):
+        editor_only_fields(env, sub_model, list(sub_values))
+
+
+def settings_gates(names):
+    """What the switches of the Settings screen need: ``module_*`` installs a
+    module and ``group_*`` gives a group to every user."""
+    gates = set()
+    for name in names:
+        if name.startswith('module_'):
+            gates.add('code')
+        if name.startswith('group_'):
+            gates.add('users')
+        if SECRET_FIELD_RE.search(name):
+            gates.add('secrets')
+    return gates
+
+
+def _model_gates(model_name):
+    gates = set()
+    if model_name in SECRET_MODELS:
+        gates.add('secrets')
+    if model_name in USER_MODELS:
+        gates.add('users')
+    if model_name in CODE_MODELS:
+        gates.add('code')
+    if model_name in FILE_MODELS:
+        gates.add('files')
+    return gates
+
+
 def _field_gates(env, model_name, field_names):
     gates = set()
     if not field_names or model_name not in env:
         return gates
     model = env[model_name]
+    if model_name == 'res.config.settings':
+        gates |= settings_gates(field_names)
     for name in field_names:
-        if SECRET_FIELD_RE.search(name):
-            gates.add('secrets')
-        field = model._fields.get(name)
+        gates |= _path_gates(env, model_name, name)
+        field = model._fields.get(name) or model._fields.get(name.removeprefix('default_'))
         if not field:
             continue
         if field.type == 'binary':
             gates.add('files')
-        if name in CODE_FIELDS.get(model_name, ()):
+        if field.name in CODE_FIELDS.get(model_name, ()):
             gates.add('code')
+        if field.related and not field.inherited:
+            target = field.related_field
+            if target.name in CODE_FIELDS.get(target.model_name, ()):
+                gates.add('code')
+            if target.model_name in SECRET_MODELS:
+                gates.add('secrets')
+    return gates
+
+
+def _comodel(env, model_name, name):
+    field = env[model_name]._fields.get(str(name).split('.')[0]) if model_name in env else None
+    return field.comodel_name if field and field.relational else None
+
+
+def _is_leaf(value):
+    return (len(value) == 3 and isinstance(value[0], str) and isinstance(value[1], str)
+            and value[1].strip().lower() in DOMAIN_OPERATORS)
+
+
+def _path_gates(env, model_name, path):
+    """``secrets`` if a field path (``provider_id.api_key``) goes through a secret."""
+    model = env.get(model_name)
+    for part in re.split(r'[./:]', str(path)):
+        if SECRET_FIELD_RE.search(part):
+            return {'secrets'}
+        if model is not None and model._name in SECRET_MODELS and model._name != model_name:
+            return {'secrets'}
+        field = model._fields.get(part) if model is not None else None
+        model = env[field.comodel_name] if field and field.relational else None
+    return set()
+
+
+def _names_gates(env, model_name, value):
+    """Gates of the field names in a domain, an order, a group by or a list of
+    fields: filtering or sorting on a secret tells it as well as reading it."""
+    gates = set()
+    if isinstance(value, str):
+        # "name desc, id" or one field name; other texts are not field names
+        if re.fullmatch(r'[\w.:/]+(\s+\w+){0,3}(\s*,\s*[\w.:/]+(\s+\w+){0,3})*\s*', value.strip()):
+            for part in value.split(','):
+                gates |= _path_gates(env, model_name, part.split()[0] if part.split() else '')
+    elif isinstance(value, (list, tuple)):
+        if _is_leaf(value):
+            gates |= _path_gates(env, model_name, value[0])
+            if isinstance(value[2], (list, tuple)) and 'any' in value[1]:
+                gates |= _names_gates(env, _comodel(env, model_name, value[0]), value[2])
+        else:
+            for item in value:
+                gates |= _names_gates(env, model_name, item)
+    elif isinstance(value, dict):  # a web_read specification
+        for name, sub in value.items():
+            gates |= _path_gates(env, model_name, name)
+            if isinstance(sub, dict):
+                gates |= _names_gates(env, _comodel(env, model_name, name), sub.get('fields') or {})
     return gates
 
 
 def read_gates(env, args):
     model = args.get('model')
-    gates = set()
-    if model in SECRET_MODELS:
-        gates.add('secrets')
-    return gates | _field_gates(env, model, args.get('fields') or ())
+    gates = {'secrets'} if model in SECRET_MODELS else set()
+    return (gates | _field_gates(env, model, args.get('fields') or ())
+            | _names_gates(env, model, args.get('domain') or [])
+            | _names_gates(env, model, args.get('order') or ''))
 
 
 def write_gates(env, args):
-    model = args.get('model')
-    gates = read_gates(env, {'model': model, 'fields': list((args.get('values') or {}).keys())})
-    if model in USER_MODELS:
-        gates.add('users')
-    if model in CODE_MODELS:
-        gates.add('code')
-    if model in FILE_MODELS:
-        gates.add('files')
+    model, values = args.get('model'), args.get('values') or {}
+    gates = _model_gates(model) | _field_gates(env, model, list(values))
+    for sub_model, sub_values, deletes in nested_values(env, model, values):
+        gates |= _model_gates(sub_model) | _field_gates(env, sub_model, list(sub_values))
+        if deletes:
+            gates.add('irreversible')
     return gates
 
 
 def call_gates(env, args):
-    values = {}
-    for found in _values_of_call(args.get('args'), args.get('kwargs')):
-        values.update(found)
-    gates = write_gates(env, {'model': args.get('model'), 'values': values})
-    if IRREVERSIBLE_METHOD_RE.search(args.get('method') or ''):
+    model, method = args.get('model'), args.get('method') or ''
+    call_args, kwargs = args.get('args') or [], args.get('kwargs') or {}
+    gates = write_gates(env, {'model': model})
+    for values in _values_of_call(call_args, kwargs):
+        gates |= write_gates(env, {'model': model, 'values': values}) | _names_gates(env, model, values)
+    for value in [*call_args, *kwargs.values()]:
+        if not isinstance(value, dict):
+            gates |= _names_gates(env, model, value)
+    if method == 'load' and call_args and isinstance(call_args[0], list):
+        for path in call_args[0]:
+            comodel = model
+            for part in str(path).split('/')[:-1]:
+                comodel = _comodel(env, comodel, part)
+                gates |= _model_gates(comodel)
+    if IRREVERSIBLE_METHOD_RE.search(method):
         gates.add('irreversible')
     return gates
+
+
+def mask_secrets(data):
+    """Secrets are never returned, only whether they are set."""
+    if isinstance(data, dict):
+        return {k: ('(set)' if isinstance(v, (str, bytes)) and v and isinstance(k, str) and SECRET_FIELD_RE.search(k)
+                    else mask_secrets(v)) for k, v in data.items()}
+    if isinstance(data, (list, tuple)):
+        return [mask_secrets(v) for v in data]
+    return data
+
+
+def _mask_rows(records, rows):
+    rows = mask_secrets(rows)
+    if records._name == 'ir.config_parameter':
+        keys = {p.id: p.key for p in records.browse([row['id'] for row in rows])}
+        for row in rows:
+            if row.get('value') and SECRET_FIELD_RE.search(keys.get(row['id']) or ''):
+                row['value'] = '(set)'
+    return rows
 
 
 def _default_fields(model):
@@ -207,7 +361,7 @@ def describe_model(env, model):
 
 @mcp_tool('search_read', readonly=True, dynamic_gates=read_gates, title="Search and read records",
           description="Search records with an Odoo domain and read fields. Binary and secret fields are "
-                      "left out unless named in 'fields'.",
+                      "left out unless named in 'fields'; secrets are only reported as (set).",
           schema={'type': 'object', 'required': ['model'], 'properties': {
               'model': {'type': 'string'},
               'domain': {'type': 'array', 'description': "Odoo domain, e.g. [['is_published', '=', true]]"},
@@ -221,7 +375,7 @@ def search_read(env, model, domain=None, fields=None, limit=None, offset=0, orde
     fields = fields or _default_fields(records)
     total = records.search_count(domain or [])
     rows = records.search_read(domain or [], fields, limit=_limit(limit), offset=int(offset or 0), order=order)
-    return {'model': model, 'total': total, 'records': rows}
+    return {'model': model, 'total': total, 'records': _mask_rows(records, rows)}
 
 
 @mcp_tool('read_records', readonly=True, dynamic_gates=read_gates, title="Read records",
@@ -233,7 +387,8 @@ def search_read(env, model, domain=None, fields=None, limit=None, offset=0, orde
           }})
 def read_records(env, model, ids, fields=None):
     records = _model(env, model)
-    return {'model': model, 'records': records.browse(ids).read(fields or _default_fields(records))}
+    return {'model': model, 'records': _mask_rows(
+        records, records.browse(ids).read(fields or _default_fields(records)))}
 
 
 @mcp_tool('create_record', dynamic_gates=write_gates, title="Create a record",
@@ -243,7 +398,7 @@ def read_records(env, model, ids, fields=None):
               'values': {'type': 'object'},
           }})
 def create_record(env, model, values):
-    editor_only_fields(env, model, list(values))
+    check_editor_only(env, model, values)
     record = _model(env, model).create(values)
     return {'model': model, 'id': record.id, 'display_name': record.display_name}
 
@@ -256,7 +411,7 @@ def create_record(env, model, values):
               'values': {'type': 'object'},
           }})
 def update_records(env, model, ids, values):
-    editor_only_fields(env, model, list(values))
+    check_editor_only(env, model, values)
     records = _model(env, model).browse(ids)
     records.write(values)
     return {'model': model, 'ids': records.ids}
@@ -291,7 +446,11 @@ def call_method(env, model, method, ids=None, args=None, kwargs=None):
         raise ValueError(f"{model}.{method} is the editor's own saving; use the block tools "
                          f"(website_list_blocks, website_insert_block, website_save_custom_block...)")
     for values in _values_of_call(args, kwargs):
-        editor_only_fields(env, model, list(values))
+        check_editor_only(env, model, values)
+    if method in FIELD_NAME_WRITERS:
+        names = [n for a in [*(args or ()), *(kwargs or {}).values()] for n in (a if isinstance(a, list) else [a])
+                 if isinstance(n, str)]
+        editor_only_fields(env, model, [n.split('/')[0] for n in names])
     func = getattr(type(records), method, None)
     call_args = list(args or [])
     if not getattr(func, '_api_model', False):
@@ -300,4 +459,12 @@ def call_method(env, model, method, ids=None, args=None, kwargs=None):
     if isinstance(result, dict) and result.get('type', '').startswith('ir.actions'):
         # Acción de cliente: se devuelve resumida, no se ejecuta.
         result = {k: result.get(k) for k in ('type', 'name', 'res_model', 'res_id', 'url', 'domain', 'tag') if k in result}
-    return {'result': result}
+    if model == 'ir.config_parameter':
+        # its secrets are values, named by their key
+        if isinstance(result, list) and result and all(isinstance(row, dict) and 'id' in row for row in result):
+            result = _mask_rows(records, result)
+    if model == 'ir.config_parameter' and isinstance(result, str) and result:
+        named = [a for a in [*(args or ()), *(kwargs or {}).values()] if isinstance(a, str)]
+        if any(SECRET_FIELD_RE.search(name) for name in named):
+            result = '(set)'
+    return {'result': mask_secrets(result)}

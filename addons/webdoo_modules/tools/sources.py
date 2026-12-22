@@ -16,7 +16,7 @@ import json
 import re
 import zipfile
 from dataclasses import dataclass
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, urljoin, urlsplit
 
 import requests
 
@@ -24,6 +24,8 @@ from odoo.tools import webdoo_package
 
 TIMEOUT = 30
 MAX_RELEASES = 50
+MAX_REDIRECTS = 6
+TOKEN_HEADERS = {'Authorization', 'PRIVATE-TOKEN'}
 
 
 @dataclass
@@ -45,11 +47,34 @@ class SourceError(Exception):
     pass
 
 
-def _get(url, headers=None, **kwargs):
-    try:
-        response = requests.get(url, headers=headers or {}, timeout=TIMEOUT, **kwargs)
-    except requests.RequestException as e:
-        raise SourceError(f'{url}: {e}') from e
+def _origin(url):
+    parts = urlsplit(url)
+    return parts.scheme, parts.netloc.lower()
+
+
+def _own_headers(url, headers, home):
+    """``headers`` without the token when ``url`` is not at ``home``, the address
+    the token was given for: a release can link to a file anywhere."""
+    if _origin(url) == _origin(home):
+        return headers
+    return {k: v for k, v in headers.items() if k not in TOKEN_HEADERS}
+
+
+def _get(url, headers=None):
+    """GET that never takes the token to another host, not even in a redirect."""
+    headers = headers or {}
+    for _hop in range(MAX_REDIRECTS):
+        try:
+            response = requests.get(url, headers=headers, timeout=TIMEOUT, allow_redirects=False)
+        except requests.RequestException as e:
+            raise SourceError(f'{url}: {e}') from e
+        location = response.headers.get('Location') if response.status_code in (301, 302, 303, 307, 308) else None
+        if not location:
+            break
+        target = urljoin(url, location)
+        headers, url = _own_headers(target, headers, url), target
+    else:
+        raise SourceError(f'{url}: too many redirects')
     if response.status_code >= 400:
         raise SourceError(f'{url}: HTTP {response.status_code}')
     return response
@@ -111,10 +136,13 @@ def gitlab_releases(location, token=None):
         manifest_link = links.get(webdoo_package.MANIFEST_NAME)
         if not manifest_link:
             continue
-        data = _json(manifest_link.get('direct_asset_url') or manifest_link['url'], headers)
+        manifest_url = manifest_link.get('direct_asset_url') or manifest_link['url']
+        data = _json(manifest_url, _own_headers(manifest_url, headers, host))
         zip_link = links.get(data.get('zip')) if isinstance(data, dict) else None
-        if zip_link and (rel := _manifest(data, zip_link.get('direct_asset_url') or zip_link['url'], headers)):
-            releases.append(rel)
+        if zip_link:
+            zip_url = zip_link.get('direct_asset_url') or zip_link['url']
+            if rel := _manifest(data, zip_url, _own_headers(zip_url, headers, host)):
+                releases.append(rel)
     return releases
 
 
@@ -125,7 +153,8 @@ def url_releases(location, token=None):
     releases = []
     for entry in entries[:MAX_RELEASES]:
         if isinstance(entry, dict) and isinstance(entry.get('zip'), str):
-            if rel := _manifest(entry, urljoin(location, entry['zip']), headers):
+            zip_url = urljoin(location, entry['zip'])
+            if rel := _manifest(entry, zip_url, _own_headers(zip_url, headers, location)):
                 releases.append(rel)
     return releases
 

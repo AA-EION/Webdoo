@@ -26,7 +26,8 @@
 # it updates itself once a day): it is the one that moves the site from
 # WEBDOO_VERSION to newer versions, from Settings > Webdoo.
 #
-# Master password of the site:
+# Sign in as "admin" with the password created on the first start (it is also
+# the master password; change it later in your profile). Needs Docker 25 or newer.
 #   docker run --rm -v webdoo_<instance>_secrets:/s:ro alpine cat /s/admin_password
 name: webdoo-${WEBDOO_INSTANCE:-webdoo}
 
@@ -85,7 +86,7 @@ services:
         exec docker-entrypoint.sh postgres \
           -c shared_buffers="$${shared}MB" -c effective_cache_size="$${cache}MB" \
           -c maintenance_work_mem="$${maint}MB" -c work_mem="$${work}MB" \
-          -c max_connections=100 -c listen_addresses='*'
+          -c max_connections=100 -c max_locks_per_transaction=256 -c listen_addresses='*'
     environment:
       POSTGRES_USER: webdoo
       POSTGRES_DB: webdoo
@@ -227,6 +228,7 @@ services:
       BUILD: 0
       SECRETS: 0
       SYSTEM: 0
+      DISABLE_IPV6: 1   # the proxy exits on servers without IPv6 if it is asked to listen on it
     tmpfs: ["/run", "/tmp"]
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro

@@ -62,7 +62,7 @@ services:
     networks: [internal, docker-api, egress]
     depends_on: [socket-proxy]
 
-  # Único acceso a Docker: solo contenedores, sin exec, imágenes, volúmenes ni red.
+  # Único acceso a Docker: contenedores y bajar imágenes; sin exec, volúmenes, redes ni builds.
   socket-proxy:
     image: ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
     container_name: webdoo-${WEBDOO_INSTANCE}-socket-proxy
@@ -86,6 +86,7 @@ services:
       BUILD: 0
       SECRETS: 0
       SYSTEM: 0
+      DISABLE_IPV6: 1   # the proxy exits on servers without IPv6 if it is asked to listen on it
     tmpfs: ["/run", "/tmp"]
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro

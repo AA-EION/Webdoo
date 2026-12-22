@@ -35,10 +35,16 @@ function Ask($question) {
     $answer = Read-Host "? $question [y/N]"
     return $answer -match '^(y|yes|s|si)$'
 }
+# Windows PowerShell 5.1 turns what a program writes to stderr into an error that
+# stops the script when its output is redirected.
+function Test-Command([scriptblock]$command) {
+    $ErrorActionPreference = "Continue"
+    & $command *> $null
+    return $LASTEXITCODE -eq 0
+}
 function Test-Docker {
     if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { return $false }
-    docker info *> $null
-    return $LASTEXITCODE -eq 0
+    return Test-Command { docker info }
 }
 
 Write-Host "Webdoo installer " -NoNewline -ForegroundColor White
@@ -81,9 +87,12 @@ if (-not (Test-Docker)) {
         Fail "Docker Desktop is required: https://docs.docker.com/desktop/setup/install/windows-install/"
     }
 }
-docker compose version *> $null
-if ($LASTEXITCODE -ne 0) { Fail "Docker Compose v2 is required (docker compose); update Docker Desktop" }
-Info ("Docker " + (docker version --format '{{.Server.Version}}') + " running")
+if (-not (Test-Command { docker compose version })) { Fail "Docker Compose v2 is required (docker compose); update Docker Desktop" }
+$dockerVersion = docker version --format '{{.Server.Version}}'
+Info "Docker $dockerVersion running"
+# Updates recreate containers on several networks, which Docker allows since version 25.
+$dockerMajor = 0
+if ([int]::TryParse(("$dockerVersion" -split '\.')[0], [ref]$dockerMajor) -and $dockerMajor -lt 25) { Fail "Docker 25 or newer is required: update Docker Desktop and run this again" }
 
 # -- deploy -----------------------------------------------------------------
 if (-not $Dir) { $Dir = Join-Path $HOME "webdoo\$Instance" }
@@ -120,6 +129,7 @@ try {
     }
 } finally { Pop-Location }
 
+$ErrorActionPreference = "Continue"
 $master = docker run --rm -v "webdoo_${Instance}_secrets:/s:ro" --network none --entrypoint cat postgres:16-alpine /s/admin_password 2>$null
 
 Write-Host ""
@@ -127,7 +137,8 @@ Write-Host "  Webdoo is ready  " -ForegroundColor White
 Write-Host ""
 Write-Host "    Open:             http://localhost:$Port" -ForegroundColor White
 Write-Host "    Files:            $Dir (cd there for docker compose ps, logs, down)"
-Write-Host "    Master password:  $master"
+Write-Host "    User:             admin"
+Write-Host "    Password:         $master"
 Write-Host ""
 Write-Host "    Put a reverse proxy with TLS in front before publishing the site." -ForegroundColor DarkGray
 Write-Host "    Docs: https://github.com/$Repo/blob/$Series/doc/webdoo/deploy.md" -ForegroundColor DarkGray

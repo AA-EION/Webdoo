@@ -163,7 +163,7 @@ password_file = "$ETC/db_password"
 unit = "webdoo@$INSTANCE.service"
 user = "$USER_NAME"
 root = "$ROOT"
-odoo_config = "/run/webdoo-$INSTANCE-web/odoo.conf"
+odoo_config = "$ETC/odoo.conf"
 CONF
 chown root:"$USER_NAME" "$ETC"/*
 chmod 0640 "$ETC"/*
@@ -204,4 +204,4 @@ runuser -u "$USER_NAME" -- env WEBDOO_INSTANCE="$INSTANCE" WEBDOO_RUNTIME=local 
 systemctl enable --now "webdoo@$INSTANCE.service"
 echo
 echo "Webdoo $INSTANCE runs on http://127.0.0.1:$PORT (put a TLS reverse proxy in front)."
-echo "Admin master password: $ETC/admin_password"
+echo "Sign in as admin with the password in $ETC/admin_password (also the master password)"

@@ -243,6 +243,12 @@ Goals, in rough order of how often they decide a trade-off:
 - After changing SCSS in a running database, delete the asset bundles
   (`ir_attachment` rows with url like `/web/assets/%`) or you will see the
   old CSS.
+- Orchestrator: `python -m unittest` in `orchestrator/`, and
+  `tools/webdoo/orchestrator_e2e.sh` against a real Docker site (update,
+  automatic rollback, restore; also the direct install, with `systemd`) and
+  `tools/webdoo/orchestrator_self_update_e2e.sh`; CI runs them all.
+- Python libraries: `requirements.txt` raises the ones with known
+  vulnerabilities over Odoo's pins; run `pip-audit` after a merge.
 - Docker: CI builds the image and runs the whole compose stack on every pull
   request that touches deployment or code. Prefer CI over local Docker when
   registries are rate-limited.
@@ -332,9 +338,12 @@ welcome; bring evidence.
 
 ### MCP
 
-- Streamable HTTP, stateless JSON-RPC at `/mcp`; OAuth 2.1 with dynamic
+- Streamable HTTP, stateless JSON-RPC at `/mcp`: the 2026-07-28 protocol
+  (`server/discover`, version and client in `_meta`) and the older ones that
+  start with `initialize`; OAuth 2.1 with dynamic
   client registration and PKCE S256, rotating refresh tokens; API keys with
-  an `mcp` scope for scripts.
+  an `mcp` scope for scripts. *Weak spot:* 2026-07-28 deprecates dynamic
+  registration in favor of client ID metadata documents, not supported yet.
 - **Policies per group or user** with sensitive **gates** (`code`,
   `secrets`, `irreversible`, `files`, `users`) on top of Odoo access rights.
   *Question:* is the union of policies the right composition, and are the

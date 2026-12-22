@@ -50,3 +50,14 @@ class Driver:
 
     def cleanup_self(self):
         return None
+
+    def cleanup_jobs(self):
+        """Stop the odoo-bin runs an interrupted orchestrator left behind."""
+
+    def cleanup_versions(self, keep):
+        """Borra el código de las versiones más viejas que todas las de ``keep``."""
+        return
+
+    def restart_self(self):
+        """Tras cambiar de versión: el orquestador pasa al código nuevo si viaja con él."""
+        return

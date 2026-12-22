@@ -38,8 +38,8 @@ def _rate_limited(key):
         if len(hits) >= RATE_MAX:
             return True
         hits.append(now)
-        if len(_hits) > 10000:  # no crecer sin límite
-            for k in [k for k, v in _hits.items() if not v]:
+        if len(_hits) > 10000:  # do not grow without limit: forget old visitors
+            for k in [k for k, v in _hits.items() if not v or now - v[-1] > RATE_WINDOW]:
                 del _hits[k]
         return False
 

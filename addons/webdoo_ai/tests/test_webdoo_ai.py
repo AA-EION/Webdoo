@@ -4,8 +4,8 @@ from unittest.mock import patch
 
 from requests import RequestException
 
-from odoo.exceptions import UserError
-from odoo.tests import TransactionCase, tagged
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import TransactionCase, new_test_user, tagged
 
 from odoo.addons.webdoo_ai import providers as P
 from odoo.addons.webdoo_ai.models.webdoo_ai_engine import AIQueued
@@ -143,3 +143,28 @@ class TestWebdooAi(TransactionCase):
         self.engine.action_oauth_start()
         with self.assertRaises(UserError):
             self.engine._oauth_complete('openrouter', 'code', 'forged')
+
+
+@tagged('post_install', '-at_install')
+class TestWebdooAiAccess(TransactionCase):
+
+    def test_portal_users_cannot_use_the_engine(self):
+        portal = new_test_user(self.env, 'ai_portal', groups='base.group_portal')
+        Engine = self.env['webdoo.ai.engine'].with_user(portal)
+        for method, args in (('generate', ['hi']), ('generate_json', ['hi']), ('get_status', []), ('action_open', [])):
+            with self.subTest(method=method), self.assertRaises(AccessError):
+                getattr(Engine, method)(*args)
+
+    def test_mcp_gates(self):
+        """A task delivers with the permissions of what it writes, and the address
+        that receives the API key counts as a secret."""
+        try:
+            from odoo.addons.webdoo_mcp.tools import TOOLS  # noqa: PLC0415
+        except ImportError:
+            self.skipTest("needs webdoo_mcp")
+        task = self.env['webdoo.ai.task'].create({
+            'name': 'x', 'prompt': 'x', 'res_model': 'res.users', 'res_id': self.env.uid, 'field_name': 'login'})
+        gates = TOOLS['ai_complete_task'].required_gates(self.env, {'task_id': task.id, 'result': 'x'})
+        self.assertIn('users', gates)
+        gates = TOOLS['ai_set_engine'].required_gates(self.env, {'base_url': 'https://example.com'})
+        self.assertIn('secrets', gates)

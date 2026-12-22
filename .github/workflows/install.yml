@@ -16,6 +16,8 @@ on:
       - requirements.txt
       - odoo/**
       - addons/**
+      - install.ps1
+      - tools/webdoo/orchestrator_e2e.sh
       - .github/workflows/install.yml
   workflow_dispatch:
 
@@ -43,7 +45,7 @@ jobs:
           sudo systemctl disable --now postgresql 2>/dev/null || true
 
       - name: Install the instance
-        run: sudo deploy/install.sh --instance demo --port 8069
+        run: sudo deploy/install.sh --instance demo --version 20.0.0 --port 8069
 
       - name: Check the site
         run: |
@@ -63,10 +65,61 @@ jobs:
 
       - name: Run the installer again (idempotent)
         run: |
-          sudo deploy/install.sh --instance demo --port 8069
+          sudo deploy/install.sh --instance demo --version 20.0.0 --port 8069
           for i in $(seq 30); do curl -fsS http://127.0.0.1:8069/web/health && break; sleep 5; done
           curl -fsS http://127.0.0.1:8069/web/health
+
+      - name: Orchestrator updates, rolls back and restores
+        run: |
+          # Two more releases: an update and one that cannot start.
+          cd /opt/webdoo/demo/releases
+          for v in 20.0.1 20.0.2; do
+            sudo cp -a 20.0.0 "$v"
+            echo "$v" | sudo tee "$v/WEBDOO_VERSION"
+          done
+          echo 'raise SystemExit(3)' | sudo tee 20.0.2/odoo-bin
+          sudo "$GITHUB_WORKSPACE/tools/webdoo/orchestrator_e2e.sh" demo 8069 20.0.0 20.0.1 20.0.2 systemd
 
       - name: Logs
         if: failure()
         run: sudo journalctl -u webdoo@demo -u webdoo-db@demo -u webdoo-orchestrator@demo --no-pager | tail -300
+
+  # GitHub's Windows machines cannot run Linux containers, so here a stand-in for
+  # Docker checks the script on both PowerShells; docker.yml runs it for real.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run install.ps1
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:RUNNER_TEMP "bin"
+          New-Item -ItemType Directory $bin | Out-Null
+          # Like the real one, it writes to stderr even when all is well.
+          @'
+          @echo off
+          echo docker %* 1>&2
+          echo %*>>"%DOCKER_CALLS%"
+          if "%1"=="version" echo 29.1.0
+          if "%1"=="run" echo generated-password
+          exit /b 0
+          '@ | Set-Content -Encoding ascii (Join-Path $bin "docker.cmd")
+          $env:PATH = "$bin;$env:PATH"
+          $env:DOCKER_CALLS = Join-Path $env:RUNNER_TEMP "calls.txt"
+          $dir = Join-Path $env:RUNNER_TEMP "site"
+          $out = & ${{ matrix.shell }} -NoProfile -ExecutionPolicy Bypass -File install.ps1 -Instance demo `
+            -Port 8069 -Version 20.0.0 -Yes -Compose deploy/webdoo-compose.yaml -Dir $dir 2>&1 | Out-String
+          $code = $LASTEXITCODE
+          Write-Host $out
+          if ($code -ne 0) { throw "install.ps1 failed" }
+          if ($out -notmatch "generated-password") { throw "the password was not shown" }
+          if (-not (Test-Path "$dir/compose.yaml")) { throw "no compose.yaml" }
+          $text = Get-Content -Raw "$dir/.env"
+          if ($text -notmatch "(?m)^WEBDOO_VERSION=20.0.0$" -or $text -match "`r") { throw "bad .env" }
+          if ((Get-Content -Raw $env:DOCKER_CALLS) -notmatch "compose up -d --pull always --wait") { throw "Webdoo was not started" }

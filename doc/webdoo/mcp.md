@@ -6,6 +6,9 @@ the [Model Context Protocol](https://modelcontextprotocol.io).
 ## Connecting
 
 - Endpoint: `https://<your site>/mcp` (streamable HTTP, JSON-RPC 2.0, stateless).
+- Protocol revisions: `2026-07-28` (version in `_meta`, mirrored `Mcp-*`
+  headers, `server/discover`) and, for clients that still open with
+  `initialize`, `2025-11-25`, `2025-06-18` and `2025-03-26`.
 - Clients that support MCP authorization discover everything from
   `/.well-known/oauth-protected-resource` and
   `/.well-known/oauth-authorization-server`: they register themselves
@@ -40,6 +43,12 @@ choose, per group or per user:
   - `irreversible`: deleting records, uninstalling modules;
   - `files`: uploading or downloading files;
   - `users`: users, groups and access rights.
+
+The generic record tools look at the whole call to know what it needs: records
+changed through x2many commands or `default_*` context keys, `module_*` and
+`group_*` settings, and secret fields named in a domain, an order or a group by
+(filtering by a secret tells it as well as reading it). Secrets are never
+returned, with or without the permission: tools answer `(set)`.
 
 A user gets the active policies that name them or their groups. Each
 policy counts on its own: a call is allowed when one policy gives both the

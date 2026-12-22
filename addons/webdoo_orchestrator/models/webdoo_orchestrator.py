@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import shutil
+import time
 
 import requests
 
@@ -12,6 +13,7 @@ from odoo.tools import webdoo_runtime, webdoo_signing
 
 _logger = logging.getLogger(__name__)
 TIMEOUT = 30
+OUTBOX_KEEP = 2 * 24 * 3600
 
 
 class WebdooOrchestrator(models.AbstractModel):
@@ -46,6 +48,10 @@ class WebdooOrchestrator(models.AbstractModel):
         """Copia un archivo al outbox compartido (lo único que el orquestador lee de Webdoo)."""
         outbox = webdoo_runtime.outbox_path()
         os.makedirs(outbox, exist_ok=True)
+        # What was sent days ago was already used (plans expire within the hour).
+        for entry in os.scandir(outbox):
+            if entry.name.endswith(('.zip', '.tar', '.part')) and entry.stat().st_mtime < time.time() - OUTBOX_KEEP:
+                os.unlink(entry.path)
         target = os.path.join(outbox, name)
         tmp = target + '.part'
         shutil.copyfile(source_path, tmp)

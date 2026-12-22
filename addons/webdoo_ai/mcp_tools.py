@@ -3,6 +3,7 @@
 tareas de IA que Webdoo deja en cola (modo "Mi agente de IA")."""
 from odoo.addons.webdoo_mcp.prompts import mcp_prompt
 from odoo.addons.webdoo_mcp.tools import mcp_tool
+from odoo.addons.webdoo_mcp.tools.core import write_gates
 
 
 @mcp_tool('ai_list_tasks', module='webdoo_ai', readonly=True, title="Pending AI tasks",
@@ -18,7 +19,15 @@ def ai_list_tasks(env, state='pending', limit=20):
             'pending': env['webdoo.ai.task'].search_count([('state', '=', 'pending')])}
 
 
-@mcp_tool('ai_complete_task', module='webdoo_ai', title="Complete an AI task",
+def _task_gates(env, args):
+    """Delivering a task writes on its record: it needs what writing there needs."""
+    task = env['webdoo.ai.task'].browse(args.get('task_id')).exists()
+    if not (task and task.res_model and task.field_name):
+        return set()
+    return write_gates(env, {'model': task.res_model, 'values': {task.field_name: ''}})
+
+
+@mcp_tool('ai_complete_task', module='webdoo_ai', dynamic_gates=_task_gates, title="Complete an AI task",
           description="Deliver the result of an AI task. If the task applies to a record field, Webdoo writes "
                       "the result there (HTML is sanitized).",
           schema={'type': 'object', 'properties': {
@@ -93,8 +102,13 @@ def ai_get_engine(env):
     return _engine_data(env['webdoo.ai.engine']._get().with_env(env))
 
 
+def _engine_gates(args):
+    # base_url too: the saved API key is sent to that address.
+    return {'secrets'} if {'api_key', 'pexels_api_key', 'base_url'} & {k for k, v in args.items() if v} else set()
+
+
 @mcp_tool('ai_set_engine', module='webdoo_ai', title="Set up the AI engine",
-          dynamic_gates=lambda env, args: {'secrets'} if args.get('api_key') or args.get('pexels_api_key') else set(),
+          dynamic_gates=lambda env, args: _engine_gates(args),
           description="Choose how Webdoo uses AI: mode 'mcp' (your agent does the AI tasks through ai_list_tasks), "
                       "'api' (api_provider and api_key; the model list is fetched automatically), 'oauth' "
                       "(oauth_provider; the user must finish the sign-in in the browser at the returned URL) or "

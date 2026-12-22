@@ -143,3 +143,41 @@ class TestWebdooMcpHttp(HttpCase):
         rpc_key = self.env['res.users.apikeys'].with_user(user)._generate('rpc', 'other', expires)
         response = self._post_json('/mcp', {'jsonrpc': '2.0', 'id': 1, 'method': 'ping'}, rpc_key)
         self.assertEqual(response.status_code, 401, "keys of another scope are refused")
+
+    def _modern(self, token, method, params=None, meta_version='2026-07-28', **headers):
+        meta = {'io.modelcontextprotocol/protocolVersion': meta_version,
+                'io.modelcontextprotocol/clientCapabilities': {}}
+        all_headers = {'MCP-Protocol-Version': '2026-07-28', 'Mcp-Method': method, **headers}
+        return self._post_json('/mcp', {'jsonrpc': '2.0', 'id': 1, 'method': method,
+                                        'params': dict(params or {}, _meta=meta)}, token,
+                               {k: v for k, v in all_headers.items() if v is not None})
+
+    def test_revision_2026_07_28(self):
+        """No handshake: version in ``_meta``, mirrored headers, ``server/discover``."""
+        admin = self.env.ref('base.user_admin')
+        key = self.env['res.users.apikeys'].with_user(admin)._generate(
+            'mcp', 'agent', fields.Datetime.now() + timedelta(days=1))
+        discover = self._modern(key, 'server/discover').json()['result']
+        self.assertEqual(discover['supportedVersions'][0], '2026-07-28')
+        self.assertEqual(discover['resultType'], 'complete')
+        self.assertEqual(discover['_meta']['io.modelcontextprotocol/serverInfo']['name'], 'webdoo')
+        tools = self._modern(key, 'tools/list').json()['result']
+        self.assertEqual(tools['cacheScope'], 'private')
+        self.assertIn('server_info', {t['name'] for t in tools['tools']})
+        call = {'name': 'server_info', 'arguments': {}}
+        self.assertFalse(self._modern(key, 'tools/call', call, **{'Mcp-Name': 'server_info'}).json()['result']['isError'])
+        encoded = {'Mcp-Name': '=?base64?c2VydmVyX2luZm8=?='}
+        self.assertEqual(self._modern(key, 'tools/call', call, **encoded).status_code, 200)
+
+        for headers in ({'Mcp-Name': 'other'}, {}, {'Mcp-Name': 'server_info', 'Mcp-Method': 'tools/list'},
+                        {'Mcp-Name': 'server_info', 'MCP-Protocol-Version': None}):
+            with self.subTest(headers=headers):
+                response = self._modern(key, 'tools/call', call, **headers)
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(response.json()['error']['code'], -32020)
+        response = self._modern(key, 'tools/list', meta_version='2999-01-01', **{'MCP-Protocol-Version': '2999-01-01'})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json()['error']['code'], -32022)
+        self.assertIn('2025-11-25', response.json()['error']['data']['supported'])
+        response = self._modern(key, 'initialize')
+        self.assertEqual((response.status_code, response.json()['error']['code']), (404, -32601))

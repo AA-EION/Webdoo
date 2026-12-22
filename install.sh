@@ -174,6 +174,10 @@ DOCKER="${DOCKER:-docker}"
 # -- Docker ----------------------------------------------------------------
 install_docker() {
     $DOCKER compose version >/dev/null 2>&1 || die "Docker Compose v2 is required (docker compose)"
+    # Updates recreate containers on several networks, which Docker allows since version 25.
+    docker_major="$($DOCKER version --format '{{.Server.Version}}' 2>/dev/null | cut -d. -f1)"
+    case "$docker_major" in ''|*[!0-9]*) docker_major=25 ;; esac
+    [ "$docker_major" -ge 25 ] || die "Docker 25 or newer is required (this one is $docker_major): https://docs.docker.com/engine/install/"
     DIR="${DIR:-$HOME/webdoo/$INSTANCE}"
     BIND="0.0.0.0"
     { [ -n "$LOCAL" ] || [ "$PLATFORM" = macos ]; } && BIND="127.0.0.1"
@@ -205,7 +209,8 @@ ENV
     HOST="localhost"; [ "$BIND" = 0.0.0.0 ] && [ "$PLATFORM" = linux ] && HOST="$(hostname -I 2>/dev/null | awk '{print $1}')"
     done_msg "http://${HOST:-localhost}:$PORT" \
         "Files:            $DIR (cd there for docker compose ps, logs, down)" \
-        "Master password:  ${MASTER:-docker run --rm -v webdoo_${INSTANCE}_secrets:/s:ro alpine cat /s/admin_password}"
+        "User:             admin" \
+        "Password:         ${MASTER:-docker run --rm -v webdoo_${INSTANCE}_secrets:/s:ro alpine cat /s/admin_password}"
 }
 
 # -- native (systemd) ------------------------------------------------------
@@ -223,11 +228,15 @@ install_native() {
         info "missing:$missing"
         need apt-get || die "install$missing and run this again (Debian or Ubuntu 24.04+ are automatic)"
         ask "Install them with apt-get?" || die "install$missing and run this again"
+        # A PostgreSQL that this server already runs for something else is never touched.
+        had_postgres=""
+        { [ -d /etc/postgresql ] && [ -n "$(ls -A /etc/postgresql)" ]; } && had_postgres=1
         $SUDO apt-get update
         $SUDO apt-get install -y --no-install-recommends git python3-venv python3-dev build-essential \
             libpq-dev libldap2-dev libsasl2-dev postgresql-16 || die "could not install the packages"
-        # The system PostgreSQL is never used: each Webdoo instance runs its own.
-        $SUDO systemctl disable --now postgresql 2>/dev/null || true
+        # Each Webdoo instance runs its own PostgreSQL: the service that the package
+        # starts by itself is not needed.
+        [ -n "$had_postgres" ] || $SUDO systemctl disable --now postgresql 2>/dev/null || true
     fi
     SRC="$(mktemp -d)/webdoo"
     step "Downloading Webdoo $VERSION"
@@ -240,7 +249,8 @@ install_native() {
     $SUDO sh "$SRC/deploy/install.sh" --instance "$INSTANCE" --port "$PORT" $release_opt
     done_msg "http://127.0.0.1:$PORT" \
         "Services:         webdoo@$INSTANCE, webdoo-db@$INSTANCE, webdoo-orchestrator@$INSTANCE" \
-        "Master password:  sudo cat /etc/webdoo/$INSTANCE/admin_password"
+        "User:             admin" \
+        "Password:         sudo cat /etc/webdoo/$INSTANCE/admin_password"
 }
 
 done_msg() {

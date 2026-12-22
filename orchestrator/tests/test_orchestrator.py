@@ -18,9 +18,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from webdoo_orchestrator import autotune, guards  # noqa: E402
 from webdoo_orchestrator.api import make_handler  # noqa: E402
-from webdoo_orchestrator.config import Config, Postgres  # noqa: E402
+from webdoo_orchestrator.config import Config, Postgres, Systemd  # noqa: E402
 from webdoo_orchestrator.drivers.base import Driver  # noqa: E402
 from webdoo_orchestrator.drivers.docker import DockerDriver  # noqa: E402
+from webdoo_orchestrator.drivers.systemd import SystemdDriver  # noqa: E402
 from webdoo_orchestrator.engine import Engine  # noqa: E402
 from webdoo_orchestrator.shared import signing  # noqa: E402
 from webdoo_orchestrator.storage import Generations  # noqa: E402
@@ -87,6 +88,9 @@ class FakeDriver(Driver):
     def web_image(self):
         return self.web
 
+    def cleanup_jobs(self):
+        self._do('cleanup_jobs')
+
 
 class FakeRunner:
     """pg_dump / pg_restore / psql / pip simulados."""
@@ -128,6 +132,7 @@ class OrchestratorCase(unittest.TestCase):
         self.driver = FakeDriver(self.config, fail_on)
         engine = Engine(self.config, self.driver, runner=self.runner, background=False)
         engine.smoke = lambda timeout=0: True
+        engine._installed = lambda: True
         return engine
 
     def stage(self, module, **kw):
@@ -257,6 +262,66 @@ class TestEngine(OrchestratorCase):
         self.assertIsNotNone(engine.scheduled_backup(now=backups[0]['created'] + 25 * 3600))
         self.config.backup_every_hours = 0
         self.assertIsNone(engine.scheduled_backup(now=backups[0]['created'] + 99 * 3600))
+
+    def test_first_scheduled_backup_waits_for_the_site(self):
+        engine = self.engine()
+        engine._installed = lambda: False
+        self.assertIsNone(engine.scheduled_backup())
+        self.assertFalse(engine.backups.list())
+
+    def test_python_requirements_cannot_be_pip_options(self):
+        engine = self.engine()
+        for bad in ('--index-url=https://evil.example', 'git+https://evil.example/x', 'x @ https://evil.example/x'):
+            with self.subTest(requirement=bad), self.assertRaisesRegex(ValueError, 'Python requirement'):
+                engine.plan([{'sha256': self.stage('demo', python=(bad,))}])
+        plan = engine.plan([{'sha256': self.stage('demo', python=('requests>=2',))}])
+        self.assertEqual(engine.apply(plan['id'])['state'], 'done')
+        pip = next(c for c in self.runner.calls if 'pip' in c)
+        self.assertEqual(pip[-2:], ['--', 'requests>=2'])
+
+    def test_an_interrupted_change_is_undone_at_the_next_start(self):
+        engine = self.engine()
+        engine.ensure_initialized()
+        engine.driver._do = lambda name, *args: (_ for _ in ()).throw(KeyboardInterrupt) if name == 'run_odoo' else None
+        plan = engine.plan([{'sha256': self.stage('demo')}])
+        before = engine._generations()
+        with self.assertRaises(KeyboardInterrupt):
+            engine.apply(plan['id'])
+        self.assertNotEqual(engine._generations(), before)
+        restarted = self.engine()
+        job = restarted.recover()
+        self.assertEqual(job['state'], 'done', job['error'])
+        self.assertEqual(restarted._generations(), before)
+        self.assertEqual(self.driver.calls[0], ('cleanup_jobs',))
+        self.assertEqual(self.driver.calls[-1], ('start',))
+        self.assertIn('pg_restore', [c[0] for c in self.runner.calls])
+        self.assertIsNone(self.engine().recover())
+
+    def test_one_job_at_a_time_among_processes(self):
+        """The command line and the server are different processes over the same state."""
+        command_line, server = self.engine(), self.engine()
+        command_line.jobs.save({'id': 'aa', 'state': 'running', 'recovery': {'backup': 'x'}})
+        with command_line.jobs.running:
+            self.assertTrue(server.jobs.running.locked())
+            self.assertIsNone(server.recover(), 'a live job of another process is not interrupted')
+            self.assertEqual(server.jobs.get('aa')['state'], 'running')
+            with self.assertRaisesRegex(guards.GuardError, 'another job'):
+                server.backup()
+        self.assertFalse(server.jobs.running.locked())
+
+    def test_restoring_a_backup_keeps_a_way_back(self):
+        engine = self.engine()
+        backup = engine.backup()['result']
+        job = engine.rollback(backup['id'])
+        self.assertEqual(job['state'], 'done', job['error'])
+        labels = sorted(b['label'] for b in engine.backups.list())
+        self.assertEqual(labels, ['before-rollback', 'manual'])
+        self.assertNotIn('run_odoo', [c[0] for c in self.driver.calls])
+
+        broken = self.engine(fail_on='start')
+        job = broken.rollback(backup['id'])
+        self.assertEqual(job['state'], 'failed')
+        self.assertIn('rollback', [s['name'] for s in job['steps']])
 
     def test_failed_update_rolls_back(self):
         engine = self.engine(fail_on='run_odoo')
@@ -419,6 +484,13 @@ class TestVersions(OrchestratorCase):
         self.assertEqual(engine.scheduled_check(now=10 ** 10)['latest'], '20.0.3')
         self.assertEqual(engine.version(), '20.0.1')
 
+    def test_no_self_update_while_a_job_runs(self):
+        engine = self.engine()
+        engine.driver.self_update = lambda: self.driver.calls.append(('self_update',))
+        with engine.jobs.running:
+            self.assertIsNone(engine.scheduled_check())
+        self.assertNotIn(('self_update',), self.driver.calls)
+
     def test_failed_check_waits_an_hour(self):
         engine = self.engine()
 
@@ -493,8 +565,9 @@ class TestDockerDriver(OrchestratorCase):
                     return {'Id': 'w1', 'Config': {
                         'Image': 'webdoo:20.0', 'Env': ['A=1'], 'Entrypoint': ['/entrypoint.sh'], 'User': '1000',
                         'Labels': {'webdoo.instance': 'acme', 'webdoo.role': 'web'}},
-                        'Mounts': [{'Type': 'volume', 'Name': 'webdoo_acme_modules', 'Destination': '/m', 'RW': False}],
-                        'NetworkSettings': {'Networks': {'webdoo_acme': {}}}, 'HostConfig': {}}
+                        'Mounts': [{'Type': 'volume', 'Name': 'webdoo_acme_modules', 'Destination': '/m', 'RW': False},
+                                   {'Type': 'bind', 'Source': '/srv/s/db', 'Destination': '/run/secrets/db', 'RW': True}],
+                        'NetworkSettings': {'Networks': {'egress': {}, 'internal': {}}}, 'HostConfig': {}}
                 if path.startswith('/containers/create'):
                     self.created = body
                     return {'Id': 'j1'}
@@ -516,6 +589,44 @@ class TestDockerDriver(OrchestratorCase):
         self.assertEqual(spec['HostConfig']['Mounts'][0]['Source'], 'webdoo_acme_modules')
         self.assertTrue(spec['HostConfig']['Mounts'][0]['ReadOnly'])
         self.assertNotIn('Binds', spec['HostConfig'])
+        binds = [m for m in spec['HostConfig']['Mounts'] if m['Type'] == 'bind']
+        self.assertEqual(binds, [{'Type': 'bind', 'Source': '/srv/s/db', 'Target': '/run/secrets/db', 'ReadOnly': True}])
+        self.assertEqual(set(spec['NetworkingConfig']['EndpointsConfig']), {'egress', 'internal'},
+                         'the database is on one of the networks of the web container')
+
+    def test_new_version_brings_its_own_environment(self):
+        class API:
+            def request(self, method, path, body=None, **kw):
+                return {'Config': {'Env': ['PATH=/old', 'WEBDOO_VERSION=20.0.1'], 'Cmd': ['odoo'],
+                                   'Entrypoint': ['/entrypoint.sh'], 'Labels': {'version': '20.0.1'}}}
+
+        driver = DockerDriver(self.config, api=API())
+        spec = driver._clone_spec({
+            'Image': 'sha256:old', 'HostConfig': {'Memory': 1}, 'NetworkSettings': {'Networks': {'a': {}, 'b': {}}},
+            'Config': {'Env': ['PATH=/old', 'WEBDOO_VERSION=20.0.1', 'DB_HOST=db'], 'Cmd': ['odoo'],
+                       'Entrypoint': ['/entrypoint.sh'], 'Labels': {'version': '20.0.1', 'webdoo.role': 'web'}},
+        }, 'webdoo:20.0.2')
+        self.assertEqual(spec['Env'], ['DB_HOST=db'])
+        self.assertEqual(spec['Labels'], {'webdoo.role': 'web'})
+        self.assertNotIn('Cmd', spec)
+        self.assertEqual(set(spec['NetworkingConfig']['EndpointsConfig']), {'a', 'b'})
+
+    def test_cleanup_removes_only_older_webdoo_images(self):
+        deleted = []
+
+        class API:
+            def request(self, method, path, body=None, **kw):
+                if method == 'DELETE':
+                    deleted.append(path)
+                    return None
+                if path == '/images/json':
+                    return [{'RepoTags': [f'ghcr.io/aa-eion/webdoo:{v}']} for v in ('20.0.1', '20.0.2', '20.0.3', '20.0.10')] \
+                        + [{'RepoTags': ['postgres:16', 'other/webdoo:20.0.1']}, {'RepoTags': None}]
+                return []
+
+        DockerDriver(self.config, api=API()).cleanup_versions({'20.0.2', '20.0.3'})
+        self.assertEqual(len(deleted), 1)
+        self.assertIn('20.0.1', deleted[0])
 
 
 class TestDockerPull(OrchestratorCase):
@@ -547,6 +658,25 @@ class TestDockerPull(OrchestratorCase):
         self.config.docker.allow_pull = False
         with self.assertRaisesRegex(guards.GuardError, 'turned off'):
             driver.pull('ghcr.io/aa-eion/webdoo:20.0.4')
+
+
+class TestSystemdDriver(OrchestratorCase):
+    def test_an_update_runs_the_modules_of_the_new_version(self):
+        root = self.tmp / 'root'
+        (root / 'releases' / '20.0.2').mkdir(parents=True)
+        self.config.systemd = Systemd(unit='webdoo@acme.service', user='webdoo-acme', root=str(root),
+                                      odoo_config='/etc/webdoo/acme/odoo.conf')
+        calls = []
+
+        def runner(argv, env=None, timeout=0):
+            calls.append((argv, env))
+            return b''
+        SystemdDriver(self.config, runner).run_odoo(['-u', 'website'], version='20.0.2')
+        argv, env = calls[0]
+        self.assertIn('/usr/sbin', env['PATH'].split(':'), 'runuser is there')
+        addons = argv[argv.index('--addons-path') + 1].split(',')
+        self.assertEqual(addons[:2], [f'{root}/releases/20.0.2/addons', f'{root}/releases/20.0.2/odoo/addons'])
+        self.assertFalse([a for a in argv if '/current/' in a and 'modules' not in a])
 
 
 if __name__ == '__main__':

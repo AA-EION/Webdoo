@@ -37,6 +37,9 @@ on:
       - deploy/webdoo-compose.yaml
       - install.sh
       - orchestrator/**
+      - tools/webdoo/orchestrator_e2e.sh
+      - tools/webdoo/orchestrator_self_update_e2e.sh
+      - install.ps1
       - odoo/**
       - addons/**
       - .github/workflows/docker.yml
@@ -80,6 +83,15 @@ jobs:
           cache-from: type=gha,scope=webdoo-orchestrator
           cache-to: type=gha,scope=webdoo-orchestrator,mode=max
 
+      - name: Keep the images of this build
+        run: |
+          # The orchestrator follows `latest` on ghcr.io from its first minute: here it
+          # would replace the one under test with the published one.
+          docker pull -q postgres:16-alpine
+          docker pull -q ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
+          echo '127.0.0.1 ghcr.io' | sudo tee -a /etc/hosts
+          if docker pull -q ghcr.io/aa-eion/webdoo-orchestrator:latest; then echo "ghcr.io still answers"; exit 1; fi
+
       - name: Deploy with docker compose
         working-directory: deploy/docker
         run: |
@@ -116,11 +128,14 @@ jobs:
         run: |
           (cd deploy/docker && docker compose down -v)
           # The same images, under the names the single-file compose pulls.
-          docker tag webdoo:ci ghcr.io/aa-eion/webdoo:20.0
+          # Three releases: the one to install, its update and one that cannot start.
+          for v in 20.0.0 20.0.1 20.0.2; do
+            broken=""; [ "$v" = 20.0.2 ] && broken=' && echo "raise SystemExit(3)" > /opt/webdoo/odoo-bin'
+            printf 'FROM webdoo:ci\nUSER root\nRUN echo %s > /opt/webdoo/WEBDOO_VERSION%s\nUSER webdoo\n' "$v" "$broken" \
+              | docker build -q -t "ghcr.io/aa-eion/webdoo:$v" -
+          done
           docker tag webdoo-orchestrator:ci ghcr.io/aa-eion/webdoo-orchestrator:latest
-          docker pull -q postgres:16-alpine
-          docker pull -q ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
-          sh install.sh --docker --yes --no-pull --version 20.0 --instance smoke --port 8079 \
+          sh install.sh --docker --yes --no-pull --version 20.0.0 --instance smoke --port 8079 \
             --compose deploy/webdoo-compose.yaml --dir "$RUNNER_TEMP/webdoo-smoke"
           curl -fsS http://127.0.0.1:8079/web/health
           code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8079/web/login)
@@ -129,13 +144,30 @@ jobs:
             echo "$c $(docker inspect -f '{{.State.Health.Status}}' "$c")"
             [ "$(docker inspect -f '{{.State.Health.Status}}' "$c")" = healthy ]
           done
-          # The orchestrator manages the pinned Webdoo image of the series.
-          docker exec webdoo-smoke-orchestrator grep -q '"20.0" = "ghcr.io/aa-eion/webdoo:20.0"' /tmp/orchestrator.toml
+          # The orchestrator keeps the site on the release it was installed with.
+          docker exec webdoo-smoke-orchestrator grep -q '^version = "20.0.0"' /tmp/orchestrator.toml
           # Secrets survive a second start.
           before=$(docker run --rm -v webdoo_smoke_secrets:/s:ro --entrypoint cat postgres:16-alpine /s/db_password)
           (cd "$RUNNER_TEMP/webdoo-smoke" && docker compose up -d --pull never --wait)
           after=$(docker run --rm -v webdoo_smoke_secrets:/s:ro --entrypoint cat postgres:16-alpine /s/db_password)
           [ "$before" = "$after" ]
+
+      - name: Orchestrator updates, rolls back and restores a real site
+        run: tools/webdoo/orchestrator_e2e.sh smoke 8079 20.0.0 20.0.1 20.0.2
+
+      - name: Orchestrator replaces itself
+        run: |
+          docker run -d --name registry -p 127.0.0.1:5000:5000 registry:2
+          tools/webdoo/orchestrator_self_update_e2e.sh smoke localhost:5000/webdoo-orchestrator
+
+      - name: Windows installer (the same script, on PowerShell for Linux)
+        shell: pwsh
+        run: |
+          ./install.ps1 -Instance winsite -Port 8089 -Version 20.0.0 -Yes -NoPull `
+            -Compose deploy/webdoo-compose.yaml -Dir "$env:RUNNER_TEMP/webdoo-winsite"
+          $code = (Invoke-WebRequest http://127.0.0.1:8089/web/login).StatusCode
+          if ($code -ne 200) { throw "login page: $code" }
+          docker compose --project-directory "$env:RUNNER_TEMP/webdoo-winsite" down -v
 
       - name: Logs of the single-file compose
         if: always()

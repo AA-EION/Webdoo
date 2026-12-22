@@ -80,7 +80,8 @@ What changes on Webdoo:
   Webdoo module without it, and this repository's CI checks every module
   against the release being built (`tools/webdoo/check_compat.py`).
 * **Dependencies.** Direct ones only, never `base`. Python libraries go in
-  `external_dependencies` and must be small, pure Python if possible, and
+  `external_dependencies` as a name with versions (`requests>=2`; URLs, paths
+  and pip options are refused) and must be small, pure Python if possible, and
   installed in the Webdoo image or by the orchestrator's rebuild; prefer the
   standard library.
 * **`auto_install`** only for link modules. A link to an optional app (a blog

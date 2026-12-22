@@ -107,17 +107,26 @@ def install_packages(gen, packages):
     gen = Path(gen)
     meta = json.loads((gen / '.webdoo-generation.json').read_text()) if (gen / '.webdoo-generation.json').exists() \
         else {'modules': {}, 'python': []}
-    for zip_path, info in packages:
+    for data, info in packages:
         target = guards.inside(gen, info.module)
         if target.exists():
             shutil.rmtree(target)
-        webdoo_package.safe_extract(zip_path, gen, module=info.module)
+        webdoo_package.safe_extract(data, gen, module=info.module)
         meta['modules'][info.module] = {'version': info.version, 'sha256': info.sha256}
         if info.versions:
             meta['modules'][info.module]['versions'] = info.versions
         meta['python'] = sorted(set(meta['python']) | set(info.python))
     (gen / '.webdoo-generation.json').write_text(json.dumps(meta, indent=1, sort_keys=True))
     return meta
+
+
+# Each table on its own, then what is left (views, sequences, functions).
+EMPTY_SCHEMA = b"""SET client_min_messages = warning;
+SELECT format('DROP TABLE IF EXISTS public.%I CASCADE', tablename) FROM pg_tables WHERE schemaname = 'public'
+\\gexec
+DROP SCHEMA IF EXISTS public CASCADE;
+CREATE SCHEMA public;
+"""
 
 
 class Postgres:
@@ -169,10 +178,14 @@ class Postgres:
         No usa ``pg_restore --clean`` (falla con dependencias entre tablas) ni
         necesita permiso para crear bases: sirve también con un Postgres
         externo donde la instancia solo es dueña de su base.
+
+        Not in one transaction: that locks thousands of tables and indexes at once,
+        more than ``max_locks_per_transaction`` allows on a small server. A restore
+        cut halfway is started again from the backup.
         """
-        self.runner(['psql', '-X', '-q', '-v', 'ON_ERROR_STOP=1', '-1', '-c',
-                     'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'], env=self.env(), timeout=600)
-        self.runner(['pg_restore', '--no-owner', '--no-acl', '--single-transaction', '--exit-on-error',
+        self.runner(['psql', '-X', '-q', '-v', 'ON_ERROR_STOP=1', '-f', '-'], env=self.env(), timeout=1800,
+                    input_data=EMPTY_SCHEMA)
+        self.runner(['pg_restore', '--no-owner', '--no-acl', '--exit-on-error',
                      f'--dbname={self.config.database}', str(path)], env=self.env(), timeout=6 * 3600)
 
 
@@ -195,7 +208,7 @@ class Backups:
                 result.append(json.loads(manifest.read_text()))
         return result
 
-    def create(self, label, series, generations):
+    def create(self, label, series, generations, version=None, protect=()):
         stamp = time.strftime('%Y%m%dT%H%M%S')
         backup_id, n = f'{stamp}-{label}', 1
         while (self.root / backup_id).exists():  # dos respaldos en el mismo segundo
@@ -211,7 +224,7 @@ class Backups:
                     tar.add(filestore, arcname='filestore')
             manifest = {
                 'format': BACKUP_FORMAT, 'schemaVersion': BACKUP_SCHEMA, 'id': backup_id,
-                'instance': self.config.instance, 'series': series, 'label': label,
+                'instance': self.config.instance, 'series': series, 'version': version, 'label': label,
                 'database': self.config.postgres.database, 'created': int(time.time()),
                 'modules': self.postgres.installed_modules(),
                 'generations': generations,
@@ -221,7 +234,7 @@ class Backups:
         except Exception:
             shutil.rmtree(folder, ignore_errors=True)
             raise
-        self.prune()
+        self.prune(protect={backup_id, *protect})
         return manifest
 
     def get(self, backup_id):
@@ -263,7 +276,8 @@ class Backups:
                 os.chown(path, owner.st_uid, owner.st_gid, follow_symlinks=False)
         return manifest
 
-    def prune(self):
+    def prune(self, protect=()):
         backups = sorted(p for p in self.root.iterdir() if (p / 'manifest.json').exists())
         for path in backups[:-self.config.keep_backups]:
-            shutil.rmtree(path)
+            if path.name not in protect:
+                shutil.rmtree(path)
