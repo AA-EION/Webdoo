@@ -145,7 +145,8 @@ that the version equals `__version__` and is newer than every earlier
 `orchestrator-v*` tag, runs the orchestrator's unit tests, creates the tag
 `orchestrator-vX.Y.Z` and publishes `webdoo-orchestrator:X.Y.Z` and `:latest`
 in the same run (a tag pushed by a workflow starts no other workflow). Pushing
-the tag by hand still publishes too.
+the tag by hand still publishes too. Before the public launch, `replace` cuts the newest
+orchestrator version again over itself, like `Release`.
 
 ## How the orchestrator updates a site
 

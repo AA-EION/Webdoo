@@ -19,6 +19,10 @@ on:
         description: Version X.Y.Z (empty = __version__ of the orchestrator on this branch)
         type: string
         default: ''
+      replace:
+        description: Replace the newest orchestrator release of this version (only before Webdoo's public launch)
+        type: boolean
+        default: false
 
 concurrency:
   group: orchestrator-release
@@ -50,6 +54,7 @@ jobs:
         id: v
         env:
           WANTED: ${{ inputs.version }}
+          REPLACE: ${{ inputs.replace }}
         run: |
           set -eu
           echo "$GITHUB_REF_NAME" | grep -Eq '^[0-9]+\.0$' || { echo "::error::run this on a series branch (20.0), not $GITHUB_REF_NAME"; exit 1; }
@@ -57,19 +62,34 @@ jobs:
           version="${WANTED:-$code}"
           echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::version must be X.Y.Z, got '$version'"; exit 1; }
           [ "$version" = "$code" ] || { echo "::error::asked for $version but __version__ is $code: raise __version__ and merge first"; exit 1; }
-          git rev-parse -q --verify "refs/tags/orchestrator-v$version" >/dev/null && { echo "::error::orchestrator-v$version exists"; exit 1; }
           last=$(git tag -l 'orchestrator-v*' | sed 's/^orchestrator-v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          replace=false
+          if [ "$REPLACE" = true ]; then
+            # Only the newest orchestrator release can be cut again, by itself.
+            [ "$version" = "$last" ] || { echo "::error::replace needs version = the newest orchestrator release ($last)"; exit 1; }
+            replace=true
+            last=$(git tag -l 'orchestrator-v*' | sed 's/^orchestrator-v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | grep -vx "$version" | sort -V | tail -1)
+          else
+            git rev-parse -q --verify "refs/tags/orchestrator-v$version" >/dev/null && { echo "::error::orchestrator-v$version exists"; exit 1; }
+          fi
           if [ -n "$last" ]; then
             [ "$(printf '%s\n%s\n' "$last" "$version" | sort -V | tail -1)" = "$version" ] || { echo "::error::$version is not newer than $last"; exit 1; }
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "replace=$replace" >> "$GITHUB_OUTPUT"
           echo "Orchestrator $version (previous: ${last:-none})"
 
       - name: Tag
         env:
           VERSION: ${{ steps.v.outputs.version }}
+          REPLACE: ${{ steps.v.outputs.replace }}
         run: |
           set -eu
+          if [ "$REPLACE" = true ]; then
+            # The images are pushed again by docker.yml under the same tags.
+            git push origin --delete "refs/tags/orchestrator-v$VERSION" || true
+            git tag -d "orchestrator-v$VERSION" || true
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git tag -a "orchestrator-v$VERSION" -m "Webdoo Orchestrator $VERSION"
