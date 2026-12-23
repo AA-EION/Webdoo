@@ -1,0 +1,254 @@
+{
+ "schemaVersion": 1,
+ "module": "payment_wompi_advanced",
+ "version": "20.0.1.0.0",
+ "models": {
+  "payment.provider": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "wompi_checkout_minutes": {
+     "store": true,
+     "type": "integer"
+    },
+    "wompi_private_key": {
+     "store": true,
+     "type": "char"
+    },
+    "wompi_refund_api": {
+     "store": true,
+     "type": "boolean"
+    }
+   },
+   "transient": false
+  },
+  "payment.token": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "wompi_email": {
+     "store": true,
+     "type": "char"
+    },
+    "wompi_expiry": {
+     "store": true,
+     "type": "char"
+    },
+    "wompi_type": {
+     "store": true,
+     "type": "char"
+    }
+   },
+   "transient": false
+  },
+  "payment.transaction": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "wompi_capture_later": {
+     "store": true,
+     "type": "boolean"
+    },
+    "wompi_contracts": {
+     "store": true,
+     "type": "json"
+    },
+    "wompi_contracts_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "wompi_error_code": {
+     "store": true,
+     "type": "selection"
+    },
+    "wompi_expiration": {
+     "store": true,
+     "type": "datetime"
+    },
+    "wompi_installments": {
+     "store": true,
+     "type": "integer"
+    },
+    "wompi_last_check": {
+     "store": true,
+     "type": "datetime"
+    },
+    "wompi_next_step": {
+     "store": true,
+     "type": "json"
+    },
+    "wompi_preauth_ref": {
+     "store": true,
+     "type": "char"
+    },
+    "wompi_source_ref": {
+     "store": true,
+     "type": "char"
+    },
+    "wompi_taxes": {
+     "store": true,
+     "type": "json"
+    },
+    "wompi_token": {
+     "store": true,
+     "type": "char"
+    }
+   },
+   "transient": false
+  },
+  "wompi.manual.refund": {
+   "fields": {
+    "amount": {
+     "store": true,
+     "type": "monetary"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "currency_id": {
+     "relation": "res.currency",
+     "store": false,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "note": {
+     "store": true,
+     "type": "char"
+    },
+    "online": {
+     "store": false,
+     "type": "boolean"
+    },
+    "transaction_id": {
+     "relation": "payment.transaction",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": true
+  }
+ },
+ "xmlids": {
+  "payment_wompi_advanced.action_wompi_manual_refund": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.cron_wompi_check": {
+   "model": "ir.cron",
+   "noupdate": true
+  },
+  "payment_wompi_advanced.cron_wompi_check_ir_actions_server": {
+   "model": "ir.actions.server",
+   "noupdate": true
+  },
+  "payment_wompi_advanced.payment_method_bancolombia_bnpl": {
+   "model": "payment.method",
+   "noupdate": true
+  },
+  "payment_wompi_advanced.payment_method_bancolombia_collect": {
+   "model": "payment.method",
+   "noupdate": true
+  },
+  "payment_wompi_advanced.payment_method_bancolombia_qr": {
+   "model": "payment.method",
+   "noupdate": true
+  },
+  "payment_wompi_advanced.payment_method_daviplata": {
+   "model": "payment.method",
+   "noupdate": true
+  },
+  "payment_wompi_advanced.payment_method_puntos_colombia": {
+   "model": "payment.method",
+   "noupdate": true
+  },
+  "payment_wompi_advanced.payment_method_su_plus": {
+   "model": "payment.method",
+   "noupdate": true
+  },
+  "payment_wompi_advanced.payment_provider_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.payment_token_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.payment_transaction_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.payment_transaction_search": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.save_method": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.save_method_code": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.save_method_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.save_method_wait": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.wompi_manual_refund_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.wompi_manual_refund_rule": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "payment_wompi_advanced.wompi_manual_refund_system": {
+   "model": "ir.access",
+   "noupdate": false
+  }
+ }
+}

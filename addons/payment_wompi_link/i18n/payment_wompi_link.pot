@@ -1,0 +1,487 @@
+# Translation of Webdoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_wompi_link
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webdoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 08:59+0000\n"
+"PO-Revision-Date: 2026-12-23 08:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_wompi_link
+#: model:ir.module.module,description:base.module_payment_wompi_link
+msgid ""
+"\n"
+"Payment links of Wompi that do not need an order:\n"
+"\n"
+"* A fixed amount or the one the customer writes, for one payment or many.\n"
+"* Expiry, taxes, delivery address, legal ID and up to two questions of your own.\n"
+"* The list of payments of each link, with the customer's answers.\n"
+"\n"
+"The payments are recorded here only for information: they create no invoice and no order.\n"
+msgstr ""
+
+#. module: payment_wompi_link
+#. odoo-python
+#: code:addons/payment_wompi_link/models/wompi_payment_link.py:0
+msgid "A link that was created cannot change. Close it and duplicate it."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,help:payment_wompi_link.field_wompi_payment_link__image_url
+msgid "A public address that starts with https://."
+msgstr ""
+
+#. module: payment_wompi_link
+#. odoo-python
+#: code:addons/payment_wompi_link/models/wompi_payment_link.py:0
+msgid "Addresses must start with https://."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__amount
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__amount
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_form
+msgid "Amount"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__answers
+msgid "Answers"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__collect_shipping
+msgid "Ask for the Delivery Address"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__collect_document
+msgid "Ask for the Legal ID"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_form
+msgid "Ask the customer"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_form
+msgid "Close Link"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields.selection,name:payment_wompi_link.selection__wompi_payment_link__state__closed
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_search
+msgid "Closed"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__company_id
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__company_id
+msgid "Company"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__consumption_tax
+msgid "Consumption Tax (%)"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_form
+msgid "Create Link"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model_terms:ir.actions.act_window,help:payment_wompi_link.action_wompi_payment_link
+msgid "Create a payment link"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:res.groups.privilege,description:payment_wompi_link.privilege_payment_links
+msgid "Create payment links and see who paid them."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.module.module,summary:base.module_payment_wompi_link
+msgid "Create payment links with Wompi (Colombia) and see who paid them"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__create_uid
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__create_date
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__currency_id
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__customer_name
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_search
+msgid "Customer"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__date
+msgid "Date"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields.selection,name:payment_wompi_link.selection__wompi_link_payment__state__declined
+msgid "Declined"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__description
+msgid "Description"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__display_name
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields.selection,name:payment_wompi_link.selection__wompi_payment_link__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__customer_email
+msgid "Email"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,help:payment_wompi_link.field_wompi_payment_link__expires_at
+msgid "Empty: it does not expire."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__expires_at
+msgid "Expires"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__question_1_required
+msgid "First Answer Required"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__question_1
+msgid "First Question"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__id
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__image_url
+msgid "Image Address"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,help:payment_wompi_link.field_wompi_payment_link__consumption_tax
+#: model:ir.model.fields,help:payment_wompi_link.field_wompi_payment_link__vat
+msgid "Included in the amount. 0 if there is none."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__sku
+msgid "Internal Code"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,help:payment_wompi_link.field_wompi_payment_link__single_use
+msgid "It closes after the first approved payment."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__write_uid
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__write_date
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__customer_document
+msgid "Legal ID"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__link_id
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__url
+msgid "Link"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:res.groups,name:payment_wompi_link.group_payment_links
+msgid "Manage"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:res.groups.privilege,placeholder:payment_wompi_link.privilege_payment_links
+msgid "No"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_form
+msgid ""
+"Nobody else will be able to pay with this link. It cannot be opened again."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__single_use
+msgid "Only One Payment"
+msgstr ""
+
+#. module: payment_wompi_link
+#. odoo-python
+#: code:addons/payment_wompi_link/models/wompi_payment_link.py:0
+msgid "Only an open link can be closed."
+msgstr ""
+
+#. module: payment_wompi_link
+#. odoo-python
+#: code:addons/payment_wompi_link/models/wompi_payment_link.py:0
+msgid "Only drafts can be deleted. Close the link instead."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields.selection,name:payment_wompi_link.selection__wompi_payment_link__state__open
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_search
+msgid "Open"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__paid_amount
+#: model:ir.model.fields.selection,name:payment_wompi_link.selection__wompi_link_payment__state__paid
+msgid "Paid"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_kanban
+msgid "Paid:"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.actions.act_window,name:payment_wompi_link.action_wompi_payment_link
+msgid "Payment Links"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__method
+msgid "Payment Method"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model,name:payment_wompi_link.model_payment_provider
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__provider_id
+msgid "Payment Provider"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.ui.menu,name:payment_wompi_link.menu_wompi_payment_link
+msgid "Payment links"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model,name:payment_wompi_link.model_wompi_link_payment
+msgid "Payment of a Wompi link"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__payment_ids
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_form
+msgid "Payments"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields.selection,name:payment_wompi_link.selection__wompi_link_payment__state__pending
+msgid "Pending"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__customer_phone
+msgid "Phone"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__reference
+msgid "Reference"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__redirect_url
+msgid "Return Address"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__question_2_required
+msgid "Second Answer Required"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__question_2
+msgid "Second Question"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model_terms:ir.actions.act_window,help:payment_wompi_link.action_wompi_payment_link
+msgid ""
+"Share it in a message or an email. Your customer pays on Wompi's page, "
+"without an order."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__shipping_address
+msgid "Shipping Address"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,help:payment_wompi_link.field_wompi_payment_link__question_1
+msgid "Something else to ask, such as an order number."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__state
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__state
+msgid "State"
+msgstr ""
+
+#. module: payment_wompi_link
+#. odoo-python
+#: code:addons/payment_wompi_link/models/wompi_payment_link.py:0
+msgid "Taxes are a percentage between 0 and 100."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,help:payment_wompi_link.field_wompi_payment_link__amount
+msgid "Taxes included."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,help:payment_wompi_link.field_wompi_payment_link__name
+msgid "The customer reads it on Wompi's page."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__open_amount
+msgid "The customer writes the amount"
+msgstr ""
+
+#. module: payment_wompi_link
+#. odoo-python
+#: code:addons/payment_wompi_link/models/wompi_payment_link.py:0
+msgid "The link would already be expired."
+msgstr ""
+
+#. module: payment_wompi_link
+#. odoo-python
+#: code:addons/payment_wompi_link/models/wompi_payment_link.py:0
+msgid "This link was already created."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.constraint,message:payment_wompi_link.constraint_wompi_link_payment_wompi_ref_unique
+msgid "This payment is already recorded."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__name
+msgid "Title"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_form
+msgid "Use"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__vat
+msgid "VAT (%)"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields.selection,name:payment_wompi_link.selection__wompi_link_payment__state__voided
+msgid "Voided"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,help:payment_wompi_link.field_wompi_payment_link__description
+msgid "What is being paid. The customer reads it on Wompi's page."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,help:payment_wompi_link.field_wompi_payment_link__redirect_url
+msgid "Where the customer goes after paying. Empty: Wompi's own page."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_payment_link__wompi_ref
+msgid "Wompi Link"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model.fields,field_description:payment_wompi_link.field_wompi_link_payment__wompi_ref
+msgid "Wompi Payment"
+msgstr ""
+
+#. module: payment_wompi_link
+#. odoo-python
+#: code:addons/payment_wompi_link/models/wompi_payment_link.py:0
+msgid "Wompi did not give a valid answer."
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.model,name:payment_wompi_link.model_wompi_payment_link
+msgid "Wompi payment link"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:res.groups.privilege,name:payment_wompi_link.privilege_payment_links
+msgid "Wompi payment links"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model:ir.module.module,shortdesc:base.module_payment_wompi_link
+msgid "Wompi: payment links"
+msgstr ""
+
+#. module: payment_wompi_link
+#: model_terms:ir.ui.view,arch_db:payment_wompi_link.wompi_payment_link_form
+msgid "Workshop in March"
+msgstr ""
+
+#. module: payment_wompi_link
+#. odoo-python
+#: code:addons/payment_wompi_link/models/wompi_payment_link.py:0
+msgid "Write the amount, or let the customer write it."
+msgstr ""

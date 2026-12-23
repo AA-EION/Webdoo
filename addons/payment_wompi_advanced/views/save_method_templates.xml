@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="save_method" name="Wompi: Save Payment Method">
+        <t t-set="page_title">Payment Method</t>
+        <t t-set="additional_title" t-value="page_title"/>
+        <t t-call="portal.frontend_layout" page_title="page_title" additional_title="additional_title">
+            <div class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-9 col-lg-6">
+                        <h1 class="h3-fs mb-3">
+                            <t t-if="tx.operation == 'validation'">Save your payment method</t>
+                            <t t-elif="tx.tokenize">Pay and save your payment method</t>
+                            <t t-else="">Pay with your card</t>
+                        </h1>
+                        <p t-if="tx.operation != 'validation'" class="lead">
+                            Total: <strong t-field="tx.amount" t-options="{'widget': 'monetary', 'display_currency': tx.currency_id}"/>
+                        </p>
+                        <div t-if="problem" class="alert alert-warning" role="alert">
+                            <t t-if="problem == 'contracts'">Accept both contracts to continue.</t>
+                            <t t-elif="problem == 'details'">Something is missing or not right. Check it and try again.</t>
+                            <t t-else="">Wompi could not do it now. Try again in a moment.</t>
+                        </div>
+                        <div t-if="step == 'unavailable'" class="alert alert-warning mb-0" role="alert">
+                            <p>Wompi is not answering now. Nothing was charged.</p>
+                            <a t-att-href="url" class="btn btn-primary">Try again</a>
+                        </div>
+                        <t t-elif="step == 'form'" t-call="payment_wompi_advanced.save_method_form"/>
+                        <t t-elif="step == 'code'" t-call="payment_wompi_advanced.save_method_code"/>
+                        <t t-else="" t-call="payment_wompi_advanced.save_method_wait"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="save_method_form">
+        <form method="post" class="o_wompi_save_form" t-att-action="url"
+              t-att-data-widget-url="widget_url if code == 'card' else None" t-att-data-public-key="public_key">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <input type="hidden" name="terms_token" t-att-value="contracts['terms']['token']"/>
+            <input type="hidden" name="personal_data_token" t-att-value="contracts['personal_data']['token']"/>
+            <t t-if="code == 'daviplata'">
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-sm-5">
+                        <label class="form-label" for="wompi_document_type">Document</label>
+                        <select class="form-select" id="wompi_document_type" name="document_type">
+                            <option value="CC">Citizen ID (CC)</option>
+                            <option value="CE">Foreigner ID (CE)</option>
+                            <option value="TI">Identity card (TI)</option>
+                            <option value="NIT">Tax ID (NIT)</option>
+                            <option value="PP">Passport (PP)</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-sm-7">
+                        <label class="form-label" for="wompi_document">Number</label>
+                        <input class="form-control" id="wompi_document" name="document" required="required"
+                               inputmode="numeric" autocomplete="off" maxlength="20"/>
+                    </div>
+                </div>
+            </t>
+            <div t-if="code in ('nequi', 'daviplata')" class="mb-3">
+                <label class="form-label" for="wompi_phone">Mobile number of the account</label>
+                <input class="form-control" id="wompi_phone" name="phone" type="tel" required="required"
+                       autocomplete="tel-national" maxlength="16" t-att-value="tx._wompi_colombian_phone(tx.partner_phone)"/>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="wompi_terms" name="accept_terms" value="1" required="required"/>
+                <label class="form-check-label" for="wompi_terms">
+                    I accept <a t-att-href="contracts['terms']['url']" class="text-decoration-underline" target="_blank" rel="noopener noreferrer">Wompi's terms and privacy policy</a>.
+                </label>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="wompi_personal_data" name="accept_personal_data" value="1" required="required"/>
+                <label class="form-check-label" for="wompi_personal_data">
+                    I accept <a t-att-href="contracts['personal_data']['url']" class="text-decoration-underline" target="_blank" rel="noopener noreferrer">the use of my personal data</a>.
+                </label>
+            </div>
+            <t t-if="code == 'card'">
+                <div class="o_wompi_widget d-none"/>
+                <p class="o_wompi_widget_hint text-muted">Accept both contracts to write your card in Wompi's secure window.</p>
+                <div class="o_wompi_widget_failed alert alert-warning d-none" role="alert">
+                    Wompi's window did not open. Check your connection or your ad blocker, and reload the page.
+                </div>
+                <p class="small text-muted mt-3">This site never sees your card number.</p>
+            </t>
+            <button t-else="" type="submit" class="btn btn-primary w-100">Continue</button>
+        </form>
+    </template>
+
+    <template id="save_method_code">
+        <p>DaviPlata sent a code to your phone.</p>
+        <div t-if="wrong and not problem" class="alert alert-warning" role="alert">That code is not right. Try again.</div>
+        <form method="post" t-att-action="url + '/code'">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <label class="form-label" for="wompi_code">Code</label>
+            <input class="form-control form-control-lg mb-3" id="wompi_code" name="code" required="required"
+                   inputmode="numeric" autocomplete="one-time-code" maxlength="8"/>
+            <button type="submit" class="btn btn-primary w-100">Confirm</button>
+        </form>
+        <form method="post" t-att-action="url + '/code'" class="mt-3 text-center">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <button type="submit" name="again" value="1" class="btn btn-link">Send another code</button>
+        </form>
+    </template>
+
+    <template id="save_method_wait">
+        <div class="o_wompi_wait text-center" t-att-data-tx-id="tx.id" t-att-data-access-token="access_token" t-att-data-url="url">
+            <div class="spinner-border text-muted my-4" role="status"><span class="visually-hidden">Waiting</span></div>
+            <p t-if="code == 'nequi'" class="lead">Open Nequi on your phone and accept the request.</p>
+            <p t-elif="bank_url" class="lead">Accept in Bancolombia to continue.</p>
+            <p t-else="" class="lead">Confirming with Wompi…</p>
+            <p class="text-muted">This page continues by itself. Do not pay again.</p>
+            <a t-if="bank_url" class="btn btn-primary" t-att-href="bank_url">Go to Bancolombia</a>
+            <div class="o_wompi_bank_check ratio ratio-4x3 mt-3 d-none"/>
+        </div>
+    </template>
+</odoo>

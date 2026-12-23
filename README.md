@@ -313,6 +313,9 @@ Webdoo keeps Odoo's website, editor, portal, mail and backend, and adds:
 | `webdoo_motion` | Generative backgrounds (code rain, rose, tribal, flow, tiles, circuit), text and image effects |
 | `webdoo_media` | Free photos (Openverse, Wikimedia Commons) and icons (Iconify) in the image dialog, with no key, and their credits |
 | `payment_wompi` | Wompi payments (cards, PSE, Nequi, Bancolombia) |
+| `payment_wompi_advanced` | Wompi refunds, saved methods, charges, reserve and capture, and search of lost payments |
+| `payment_wompi_link` | Wompi payment links, without an order |
+| `wompi_payouts` | Payouts to bank accounts and Bre-B keys with Wompi, with approval by a second person |
 
 ## 📚 Documentation
 
@@ -397,7 +400,8 @@ Webdoo modifies the original Odoo source code. The main changes are:
   Orchestrator for Docker and direct installs (`orchestrator/`,
   `webdoo_orchestrator`), backups and series upgrades with OpenUpgrade
   (`webdoo_upgrade`), usage metrics and limits (`webdoo_usage`) and the Wompi
-  payment provider (`payment_wompi`).
+  payment provider (`payment_wompi`, `payment_wompi_advanced`,
+  `payment_wompi_link`) with payouts (`wompi_payouts`).
 - No dependency on Odoo's online services (2026): the AI engine of the site
   (`webdoo_ai`: your own agent through MCP, an AI account or an API key)
   writes, translates and configures; translations ship compressed in the

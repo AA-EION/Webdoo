@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+wompi_payment_link_manage,Manage payment links,wompi.payment.link,payment_wompi_link.group_payment_links,crud,
+wompi_link_payment_read,See payments of links,wompi.link.payment,payment_wompi_link.group_payment_links,r,
+wompi_payment_link_company_rule,Links in own companies only,wompi.payment.link,,crud,"[('company_id', 'in', company_ids)]"
+wompi_link_payment_company_rule,Payments of links in own companies only,wompi.link.payment,,crud,"[('company_id', 'in', company_ids)]"
