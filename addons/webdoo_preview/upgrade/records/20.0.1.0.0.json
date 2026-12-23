@@ -1,0 +1,264 @@
+{
+ "schemaVersion": 1,
+ "module": "webdoo_preview",
+ "version": "20.0.1.0.0",
+ "models": {
+  "base": {
+   "fields": {},
+   "transient": false
+  },
+  "ir.access": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "ir.http": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "ir.ui.view": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "res.config.settings": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "webdoo_preview_enabled": {
+     "store": true,
+     "type": "boolean"
+    }
+   },
+   "transient": true
+  },
+  "webdoo.preview.link": {
+   "fields": {
+    "cancelled": {
+     "store": true,
+     "type": "boolean"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "expires": {
+     "required": true,
+     "store": true,
+     "type": "datetime"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "lang": {
+     "store": true,
+     "type": "char"
+    },
+    "last_opening": {
+     "store": true,
+     "type": "datetime"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "openings": {
+     "store": true,
+     "type": "integer"
+    },
+    "res_id": {
+     "required": true,
+     "store": true,
+     "type": "many2one_reference"
+    },
+    "res_model": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "state": {
+     "store": false,
+     "type": "selection"
+    },
+    "token_hash": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "user_id": {
+     "relation": "res.users",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "website_id": {
+     "relation": "website",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "website": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "website.page": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "website.published.mixin": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "webdoo_preview.access_webdoo_preview_link_designer": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_preview.access_webdoo_preview_link_editor": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "webdoo_preview.action_webdoo_preview_link": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "webdoo_preview.landing": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_preview.layout": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_preview.menu_share_link": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_preview.menu_webdoo_preview_link": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "webdoo_preview.model_inherit__product_template__website_published_mixin": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_preview.model_inherit__res_partner__website_published_mixin": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_preview.model_inherit__webdoo_collection_item__website_published_mixin": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_preview.model_inherit__website_controller_page__website_published_mixin": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_preview.model_inherit__website_page__website_published_mixin": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_preview.model_inherit__website_published_multi_mixin__website_published_mixin": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_preview.model_inherit__website_snippet_filter__website_published_mixin": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "webdoo_preview.res_config_settings_view_form_preview": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_preview.webdoo_preview_link_view_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "webdoo_preview.webdoo_preview_link_view_search": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

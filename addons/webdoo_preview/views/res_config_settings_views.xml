@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="res_config_settings_view_form_preview" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.webdoo.preview</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_info_settings']" position="after">
+                <block title="Previews" id="webdoo_preview_settings">
+                    <setting help="Temporary links, valid for 15 minutes, to see a page before it is published. Turning them off stops the links that exist.">
+                        <field name="webdoo_preview_enabled"/>
+                        <div class="mt8">
+                            <button type="action" name="%(webdoo_preview.action_webdoo_preview_link)d" string="See the links" class="btn-link" icon="arrow_forward"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
