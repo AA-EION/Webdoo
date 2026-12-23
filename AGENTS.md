@@ -345,7 +345,8 @@ welcome; bring evidence.
   an `mcp` scope for scripts. *Weak spot:* 2026-07-28 deprecates dynamic
   registration in favor of client ID metadata documents, not supported yet.
 - **Policies per group or user** with sensitive **gates** (`code`,
-  `secrets`, `irreversible`, `files`, `users`) on top of Odoo access rights.
+  `secrets`, `irreversible`, `files`, `users`, `money`, and those modules add)
+  on top of Odoo access rights.
   *Question:* is the union of policies the right composition, and are the
   defaults (internal users read-only) right?
 - **Generic record tools** (`search_read`, `create_record`,

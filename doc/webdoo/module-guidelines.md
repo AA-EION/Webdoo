@@ -121,7 +121,9 @@ Rules:
 * **Gates.** Mark what is sensitive: `code` (QWeb, assets, server actions,
   installing modules), `secrets` (keys, tokens, passwords), `irreversible`
   (delete, uninstall, restore), `files` (upload or download), `users` (users,
-  groups, permissions). Use `dynamic_gates=` when it depends on the
+  groups, permissions), `money` (refund, charge, capture or void payments, pay out).
+  A module can add its own ([mcp.md](mcp.md#a-permission-of-the-modules-own)).
+  Use `dynamic_gates=` when it depends on the
   arguments, and `readonly=True` when the tool only reads.
 * **Secrets out.** Never return a key, token or password; return whether it
   is set.

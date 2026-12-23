@@ -8,7 +8,7 @@ from datetime import timedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessDenied
 
-from odoo.addons.webdoo_mcp.tools import GATES, installed_tools
+from odoo.addons.webdoo_mcp.tools import installed_tools
 
 _logger = logging.getLogger(__name__)
 
@@ -55,6 +55,11 @@ class WebdooMcpTool(models.Model):
     def _sync(self):
         """Refleja en la base de datos las herramientas de los módulos instalados."""
         tools = installed_tools(self.env)
+        known = set(self.env['webdoo.mcp.policy']._gate_fields())
+        for name, tool in tools.items():
+            if unknown := tool.gates - known:
+                _logger.warning("MCP tool %s needs permissions that do not exist, so nobody can use it: %s",
+                                name, ', '.join(sorted(unknown)))
         existing = {t.name: t for t in self.sudo().with_context(active_test=False).search([])}
         for name, tool in tools.items():
             values = {
@@ -92,6 +97,14 @@ class WebdooMcpPolicy(models.Model):
     gate_irreversible = fields.Boolean(string='Irreversible actions', help="Delete records, uninstall modules")
     gate_files = fields.Boolean(string='Files', help="Upload and download files")
     gate_users = fields.Boolean(string='Users and permissions', help="Change users, groups and access rights")
+    gate_money = fields.Boolean(string='Money', help="Move money: refund, charge, capture or void payments, or pay out")
+
+    @api.model
+    def _gate_fields(self):
+        """``{gate: field name}`` of every sensitive permission: Webdoo's own and those
+        that installed modules add as ``gate_<name>`` boolean fields."""
+        return {name.removeprefix('gate_'): name for name, field in self._fields.items()
+                if name.startswith('gate_') and field.type == 'boolean' and field.store}
 
     @api.model
     def _grants(self, user):
@@ -106,9 +119,10 @@ class WebdooMcpPolicy(models.Model):
         policies = self.sudo().search([]).filtered(
             lambda p: user in p.user_ids or (p.group_ids & user.all_group_ids))
         Tool = self.env['webdoo.mcp.tool'].sudo()
+        gate_fields = self._gate_fields()
         grants = []
         for policy in policies:
-            gates = frozenset(g for g in GATES if policy[f'gate_{g}'])
+            gates = frozenset(g for g, name in gate_fields.items() if policy[name])
             if policy.all_tools and not policy.readonly_only:
                 names = None
             elif policy.all_tools:

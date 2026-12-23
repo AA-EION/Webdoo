@@ -42,7 +42,18 @@ choose, per group or per user:
   - `secrets`: tokens, passwords, system parameters, provider credentials;
   - `irreversible`: deleting records, uninstalling modules;
   - `files`: uploading or downloading files;
-  - `users`: users, groups and access rights.
+  - `users`: users, groups and access rights;
+  - `money`: refunding, charging, capturing or voiding payments, and paying out;
+  - those that installed modules add (see below).
+
+`money` is off in every policy until an administrator turns it on, also for
+administrators. The generic record tools need it for payment transactions,
+payments and their refund and capture screens. `code` and `users` are as
+strong as all the others together (code that runs, or another account, can do
+anything): an assistant that must stay away from payments should have neither.
+
+An assistant cannot give a permission it does not have: saving a policy needs
+every sensitive capability that the policy has after the change.
 
 The generic record tools look at the whole call to know what it needs: records
 changed through x2many commands or `default_*` context keys, `module_*` and
@@ -55,7 +66,7 @@ policy counts on its own: a call is allowed when one policy gives both the
 tool and every sensitive capability it needs, so the capabilities of one
 policy never extend the tools of another. `tools/list` shows only the tools
 some policy gives with their fixed capabilities.
-Defaults: administrators get everything; internal users get read-only tools;
+Defaults: administrators get everything except `money`; internal users get read-only tools;
 the portal (external users) policy exists but is off.
 
 ## Tools
@@ -153,7 +164,7 @@ from odoo.addons.webdoo_mcp.tools import mcp_tool
           description="Publish a blog post.",
           schema={'type': 'object', 'required': ['post_id'],
                   'properties': {'post_id': {'type': 'integer'}}},
-          gates=())            # e.g. ('code',) or ('irreversible',)
+          gates=())            # e.g. ('code',), ('irreversible',) or ('money',)
 def blog_publish_post(env, post_id):
     post = env['blog.post'].browse(post_id)
     post.website_published = True
@@ -165,6 +176,40 @@ module's `__init__.py`. The tool shows up as soon as the module is installed
 and is listed in Settings > Webdoo > MCP > Tools, where policies can grant it.
 Use `readonly=True` for tools that only read, and `dynamic_gates=` when the
 capabilities needed depend on the arguments.
+
+### A permission of the module's own
+
+When none of the sensitive capabilities fits, a module adds one: a boolean
+field `gate_<name>` on the policy, off by default, and its place in the views.
+The label and the help are what the administrator reads, and are translated
+like any other field.
+
+```python
+from odoo import fields, models
+from odoo.addons.webdoo_mcp.tools import register_gate_models
+
+register_gate_models('shipping', 'my.parcel')   # also for the generic record tools
+
+class WebdooMcpPolicy(models.Model):
+    _inherit = 'webdoo.mcp.policy'
+
+    gate_shipping = fields.Boolean(string='Shipping', help="Send or cancel parcels")
+```
+
+```xml
+<record id="webdoo_mcp_policy_view_form" model="ir.ui.view">
+    <field name="model">webdoo.mcp.policy</field>
+    <field name="inherit_id" ref="webdoo_mcp.webdoo_mcp_policy_view_form"/>
+    <field name="arch" type="xml">
+        <group name="gates" position="inside"><field name="gate_shipping"/></group>
+    </field>
+</record>
+```
+
+Tools then use `gates=('shipping',)`. A tool that names a capability this
+Webdoo does not have is hidden and refused for everybody, and the log says so.
+`register_gate_models` also works with Webdoo's own gates, for example
+`register_gate_models('money', 'my.refund')`.
 
 If the module should also work without `webdoo_mcp` in the addons path,
 import the tools file inside `try: ... except ImportError: pass` instead of
