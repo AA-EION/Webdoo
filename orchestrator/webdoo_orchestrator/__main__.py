@@ -3,6 +3,7 @@
 
     serve       API firmada (lo que usa la interfaz de Webdoo)
     autotune    escribe la configuración ajustada a CPU/RAM (arranque)
+    import SHA256 [--mode move|copy]   takes outbox/<SHA256>.tar into the backups (then: rollback ID)
     status | backup | rollback ID | plan SHA… | apply PLAN
     check            busca versiones nuevas de Webdoo
     update [VERSIÓN] update menor dentro de la serie (20.0.N -> 20.0.M)
@@ -18,7 +19,7 @@ from . import autotune
 from . import config as config_mod
 from .api import serve
 from .drivers import make_driver
-from .engine import Engine
+from .engine import IMPORT_MODES, Engine
 
 
 def main(argv=None):
@@ -37,6 +38,10 @@ def main(argv=None):
     sub.add_parser('backup')
     p = sub.add_parser('rollback')
     p.add_argument('backup_id')
+    p = sub.add_parser('import')
+    p.add_argument('sha256')
+    p.add_argument('--mode', choices=IMPORT_MODES,
+                   help='for a backup of another installation: move the site here, or a test copy')
     p = sub.add_parser('plan')
     p.add_argument('sha256', nargs='+')
     p.add_argument('--series')
@@ -79,6 +84,7 @@ def main(argv=None):
         'status': lambda: engine.status(),
         'backup': lambda: engine.backup(),
         'rollback': lambda: engine.rollback(args.backup_id),
+        'import': lambda: engine.import_backup(args.sha256, args.mode),
         'plan': lambda: engine.plan([{'sha256': s} for s in args.sha256], args.series),
         'apply': lambda: engine.apply(args.plan_id),
         'upgrade': lambda: engine.upgrade(args.series, args.plan_id),

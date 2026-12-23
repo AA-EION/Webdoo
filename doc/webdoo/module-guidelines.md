@@ -267,6 +267,14 @@ optional. When a feature needs a provider (payments, e-invoicing, accounting,
 AI), the site owner configures their own account, as a module of its own
 (`payment_wompi`), behind settings that are off by default.
 
+A module that talks to an outside service ships `data/neutralize.sql` (not
+listed in the manifest): plain SQL that turns the connection off and deletes
+its keys. Webdoo runs it, for every installed module, on a test copy of a site
+before the copy starts. The columns and tables it names must exist in the
+module or its dependencies. A module that has to do more than that can read
+`webdoo.import.mode` (`move` or `copy`) from the system parameters; see
+[deploy.md](deploy.md#restoring-and-moving-sites).
+
 ## 12. Licenses and credits
 
 * Webdoo's core is LGPL-3 (it is Odoo's code); modules by Issen Software Group
@@ -298,6 +306,7 @@ AI), the site owner configures their own account, as a module of its own
 - [ ] Depends only on modules Webdoo keeps; no Enterprise, IAP or outside service.
 - [ ] `version` starts at `1.0.0`; `webdoo.source` and `webdoo.versions` set; license set on purpose.
 - [ ] An MCP tool for every feature and setting, with gates; no MCP server of its own.
+- [ ] `data/neutralize.sql` when it talks to an outside service.
 - [ ] Access rights for the Webdoo roles; secrets never returned.
 - [ ] `upgrade/records/<version>.json` for every release; migration scripts where data changes.
 - [ ] Release publishes the zip and `webdoo-manifest.json`.

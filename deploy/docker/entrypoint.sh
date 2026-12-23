@@ -60,4 +60,8 @@ if [ "${WEBDOO_OPENUPGRADE:-0}" = "1" ]; then
     exec python3 /opt/webdoo/odoo-bin -c "$CONF" \
         --upgrade-path=/opt/openupgrade/openupgrade_scripts/scripts --load=base,web,openupgrade_framework "$@"
 fi
+if [ "${1:-}" = "neutralize" ]; then      # a command of odoo-bin goes before its options
+    shift
+    exec python3 /opt/webdoo/odoo-bin neutralize -c "$CONF" "$@"
+fi
 exec python3 /opt/webdoo/odoo-bin -c "$CONF" "$@"

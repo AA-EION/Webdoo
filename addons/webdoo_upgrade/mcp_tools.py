@@ -52,16 +52,23 @@ def upgrade_start(env, confirm, target_series=None):
 @mcp_tool('backup_restore_upload', module='webdoo_upgrade', gates=('irreversible', 'files'),
           title="Restore an uploaded backup",
           description="Replace the whole site with a Webdoo backup file (.tar, base64) from this or an older "
-                      "series; older backups are migrated. Only Webdoo backups are accepted.",
+                      "series; older backups are migrated. Only Webdoo backups are accepted. A backup made by another "
+                      "installation needs mode: 'move' (this is the real site from now on; the original must be "
+                      "off) or 'copy' (a test copy: payments, emails, scheduled actions and connected services "
+                      "are switched off). Ask the person which one it is.",
           schema={'type': 'object', 'required': ['backup_base64', 'confirm'], 'properties': {
-              'backup_base64': {'type': 'string'}, 'filename': {'type': 'string'}, 'confirm': {'type': 'boolean'}}})
-def backup_restore_upload(env, backup_base64, confirm, filename=None):
+              'backup_base64': {'type': 'string'}, 'filename': {'type': 'string'}, 'confirm': {'type': 'boolean'},
+              'mode': {'type': 'string', 'enum': ['move', 'copy']}}})
+def backup_restore_upload(env, backup_base64, confirm, filename=None, mode=None):
     try:
         data = base64.b64decode(backup_base64, validate=True)
     except binascii.Error as e:
         raise ValueError("backup_base64 is not valid base64") from e
     wizard = env['webdoo.backup.restore'].create({'file': BinaryBytes(data), 'filename': filename or 'backup.tar',
-                                                  'confirm': bool(confirm)})
+                                                  'confirm': bool(confirm), 'mode': mode})
     action = wizard.action_restore()
+    if action['res_model'] == wizard._name:
+        raise ValueError("this backup was not made by this installation: ask the person whether it is a 'move' or "
+                         "a test 'copy' and call again with mode")
     job = env['webdoo.orchestrator.job'].browse(action['res_id'])
     return {'job_id': job.job_id, 'state': job.state, 'result': job.result}

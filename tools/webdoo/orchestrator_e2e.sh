@@ -2,7 +2,8 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 #
 # Real test of the orchestrator on a running deployment:
-# a minor update, a failed update that must roll back, and going back to a backup.
+# a minor update, a failed update that must roll back, going back to a backup, and
+# importing a backup of another installation as a test copy.
 #
 #   tools/webdoo/orchestrator_e2e.sh INSTANCE PORT FROM TO BROKEN [systemd]
 #
@@ -23,11 +24,13 @@ if [ "${6:-docker}" = systemd ]; then
             PYTHONPATH="/opt/webdoo/$INSTANCE/current/orchestrator" "/opt/webdoo/$INSTANCE/current/venv/bin/python" "$@"
     }
     admin_password() { cat "/etc/webdoo/$INSTANCE/admin_password"; }
+    outbox() { cat > "/var/lib/webdoo/$INSTANCE/outbox/$1"; }
 else
     logs() { docker logs --tail 60 "$ORCH"; }
     image() { docker inspect -f '{{.Config.Image}}' "$WEB"; }
     python() { docker exec -i "$ORCH" python3 "$@"; }
     admin_password() { docker exec "$WEB" cat /run/secrets/admin_password; }
+    outbox() { docker exec -i "$WEB" sh -c 'cat > "/var/lib/webdoo/outbox/$1"' sh "$1"; }
 fi
 fail() { echo "FAILED: $*" >&2; logs >&2; exit 1; }
 orch() { python -m webdoo_orchestrator "$@"; }
@@ -76,4 +79,37 @@ echo "== restore the backup taken before the first update"
 backup="$(orch status | python3 -c "import json, sys; print(next(b['id'] for b in json.load(sys.stdin)['backups'] if b['label'] == 'before-$TO'))")"
 orch rollback "$backup" > /dev/null || fail "restore of $backup"
 healthy || fail "the site is down after restoring"
-echo "orchestrator: update, automatic rollback and restore work"
+
+echo "== a backup of another installation asks what it is, and a test copy is switched off"
+file="$(mktemp)"
+python - "$backup" > "$file" <<'PY'
+import io, json, pathlib, sys, tarfile
+from webdoo_orchestrator import config
+folder = pathlib.Path(config.load().backups_dir) / sys.argv[1]
+manifest = json.loads((folder / 'manifest.json').read_text())
+manifest['installation'] = 'another'
+with tarfile.open(fileobj=sys.stdout.buffer, mode='w|') as tar:
+    data = json.dumps(manifest).encode()
+    info = tarfile.TarInfo('manifest.json')
+    info.size = len(data)
+    tar.addfile(info, io.BytesIO(data))
+    for name in ('db.dump', 'filestore.tar.gz'):
+        tar.add(folder / name, name)
+PY
+sha="$(sha256sum "$file" | cut -d' ' -f1)"
+outbox "$sha.tar" < "$file"
+rm -f "$file"
+if orch import "$sha" > /dev/null 2>&1; then fail "a backup of another installation was imported without asking"; fi
+copy="$(orch import "$sha" --mode copy | python3 -c "import json, sys; print(json.load(sys.stdin)['id'])")"
+orch rollback "$copy" > /dev/null || fail "restore of the test copy"
+healthy || fail "the test copy is down"
+python <<'PY' || fail "the test copy is not switched off"
+from webdoo_orchestrator import config
+from webdoo_orchestrator.storage import Postgres
+query = Postgres(config.load()).query
+params = dict(query("SELECT key, value FROM ir_config_parameter WHERE key IN ('database.is_neutralized', 'webdoo.import.mode')"))
+assert params == {'database.is_neutralized': 'True', 'webdoo.import.mode': 'copy'}, params
+crons = {name for name, in query("SELECT d.name FROM ir_cron c JOIN ir_model_data d ON d.model = 'ir.cron' AND d.res_id = c.id WHERE c.active")}
+assert crons == {'autovacuum_job', 'ir_cron_poll_orchestrator_jobs', 'ir_cron_sync_backups'}, crons
+PY
+echo "orchestrator: update, automatic rollback, restore and test copy work"

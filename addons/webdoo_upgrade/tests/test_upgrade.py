@@ -1,4 +1,5 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
+import base64
 import hashlib
 import io
 import json
@@ -12,11 +13,12 @@ from odoo.tools.binary import BinaryBytes
 
 from odoo.addons.webdoo_modules.tests.common import make_zip
 from odoo.addons.webdoo_orchestrator.tests.common import ManagedInstanceCase
+from odoo.addons.webdoo_upgrade.mcp_tools import backup_restore_upload
 from odoo.addons.webdoo_upgrade.wizard import webdoo_upgrade_plan
 from odoo.addons.webdoo_upgrade.wizard.webdoo_backup_restore import inspect_backup
 
 
-def make_backup(series='20.0', corrupt=False, extra=None):
+def make_backup(series='20.0', corrupt=False, extra=None, **values):
     filestore = io.BytesIO()
     with tarfile.open(fileobj=filestore, mode='w:gz') as tar:
         info = tarfile.TarInfo('filestore/ab/abcdef')
@@ -24,7 +26,7 @@ def make_backup(series='20.0', corrupt=False, extra=None):
         tar.addfile(info, io.BytesIO(b'file'))
     files = {'db.dump': b'DUMP', 'filestore.tar.gz': filestore.getvalue()}
     manifest = {'format': 'webdoo-backup', 'schemaVersion': 1, 'id': 'x', 'instance': 'other', 'series': series,
-                'files': {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}}
+                'files': {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}, **values}
     if corrupt:
         files['db.dump'] = b'TAMPERED'
     files['manifest.json'] = json.dumps(manifest).encode()
@@ -40,6 +42,10 @@ def make_backup(series='20.0', corrupt=False, extra=None):
 
 @tagged('post_install', '-at_install')
 class TestWebdooUpgrade(ManagedInstanceCase):
+
+    def setUp(self):
+        super().setUp()
+        self.driver.calls.clear()
 
     def test_only_webdoo_backups(self):
         self.assertEqual(inspect_backup(make_backup())['series'], '20.0')
@@ -63,10 +69,56 @@ class TestWebdooUpgrade(ManagedInstanceCase):
         wizard = self.env['webdoo.backup.restore'].create({
             'file': BinaryBytes(make_backup('19.0')), 'filename': 'site.tar', 'confirm': True})
         action = wizard.action_restore()
+        self.assertEqual((action['res_model'], action['res_id']), (wizard._name, wizard.id))
+        self.assertTrue(wizard.ask_mode)
+        self.assertFalse(self.driver.calls, 'nothing starts before the answer')
+        wizard.mode = 'move'
+        action = wizard.action_restore()
         job = self.env['webdoo.orchestrator.job'].browse(action['res_id'])
         self._wait(job)
         self.assertEqual(job.state, 'done', job.error)
         self.assertIn(('run_odoo', ('-d', 'webdoo', '-u', 'all'), '20.0', True), self.driver.calls)
+        self.assertNotIn('neutralize', [c[0] for c in self.driver.calls])
+
+    def _restore(self, backup, **values):
+        wizard = self.env['webdoo.backup.restore'].create({
+            'file': BinaryBytes(backup), 'filename': 'site.tar', 'confirm': True, **values})
+        action = wizard.action_restore()
+        job = self.env['webdoo.orchestrator.job'].browse(action['res_id'])
+        if action['res_model'] == job._name:
+            self._wait(job)
+            self.assertEqual(job.state, 'done', job.error)
+        return action['res_model']
+
+    def test_test_copy_is_switched_off(self):
+        self._restore(make_backup(), mode='copy')
+        self.assertEqual(self.driver.calls[-1], ('neutralize', ('-d', 'webdoo')))
+
+    def test_own_backup_does_not_ask(self):
+        installation = self.env['webdoo.orchestrator']._request('GET', '/v1/status')['installation']
+        self.assertEqual(self._restore(make_backup(installation=installation)), 'webdoo.orchestrator.job')
+        self.assertEqual(self._restore(make_backup(installation='another')), 'webdoo.backup.restore')
+        self.assertNotIn('neutralize', [c[0] for c in self.driver.calls])
+
+    def test_a_copy_needs_every_module(self):
+        with self.assertRaisesRegex(UserError, 'x_not_here'):
+            self._restore(make_backup(modules={'website': '1', 'x_not_here': '1'}), mode='copy')
+        self.assertFalse(self.driver.calls)
+
+    def test_a_copy_needs_a_recent_orchestrator(self):
+        with patch.object(type(self.engine), 'status', lambda engine: {}), \
+             self.assertRaisesRegex(UserError, 'Update it first'):
+            self._restore(make_backup(), mode='copy')
+        self.assertFalse(self.driver.calls)
+
+    def test_mcp_asks_the_mode(self):
+        backup = base64.b64encode(make_backup()).decode()
+        with self.assertRaisesRegex(ValueError, "'move' or"):
+            backup_restore_upload(self.env, backup, True)
+        self.assertFalse(self.driver.calls)
+        result = backup_restore_upload(self.env, backup, True, mode='copy')
+        self._wait(self.env['webdoo.orchestrator.job'].search([('job_id', '=', result['job_id'])]))
+        self.assertIn(('neutralize', ('-d', 'webdoo')), self.driver.calls)
 
     def test_upgrade_plan_needs_packages_for_extra_modules(self):
         self.assertFalse(webdoo_upgrade_plan.is_extra_module('website'))
