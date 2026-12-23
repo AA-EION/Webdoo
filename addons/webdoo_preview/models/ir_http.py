@@ -2,7 +2,7 @@
 from odoo import models
 from odoo.http import request
 
-from .webdoo_preview_link import SESSION_KEY, current_links
+from .webdoo_preview_link import SESSION_KEY, Preview, current_links, current_preview
 
 
 class IrHttp(models.AbstractModel):
@@ -12,7 +12,7 @@ class IrHttp(models.AbstractModel):
     def _webdoo_load_preview(cls):
         """Check the links in the session again on each request: they can expire or be cancelled."""
         ids = request.session.get(SESSION_KEY)
-        if not ids or current_links() is not None:
+        if not ids or current_preview():
             return
         Link = request.env['webdoo.preview.link'].sudo()
         links = Link.browse(ids).exists()._usable()
@@ -24,9 +24,7 @@ class IrHttp(models.AbstractModel):
                 # neither keeps nor hides a preview; without them, the visitor is as before.
                 request.session.pop(SESSION_KEY)
                 request.session.pop('force_website_id', None)
-        grants = links._grants()
-        request.webdoo_preview_links = links
-        request.webdoo_preview_grants = grants
+        request.webdoo_preview = Preview(links, links._grants())
         request.env.transaction.invalidate_access_cache()
 
     @classmethod

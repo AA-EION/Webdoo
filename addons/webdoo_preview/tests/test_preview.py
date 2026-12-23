@@ -6,6 +6,7 @@ from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import HttpCase, new_test_user, tagged
 
+from odoo.addons.http_routing.tests.common import MockRequest
 from odoo.addons.webdoo_mcp.tools import TOOLS
 from odoo.addons.webdoo_preview.models import webdoo_preview_link
 
@@ -46,6 +47,12 @@ class TestPreview(HttpCase):
         return self.url_open(url, allow_redirects=False).status_code
 
     # What a link shows
+
+    def test_request_without_link(self):
+        with MockRequest(self.env, website=self.website):
+            self.assertFalse(webdoo_preview_link.current_links())
+            self.assertFalse(webdoo_preview_link.current_grants())
+            self.assertFalse(self.hidden._webdoo_previewed())
 
     def test_link_opens_only_its_page(self):
         self.assertEqual(self._status(self.hidden.url), 404)

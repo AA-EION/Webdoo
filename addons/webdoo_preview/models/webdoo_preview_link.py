@@ -9,6 +9,7 @@ visible for reading.
 """
 import hashlib
 import secrets
+import typing
 from datetime import timedelta
 
 from odoo import _, api, fields, models
@@ -21,14 +22,28 @@ MAX_OPENINGS = 10
 KEEP_DAYS = 90
 
 
+class Preview(typing.NamedTuple):
+    """What the links in the session allow, checked once per request (see ir.http)."""
+    links: models.Model
+    grants: dict
+
+
+def current_preview():
+    preview = getattr(request, 'webdoo_preview', None) if request else None
+    # Other modules' tests replace the request by a mock that has every attribute.
+    return preview if isinstance(preview, Preview) else None
+
+
 def current_links():
-    """Links that the request being served may use, already checked (see ir.http)."""
-    return getattr(request, 'webdoo_preview_links', None) if request else None
+    """Links that the request being served may use."""
+    preview = current_preview()
+    return preview.links if preview else None
 
 
 def current_grants():
     """``{model: ids}`` that the current request may read thanks to its links."""
-    return getattr(request, 'webdoo_preview_grants', None) or {} if request else {}
+    preview = current_preview()
+    return preview.grants if preview else {}
 
 
 class WebdooPreviewLink(models.Model):
