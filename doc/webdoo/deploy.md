@@ -152,6 +152,68 @@ versions are installed side by side in `/opt/webdoo/<instance>/releases/<version
 source tarball and builds their venv) and OpenUpgrade in `upgrade/<series>`;
 the orchestrator switches the `current` link.
 
+## Visitors' country
+
+Webdoo can tell the country of a visitor from their address, with
+[Odoo's GeoIP](https://www.odoo.com/documentation/master/administration/on_premise/geo_ip.html):
+price lists per country, blocks shown per country, the country in the visitor
+list and the phone prefix of forms use it. It needs a database file, which
+Webdoo does not include. Without one, nothing changes: no country is known.
+
+Webdoo reads `/usr/share/GeoIP/GeoLite2-City.mmdb`. It must be a *city*
+database: with a country one alone, Odoo finds no country, because it looks for
+the city first and keeps that empty answer. Two are free:
+
+| Database | Account | Updates |
+| --- | --- | --- |
+| [MaxMind GeoLite2 City](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data) | free account | automatic, with MaxMind's own tool |
+| [DB-IP City Lite](https://db-ip.com/db/download/ip-to-city-lite) (MMDB) | none | monthly, by hand |
+
+Both have a license that asks to credit them on the site; read it before using
+the file.
+
+**Docker.** The file goes in the volume `webdoo_<instance>_geoip`, which the
+orchestrator keeps when it updates the site. A site deployed before this volume
+existed needs it added to its compose file, as in the current one, and
+`docker compose up -d`. Do not mount a folder of the server instead: the
+orchestrator refuses those and stops updating the site. To copy a file that you
+downloaded and decompressed:
+
+```
+docker run --rm -i -v webdoo_<instance>_geoip:/geo alpine \
+    sh -c 'cat > /geo/new && chmod 644 /geo/new && mv /geo/new /geo/GeoLite2-City.mmdb' \
+    < downloaded-file.mmdb
+docker restart webdoo-<instance>-web
+```
+
+Or let [MaxMind's updater](https://github.com/maxmind/geoipupdate/blob/main/doc/docker.md)
+keep it up to date, with the account number and license key of your account in
+`geoip.env` (`GEOIPUPDATE_ACCOUNT_ID=...` and `GEOIPUPDATE_LICENSE_KEY=...`):
+
+```
+docker run -d --name webdoo-<instance>-geoip --restart unless-stopped \
+    --env-file geoip.env -e GEOIPUPDATE_EDITION_IDS=GeoLite2-City -e GEOIPUPDATE_FREQUENCY=72 \
+    -v webdoo_<instance>_geoip:/usr/share/GeoIP ghcr.io/maxmind/geoipupdate
+```
+
+**Direct install.** Put the file in `/usr/share/GeoIP/`, readable by everyone,
+and restart `webdoo@<instance>`. For another place, such as the folder where
+the `geoipupdate` package of your system writes it, set `geoip_city_db` in
+`/etc/webdoo/<instance>/odoo.conf`.
+
+Webdoo opens the file once per process, so restart it to use a new one at once.
+To check the file with Docker:
+
+```
+docker exec webdoo-<instance>-web python3 -c "import geoip2.database as d; \
+print(d.Reader('/usr/share/GeoIP/GeoLite2-City.mmdb').city('8.8.8.8').country.iso_code)"
+```
+
+Local addresses have no country. Behind a reverse proxy, the proxy must send
+`X-Forwarded-For` and `X-Forwarded-Host`; otherwise Webdoo sees the address of
+the proxy instead of the visitor's. A country found this way is a good guess,
+not a proof: a VPN changes it.
+
 ## Orchestrator API
 
 `python -m webdoo_orchestrator` (`serve`, `status`, `backup`, `import`, `rollback`,
