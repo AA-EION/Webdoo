@@ -301,6 +301,7 @@ Webdoo keeps Odoo's website, editor, portal, mail and backend, and adds:
 | `webdoo_upgrade` | Restore Webdoo backups and move to new series with OpenUpgrade |
 | `webdoo_backend` | Website dashboard as the first screen, no chat or calls |
 | `webdoo_page_versions` | Version history, drafts and autosave of pages |
+| `webdoo_preview` | Temporary links to see a page or product before it is published, for people and AI assistants |
 | `webdoo_forms` | Form inbox, owner email, webhooks and local anti-spam |
 | `webdoo_health` | SEO, accessibility, weight, external services and setup checks |
 | `webdoo_seo` | Content analysis in Optimize SEO, structured data, automatic descriptions, pages not found, IndexNow |

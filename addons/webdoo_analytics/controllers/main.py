@@ -11,7 +11,8 @@ class WebdooAnalytics(http.Controller):
         user = request.env.user
         # el equipo del sitio no cuenta (editan, revisan); los prefetch tampoco
         purpose = request.httprequest.headers.get('Sec-Purpose') or request.httprequest.headers.get('Purpose') or ''
-        if (not user._is_public() and user._is_internal()) or 'prefetch' in purpose:
+        if (not user._is_public() and user._is_internal()) or 'prefetch' in purpose \
+                or request.session.get('webdoo_preview'):    # a viewing link of webdoo_preview is not a visit
             return request.make_response('', status=204)
         request.env['webdoo.analytics.hit']._record(
             request.env.website, p, r, w, request.httprequest.remote_addr,

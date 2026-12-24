@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <template id="landing" name="Viewing link">
+        <t t-set="lang" t-value="env.context.get('lang') or 'en_US'"/>
+        <t t-translation="off">&lt;!DOCTYPE html&gt;</t>
+        <html t-att-lang="lang.replace('_', '-')">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="robots" content="noindex, nofollow"/>
+                <meta name="referrer" content="no-referrer"/>
+                <title>Viewing link</title>
+                <style>
+                    :root { color-scheme: light dark; }
+                    body { min-height: 100vh; margin: 0; display: grid; place-items: center; font: 1.125rem/1.5 system-ui, sans-serif; }
+                    p { max-width: 30rem; margin: 0; padding: 1.5rem; text-align: center; }
+                </style>
+            </head>
+            <body>
+                <main>
+                    <p id="message" role="status">Opening the page…</p>
+                    <p id="failed" hidden="hidden">The page could not be opened. Check your connection and open the link again.</p>
+                    <p id="incomplete" hidden="hidden">This link is incomplete. Copy it again, with everything after the # sign.</p>
+                    <noscript><p>Turn on JavaScript to open this link.</p></noscript>
+                </main>
+                <script>
+                    (async () => {
+                        const message = document.getElementById("message");
+                        const text = (id) => document.getElementById(id).textContent;
+                        const token = window.location.hash.slice(1);
+                        if (!token) {
+                            message.textContent = text("incomplete");
+                            return;
+                        }
+                        try {
+                            const response = await fetch("/webdoo/preview/open", {
+                                method: "POST",
+                                body: new URLSearchParams({ token }),
+                            });
+                            const result = await response.json();
+                            if (result.url) {
+                                window.location.replace(result.url);
+                            } else {
+                                message.textContent = result.error;
+                            }
+                        } catch {
+                            message.textContent = text("failed");
+                        }
+                    })();
+                </script>
+            </body>
+        </html>
+    </template>
+
+    <template id="layout" inherit_id="website.layout" name="Preview mark">
+        <xpath expr="//div[@id='wrapwrap']" position="after">
+            <div t-if="main_object and env['webdoo.preview.link']._is_preview(main_object)" role="status"
+                class="o_webdoo_preview_mark position-fixed bottom-0 start-0 m-3 px-3 py-1 rounded-pill small shadow pe-none"
+                style="z-index: 1100; background: #000; color: #fff; border: 1px solid #fff;">Preview</div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,353 @@
+# Translation of Webdoo Server.
+# This file contains the translation of the following modules:
+# 	* webdoo_preview
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webdoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 03:48+0000\n"
+"PO-Revision-Date: 2026-12-23 03:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: webdoo_preview
+#: model:ir.module.module,description:base.module_webdoo_preview
+msgid ""
+"\n"
+"A temporary link shows one unpublished page, draft or product to someone\n"
+"without an account, or to an AI assistant that looks at the page in its\n"
+"own browser. It lasts 15 minutes and shows the page as a visitor would see it:\n"
+"it gives no access to the backend or to anything else.\n"
+"\n"
+"Only someone who can edit the page can create its link. Links are listed with\n"
+"who made them and how often they were opened, and can be cancelled at any time.\n"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model,name:webdoo_preview.model_ir_access
+msgid "Access"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields.selection,name:webdoo_preview.selection__webdoo_preview_link__state__active
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.webdoo_preview_link_view_search
+msgid "Active"
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-javascript
+#: code:addons/webdoo_preview/static/src/share_link/share_link.js:0
+msgid ""
+"Anyone with this link sees this page as a visitor would, for %(minutes)s "
+"minutes and up to %(openings)s openings. It gives access to nothing else. "
+"You can cancel it in Site > Viewing links."
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model,name:webdoo_preview.model_base
+msgid "Base"
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.webdoo_preview_link_view_list
+msgid "Cancel"
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.webdoo_preview_link_view_list
+msgid "Cancel links"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__cancelled
+#: model:ir.model.fields.selection,name:webdoo_preview.selection__webdoo_preview_link__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model,name:webdoo_preview.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-javascript
+#: code:addons/webdoo_preview/static/src/share_link/share_link.js:0
+msgid "Copied"
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-javascript
+#: code:addons/webdoo_preview/static/src/share_link/share_link.js:0
+msgid "Copy"
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-javascript
+#: code:addons/webdoo_preview/static/src/share_link/share_link.js:0
+#: model:ir.ui.menu,name:webdoo_preview.menu_share_link
+msgid "Copy viewing link"
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.webdoo_preview_link_view_list
+msgid "Created"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_ir_access__display_name
+#: model:ir.model.fields,field_description:webdoo_preview.field_ir_http__display_name
+#: model:ir.model.fields,field_description:webdoo_preview.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:webdoo_preview.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__display_name
+#: model:ir.model.fields,field_description:webdoo_preview.field_website__display_name
+#: model:ir.model.fields,field_description:webdoo_preview.field_website_page__display_name
+#: model:ir.model.fields,field_description:webdoo_preview.field_website_published_mixin__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields.selection,name:webdoo_preview.selection__webdoo_preview_link__state__expired
+msgid "Expired"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__expires
+msgid "Expires"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model,name:webdoo_preview.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_ir_access__id
+#: model:ir.model.fields,field_description:webdoo_preview.field_ir_http__id
+#: model:ir.model.fields,field_description:webdoo_preview.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:webdoo_preview.field_res_config_settings__id
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__id
+#: model:ir.model.fields,field_description:webdoo_preview.field_website__id
+#: model:ir.model.fields,field_description:webdoo_preview.field_website_page__id
+#: model:ir.model.fields,field_description:webdoo_preview.field_website_published_mixin__id
+msgid "ID"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__lang
+msgid "Language"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__last_opening
+msgid "Last opened"
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-javascript
+#: code:addons/webdoo_preview/static/src/share_link/share_link.xml:0
+msgid "Link"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__user_id
+msgid "Made by"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__res_model
+msgid "Model"
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.actions.act_window,help:webdoo_preview.action_webdoo_preview_link
+msgid "No viewing links yet"
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-python
+#: code:addons/webdoo_preview/models/webdoo_preview_link.py:0
+msgid "Only someone who can edit this page can create a viewing link."
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.actions.act_window,help:webdoo_preview.action_webdoo_preview_link
+msgid ""
+"Open a page of the website that is not published and choose Site &gt; Copy viewing link. The link shows\n"
+"                the page for 15 minutes to someone without an account."
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.webdoo_preview_link_view_search
+msgid "Opened"
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.landing
+msgid "Opening the page…"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__openings
+msgid "Openings"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model,name:webdoo_preview.model_website_page
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__name
+msgid "Page"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,help:webdoo_preview.field_res_config_settings__webdoo_preview_enabled
+msgid ""
+"People who can edit a page can create a temporary link to see it before it "
+"is published."
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.layout
+msgid "Preview"
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.res_config_settings_view_form_preview
+msgid "Previews"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__res_id
+msgid "Record ID"
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.res_config_settings_view_form_preview
+msgid "See the links"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__state
+msgid "State"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.module.module,summary:base.module_webdoo_preview
+msgid "Temporary links to see a page that is not published yet"
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.res_config_settings_view_form_preview
+msgid ""
+"Temporary links, valid for 15 minutes, to see a page before it is published."
+" Turning them off stops the links that exist."
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.landing
+msgid ""
+"The page could not be opened. Check your connection and open the link again."
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-python
+#: code:addons/webdoo_preview/models/webdoo_preview_link.py:0
+msgid "The website does not have the language %s."
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-python
+#: code:addons/webdoo_preview/controllers/main.py:0
+msgid "This link has expired or was cancelled. Ask for a new one."
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.landing
+msgid ""
+"This link is incomplete. Copy it again, with everything after the # sign."
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-python
+#: code:addons/webdoo_preview/models/webdoo_preview_link.py:0
+msgid "This page cannot have a viewing link."
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-javascript
+#: code:addons/webdoo_preview/static/src/share_link/share_link.js:0
+msgid "This page is public: this is its normal address."
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__token_hash
+msgid "Token Hash"
+msgstr ""
+
+#. module: webdoo_preview
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.landing
+msgid "Turn on JavaScript to open this link."
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model,name:webdoo_preview.model_ir_ui_view
+msgid "View"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.module.module,shortdesc:base.module_webdoo_preview
+msgid "Viewing Links"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model,name:webdoo_preview.model_webdoo_preview_link
+msgid "Viewing link"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.actions.act_window,name:webdoo_preview.action_webdoo_preview_link
+#: model:ir.model.fields,field_description:webdoo_preview.field_res_config_settings__webdoo_preview_enabled
+#: model:ir.ui.menu,name:webdoo_preview.menu_webdoo_preview_link
+#: model_terms:ir.ui.view,arch_db:webdoo_preview.webdoo_preview_link_view_list
+msgid "Viewing links"
+msgstr ""
+
+#. module: webdoo_preview
+#. odoo-python
+#: code:addons/webdoo_preview/models/webdoo_preview_link.py:0
+msgid "Viewing links are turned off in the website settings."
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model,name:webdoo_preview.model_website
+#: model:ir.model.fields,field_description:webdoo_preview.field_webdoo_preview_link__website_id
+msgid "Website"
+msgstr ""
+
+#. module: webdoo_preview
+#: model:ir.model,name:webdoo_preview.model_website_published_mixin
+msgid "Website Published Mixin"
+msgstr ""
