@@ -342,6 +342,16 @@ msgid "Module"
 msgstr ""
 
 #. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__gate_money
+msgid "Money"
+msgstr ""
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__gate_money
+msgid "Move money: refund, charge, capture or void payments, or pay out"
+msgstr ""
+
+#. module: webdoo_mcp
 #: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__name
 #: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__name
 #: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_tool__name
@@ -446,6 +456,12 @@ msgstr ""
 #. module: webdoo_mcp
 #: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_oauth_client__software
 msgid "Software"
+msgstr ""
+
+#. module: webdoo_mcp
+#. odoo-python
+#: code:addons/webdoo_mcp/controllers/main.py:0
+msgid "The operation cannot be completed: %s"
 msgstr ""
 
 #. module: webdoo_mcp
