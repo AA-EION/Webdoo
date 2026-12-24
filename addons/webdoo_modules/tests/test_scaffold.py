@@ -30,6 +30,14 @@ class TestScaffold(BaseCase):
             with self.assertRaises(ScaffoldError):
                 new_module('shop_notes', tmp)
 
+    def test_packages_of_several_modules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ('shop_notes', 'shop_labels'):
+                path = new_module(name, tmp)
+                _zip, manifest, _info = build_package(path, Path(tmp) / 'dist', per_module=True)
+                self.assertEqual(manifest.name, f'webdoo-manifest-{name}.json')
+            self.assertEqual(len(list((Path(tmp) / 'dist').iterdir())), 4)
+
     def test_bad_names_and_sources(self):
         for name in ('Bad-Name', 'class', '1abc', 'a__b'):
             with self.assertRaises(ScaffoldError):

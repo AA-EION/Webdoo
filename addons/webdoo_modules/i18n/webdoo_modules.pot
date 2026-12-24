@@ -23,7 +23,8 @@ msgid ""
 "\n"
 "* Upload a module zip (with Python code), validated without executing it.\n"
 "* Module sources: GitHub and GitLab releases, any URL serving a\n"
-"  webdoo-manifest.json, or PyPI (OCA modules are published there).\n"
+"  webdoo-manifest.json, or PyPI (OCA modules are published there). One\n"
+"  repository may publish several modules.\n"
 "* Checks for updates of the installed series and of the next one, downloads\n"
 "  and verifies them (sha256) so an upgrade has everything ready.\n"
 "* When a module has no compatible release, asks for its zip.\n"
@@ -414,6 +415,12 @@ msgstr ""
 #. module: webdoo_modules
 #: model:ir.model.constraint,message:webdoo_modules.constraint_webdoo_module_package_sha_unique
 msgid "This package is already staged."
+msgstr ""
+
+#. module: webdoo_modules
+#. odoo-python
+#: code:addons/webdoo_modules/models/webdoo_module_source.py:0
+msgid "This source does not publish %(module)s, but: %(others)s"
 msgstr ""
 
 #. module: webdoo_modules

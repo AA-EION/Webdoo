@@ -10,9 +10,14 @@ y sabe descargar el zip. Formatos de ``location``:
   un ``zip`` relativo se resuelve contra esa URL.
 * ``pypi``: nombre del paquete, p. ej. ``odoo-addon-website_sale_require_legal``
   (formato de la OCA). El wheel se convierte en zip de módulo.
+
+One place may publish several modules. The fetchers take the technical name of
+the module that is looked for: in a GitHub or GitLab release they read
+``webdoo-manifest-<module>.json`` and, when it is missing,
+``webdoo-manifest.json``. A manifest always names its module, and
+``best_release`` only takes the releases of the module it is asked for.
 """
 import io
-import json
 import re
 import zipfile
 from dataclasses import dataclass
@@ -95,7 +100,12 @@ def _manifest(data, zip_url, headers):
     return Release(manifest, zip_url, headers)
 
 
-def github_releases(location, token=None):
+def _manifest_file(files, module):
+    """The manifest of ``module`` among the ``files`` (by name) of a release."""
+    return (module and files.get(webdoo_package.manifest_name(module))) or files.get(webdoo_package.MANIFEST_NAME)
+
+
+def github_releases(location, token=None, module=None):
     owner_repo = location.strip().strip('/')
     if not re.match(r'^[\w.-]+/[\w.-]+$', owner_repo):
         raise SourceError('GitHub location must be owner/repo')
@@ -108,18 +118,21 @@ def github_releases(location, token=None):
         if release.get('draft'):
             continue
         assets = {a['name']: a for a in release.get('assets', [])}
-        manifest_asset = assets.get(webdoo_package.MANIFEST_NAME)
+        manifest_asset = _manifest_file(assets, module)
         if not manifest_asset:
             continue
         download_headers = dict(headers, Accept='application/octet-stream')
-        data = json.loads(_get(manifest_asset['url'], download_headers).content)
+        # Without a token, the public address: GitHub's API allows few anonymous
+        # requests per hour, and each module of a shared repository makes its own.
+        public_url = not token and manifest_asset.get('browser_download_url')
+        data = _json(public_url or manifest_asset['url'], download_headers)
         zip_asset = assets.get(data.get('zip')) if isinstance(data, dict) else None
         if zip_asset and (rel := _manifest(data, zip_asset['url'], download_headers)):
             releases.append(rel)
     return releases
 
 
-def gitlab_releases(location, token=None):
+def gitlab_releases(location, token=None, module=None):
     location = location.strip().rstrip('/')
     if location.startswith('http'):
         match = re.match(r'^(https?://[^/]+)/(.+)$', location)
@@ -133,7 +146,7 @@ def gitlab_releases(location, token=None):
     releases = []
     for release in _json(api, headers):
         links = {link['name']: link for link in release.get('assets', {}).get('links', [])}
-        manifest_link = links.get(webdoo_package.MANIFEST_NAME)
+        manifest_link = _manifest_file(links, module)
         if not manifest_link:
             continue
         manifest_url = manifest_link.get('direct_asset_url') or manifest_link['url']
@@ -146,10 +159,12 @@ def gitlab_releases(location, token=None):
     return releases
 
 
-def url_releases(location, token=None):
+def url_releases(location, token=None, module=None):
     headers = {'Authorization': f'Bearer {token}'} if token else {}
     data = _json(location, headers)
     entries = data.get('releases', []) if isinstance(data, dict) and 'releases' in data else [data]
+    # The limit counts the releases of this module, not those of its neighbours.
+    entries = [e for e in entries if isinstance(e, dict) and e.get('module') == module] or entries
     releases = []
     for entry in entries[:MAX_RELEASES]:
         if isinstance(entry, dict) and isinstance(entry.get('zip'), str):
@@ -159,12 +174,12 @@ def url_releases(location, token=None):
     return releases
 
 
-def pypi_releases(location, token=None):
+def pypi_releases(location, token=None, module=None):
     package = location.strip()
     if not re.match(r'^[A-Za-z0-9_.-]+$', package):
         raise SourceError('invalid PyPI package name')
     data = _json(f'https://pypi.org/pypi/{package}/json')
-    module = re.sub(r'^odoo\d*-addon-', '', data['info']['name']).replace('-', '_')
+    published = re.sub(r'^odoo\d*-addon-', '', data['info']['name']).replace('-', '_')
     releases = []
     for version, files in data.get('releases', {}).items():
         wheel = next((f for f in files if f.get('packagetype') == 'bdist_wheel' and not f.get('yanked')), None)
@@ -173,7 +188,7 @@ def pypi_releases(location, token=None):
             continue
         manifest = {
             'schemaVersion': webdoo_package.SCHEMA_VERSION,
-            'module': module,
+            'module': published,
             'version': '.'.join(version.split('.')[:5]),
             'series': series,
             'zip': wheel['filename'],
@@ -195,21 +210,24 @@ FETCHERS = {
 }
 
 
-def list_releases(kind, location, token=None):
+def list_releases(kind, location, token=None, module=None):
+    """Releases found at ``location``, newest first. ``module`` says which manifest
+    to read where several modules are published; the result can still hold other
+    modules, when that is all there is."""
     if kind not in FETCHERS:
         raise SourceError(f'source kind {kind!r} cannot be queried')
-    releases = FETCHERS[kind](location, token)
+    releases = FETCHERS[kind](location, token, module)
     return sorted(releases, key=lambda r: webdoo_package.version_key(r.version), reverse=True)
 
 
-def best_release(releases, series, webdoo_version=None):
-    """Newest release for ``series`` that declares itself compatible with ``webdoo_version``.
+def best_release(releases, module, series, webdoo_version=None):
+    """Newest release of ``module`` for ``series`` that declares itself compatible with ``webdoo_version``.
 
     ``webdoo_version`` is the Webdoo release that will run the module (``None``
     for a development build, or when the target release is not known yet).
     """
     for release in releases:
-        if release.series != series:
+        if release.manifest['module'] != module or release.series != series:
             continue
         spec = release.manifest.get('versions')
         if webdoo_version and spec and webdoo_package.compat_problems(spec, series, webdoo_version):

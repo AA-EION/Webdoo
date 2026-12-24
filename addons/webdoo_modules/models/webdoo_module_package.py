@@ -83,7 +83,8 @@ class WebdooModulePackage(models.Model):
         # A package for the running series must accept the running release.
         running = webdoo_version.version() if series == current else None
         try:
-            info = webdoo_package.inspect_zip(data, series=series, webdoo_version=running)
+            info = webdoo_package.inspect_zip(data, module=source.module if source else None,
+                                              series=series, webdoo_version=running)
         except webdoo_package.PackageError as e:
             raise UserError(_("This module package is not valid:\n%s", '\n'.join(f'- {err}' for err in e.errors))) from e
         existing = self.search([('sha256', '=', info.sha256), ('series', '=', series)], limit=1)

@@ -61,8 +61,26 @@ odoo-bin webdoo package path/to/my_module -o dist
 odoo-bin webdoo inspect dist/my_module-20.0.1.2.0.zip --series 20.0 --webdoo-version 20.0.3
 ```
 
+### Several modules in one repository
+
+A release may carry several modules: for each one, its zip and a manifest named
+`webdoo-manifest-<module>.json` instead of `webdoo-manifest.json`. Every module
+declares the same `source`. Build them together:
+
+```
+odoo-bin webdoo package path/to/module_a path/to/module_b -o dist
+```
+
+With a single folder, add `--per-module` to get that file name. Webdoo looks up
+each module by its technical name and offers its newest compatible release, so
+a release may carry only the modules that changed. It looks at the last 50
+releases of the repository: publish a module again before its last release
+leaves that window. A release that only has `webdoo-manifest.json` works as
+always, for the module that the manifest names.
+
 A static URL may also serve an index: `{"releases": [<manifest>, …]}`; a
-relative `zip` is resolved against the index URL.
+relative `zip` is resolved against the index URL. The index may list several
+modules.
 
 Zips are checked statically before anything is stored: no absolute paths, no
 `..`, no symlinks, a single root folder, size limits (100 MB zip, 500 MB
