@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_transaction_form" model="ir.ui.view">
+        <field name="name">Wompi Transaction Form</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form"/>
+        <field name="arch" type="xml">
+            <button name="action_void" position="after">
+                <field name="provider_code" invisible="1"/>
+                <field name="operation" invisible="1"/>
+                <button string="Check with Wompi" type="object" name="action_wompi_check"
+                        invisible="provider_code != 'wompi' or state in ('cancel', 'authorized')"/>
+                <button string="Refund" type="action"
+                        name="%(payment_wompi_advanced.action_wompi_manual_refund)d"
+                        invisible="provider_code != 'wompi' or state != 'done' or operation in ('refund', 'validation')"/>
+                <button string="The Money Was Returned" type="object" name="action_wompi_refund_returned"
+                        confirm="Look for this refund in Wompi's panel first. It is recorded as returned."
+                        invisible="provider_code != 'wompi' or state != 'pending' or operation != 'refund'"/>
+                <button string="It Was Not Returned" type="object" name="action_wompi_refund_not_returned"
+                        confirm="Look for this refund in Wompi's panel first. If it was returned, a new refund would return the money twice."
+                        invisible="provider_code != 'wompi' or state != 'pending' or operation != 'refund'"/>
+            </button>
+            <group name="payment_details" position="inside">
+                <field name="wompi_error_code" invisible="not wompi_error_code"/>
+                <field name="wompi_expiration" invisible="not wompi_expiration" string="Payment Page Expires"/>
+                <field name="wompi_last_check" invisible="not wompi_last_check"/>
+                <field name="wompi_contracts_date" invisible="not wompi_contracts_date" string="Contracts Accepted"/>
+            </group>
+        </field>
+    </record>
+
+    <record id="payment_transaction_search" model="ir.ui.view">
+        <field name="name">Wompi Transaction Search</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_search"/>
+        <field name="arch" type="xml">
+            <search position="inside">
+                <separator/>
+                <filter string="Wompi: Needs Attention" name="wompi_attention"
+                        domain="[('wompi_error_code', 'in', ('no_answer', 'refund_unavailable', 'never_arrived'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="payment_token_form" model="ir.ui.view">
+        <field name="name">Wompi Token Form</field>
+        <field name="model">payment.token</field>
+        <field name="inherit_id" ref="payment.payment_token_form"/>
+        <field name="arch" type="xml">
+            <field name="provider_ref" position="after">
+                <field name="wompi_email" invisible="not wompi_email"/>
+                <field name="wompi_expiry" invisible="not wompi_expiry"/>
+            </field>
+        </field>
+    </record>
+</odoo>

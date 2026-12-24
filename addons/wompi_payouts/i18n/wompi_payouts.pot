@@ -1,0 +1,1375 @@
+# Translation of Webdoo Server.
+# This file contains the translation of the following modules:
+# 	* wompi_payouts
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webdoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 08:59+0000\n"
+"PO-Revision-Date: 2026-12-23 08:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: wompi_payouts
+#: model:ir.module.module,description:base.module_wompi_payouts
+msgid ""
+"\n"
+"Wompi's payouts to third parties (\"Pagos a Terceros\"), a product with its own contract and its own keys:\n"
+"\n"
+"* Payouts to bank accounts and to Bre-B keys, now, on a date or repeated, written here or from a bank file.\n"
+"* The holder of a Bre-B key is checked before paying.\n"
+"* One person prepares and another approves. Nobody can do either until an administrator allows it.\n"
+"* A payout without an answer is never sent again: it is looked for by its reference.\n"
+"* Balances, daily limits, reports, and the state of each payment.\n"
+"\n"
+"It is off until an administrator writes the keys and turns it on.\n"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__repeat_months__12
+msgid "12 months"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__repeat_months__3
+msgid "3 months"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__repeat_months__6
+msgid "6 months"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "A bank belongs to another connection."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__api_key
+msgid "API Key"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_connection.py:0
+msgid "Account"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__account_number
+msgid "Account Number"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__account_type
+msgid "Account Type"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model,name:wompi_payouts.model_wompi_payout_source
+msgid "Account that pays"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__source_ids
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_connection_form
+msgid "Accounts"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_bank__active
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__active
+msgid "Active"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_connection_form
+msgid "Add Pretend Money"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Add at least one payment."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__key_type__alphanumeric
+msgid "Alias (@)"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Approve and Pay"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__approved_by
+msgid "Approved By"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__approved_date
+msgid "Approved Date"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Ask for Approval"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Back to Draft"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__balance
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__balance
+msgid "Balance"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__file_type__banco_occidente_fc
+msgid "Banco de Occidente (FC)"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__file_type__pab
+msgid "Bancolombia (PAB)"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__bank_id
+msgid "Bank"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__file
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Bank File"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__way__bank
+msgid "Bank account"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__key_bank
+msgid "Bank at Bre-B"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model,name:wompi_payouts.model_wompi_payout_bank
+msgid "Bank that Wompi can pay to"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__bank_ids
+msgid "Banks"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__key
+msgid "Bre-B Key"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__way__key
+msgid "Bre-B key"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__can_approve
+msgid "Can Approve"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Check Bre-B Keys"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Check with Wompi"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__account_type__corriente
+msgid "Checking"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Choose the format of the file."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__document_type__cc
+msgid "Citizen ID (CC)"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_report_form
+msgid "Close"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__company_id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__company_id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__company_id
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__person_type__juridica
+msgid "Company"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.actions.act_window,help:wompi_payouts.action_wompi_payout_connection
+msgid "Connect Wompi's payouts"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__connection_id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_bank__connection_id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__connection_id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report__connection_id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__connection_id
+#: model:ir.ui.menu,name:wompi_payouts.menu_wompi_payout_connection
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_connection_form
+msgid "Connection"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__partner_id
+msgid "Contact"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__create_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_bank__create_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__create_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__create_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report__create_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report_line__create_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__create_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_bank__create_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__create_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__create_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report__create_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report_line__create_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__currency_id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__currency_id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__currency_id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__file_type__disfon
+msgid "DISFON"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_report__periodicity__daily
+msgid "Daily"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__limits
+msgid "Daily Limits"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_list
+msgid "Date"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__file_type__davivienda
+msgid "Davivienda"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__note
+msgid "Description"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__mode__aggregator_direct
+msgid "Direct"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__display_name
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_bank__display_name
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__display_name
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__display_name
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report__display_name
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report_line__display_name
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__key_type__identification
+msgid "Document"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__document
+msgid "Document Number"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__document_type
+msgid "Document Type"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_report_form
+msgid "Download"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__repeat_months
+msgid "During"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__email
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__key_type__mail
+msgid "Email"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__events_secret
+msgid "Events Secret"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__repeat__month
+msgid "Every month"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__repeat__biweek
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_report__periodicity__biweekly
+msgid "Every two weeks"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__file_type
+msgid "File Type"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__document_type__ce
+msgid "Foreigner ID (CE)"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__scheduled_at
+msgid "From tomorrow on. Empty: as soon as it is approved."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__name
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_search
+msgid "Holder"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__key_holder
+msgid "Holder at Bre-B"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__mode
+msgid ""
+"How Wompi charges its fee, as in your contract. Empty: the one of your "
+"account."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_bank__id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report__id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report_line__id
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__id
+msgid "ID"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__idempotency_key
+msgid "Idempotency Key"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__document_type__ti
+msgid "Identity card (TI)"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_search
+msgid "In Progress"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__state__sent
+msgid "In progress"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid ""
+"Instead of writing the payments, attach the file that you use with your bank. Its payments are not\n"
+"                                checked here: whoever approves has to open it."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout_connection__events_secret
+msgid "It checks the notices that Wompi sends."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "It is too late: the payout was already sent."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "It never reached Wompi. Nothing was paid."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__key_check
+msgid "Key Check"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__key_type
+msgid "Key Type"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_connection_form
+msgid "Keys"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__last_check
+msgid "Last Asked to Wompi"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__write_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_bank__write_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__write_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__write_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report__write_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report_line__write_uid
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__write_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_bank__write_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__write_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__write_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report__write_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report_line__write_date
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__is_live
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__is_live
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__is_live
+msgid "Live"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__mode__aggregator_managed
+msgid "Managed by Wompi"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__key_type__phone
+msgid "Mobile number"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__mode
+msgid "Mode"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_report__periodicity__monthly
+msgid "Monthly"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_bank__name
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__name
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report_line__name
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__name
+msgid "Name"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:res.groups.privilege,placeholder:wompi_payouts.privilege_payouts
+msgid "No"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/mcp_tools.py:0
+msgid "No payout has the reference %s."
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_connection_form
+msgid ""
+"Nobody can prepare or approve payouts until you give them the permission "
+"<i>Wompi payouts</i> in their user."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__state__failed
+msgid "Not paid"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__is_live
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout_connection__is_live
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout_source__is_live
+msgid "Off: Wompi's test environment, where no money moves."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout_connection__enabled
+msgid "Off: nothing is sent, not even what was approved."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__single_person
+msgid "One Person Can Do Both"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_line.py:0
+msgid "Only Wompi's answers change this."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Only a draft can be deleted."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Only a draft can be sent for approval."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+#: code:addons/wompi_payouts/models/wompi_payout_line.py:0
+msgid "Only a draft can change."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__purpose
+msgid "Only for you: Wompi does not get it."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_connection.py:0
+msgid "Only the test environment has pretend money."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__payment_type__other
+msgid "Other"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__state__paid
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__state__paid
+msgid "Paid"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__state__partial
+msgid "Partly paid"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__document_type__pp
+msgid "Passport (PP)"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Pay Again What Failed"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__source_id
+msgid "Pay From"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__scheduled_at
+msgid "Pay On"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__way
+msgid "Pay To"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.actions.act_window,help:wompi_payouts.action_wompi_payout
+msgid "Pay a supplier or your team"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.module.module,summary:base.module_wompi_payouts
+msgid ""
+"Pay suppliers and employees with Wompi (Colombia), to bank accounts or Bre-B"
+" keys"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Payment"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__payment_type
+msgid "Payment Type"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model,name:wompi_payouts.model_wompi_payout_line
+msgid "Payment of a payout"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__line_ids
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_report__report_type__transactions
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Payments"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__payout_id
+msgid "Payout"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.actions.act_window,name:wompi_payouts.action_wompi_payout_report
+msgid "Payout Reports"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model,name:wompi_payouts.model_wompi_payout_report_line
+msgid "Payout report made by Wompi"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model,name:wompi_payouts.model_wompi_payout_report
+msgid "Payout reports made by Wompi"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.actions.act_window,name:wompi_payouts.action_wompi_payout
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_report__report_type__payouts
+#: model:ir.ui.menu,name:wompi_payouts.menu_wompi_payout
+#: model:ir.ui.menu,name:wompi_payouts.menu_wompi_payouts
+msgid "Payouts"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.actions.act_window,name:wompi_payouts.action_wompi_payout_connection
+msgid "Payouts Connection"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__enabled
+msgid "Payouts On"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/mcp_tools.py:0
+msgid "Payouts are not connected."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_connection.py:0
+msgid "Payouts are off."
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.actions.act_window,help:wompi_payouts.action_wompi_payout_connection
+msgid ""
+"Payouts to third parties are a separate product: ask Wompi to turn it on for"
+" your account."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__payment_type__payroll
+msgid "Payroll"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report__periodicity
+msgid "Periodicity"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__person_type__natural
+msgid "Person"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__person_type
+msgid "Person Type"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:res.groups,name:wompi_payouts.group_payout_prepare
+msgid "Prepare"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:res.groups,name:wompi_payouts.group_payout_approve
+msgid "Prepare and approve"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.actions.act_window,help:wompi_payouts.action_wompi_payout
+msgid ""
+"Prepare the payout and ask for its approval. The money leaves only when "
+"somebody approves it."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_connection__user_principal_ref
+msgid "Principal User ID"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__problem
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__problem
+msgid "Problem"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__purpose
+msgid "Purpose"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__name
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__reference
+msgid "Reference"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__repeat
+msgid "Repeat"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report_line__report_id
+msgid "Report"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report__report_type
+msgid "Report Type"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report__line_ids
+#: model:ir.ui.menu,name:wompi_payouts.menu_wompi_payout_report
+msgid "Reports"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__requested_by
+msgid "Requested By"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__file_type__sap
+msgid "SAP"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__account_type__ahorros
+msgid "Savings"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_report_form
+msgid "Search"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:res.groups.privilege,description:wompi_payouts.privilege_payouts
+msgid "Send money to suppliers and employees."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__sent_date
+msgid "Sent Date"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__key_type__establishment_code
+msgid "Shop code"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Somebody else has to approve it: you prepared it."
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid ""
+"Somebody else with the permission to approve payouts has to approve it."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__state
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_line__state
+msgid "State"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__payment_type__providers
+msgid "Suppliers"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Suppliers of March"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__document_type__nit
+msgid "Tax ID (NIT)"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_connection_form
+msgid "Test and Update"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Test environment: no money moves."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_line.py:0
+msgid "The Bre-B key of %s does not have the right form."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_line.py:0
+msgid "The bank account or the document of %s is missing or wrong."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__key_check__found
+msgid "The key exists; its owner was not checked"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__key_check__mismatch
+msgid "The key is of somebody else"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__key_check__match
+msgid "The key is of this document"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.constraint,message:wompi_payouts.constraint_wompi_payout_name_unique
+msgid "The reference of a payout is unique."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "There is nothing to pay again."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "These Bre-B keys belong to somebody else: %s"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_connection_form
+msgid ""
+"They are not the keys of your payments. In Wompi's panel: Developers, Payouts to third parties.\n"
+"                                Set there the events address <code>https://&lt;your site&gt;/wompi/payouts/webhook</code>."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.constraint,message:wompi_payouts.constraint_wompi_payout_connection_one_per_company
+msgid "This company already has a connection."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_connection.py:0
+msgid "This is a test copy: it cannot send money."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "This payout is not waiting for approval."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "This payout was not sent yet."
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_search
+msgid "To Approve"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__state__to_approve
+msgid "To approve"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "To repeat a payout, write its first date and for how long."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__total
+msgid "Total"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Up to date."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Use the buttons of the payout."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_line__state__pending
+msgid "Waiting"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__state__sending
+msgid "Waiting for Wompi"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout_report__periodicity__weekly
+msgid "Weekly"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "What"
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Who"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout_connection__single_person
+msgid ""
+"Whoever prepares a payout can also approve it. Only for a company where "
+"nobody else can check it."
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_search
+msgid "With Problems"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields.selection,name:wompi_payouts.selection__wompi_payout__file_type__wompi
+msgid "Wompi"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_source__wompi_ref
+msgid "Wompi Account"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_bank__wompi_ref
+msgid "Wompi Bank"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__wompi_ref
+msgid "Wompi Payout"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout_report_line__wompi_ref
+msgid "Wompi Ref"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,field_description:wompi_payouts.field_wompi_payout__wompi_status
+msgid "Wompi Status"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_connection.py:0
+msgid "Wompi answers. The accounts and banks are up to date."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Wompi could not tell. Try again later."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_connection.py:0
+msgid "Wompi did not answer."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_connection.py:0
+msgid "Wompi did not give a valid answer (%s)."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_connection.py:0
+#: code:addons/wompi_payouts/wizards/wompi_payout_report.py:0
+msgid "Wompi did not give a valid answer."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Wompi does not have it yet."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid ""
+"Wompi has not answered yet. It is checked automatically: do not repeat it."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Wompi needs the date to be tomorrow or later."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model,name:wompi_payouts.model_wompi_payout
+msgid "Wompi payout"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:res.groups.privilege,name:wompi_payouts.privilege_payouts
+msgid "Wompi payouts"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model,name:wompi_payouts.model_wompi_payout_connection
+msgid "Wompi payouts connection"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_connection.py:0
+msgid "Wompi refused the request (%(status)s): %(reason)s"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.model.fields,help:wompi_payouts.field_wompi_payout__repeat
+msgid "Wompi repeats the payout by itself. To stop it, use its panel."
+msgstr ""
+
+#. module: wompi_payouts
+#: model_terms:ir.ui.view,arch_db:wompi_payouts.wompi_payout_form
+msgid "Wompi will send this money. It cannot be undone."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_connection.py:0
+msgid "Wompi's payout keys are missing."
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.actions.server,name:wompi_payouts.cron_wompi_payouts_ir_actions_server
+msgid "Wompi: Send and follow payouts"
+msgstr ""
+
+#. module: wompi_payouts
+#: model:ir.module.module,shortdesc:base.module_wompi_payouts
+msgid "Wompi: payouts"
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout_line.py:0
+msgid "Write how much to pay to %s."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "Write the payments here or attach a file, not both."
+msgstr ""
+
+#. module: wompi_payouts
+#. odoo-python
+#: code:addons/wompi_payouts/models/wompi_payout.py:0
+msgid "You do not have the permission to approve payouts."
+msgstr ""

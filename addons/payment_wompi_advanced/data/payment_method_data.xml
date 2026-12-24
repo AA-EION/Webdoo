@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- https://docs.wompi.co/docs/colombia/metodos-de-pago/ They start inactive: each one depends on the account. -->
+    <record id="payment_method_daviplata" model="payment.method">
+        <field name="name">DaviPlata</field>
+        <field name="code">daviplata</field>
+        <field name="sequence">50</field>
+        <field name="active" eval="False"/>
+        <field name="provider_id" ref="payment_wompi.payment_provider_wompi"/>
+        <field name="image" type="bytes" file="payment/static/img/davivienda.png"/>
+        <field name="supported_country_ids" eval="[Command.set([ref('base.co')])]"/>
+        <field name="supported_currency_ids" eval="[Command.set([ref('base.COP')])]"/>
+    </record>
+    <record id="payment_method_bancolombia_qr" model="payment.method">
+        <field name="name">Bancolombia QR</field>
+        <field name="code">bancolombia_qr</field>
+        <field name="sequence">60</field>
+        <field name="active" eval="False"/>
+        <field name="provider_id" ref="payment_wompi.payment_provider_wompi"/>
+        <field name="image" type="bytes" file="payment/static/img/bancolombia.png"/>
+        <field name="supported_country_ids" eval="[Command.set([ref('base.co')])]"/>
+        <field name="supported_currency_ids" eval="[Command.set([ref('base.COP')])]"/>
+    </record>
+    <record id="payment_method_bancolombia_collect" model="payment.method">
+        <field name="name">Cash at Bancolombia agents</field>
+        <field name="code">bancolombia_collect</field>
+        <field name="sequence">70</field>
+        <field name="active" eval="False"/>
+        <field name="provider_id" ref="payment_wompi.payment_provider_wompi"/>
+        <field name="image" type="bytes" file="payment/static/img/bancolombia.png"/>
+        <field name="supported_country_ids" eval="[Command.set([ref('base.co')])]"/>
+        <field name="supported_currency_ids" eval="[Command.set([ref('base.COP')])]"/>
+    </record>
+    <record id="payment_method_bancolombia_bnpl" model="payment.method">
+        <field name="name">Bancolombia Buy Now, Pay Later</field>
+        <field name="code">bancolombia_bnpl</field>
+        <field name="sequence">80</field>
+        <field name="active" eval="False"/>
+        <field name="provider_id" ref="payment_wompi.payment_provider_wompi"/>
+        <field name="image" type="bytes" file="payment/static/img/bancolombia.png"/>
+        <field name="supported_country_ids" eval="[Command.set([ref('base.co')])]"/>
+        <field name="supported_currency_ids" eval="[Command.set([ref('base.COP')])]"/>
+    </record>
+    <record id="payment_method_puntos_colombia" model="payment.method">
+        <field name="name">Puntos Colombia</field>
+        <field name="code">puntos_colombia</field>
+        <field name="sequence">90</field>
+        <field name="active" eval="False"/>
+        <field name="provider_id" ref="payment_wompi.payment_provider_wompi"/>
+        <field name="image" type="bytes" file="payment/static/img/wallet.png"/>
+        <field name="supported_country_ids" eval="[Command.set([ref('base.co')])]"/>
+        <field name="supported_currency_ids" eval="[Command.set([ref('base.COP')])]"/>
+    </record>
+    <record id="payment_method_su_plus" model="payment.method">
+        <field name="name">SU+ Pay</field>
+        <field name="code">su_plus</field>
+        <field name="sequence">100</field>
+        <field name="active" eval="False"/>
+        <field name="provider_id" ref="payment_wompi.payment_provider_wompi"/>
+        <field name="image" type="bytes" file="payment/static/img/pay_later.png"/>
+        <field name="supported_country_ids" eval="[Command.set([ref('base.co')])]"/>
+        <field name="supported_currency_ids" eval="[Command.set([ref('base.COP')])]"/>
+    </record>
+</odoo>

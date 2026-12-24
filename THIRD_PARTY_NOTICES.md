@@ -15,7 +15,7 @@ the copyright of Webdoo itself.
 | Owl, Hoot | `addons/web/static/lib/owl`, `hoot`, `hoot-dom` | LGPL-3.0 | Odoo S.A. |
 | `website_digest` (code moved from `website`) | `addons/website_digest` | LGPL-3.0 | Odoo S.A., Issen Software Group |
 
-Modules written for Webdoo (`addons/webdoo_*`, `addons/payment_wompi`, the
+Modules written for Webdoo (`addons/webdoo_*`, `addons/payment_wompi*`, `addons/wompi_payouts`, the
 orchestrator in `orchestrator/`, `odoo/tools/webdoo_*.py`, `tools/webdoo/`, and
 the Webdoo themes in `themes/`) are Copyright Issen Software Group, LGPL-3.0.
 

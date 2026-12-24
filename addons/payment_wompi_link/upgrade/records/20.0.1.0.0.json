@@ -1,0 +1,306 @@
+{
+ "schemaVersion": 1,
+ "module": "payment_wompi_link",
+ "version": "20.0.1.0.0",
+ "models": {
+  "payment.provider": {
+   "fields": {
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    }
+   },
+   "transient": false
+  },
+  "wompi.link.payment": {
+   "fields": {
+    "amount": {
+     "store": true,
+     "type": "monetary"
+    },
+    "answers": {
+     "store": true,
+     "type": "text"
+    },
+    "company_id": {
+     "relation": "res.company",
+     "store": true,
+     "type": "many2one"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "currency_id": {
+     "relation": "res.currency",
+     "store": false,
+     "type": "many2one"
+    },
+    "customer_document": {
+     "store": true,
+     "type": "char"
+    },
+    "customer_email": {
+     "store": true,
+     "type": "char"
+    },
+    "customer_name": {
+     "store": true,
+     "type": "char"
+    },
+    "customer_phone": {
+     "store": true,
+     "type": "char"
+    },
+    "date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "link_id": {
+     "relation": "wompi.payment.link",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "method": {
+     "store": true,
+     "type": "char"
+    },
+    "reference": {
+     "store": true,
+     "type": "char"
+    },
+    "shipping_address": {
+     "store": true,
+     "type": "text"
+    },
+    "state": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "wompi_ref": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "wompi.payment.link": {
+   "fields": {
+    "amount": {
+     "store": true,
+     "type": "monetary"
+    },
+    "collect_document": {
+     "store": true,
+     "type": "boolean"
+    },
+    "collect_shipping": {
+     "store": true,
+     "type": "boolean"
+    },
+    "company_id": {
+     "relation": "res.company",
+     "store": true,
+     "type": "many2one"
+    },
+    "consumption_tax": {
+     "store": true,
+     "type": "float"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "currency_id": {
+     "relation": "res.currency",
+     "store": false,
+     "type": "many2one"
+    },
+    "description": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "expires_at": {
+     "store": true,
+     "type": "datetime"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "image_url": {
+     "store": true,
+     "type": "char"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "open_amount": {
+     "store": true,
+     "type": "boolean"
+    },
+    "paid_amount": {
+     "store": false,
+     "type": "monetary"
+    },
+    "payment_ids": {
+     "relation": "wompi.link.payment",
+     "store": true,
+     "type": "one2many"
+    },
+    "provider_id": {
+     "relation": "payment.provider",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "question_1": {
+     "store": true,
+     "type": "char"
+    },
+    "question_1_required": {
+     "store": true,
+     "type": "boolean"
+    },
+    "question_2": {
+     "store": true,
+     "type": "char"
+    },
+    "question_2_required": {
+     "store": true,
+     "type": "boolean"
+    },
+    "redirect_url": {
+     "store": true,
+     "type": "char"
+    },
+    "single_use": {
+     "store": true,
+     "type": "boolean"
+    },
+    "sku": {
+     "store": true,
+     "type": "char"
+    },
+    "state": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "url": {
+     "store": true,
+     "type": "char"
+    },
+    "vat": {
+     "store": true,
+     "type": "float"
+    },
+    "wompi_ref": {
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "payment_wompi_link.action_wompi_payment_link": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "payment_wompi_link.group_payment_links": {
+   "model": "res.groups",
+   "noupdate": false
+  },
+  "payment_wompi_link.menu_wompi_payment_link": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "payment_wompi_link.privilege_payment_links": {
+   "model": "res.groups.privilege",
+   "noupdate": false
+  },
+  "payment_wompi_link.wompi_link_payment_company_rule": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "payment_wompi_link.wompi_link_payment_read": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "payment_wompi_link.wompi_payment_link_company_rule": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "payment_wompi_link.wompi_payment_link_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_link.wompi_payment_link_kanban": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_link.wompi_payment_link_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "payment_wompi_link.wompi_payment_link_manage": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "payment_wompi_link.wompi_payment_link_search": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  }
+ }
+}

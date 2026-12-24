@@ -1,0 +1,845 @@
+{
+ "schemaVersion": 1,
+ "module": "wompi_payouts",
+ "version": "20.0.1.0.0",
+ "models": {
+  "wompi.payout": {
+   "fields": {
+    "activity_date_deadline": {
+     "store": false,
+     "type": "date"
+    },
+    "activity_exception_decoration": {
+     "store": false,
+     "type": "selection"
+    },
+    "activity_exception_icon": {
+     "store": false,
+     "type": "char"
+    },
+    "activity_ids": {
+     "relation": "mail.activity",
+     "store": true,
+     "type": "one2many"
+    },
+    "activity_plans_ids": {
+     "relation": "mail.activity.plan",
+     "store": false,
+     "type": "many2many"
+    },
+    "activity_state": {
+     "store": false,
+     "type": "selection"
+    },
+    "activity_summary": {
+     "store": false,
+     "type": "char"
+    },
+    "activity_type_icon": {
+     "store": false,
+     "type": "char"
+    },
+    "activity_type_id": {
+     "relation": "mail.activity.type",
+     "store": false,
+     "type": "many2one"
+    },
+    "activity_user_id": {
+     "relation": "res.users",
+     "store": false,
+     "type": "many2one"
+    },
+    "approved_by": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "approved_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "balance": {
+     "store": false,
+     "type": "monetary"
+    },
+    "can_approve": {
+     "store": false,
+     "type": "boolean"
+    },
+    "company_id": {
+     "relation": "res.company",
+     "store": true,
+     "type": "many2one"
+    },
+    "connection_id": {
+     "relation": "wompi.payout.connection",
+     "store": false,
+     "type": "many2one"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "currency_id": {
+     "relation": "res.currency",
+     "store": false,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "file": {
+     "store": true,
+     "type": "binary"
+    },
+    "file_name": {
+     "store": true,
+     "type": "char"
+    },
+    "file_type": {
+     "store": true,
+     "type": "selection"
+    },
+    "has_message": {
+     "store": false,
+     "type": "boolean"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "idempotency_key": {
+     "store": true,
+     "type": "char"
+    },
+    "is_live": {
+     "store": false,
+     "type": "boolean"
+    },
+    "last_check": {
+     "store": true,
+     "type": "datetime"
+    },
+    "line_ids": {
+     "relation": "wompi.payout.line",
+     "store": true,
+     "type": "one2many"
+    },
+    "message_attachment_count": {
+     "store": false,
+     "type": "integer"
+    },
+    "message_follower_ids": {
+     "relation": "mail.followers",
+     "store": true,
+     "type": "one2many"
+    },
+    "message_has_error": {
+     "store": false,
+     "type": "boolean"
+    },
+    "message_has_error_counter": {
+     "store": false,
+     "type": "integer"
+    },
+    "message_ids": {
+     "relation": "mail.message",
+     "store": true,
+     "type": "one2many"
+    },
+    "message_is_follower": {
+     "store": false,
+     "type": "boolean"
+    },
+    "message_needaction": {
+     "store": false,
+     "type": "boolean"
+    },
+    "message_needaction_counter": {
+     "store": false,
+     "type": "integer"
+    },
+    "message_partner_ids": {
+     "relation": "res.partner",
+     "store": false,
+     "type": "many2many"
+    },
+    "mode": {
+     "store": true,
+     "type": "selection"
+    },
+    "my_activity_date_deadline": {
+     "store": false,
+     "type": "date"
+    },
+    "name": {
+     "store": true,
+     "type": "char"
+    },
+    "payment_type": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "problem": {
+     "store": true,
+     "type": "char"
+    },
+    "purpose": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "repeat": {
+     "store": true,
+     "type": "selection"
+    },
+    "repeat_months": {
+     "store": true,
+     "type": "selection"
+    },
+    "requested_by": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "scheduled_at": {
+     "store": true,
+     "type": "datetime"
+    },
+    "sent_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "source_id": {
+     "relation": "wompi.payout.source",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "state": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "total": {
+     "store": true,
+     "type": "monetary"
+    },
+    "wompi_ref": {
+     "store": true,
+     "type": "char"
+    },
+    "wompi_status": {
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "wompi.payout.bank": {
+   "fields": {
+    "active": {
+     "store": true,
+     "type": "boolean"
+    },
+    "connection_id": {
+     "relation": "wompi.payout.connection",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "wompi_ref": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "wompi.payout.connection": {
+   "fields": {
+    "api_key": {
+     "store": true,
+     "type": "char"
+    },
+    "bank_ids": {
+     "relation": "wompi.payout.bank",
+     "store": true,
+     "type": "one2many"
+    },
+    "company_id": {
+     "relation": "res.company",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "currency_id": {
+     "relation": "res.currency",
+     "store": false,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "enabled": {
+     "store": true,
+     "type": "boolean"
+    },
+    "events_secret": {
+     "store": true,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "is_live": {
+     "store": true,
+     "type": "boolean"
+    },
+    "limits": {
+     "store": true,
+     "type": "text"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "single_person": {
+     "store": true,
+     "type": "boolean"
+    },
+    "source_ids": {
+     "relation": "wompi.payout.source",
+     "store": true,
+     "type": "one2many"
+    },
+    "user_principal_ref": {
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "wompi.payout.line": {
+   "fields": {
+    "account_number": {
+     "store": true,
+     "type": "char"
+    },
+    "account_type": {
+     "store": true,
+     "type": "selection"
+    },
+    "amount": {
+     "required": true,
+     "store": true,
+     "type": "monetary"
+    },
+    "bank_id": {
+     "relation": "wompi.payout.bank",
+     "store": true,
+     "type": "many2one"
+    },
+    "connection_id": {
+     "relation": "wompi.payout.connection",
+     "store": false,
+     "type": "many2one"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "currency_id": {
+     "relation": "res.currency",
+     "store": false,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "document": {
+     "store": true,
+     "type": "char"
+    },
+    "document_type": {
+     "store": true,
+     "type": "selection"
+    },
+    "email": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "key": {
+     "store": true,
+     "type": "char"
+    },
+    "key_bank": {
+     "store": true,
+     "type": "char"
+    },
+    "key_check": {
+     "store": true,
+     "type": "selection"
+    },
+    "key_holder": {
+     "store": true,
+     "type": "char"
+    },
+    "key_type": {
+     "store": true,
+     "type": "selection"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "note": {
+     "store": true,
+     "type": "char"
+    },
+    "partner_id": {
+     "relation": "res.partner",
+     "store": true,
+     "type": "many2one"
+    },
+    "payout_id": {
+     "relation": "wompi.payout",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "person_type": {
+     "store": true,
+     "type": "selection"
+    },
+    "problem": {
+     "store": true,
+     "type": "char"
+    },
+    "reference": {
+     "store": true,
+     "type": "char"
+    },
+    "state": {
+     "store": true,
+     "type": "selection"
+    },
+    "way": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  },
+  "wompi.payout.report": {
+   "fields": {
+    "connection_id": {
+     "relation": "wompi.payout.connection",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "line_ids": {
+     "relation": "wompi.payout.report.line",
+     "store": true,
+     "type": "one2many"
+    },
+    "periodicity": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "report_type": {
+     "required": true,
+     "store": true,
+     "type": "selection"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": true
+  },
+  "wompi.payout.report.line": {
+   "fields": {
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "name": {
+     "store": true,
+     "type": "char"
+    },
+    "report_id": {
+     "relation": "wompi.payout.report",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "wompi_ref": {
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": true
+  },
+  "wompi.payout.source": {
+   "fields": {
+    "active": {
+     "store": true,
+     "type": "boolean"
+    },
+    "balance": {
+     "store": true,
+     "type": "monetary"
+    },
+    "company_id": {
+     "relation": "res.company",
+     "store": true,
+     "type": "many2one"
+    },
+    "connection_id": {
+     "relation": "wompi.payout.connection",
+     "required": true,
+     "store": true,
+     "type": "many2one"
+    },
+    "create_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "create_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    },
+    "currency_id": {
+     "relation": "res.currency",
+     "store": false,
+     "type": "many2one"
+    },
+    "display_name": {
+     "store": false,
+     "type": "char"
+    },
+    "id": {
+     "store": true,
+     "type": "integer"
+    },
+    "is_live": {
+     "store": false,
+     "type": "boolean"
+    },
+    "name": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "wompi_ref": {
+     "required": true,
+     "store": true,
+     "type": "char"
+    },
+    "write_date": {
+     "store": true,
+     "type": "datetime"
+    },
+    "write_uid": {
+     "relation": "res.users",
+     "store": true,
+     "type": "many2one"
+    }
+   },
+   "transient": false
+  }
+ },
+ "xmlids": {
+  "wompi_payouts.action_wompi_payout": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "wompi_payouts.action_wompi_payout_connection": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "wompi_payouts.action_wompi_payout_report": {
+   "model": "ir.actions.act_window",
+   "noupdate": false
+  },
+  "wompi_payouts.cron_wompi_payouts": {
+   "model": "ir.cron",
+   "noupdate": true
+  },
+  "wompi_payouts.cron_wompi_payouts_ir_actions_server": {
+   "model": "ir.actions.server",
+   "noupdate": true
+  },
+  "wompi_payouts.group_payout_approve": {
+   "model": "res.groups",
+   "noupdate": false
+  },
+  "wompi_payouts.group_payout_prepare": {
+   "model": "res.groups",
+   "noupdate": false
+  },
+  "wompi_payouts.menu_wompi_payout": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "wompi_payouts.menu_wompi_payout_connection": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "wompi_payouts.menu_wompi_payout_report": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "wompi_payouts.menu_wompi_payouts": {
+   "model": "ir.ui.menu",
+   "noupdate": false
+  },
+  "wompi_payouts.model_inherit__wompi_payout__mail_activity_mixin": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "wompi_payouts.model_inherit__wompi_payout__mail_thread": {
+   "model": "ir.model.inherit",
+   "noupdate": false
+  },
+  "wompi_payouts.privilege_payouts": {
+   "model": "res.groups.privilege",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_bank_company_rule": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_bank_read": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_bank_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_company_rule": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_connection_company_rule": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_connection_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_connection_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_connection_read": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_connection_system": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_kanban": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_line_company_rule": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_line_prepare": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_list": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_prepare": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_report_form": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_report_line_read": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_report_line_rule": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_report_read": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_report_rule": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_search": {
+   "model": "ir.ui.view",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_source_company_rule": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_source_read": {
+   "model": "ir.access",
+   "noupdate": false
+  },
+  "wompi_payouts.wompi_payout_source_system": {
+   "model": "ir.access",
+   "noupdate": false
+  }
+ }
+}

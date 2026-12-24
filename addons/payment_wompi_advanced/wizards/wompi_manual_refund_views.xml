@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wompi_manual_refund_form" model="ir.ui.view">
+        <field name="name">wompi.manual.refund.form</field>
+        <field name="model">wompi.manual.refund</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted" invisible="not online">
+                    Refund asks Wompi to return the money. If you already returned it in Wompi's panel, only record it.
+                </p>
+                <p class="text-muted" invisible="online">
+                    Wompi cannot return this amount from here. Return it in Wompi's panel first, and then record it.
+                </p>
+                <group>
+                    <field name="online" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="transaction_id"/>
+                    <field name="amount" required="1"/>
+                    <field name="note"/>
+                </group>
+                <footer>
+                    <button string="Refund" type="object" name="action_refund" class="btn-primary"
+                            invisible="not online" data-hotkey="q"
+                            confirm="Wompi will return this money to the customer. It cannot be undone."/>
+                    <button string="Record Only" type="object" name="action_record" class="btn-primary"
+                            invisible="online" data-hotkey="w"/>
+                    <button string="Record Only" type="object" name="action_record" class="btn-secondary"
+                            invisible="not online" data-hotkey="w"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wompi_manual_refund" model="ir.actions.act_window">
+        <field name="name">Refund</field>
+        <field name="res_model">wompi.manual.refund</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_transaction_id': active_id}</field>
+    </record>
+</odoo>

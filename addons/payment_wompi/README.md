@@ -10,3 +10,6 @@ and Bancolombia transfers, in COP, through Wompi's Web Checkout.
   the checkout by asking Wompi's API for the transaction.
 - Test keys (`pub_test_…`) only work in test mode and production keys
   (`pub_prod_…`) only when enabled.
+
+Refunds, saved methods, payment links and payouts are optional modules: see
+`doc/webdoo/wompi.md`.
