@@ -1,10 +1,11 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 import re
+from unittest.mock import patch
 
 from odoo.exceptions import AccessDenied, AccessError
 from odoo.tests import TransactionCase, new_test_user, tagged
 
-from odoo.addons.webdoo_mcp.tools import GATES, TOOLS, installed_tools
+from odoo.addons.webdoo_mcp.tools import TOOLS, Tool, installed_tools, mcp_tool
 
 
 @tagged('post_install', '-at_install')
@@ -21,13 +22,14 @@ class TestWebdooMcpTools(TransactionCase):
     def test_every_tool_is_well_formed(self):
         """Cobertura: cada herramienta instalada tiene nombre, descripción, esquema y gates válidos."""
         tools = installed_tools(self.env)
+        gates = set(self.env['webdoo.mcp.policy']._gate_fields())
         self.assertGreaterEqual(len(tools), 20)
         for name, tool in tools.items():
             with self.subTest(tool=name):
                 self.assertRegex(name, r'^[a-z][a-z0-9_]{2,63}$')
                 self.assertTrue(tool.description)
                 self.assertEqual(tool.schema.get('type'), 'object')
-                self.assertLessEqual(set(tool.gates), set(GATES))
+                self.assertLessEqual(set(tool.gates), gates)
                 for required in tool.schema.get('required', ()):
                     self.assertIn(required, tool.schema.get('properties', {}))
                 self.assertTrue(re.fullmatch(r'[a-z0-9_]+', tool.module))
@@ -71,6 +73,97 @@ class TestWebdooMcpTools(TransactionCase):
         Policy._check(self.internal, TOOLS['website_set_custom_code'], {'head': '<script/>'})
         with self.assertRaisesRegex(AccessDenied, 'irreversible'):
             Policy._check(self.internal, TOOLS['call_method'], {'model': 'ir.module.module', 'method': 'button_immediate_uninstall'})
+
+    def _tool(self, *gates):
+        return Tool(name='pay_back', description='x', schema={'type': 'object'}, func=lambda env: {},
+                    module='webdoo_mcp', gates=frozenset(gates))
+
+    def test_money_is_its_own_permission(self):
+        Policy = self.env['webdoo.mcp.policy']
+        self.assertFalse(self.env.ref('webdoo_mcp.policy_administrators').gate_money,
+                         "nobody gets it without choosing it")
+        policy = Policy.create({'name': 'Editors', 'user_ids': [(4, self.internal.id)], 'all_tools': True,
+                                'gate_irreversible': True})
+        refund = self._tool('money')
+        with self.assertRaisesRegex(AccessDenied, 'money'):
+            Policy._check(self.internal, refund, {})
+        Policy._check(self.internal, TOOLS['delete_records'], {'model': 'res.partner', 'ids': [1]})
+        policy.write({'gate_irreversible': False, 'gate_money': True})
+        Policy._check(self.internal, refund, {})
+        with self.assertRaisesRegex(AccessDenied, 'irreversible'):
+            Policy._check(self.internal, TOOLS['delete_records'], {'model': 'res.partner', 'ids': [1]})
+        self.assertTrue(refund.to_mcp()['annotations']['destructiveHint'])
+
+    def test_generic_tools_do_not_go_around_money(self):
+        for tool, arguments in (
+            ('create_record', {'model': 'payment.transaction', 'values': {}}),
+            ('update_records', {'model': 'payment.transaction', 'ids': [1], 'values': {'state': 'done'}}),
+            ('call_method', {'model': 'payment.transaction', 'method': 'action_refund', 'ids': [1]}),
+            ('call_method', {'model': 'payment.refund.wizard', 'method': 'create', 'args': [{}]}),
+            ('call_method', {'model': 'account.payment.register', 'method': 'action_create_payments', 'ids': [1]}),
+            ('call_method', {'model': 'sale.order', 'method': 'payment_action_capture', 'ids': [1]}),
+            ('call_method', {'model': 'sale.order', 'method': 'payment_action_void', 'ids': [1]}),
+        ):
+            with self.subTest(tool=tool, arguments=arguments):
+                self.assertIn('money', self._gates(tool, **arguments))
+        for tool, arguments in (
+            ('search_read', {'model': 'payment.transaction'}),
+            ('call_method', {'model': 'sale.order', 'method': 'action_confirm', 'ids': [1]}),
+            ('call_method', {'model': 'payment.provider', 'method': 'action_view_refunds', 'ids': [1]}),
+        ):
+            with self.subTest(tool=tool, arguments=arguments):
+                self.assertNotIn('money', self._gates(tool, **arguments))
+
+    def test_unknown_gate_is_refused(self):
+        """A tool made for a permission that this Webdoo does not have stays closed."""
+        Policy = self.env['webdoo.mcp.policy']
+        Policy.create({'name': 'Everything', 'user_ids': [(4, self.internal.id)], 'all_tools': True,
+                       **dict.fromkeys(Policy._gate_fields().values(), True)})
+        tool = self._tool('teleport')
+        with self.assertRaisesRegex(AccessDenied, 'teleport'):
+            Policy._check(self.internal, tool, {})
+        with patch.dict(TOOLS, {tool.name: tool}):
+            self.assertNotIn(tool.name, Policy._allowed_tools(self.internal))
+            with self.assertLogs('odoo.addons.webdoo_mcp.models.webdoo_mcp', 'WARNING') as logs:
+                self.env['webdoo.mcp.tool']._sync()
+        self.assertIn('teleport', logs.output[0])
+        with self.assertRaises(ValueError):
+            mcp_tool('bad_gate', description='x', gates=('Not a name',), module='webdoo_mcp')
+
+    def test_nobody_hands_out_a_permission_they_lack(self):
+        Policy = self.env['webdoo.mcp.policy']
+        save, update = TOOLS['mcp_save_policy'], TOOLS['update_records']
+        own = Policy.create({'name': 'Own', 'user_ids': [(4, self.internal.id)], 'all_tools': True, 'gate_users': True})
+        rich = Policy.create({'name': 'Rich', 'gate_money': True})
+        for tool, arguments in (
+            (save, {'policy_id': own.id, 'gates': ['users', 'money']}),
+            (save, {'name': 'New', 'gates': ['money']}),
+            (save, {'policy_id': rich.id, 'users': ['mcp_internal']}),
+            (update, {'model': Policy._name, 'ids': own.ids, 'values': {'gate_money': True}}),
+            (update, {'model': Policy._name, 'ids': rich.ids, 'values': {'user_ids': [[4, self.internal.id]]}}),
+            (TOOLS['call_method'], {'model': Policy._name, 'method': 'write', 'ids': own.ids,
+                                    'args': [{'gate_money': True}]}),
+            (TOOLS['call_method'], {'model': Policy._name, 'method': 'copy', 'ids': rich.ids}),
+            (TOOLS['call_method'], {'model': Policy._name, 'method': 'load',
+                                    'args': [['name', 'gate_money'], [['x', '1']]]}),
+        ):
+            with self.subTest(tool=tool.name, arguments=arguments), self.assertRaisesRegex(AccessDenied, 'money'):
+                Policy._check(self.internal, tool, arguments)
+        Policy._check(self.internal, save, {'policy_id': own.id, 'gates': ['users']})
+        Policy._check(self.internal, save, {'policy_id': rich.id, 'gates': []})
+        own.gate_money = True
+        Policy._check(self.internal, save, {'policy_id': rich.id, 'users': ['mcp_internal']})
+
+    def test_policies_explain_their_permissions(self):
+        result = TOOLS['mcp_list_policies'].func(self.env)
+        self.assertEqual(result['gates']['money']['title'], 'Money')
+        self.assertIn('refund', result['gates']['money']['description'])
+        saved = TOOLS['mcp_save_policy'].func(self.env, name='Till', gates=['money'])['policies']
+        policy = next(p for p in saved if p['name'] == 'Till')
+        self.assertTrue(policy['gate_money'])
+        self.assertFalse(policy['gate_users'])
+        with self.assertRaisesRegex(ValueError, 'teleport'):
+            TOOLS['mcp_save_policy'].func(self.env, name='x', gates=['teleport'])
 
     def test_tools_run_as_user(self):
         """Una herramienta no salta los permisos del usuario."""

@@ -13,7 +13,7 @@ from odoo.service.model import call_kw
 from odoo.tools import webdoo_runtime
 from odoo.tools.translate import html_translate
 
-from . import mcp_tool
+from . import GATE_MODELS, mcp_tool, register_gate_models
 
 # An operator that is not here only makes the check of a domain stricter.
 DOMAIN_OPERATORS = {
@@ -51,6 +51,10 @@ CODE_MODELS = {
     'ir.embedded.actions', 'theme.ir.ui.view', 'theme.ir.asset', 'base.module.update', 'base.module.uninstall',
     'base.language.import', 'base_import.import',
 }
+# Records that move money when they are created, changed or run.
+register_gate_models('money', 'payment.transaction', 'payment.capture.wizard', 'payment.refund.wizard',
+                     'account.payment', 'account.payment.register')
+MONEY_METHOD_RE = re.compile(r'(^|_)(refund|capture|void|charge)(_|$)')
 CODE_FIELDS = {'website': {'custom_code_head', 'custom_code_footer', 'robots_txt'}}
 FILE_MODELS = {'ir.attachment', 'base_import.import'}
 # Lo que solo se cambia por el editor visual (herramientas de bloques), nunca
@@ -164,7 +168,17 @@ def _model_gates(model_name):
         gates.add('code')
     if model_name in FILE_MODELS:
         gates.add('files')
+    gates |= {gate for gate, models in GATE_MODELS.items() if model_name in models}
     return gates
+
+
+def policy_gates(env, policy_ids, values):
+    """The sensitive permissions that policies give once ``values`` are written:
+    nobody hands out through the MCP a permission they do not have."""
+    names = {name.removeprefix('default_'): value for name, value in values.items()}
+    policies = env['webdoo.mcp.policy'].sudo().browse(policy_ids or []).exists()
+    return {gate for gate, field in policies._gate_fields().items()
+            if (names[field] if field in names else any(policies.mapped(field)))}
 
 
 def _field_gates(env, model_name, field_names):
@@ -251,6 +265,8 @@ def read_gates(env, args):
 def write_gates(env, args):
     model, values = args.get('model'), args.get('values') or {}
     gates = _model_gates(model) | _field_gates(env, model, list(values))
+    if model == 'webdoo.mcp.policy':
+        gates |= policy_gates(env, args.get('ids'), values)
     for sub_model, sub_values, deletes in nested_values(env, model, values):
         gates |= _model_gates(sub_model) | _field_gates(env, sub_model, list(sub_values))
         if deletes:
@@ -261,13 +277,15 @@ def write_gates(env, args):
 def call_gates(env, args):
     model, method = args.get('model'), args.get('method') or ''
     call_args, kwargs = args.get('args') or [], args.get('kwargs') or {}
-    gates = write_gates(env, {'model': model})
+    gates = write_gates(env, {'model': model, 'ids': args.get('ids')})
     for values in _values_of_call(call_args, kwargs):
         gates |= write_gates(env, {'model': model, 'values': values}) | _names_gates(env, model, values)
     for value in [*call_args, *kwargs.values()]:
         if not isinstance(value, dict):
             gates |= _names_gates(env, model, value)
     if method == 'load' and call_args and isinstance(call_args[0], list):
+        if model == 'webdoo.mcp.policy':
+            gates |= policy_gates(env, [], dict.fromkeys(map(str, call_args[0]), True))
         for path in call_args[0]:
             comodel = model
             for part in str(path).split('/')[:-1]:
@@ -275,6 +293,8 @@ def call_gates(env, args):
                 gates |= _model_gates(comodel)
     if IRREVERSIBLE_METHOD_RE.search(method):
         gates.add('irreversible')
+    if MONEY_METHOD_RE.search(method):
+        gates.add('money')
     return gates
 
 

@@ -16,6 +16,7 @@
                 <field name="gate_irreversible"/>
                 <field name="gate_files"/>
                 <field name="gate_users"/>
+                <field name="gate_money"/>
                 <field name="active" widget="boolean_toggle"/>
             </list>
         </field>
@@ -34,12 +35,13 @@
                             <field name="user_ids" widget="many2many_tags"/>
                             <field name="active"/>
                         </group>
-                        <group string="Sensitive capabilities">
+                        <group string="Sensitive capabilities" name="gates">
                             <field name="gate_code"/>
                             <field name="gate_secrets"/>
                             <field name="gate_irreversible"/>
                             <field name="gate_files"/>
                             <field name="gate_users"/>
+                            <field name="gate_money"/>
                         </group>
                     </group>
                     <group string="Tools">

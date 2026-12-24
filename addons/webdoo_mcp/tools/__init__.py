@@ -27,13 +27,29 @@ permitir cada uno:
 * ``irreversible``: borra, desinstala o hace algo que no se puede deshacer.
 * ``files``: sube o descarga archivos.
 * ``users``: cambia usuarios, grupos o permisos.
+* ``money``: devuelve, cobra, captura o anula pagos, o envía dinero.
+
+A module can add its own: a boolean field ``gate_<name>`` on
+``webdoo.mcp.policy``, whose label and help are what the administrator reads,
+shown in the policy views (group ``gates`` of the form). A tool that names a
+gate this Webdoo does not have is never offered nor run. The models that the
+generic record tools must not touch without a gate are declared with
+``register_gate_models``.
 
 Una herramienta solo aparece si su módulo está instalado.
 """
+import re
 from dataclasses import dataclass, field
 
-GATES = ('code', 'secrets', 'irreversible', 'files', 'users')
+GATES = ('code', 'secrets', 'irreversible', 'files', 'users', 'money')   # Webdoo's own
+GATE_RE = re.compile(r'[a-z][a-z0-9_]*')
+GATE_MODELS = {}  # gate -> models that need it in create_record, update_records, call_method...
 TOOLS = {}
+
+
+def register_gate_models(gate, *models):
+    """Changing ``models`` with the generic record tools needs ``gate``."""
+    GATE_MODELS.setdefault(gate, set()).update(models)
 
 
 @dataclass(frozen=True)
@@ -61,7 +77,7 @@ class Tool:
             'inputSchema': self.schema,
             'annotations': {
                 'readOnlyHint': self.readonly,
-                'destructiveHint': 'irreversible' in self.gates,
+                'destructiveHint': bool(self.gates & {'irreversible', 'money'}),
             },
         }
         if self.title:
@@ -80,9 +96,9 @@ def _module_of(func):
 def mcp_tool(name, *, description, schema=None, gates=(), readonly=False,
              module=None, dynamic_gates=None, title=''):
     """Registra ``func`` como herramienta MCP (ver el docstring del paquete)."""
-    unknown = set(gates) - set(GATES)
-    if unknown:
-        raise ValueError(f"unknown gates for {name}: {sorted(unknown)}")
+    invalid = [gate for gate in gates if not GATE_RE.fullmatch(gate)]
+    if invalid:
+        raise ValueError(f"invalid gates for {name}: {invalid}")
 
     def decorator(func):
         TOOLS[name] = Tool(

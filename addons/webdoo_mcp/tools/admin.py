@@ -5,7 +5,8 @@ from datetime import timedelta
 
 from odoo import fields
 
-from . import GATES, mcp_tool
+from . import mcp_tool
+from .core import policy_gates
 
 # Rol -> grupos que lo dan. Los roles son excluyentes.
 ROLES = {
@@ -18,8 +19,7 @@ ROLE_DESCRIPTION = ("admin: everything, settings and modules; designer: edits th
                     "code; editor: edits page contents only; portal: a visitor account (shop orders, "
                     "member pages)")
 USER_FIELDS = ['name', 'login', 'email', 'active', 'login_date', 'share']
-POLICY_FIELDS = ['name', 'active', 'sequence', 'group_ids', 'user_ids', 'all_tools', 'tool_ids', 'readonly_only',
-                 *[f'gate_{g}' for g in GATES]]
+POLICY_FIELDS = ['name', 'active', 'sequence', 'group_ids', 'user_ids', 'all_tools', 'tool_ids', 'readonly_only']
 
 
 def _role(user):
@@ -116,7 +116,7 @@ def users_set_active(env, user_id, active):
 
 @mcp_tool('mcp_list_tools', readonly=True, title="MCP tools",
           description="Every MCP tool of the installed modules, with its module and the sensitive permissions "
-                      "it needs (code, secrets, irreversible, files, users).",
+                      "it needs (mcp_list_policies explains them).",
           schema={'type': 'object', 'properties': {'module': {'type': 'string'}}})
 def mcp_list_tools(env, module=None):
     domain = [('module', '=', module)] if module else []
@@ -125,23 +125,38 @@ def mcp_list_tools(env, module=None):
 
 
 @mcp_tool('mcp_list_policies', readonly=True, title="MCP permissions",
-          description="Policies that decide which MCP tools and sensitive permissions each group or user gets. "
-                      "A user gets the union of the active policies naming them or one of their groups.")
+          description="Policies that decide which MCP tools and sensitive permissions (gates) each group or user "
+                      "gets, and what each permission means. A user gets the union of the active policies naming "
+                      "them or one of their groups.")
 def mcp_list_policies(env):
     policies = env['webdoo.mcp.policy'].with_context(active_test=False).search([])
+    gate_fields = policies._gate_fields()
     result = []
     for policy in policies:
-        data = policy.read(POLICY_FIELDS)[0]
+        data = policy.read([*POLICY_FIELDS, *gate_fields.values()])[0]
         data['group_ids'] = policy.group_ids.mapped('full_name')
         data['user_ids'] = policy.user_ids.mapped('login')
         data['tool_ids'] = policy.tool_ids.mapped('name')
         result.append(data)
-    return {'policies': result}
+    labels = policies.fields_get(list(gate_fields.values()), ['string', 'help'])
+    return {'policies': result, 'gates': {
+        gate: {'title': labels[name]['string'], 'description': labels[name].get('help') or ''}
+        for gate, name in gate_fields.items() if name in labels}}
 
 
-@mcp_tool('mcp_save_policy', gates=('users',), title="Create or change an MCP permission policy",
+def _save_policy_gates(env, args):
+    values = {}
+    if args.get('gates') is not None:
+        values = {name: gate in args['gates'] for gate, name in env['webdoo.mcp.policy']._gate_fields().items()}
+    return policy_gates(env, [args['policy_id']] if args.get('policy_id') else [], values)
+
+
+@mcp_tool('mcp_save_policy', gates=('users',), dynamic_gates=_save_policy_gates,
+          title="Create or change an MCP permission policy",
           description="Give groups or users access to MCP tools: all tools, a list of tools, or read-only tools, "
-                      "plus the sensitive permissions (gates) code, secrets, irreversible, files, users. Groups "
+                      "plus the sensitive permissions (gates: code, secrets, irreversible, files, users, money and "
+                      "those of other modules, see mcp_list_policies). 'gates' is the whole list: the ones left "
+                      "out are turned off. You can only save a policy whose permissions you have yourself. Groups "
                       "and users are given by XML id (e.g. website.group_website_designer) or login.",
           schema={'type': 'object', 'properties': {
               'policy_id': {'type': 'integer'}, 'name': {'type': 'string'}, 'active': {'type': 'boolean'},
@@ -149,7 +164,7 @@ def mcp_list_policies(env):
               'users': {'type': 'array', 'items': {'type': 'string'}},
               'all_tools': {'type': 'boolean'}, 'tools': {'type': 'array', 'items': {'type': 'string'}},
               'readonly_only': {'type': 'boolean'},
-              'gates': {'type': 'array', 'items': {'type': 'string', 'enum': list(GATES)}}}})
+              'gates': {'type': 'array', 'items': {'type': 'string'}}}})
 def mcp_save_policy(env, policy_id=None, name=None, active=None, groups=None, users=None, all_tools=None,
                     tools=None, readonly_only=None, gates=None):
     Policy = env['webdoo.mcp.policy'].with_context(active_test=False)
@@ -170,7 +185,10 @@ def mcp_save_policy(env, policy_id=None, name=None, active=None, groups=None, us
             raise ValueError(f"unknown tools: {sorted(missing)}")
         values['tool_ids'] = [(6, 0, found.ids)]
     if gates is not None:
-        values.update({f'gate_{g}': g in gates for g in GATES})
+        gate_fields = Policy._gate_fields()
+        if unknown := set(gates) - set(gate_fields):
+            raise ValueError(f"unknown gates: {sorted(unknown)}. There are: {', '.join(gate_fields)}")
+        values.update({name: gate in gates for gate, name in gate_fields.items()})
     if policy_id:
         policy = Policy.browse(policy_id).exists()
         if not policy:

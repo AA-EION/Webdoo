@@ -594,3 +594,14 @@ msgstr "Este usuario no tiene permitida la herramienta %s."
 #, python-format
 msgid "This call needs the permission(s): %s"
 msgstr "Esta llamada necesita el o los permisos: %s"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,field_description:webdoo_mcp.field_webdoo_mcp_policy__gate_money
+msgid "Money"
+msgstr "Dinero"
+
+#. module: webdoo_mcp
+#: model:ir.model.fields,help:webdoo_mcp.field_webdoo_mcp_policy__gate_money
+msgid "Move money: refund, charge, capture or void payments, or pay out"
+msgstr ""
+"Mover dinero: devolver, cobrar, capturar o anular pagos, o enviar dinero"

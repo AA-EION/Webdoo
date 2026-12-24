@@ -1,7 +1,7 @@
 # Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Webdoo MCP',
-    'version': '1.0.0',
+    'version': '1.1.0',
     # Webdoo releases of the series this module supports (see module-guidelines.md).
     'webdoo': {'versions': '>=20.0.0'},
     'category': 'Website/Website',
