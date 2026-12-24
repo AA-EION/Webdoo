@@ -190,7 +190,9 @@ Details: [modules.md](modules.md#database-changes-across-versions).
 A release is two files attached to a git release (GitHub or GitLab), a
 static URL or a PyPI wheel: `<module>-<version>.zip` and
 `webdoo-manifest.json`. Build them with `odoo-bin webdoo package`, or let
-the workflow the generator writes publish them on every `v*` tag. Never
+the workflow the generator writes publish them on every `v*` tag. A repository
+with several modules publishes `webdoo-manifest-<module>.json` for each one
+([modules.md](modules.md#several-modules-in-one-repository)). Never
 publish a release without its snapshot.
 
 ## 7. Installing and updating

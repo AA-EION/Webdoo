@@ -6,6 +6,7 @@ import zipfile
 from unittest.mock import patch
 
 from odoo import release
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import webdoo_package
 
@@ -61,7 +62,7 @@ class TestWebdooSources(TransactionCase):
     def test_sha_mismatch_is_rejected(self):
         self.manifest['sha256'] = '0' * 64
         with patch('requests.get', side_effect=self._github):
-            release_ = sources.best_release(sources.list_releases('github', 'acme/demo'), self.series)
+            release_ = sources.best_release(sources.list_releases('github', 'acme/demo'), 'webdoo_demo', self.series)
             with self.assertRaisesRegex(sources.SourceError, 'sha256'):
                 sources.download(release_)
 
@@ -94,7 +95,8 @@ class TestWebdooSources(TransactionCase):
                     'digests': {'sha256': hashlib.sha256(wheel).hexdigest()}}]}})
             return FakeResponse(content=wheel)
         with patch('requests.get', side_effect=fake):
-            release_ = sources.best_release(sources.list_releases('pypi', 'odoo-addon-webdoo_demo'), self.series)
+            release_ = sources.best_release(sources.list_releases('pypi', 'odoo-addon-webdoo_demo'),
+                                            'webdoo_demo', self.series)
             data = sources.download(release_)
         package = self.env['webdoo.module.package']._store(data, origin='download')
         self.assertEqual(package.module, 'webdoo_demo')
@@ -118,6 +120,89 @@ class TestWebdooSources(TransactionCase):
         self.assertIn('Authorization', seen['https://git.example.com/own.zip'])
         self.assertNotIn('Authorization', seen['https://cdn.other.com/m.zip'])
         self.assertNotIn('Authorization', seen['https://storage.other.com/own.zip'])
+
+    def _shared_repository(self, *releases, kind='github'):
+        """``requests.get`` of a repository where each release is ``{manifest file: (module, version)}``."""
+        listing, files = [], {}
+        for number, published in enumerate(releases):
+            assets = []
+            for manifest_file, (module, version) in published.items():
+                version = f'{self.series}.{version}'
+                data = make_zip(module, version)
+                zip_name = f'{module}-{version}.zip'
+                base = f'https://git.example.com/{number}/'
+                files[base + manifest_file] = json.dumps({
+                    'schemaVersion': 1, 'module': module, 'version': version, 'series': self.series,
+                    'zip': zip_name, 'sha256': hashlib.sha256(data).hexdigest(), 'depends': ['base'], 'python': [],
+                }).encode()
+                files[base + zip_name] = data
+                assets += [{'name': name, 'url': base + name} for name in (manifest_file, zip_name)]
+            listing.append({'assets': assets if kind == 'github' else {'links': assets}})
+
+        def fake(url, headers=None, timeout=None, allow_redirects=True):
+            if '/releases?' in url:
+                return FakeResponse(listing)
+            return FakeResponse(content=files[url]) if url in files else FakeResponse(status=404)
+        return patch('requests.get', side_effect=fake)
+
+    def _source(self, module, kind='github', location='acme/suite'):
+        return self.env['webdoo.module.source'].create({'module': module, 'kind': kind, 'location': location})
+
+    def test_shared_repository(self):
+        """Each module gets its own newest release, also when the newest release of the
+        repository does not carry it."""
+        releases = [
+            {'webdoo-manifest-webdoo_demo_b.json': ('webdoo_demo_b', '3.0.0')},
+            {'webdoo-manifest-webdoo_demo_a.json': ('webdoo_demo_a', '1.1.0'),
+             'webdoo-manifest-webdoo_demo_b.json': ('webdoo_demo_b', '2.0.0')},
+            {'webdoo-manifest-webdoo_demo_a.json': ('webdoo_demo_a', '1.0.0')},
+        ]
+        for kind in ('github', 'gitlab'):
+            with self.subTest(kind=kind), self._shared_repository(*releases, kind=kind), self.env.cr.savepoint() as savepoint:
+                a, b = self._source('webdoo_demo_a', kind), self._source('webdoo_demo_b', kind)
+                (a | b).action_check()
+                self.assertEqual(a.latest_version, f'{self.series}.1.1.0')
+                self.assertEqual(b.latest_version, f'{self.series}.3.0.0')
+                packages = (a | b).action_download()
+                self.assertEqual(packages.mapped('module'), ['webdoo_demo_a', 'webdoo_demo_b'])
+                self.assertEqual(packages.mapped('version'), [f'{self.series}.1.1.0', f'{self.series}.3.0.0'])
+                savepoint.rollback()
+
+    def test_package_of_another_module_is_not_offered(self):
+        source = self._source('webdoo_demo_a')
+        source.latest_version = f'{self.series}.9.0.0'
+        with self._shared_repository({'webdoo-manifest.json': ('webdoo_demo_b', '9.0.0')}):
+            source.action_check()
+            self.assertFalse(source.latest_version)
+            self.assertIn('webdoo_demo_b', source.last_error)
+            with self.assertRaises(UserError):
+                source.action_download()
+
+    def test_zip_must_hold_the_module_of_its_source(self):
+        """A manifest that lies about its zip does not bring in another module."""
+        with self.assertRaisesRegex(UserError, 'expected'):
+            self.env['webdoo.module.package']._store(make_zip('webdoo_demo_b'), origin='download',
+                                                     source=self._source('webdoo_demo_a'))
+
+    def test_index_limit_counts_one_module(self):
+        others = [dict(self.manifest, module='webdoo_demo_b') for _n in range(sources.MAX_RELEASES)]
+        with patch('requests.get', return_value=FakeResponse({'releases': others + [self.manifest]})):
+            source = self._source('webdoo_demo', 'url', 'https://cdn.example.com/index.json')
+            source.action_check()
+        self.assertEqual(source.latest_version, f'{self.series}.1.2.0')
+
+    def test_public_manifests_do_not_use_the_github_api(self):
+        assets = [{'name': 'webdoo-manifest.json', 'url': 'https://api/manifest', 'browser_download_url': 'https://gh/manifest'},
+                  {'name': 'webdoo_demo.zip', 'url': 'https://api/zip', 'browser_download_url': 'https://gh/zip'}]
+        for token, expected in ((None, 'https://gh/manifest'), ('T0KEN', 'https://api/manifest')):
+            seen = []
+
+            def fake(url, headers=None, timeout=None, allow_redirects=True):
+                seen.append(url)
+                return FakeResponse([{'assets': assets}] if '/releases?' in url else self.manifest)
+            with self.subTest(token=token), patch('requests.get', side_effect=fake):
+                self.assertEqual(len(sources.list_releases('github', 'acme/demo', token)), 1)
+                self.assertEqual(seen[1:], [expected])
 
     def test_python_requirements_are_names_and_versions(self):
         """They reach pip in the orchestrator: options, URLs and paths are refused."""

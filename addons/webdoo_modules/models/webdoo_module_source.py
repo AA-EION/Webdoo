@@ -82,7 +82,15 @@ class WebdooModuleSource(models.Model):
         self.ensure_one()
         if self.kind == 'upload':
             return []
-        return sources.list_releases(self.kind, self.location, self.sudo().token or None)
+        return sources.list_releases(self.kind, self.location, self.sudo().token or None, self.module)
+
+    def _other_modules_error(self, releases):
+        """Message when the source publishes modules, but not this one."""
+        published = {r.manifest['module'] for r in releases}
+        if not published or self.module in published:
+            return False
+        return _("This source does not publish %(module)s, but: %(others)s",
+                 module=self.module, others=', '.join(sorted(published)))
 
     def action_check(self):
         for source in self:
@@ -91,11 +99,11 @@ class WebdooModuleSource(models.Model):
             except sources.SourceError as e:
                 source.write({'last_check': fields.Datetime.now(), 'last_error': str(e)[:500]})
                 continue
-            current = sources.best_release(releases, self.current_series(), webdoo_version.version())
-            nxt = sources.best_release(releases, self.next_series())
+            current = sources.best_release(releases, source.module, self.current_series(), webdoo_version.version())
+            nxt = sources.best_release(releases, source.module, self.next_series())
             source.write({
                 'last_check': fields.Datetime.now(),
-                'last_error': False,
+                'last_error': source._other_modules_error(releases),
                 'latest_version': current.version if current else False,
                 'next_series_version': nxt.version if nxt else False,
             })
@@ -108,7 +116,7 @@ class WebdooModuleSource(models.Model):
         packages = Package
         for source in self:
             running = webdoo_version.version() if series == self.current_series() else None
-            release_ = sources.best_release(source._releases(), series, running)
+            release_ = sources.best_release(source._releases(), source.module, series, running)
             if not release_:
                 raise UserError(_("%(module)s has no release for Webdoo %(series)s. Upload its zip instead.",
                                   module=source.module, series=running or series))

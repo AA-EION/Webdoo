@@ -3,6 +3,7 @@
 
     odoo-bin webdoo new NOMBRE [-d CARPETA]           # módulo nuevo listo para publicar
     odoo-bin webdoo package RUTA_MODULO [-o dist]     # zip + webdoo-manifest.json
+    odoo-bin webdoo package MODULO_A MODULO_B…        # zip + webdoo-manifest-<modulo>.json de cada uno
     odoo-bin webdoo inspect PAQUETE.zip [--series 20.0] [--webdoo-version 20.0.3]
     odoo-bin webdoo snapshot -d BD -m MODULO [--out RUTA]
     odoo-bin webdoo diff VIEJA.json NUEVA.json
@@ -35,7 +36,10 @@ class Webdoo(Command):
         p.set_defaults(func=self._new)
 
         p = sub.add_parser('package', help="Build <module>-<version>.zip and webdoo-manifest.json")
-        p.add_argument('module_dir')
+        p.add_argument('module_dirs', nargs='+', metavar='module_dir')
+        p.add_argument('--per-module', action='store_true',
+                       help="write webdoo-manifest-<module>.json, for a repository that publishes several modules "
+                            "(always so when several folders are given)")
         p.add_argument('-o', '--out', default='dist')
         p.add_argument('--changelog', help="JSON file with {lang: text}")
         p.set_defaults(func=self._package)
@@ -87,14 +91,18 @@ class Webdoo(Command):
     def _package(self, args):
         from odoo.tools.webdoo_package import PackageError, build_package  # noqa: PLC0415
         changelog = json.loads(Path(args.changelog).read_text('utf-8')) if args.changelog else None
-        try:
-            zip_path, manifest_path, info = build_package(args.module_dir, args.out, changelog)
-        except PackageError as e:
-            for error in e.errors:
-                print(f"error: {error}", file=sys.stderr)  # noqa: T201
-            return 2
-        print(f"{zip_path}\n{manifest_path}\nsha256 {info.sha256}")  # noqa: T201
-        return 0
+        per_module = args.per_module or len(args.module_dirs) > 1
+        failed = False
+        for module_dir in args.module_dirs:
+            try:
+                zip_path, manifest_path, info = build_package(module_dir, args.out, changelog, per_module)
+            except PackageError as e:
+                failed = True
+                for error in e.errors:
+                    print(f"error: {module_dir}: {error}", file=sys.stderr)  # noqa: T201
+                continue
+            print(f"{zip_path}\n{manifest_path}\nsha256 {info.sha256}")  # noqa: T201
+        return 2 if failed else 0
 
     def _inspect(self, args):
         from odoo.tools.webdoo_package import PackageError, inspect_zip  # noqa: PLC0415

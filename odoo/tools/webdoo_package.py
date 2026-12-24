@@ -7,7 +7,8 @@ Cada release de un módulo publica dos archivos:
 
 * ``<modulo>-<version>.zip``: una sola carpeta raíz con el nombre del módulo y
   su ``__manifest__.py`` dentro.
-* ``webdoo-manifest.json``::
+* ``webdoo-manifest.json``, o ``webdoo-manifest-<modulo>.json`` cuando el
+  release lleva varios módulos (un par de archivos por módulo)::
 
     {
       "schemaVersion": 1,
@@ -336,15 +337,21 @@ def validate_release_manifest(data):
     return dict(data, series=series, depends=data.get('depends', []), python=data.get('python', []))
 
 
+def manifest_name(module):
+    """Name of the manifest of ``module`` in a release shared by several modules."""
+    return f'webdoo-manifest-{module}.json'
+
+
 def _included(relative):
     return not (set(relative.parts) & EXCLUDED_PARTS) and relative.suffix not in EXCLUDED_SUFFIXES
 
 
-def build_package(module_dir, out_dir, changelog=None):
+def build_package(module_dir, out_dir, changelog=None, per_module=False):
     """Empaqueta una carpeta de módulo en ``out_dir``.
 
     Escribe ``<modulo>-<version>.zip`` (determinista: orden fijo y fechas fijas)
-    y ``webdoo-manifest.json``. Devuelve ``(zip_path, manifest_path, info)``.
+    y ``webdoo-manifest.json`` (``webdoo-manifest-<modulo>.json`` con
+    ``per_module``). Devuelve ``(zip_path, manifest_path, info)``.
     """
     module_dir = Path(module_dir).resolve()
     out_dir = Path(out_dir)
@@ -366,7 +373,7 @@ def build_package(module_dir, out_dir, changelog=None):
     zip_name = f'{module_dir.name}-{version}.zip'
     zip_path = out_dir / zip_name
     zip_path.write_bytes(data)
-    manifest_path = out_dir / MANIFEST_NAME
+    manifest_path = out_dir / (manifest_name(module_dir.name) if per_module else MANIFEST_NAME)
     manifest_path.write_text(json.dumps(info.to_release_manifest(zip_name, changelog), indent=2) + '\n')
     return zip_path, manifest_path, info
 
