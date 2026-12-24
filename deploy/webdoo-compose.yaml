@@ -126,6 +126,8 @@ services:
       - modules:/var/lib/webdoo/modules:ro
       - pydeps:/var/lib/webdoo/pydeps:ro
       - outbox:/var/lib/webdoo/outbox
+      # Optional database of visitors' countries, empty by default (doc/webdoo/deploy.md, Visitors' country).
+      - geoip:/usr/share/GeoIP:ro
     ports:
       - "${WEBDOO_BIND:-0.0.0.0}:${WEBDOO_PORT:-8069}:8069"
     mem_limit: ${WEBDOO_MEMORY:-2g}
@@ -248,4 +250,5 @@ volumes:
   modules: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_modules"}
   pydeps: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_pydeps"}
   outbox: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_outbox"}
+  geoip: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_geoip"}
   state: {name: "webdoo_${WEBDOO_INSTANCE:-webdoo}_orchestrator"}
