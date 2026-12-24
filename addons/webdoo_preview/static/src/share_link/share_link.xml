@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part of Webdoo, based on Odoo. See LICENSE file for full copyright and licensing details. -->
+<templates xml:space="preserve">
+    <t t-name="webdoo_preview.ShareLinkDialog">
+        <Dialog title="this.title" size="'md'">
+            <div class="input-group">
+                <input type="text" class="form-control" readonly="readonly" t-att-value="this.props.link.url" aria-label="Link"
+                    t-on-focus="(ev) => ev.target.select()"/>
+                <CopyButton className="'btn-primary'" content="this.props.link.url" copyText="this.copy" successText="this.copied"/>
+            </div>
+            <p class="text-muted mt-3 mb-0" t-out="this.explanation"/>
+        </Dialog>
+    </t>
+</templates>

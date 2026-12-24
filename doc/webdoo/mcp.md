@@ -85,6 +85,7 @@ tools, so new modules cannot be added without them.
 | Design | `website_list_themes`, `website_apply_theme`, `website_get_design`, `website_set_design` (palette, fonts, sizes, buttons, header and footer templates), `website_reset_design`, `website_set_header_footer_options`, `website_set_logo` (logo, favicon, social image) |
 | Site | `website_get_settings`, `website_set_settings` (domain, cookie bar, third-party embeds, analytics, CDN, search...), `website_list_menus`, `website_save_menu`, `website_upload_image`, `website_list_media`, `website_set_media_details`, `website_delete_media`, `website_list_languages`, `website_add_language`, `website_remove_language`, `website_get_translations`, `website_set_translations`, `website_list_redirects`, `website_save_redirect`, `website_delete_redirect`, `website_get_robots`, `website_set_robots` (robots.txt, llms.txt), `website_get_custom_code`, `website_set_custom_code` |
 | Page history | `website_list_page_versions`, `website_restore_page_version`, `website_create_page_draft`, `website_publish_page_drafts` |
+| Looking at pages | `website_view_page` (address of a page for the agent's own browser; temporary for drafts and unpublished pages), `website_list_view_links`, `website_cancel_view_links`, and the prompt `webdoo_review_website` (webdoo_preview) |
 | Content | `website_list_collections`, `website_save_collection`, `website_save_collection_item`, `website_list_form_submissions`, `website_mark_form_submissions_read` |
 | Blog, shop, payments, events | `blog_list_posts`, `blog_save_post`, `shop_list_products`, `shop_save_product`, `shop_list_orders`, `payments_list_providers`, `payments_set_provider`, `events_list`, `events_save`, `events_list_registrations` |
 | SEO and AI answers | `seo_analyze_page` (the content analysis of Optimize SEO, with answer-engine checks), `seo_get_structured_data`, `seo_get_settings`, `seo_set_settings`, `seo_list_not_found`, `seo_redirect_not_found`, `seo_dismiss_not_found` (`irreversible`), `seo_indexnow_submit` (webdoo_seo); `aeo_get_settings`, `aeo_set_settings`, `aeo_list_ai_crawlers`, `aeo_preview_llms_txt`, `aeo_get_page_markdown` (webdoo_aeo). Meta fields stay in `website_set_page_properties`, redirects in `website_save_redirect` |
@@ -94,6 +95,44 @@ tools, so new modules cannot be added without them.
 | AI engine | `ai_get_engine`, `ai_set_engine`, `ai_list_models`, `ai_sign_out`, `ai_list_tasks`, `ai_complete_task`, `ai_cancel_task` |
 | Modules and updates | `modules_list`, `modules_check_updates`, `modules_save_source`, `modules_upload`, `modules_apply`, `modules_discard`, `modules_install`, `modules_uninstall` |
 | Deployment | `deploy_status`, `deploy_get_job`, `backup_now`, `backup_restore`, `backup_restore_upload`, `upgrade_plan`, `upgrade_start` |
+
+### Looking at pages
+
+`website_view_page` answers with an address and with how to review a page. An
+agent opens it in its own browser; Webdoo takes no screenshots. For a page that
+visitors cannot see, the address is a temporary link:
+
+- It lasts 15 minutes and 10 openings, and shows only that page, as a visitor
+  sees it. It signs nobody in.
+- Only someone who can edit the page can create it, and it stops working if
+  they lose that right, the link is cancelled, or viewing links are turned off
+  in the website settings.
+- The token goes after the `#`, so it does not reach server logs, other sites
+  or the final address. Only its hash is stored. Opening the link needs
+  JavaScript.
+- Previews are not cached or indexed, and Webdoo's statistics do not count
+  them. Statistics scripts added by the site owner (Google Analytics,
+  Plausible) still run.
+
+People use the same links from Site > Copy viewing link, and see them in Site >
+Viewing links. Pages and products are supported. A module adds its own model by
+extending `website.published.mixin` methods in it:
+
+```python
+class MyRecord(models.Model):
+    _inherit = 'my.record'
+
+    def _webdoo_preview_supported(self):
+        return True
+
+    # Only if the defaults do not fit:
+    # _webdoo_preview_is_public(): whether a visitor sees it without a link
+    # _webdoo_preview_records(): {model: ids} the visitor may read with the link
+```
+
+Its page must read the record with the visitor's rights
+(`<model("my.record"):record>` in the route); a controller that searches for
+published records itself has to accept `env['webdoo.preview.link']._is_preview(record)`.
 
 ### Working like the user, never around the editor
 
