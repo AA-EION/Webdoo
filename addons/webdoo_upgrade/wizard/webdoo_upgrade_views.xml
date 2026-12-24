@@ -5,17 +5,37 @@
         <field name="model">webdoo.backup.restore</field>
         <field name="arch" type="xml">
             <form string="Restore a Webdoo backup">
-                <p>
+                <field name="ask_mode" invisible="1"/> <!-- Needed by the conditions of this view -->
+                <p invisible="ask_mode">
                     Upload a backup made by Webdoo (a .tar with manifest.json, db.dump and filestore.tar.gz).
                     Backups of older Webdoo series are migrated with OpenUpgrade. Odoo backups are not accepted.
                 </p>
-                <group>
+                <group invisible="ask_mode">
                     <field name="file" filename="filename"/>
                     <field name="filename" invisible="1"/> <!-- Needed by the conditions of this view -->
                     <field name="confirm"/>
                 </group>
+                <div invisible="not ask_mode">
+                    <p><field name="summary" nolabel="1"/></p>
+                    <p>What will the restored site be?</p>
+                    <field name="mode" widget="radio" required="ask_mode"/>
+                    <p class="text-muted mt-3" invisible="mode">
+                        Choose one to see what happens to payments, emails and other connections.
+                    </p>
+                    <p class="text-muted mt-3" invisible="mode != 'move'">
+                        Everything stays as in the backup: live payments, emails, scheduled actions and connected
+                        services. If the original site still runs somewhere else, turn it off first: two real sites
+                        would send emails and take payments twice.
+                    </p>
+                    <p class="text-muted mt-3" invisible="mode != 'copy'">
+                        Before the site starts, Webdoo switches off live payments, outgoing emails, scheduled actions
+                        and connected services, and deletes their keys from the copy. The original site is not touched.
+                        To turn a copy into the real site, restore the backup again and choose “The real site”.
+                    </p>
+                </div>
                 <footer>
                     <button name="action_restore" type="object" string="Restore" class="btn-primary"
+                            invisible="ask_mode and not mode"
                             confirm="The site will stop while the backup is restored. Continue?"/>
                     <button string="Cancel" special="cancel"/>
                 </footer>

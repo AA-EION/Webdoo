@@ -11,7 +11,8 @@ Respaldos (formato ``webdoo-backup`` v1), en ``backups/<id>/``:
 * ``db.dump``: ``pg_dump --format=custom`` de la base de la instancia.
 * ``filestore.tar.gz``: archivos adjuntos.
 * ``manifest.json``: instancia, serie, módulos instalados con su versión,
-  generaciones activas y sha256 de cada archivo.
+  generaciones activas y sha256 de cada archivo. ``installation`` says which
+  installation made it (``installation_id``).
 """
 import hashlib
 import json
@@ -21,6 +22,7 @@ import shutil
 import subprocess
 import tarfile
 import time
+import uuid
 from pathlib import Path
 
 from . import guards
@@ -46,6 +48,19 @@ def sha256_file(path):
         for chunk in iter(lambda: f.read(1024 * 1024), b''):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def installation_id(config):
+    """Random name of this installation, made once. It is not in any backup, so a
+    backup that carries another one comes from somewhere else, even when both
+    instances have the same name."""
+    path = Path(config.state_dir) / 'installation'
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f'.installation-{os.getpid()}')
+        tmp.write_text(uuid.uuid4().hex)
+        os.replace(tmp, path)
+    return path.read_text().strip()
 
 
 class Generations:
@@ -168,6 +183,21 @@ class Postgres:
                    f"VALUES ('webdoo.instance', '{instance}', now(), now()) "
                    "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value")
 
+    def set_parameters(self, values):
+        rows = ', '.join("('%s', '%s', now(), now())" % (key.replace("'", "''"), str(value).replace("'", "''"))
+                         for key, value in values.items())
+        self.query("INSERT INTO ir_config_parameter (key, value, create_date, write_date) "
+                   f"VALUES {rows} ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value")
+
+    def stop_crons(self):
+        """No scheduled action runs in this database, whoever starts Webdoo."""
+        self.query('UPDATE ir_cron SET active = false')
+
+    def start_housekeeping(self):
+        """The only scheduled action that ``neutralize`` leaves on."""
+        self.query("UPDATE ir_cron SET active = true WHERE id IN (SELECT res_id FROM ir_model_data "
+                   "WHERE model = 'ir.cron' AND module = 'base' AND name = 'autovacuum_job')")
+
     def dump(self, path):
         self.runner(['pg_dump', '--format=custom', '--no-owner', '--no-acl', f'--file={path}'],
                     env=self.env(), timeout=6 * 3600)
@@ -208,12 +238,16 @@ class Backups:
                 result.append(json.loads(manifest.read_text()))
         return result
 
-    def create(self, label, series, generations, version=None, protect=()):
+    def new_id(self, label):
         stamp = time.strftime('%Y%m%dT%H%M%S')
         backup_id, n = f'{stamp}-{label}', 1
         while (self.root / backup_id).exists():  # dos respaldos en el mismo segundo
             n += 1
             backup_id = f'{stamp}-{label}-{n}'
+        return backup_id
+
+    def create(self, label, series, generations, version=None, protect=()):
+        backup_id = self.new_id(label)
         folder = guards.inside(self.root, backup_id)
         folder.mkdir()
         try:
@@ -224,7 +258,8 @@ class Backups:
                     tar.add(filestore, arcname='filestore')
             manifest = {
                 'format': BACKUP_FORMAT, 'schemaVersion': BACKUP_SCHEMA, 'id': backup_id,
-                'instance': self.config.instance, 'series': series, 'version': version, 'label': label,
+                'instance': self.config.instance, 'installation': installation_id(self.config),
+                'series': series, 'version': version, 'label': label,
                 'database': self.config.postgres.database, 'created': int(time.time()),
                 'modules': self.postgres.installed_modules(),
                 'generations': generations,

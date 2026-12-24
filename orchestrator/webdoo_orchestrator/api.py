@@ -119,7 +119,7 @@ def make_handler(engine, secret):
             if path == '/v1/rollback':
                 return engine.rollback(data.get('backup_id') or '')
             if path == '/v1/import':
-                return engine.import_backup(data.get('sha256'))
+                return engine.import_backup(data.get('sha256'), data.get('mode'))
             if path == '/v1/autotune':
                 tuning = autotune.compute(autotune.detect(), engine.config.reserve_mb,
                                           engine.config.postgres.mode == 'bundled')

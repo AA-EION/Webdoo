@@ -17,12 +17,20 @@ from pathlib import Path
 from . import __version__, guards
 from .shared import package as webdoo_package
 from .shared import versions
-from .storage import Backups, Generations, Postgres, install_packages, run
+from .storage import (
+    Backups,
+    Generations,
+    Postgres,
+    install_packages,
+    installation_id,
+    run,
+)
 
 _logger = logging.getLogger(__name__)
 PLAN_TTL = 3600
 CORE_MODULES = {'base', 'web'}
 PIN_FILE = 'webdoo-version'          # en modules_dir: la versión que debe correr el contenedor web
+IMPORT_MODES = ('move', 'copy')       # what a backup of another installation is for
 MAX_RELEASES = 20                    # releases.json que se leen en una búsqueda de versiones
 MAX_JSON_BYTES = 4 * 1024 * 1024
 
@@ -262,7 +270,8 @@ class Engine:
 
     def status(self):
         return {
-            'instance': self.config.instance, 'mode': self.config.mode, 'series': self.series(),
+            'instance': self.config.instance, 'installation': installation_id(self.config),
+            'mode': self.config.mode, 'series': self.series(),
             'version': self.version(), 'orchestrator': __version__, 'updates': self.updates(),
             'postgres': self.config.postgres.mode,
             'modules_generation': self.modules.current_name(),
@@ -792,6 +801,8 @@ class Engine:
         _folder, manifest = self.backups.get(backup_id)
         if manifest.get('instance') != self.config.instance:
             raise guards.GuardError('backup of another instance')
+        imported = manifest.get('import') or {}
+        copy = imported.get('mode') == 'copy'
         current, running = self.series(), self.version()
         hops = self._hops(manifest['series'], current)
         source = manifest.get('version')
@@ -816,6 +827,8 @@ class Engine:
                     self.pydeps.activate(gens['pydeps'])
                 step('restore')
                 self.backups.restore(backup_id)
+                if copy:
+                    self.postgres.stop_crons()     # until ``neutralize`` ends, whatever happens to this server
                 for series in hops:
                     step(f'openupgrade {series}')
                     self.driver.run_odoo(['-d', self.config.postgres.database, '-u', 'all'], series=series,
@@ -824,6 +837,14 @@ class Engine:
                     # La base es de otro release: se pone al día con el código que corre.
                     step('update database')
                     self.driver.run_odoo(['-d', self.config.postgres.database, '-u', 'all'])
+                if copy:
+                    # After the updates, which can bring modules and settings of their own,
+                    # and before the site or a scheduled action runs.
+                    step('switch off connections')
+                    self.driver.run_odoo(['-d', self.config.postgres.database], command='neutralize')
+                    self.postgres.start_housekeeping()
+                if imported:
+                    self.postgres.set_parameters({f'webdoo.import.{key}': value for key, value in imported.items()})
                 step('start')
                 self.driver.start_web()
                 step('smoke test')
@@ -835,8 +856,16 @@ class Engine:
 
         return self.jobs.start('rollback', job, {'backup': backup_id}, self.background)
 
-    def import_backup(self, sha256):
-        """Copia a ``backups/`` un respaldo de Webdoo dejado en el outbox (``<sha>.tar``)."""
+    def import_backup(self, sha256, mode=None):
+        """Copia a ``backups/`` un respaldo de Webdoo dejado en el outbox (``<sha>.tar``).
+
+        A backup of another installation needs ``mode``: ``move`` (this is the
+        site from now on) or ``copy`` (a test copy: restoring it switches off
+        payments and the other connections). A backup of this installation is
+        restored as it is.
+        """
+        if mode not in (None, *IMPORT_MODES):
+            raise guards.GuardError(f'mode must be one of: {", ".join(IMPORT_MODES)}')
         import tarfile  # noqa: PLC0415
         sha = guards.check_sha(sha256)
         source = guards.inside(self.config.outbox_dir, f'{sha}.tar')
@@ -855,8 +884,20 @@ class Engine:
         if manifest.get('format') != 'webdoo-backup':
             shutil.rmtree(staging)
             raise guards.GuardError('only Webdoo backups can be imported')
+        manifest.pop('import', None)           # what was answered in another installation
+        own = manifest.get('installation') == installation_id(self.config)
+        if not own and not mode:
+            shutil.rmtree(staging)
+            raise guards.GuardError('this backup comes from another installation: say whether it is a move or a '
+                                    'test copy (if Webdoo did not ask, update Webdoo first)')
+        backup_id = self.backups.new_id('imported')
+        if not own:
+            manifest['import'] = {'mode': mode, 'id': backup_id, 'date': time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime()),
+                                  'instance': str(manifest.get('instance') or '')}
+            # Generations are numbered in each installation: gen-0002 there is not gen-0002 here.
+            manifest['generations'] = {}
         manifest['instance'] = self.config.instance
-        manifest['id'] = time.strftime('%Y%m%dT%H%M%S') + '-imported'
+        manifest['id'] = backup_id
         (staging / 'manifest.json').write_text(json.dumps(manifest, indent=1, sort_keys=True))
         staging.rename(guards.inside(self.config.backups_dir, manifest['id']))
         return manifest

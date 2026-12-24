@@ -435,7 +435,10 @@ welcome; bring evidence.
 - **Autotuning** of Odoo workers, memory limits and PostgreSQL on every
   start from CPU and RAM, including container and systemd limits.
 - **Backups** in `webdoo-backup` v1 format (`db.dump`, `filestore.tar.gz`,
-  `manifest.json` with hashes).
+  `manifest.json` with hashes). A backup of another installation is restored
+  as a move or as a test copy; a copy runs every module's
+  `data/neutralize.sql` before it starts. *Weak spot:* a third-party module
+  without that file keeps its connections in the copy.
 - **Images on ghcr.io**, multi-arch, with provenance and SBOM. *Tension with
   the weight goal:* the Webdoo image is large (over 1 GB uncompressed);
   measure and propose reductions.

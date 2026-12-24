@@ -22,6 +22,8 @@ msgid ""
 "\n"
 "* Upload a Webdoo backup and restore it; backups of older series are migrated\n"
 "  with OpenUpgrade, one series at a time. Only Webdoo backups are accepted.\n"
+"  A backup of another installation is restored as the real site or as a test\n"
+"  copy, with payments, emails and connections switched off.\n"
 "* Prepare the move to the next series: every extra module needs a package for\n"
 "  that series (downloaded from its source or uploaded as a zip), and its\n"
 "  database changes must be declared (upgrade/records and migrations/).\n"
@@ -31,6 +33,8 @@ msgstr ""
 "\n"
 "* Sube una copia de seguridad de Webdoo y restáurala; las copias de series anteriores se migran\n"
 "  con OpenUpgrade, una serie a la vez. Solo se aceptan copias de Webdoo.\n"
+"  Una copia de otra instalación se restaura como el sitio real o como copia de\n"
+"  prueba, con los pagos, los correos y las conexiones apagados.\n"
 "* Prepara el paso a la siguiente serie: cada módulo adicional necesita un paquete para\n"
 "  esa serie (descargado de su fuente o subido como zip), y sus cambios en la base de datos\n"
 "  deben estar declarados (upgrade/records y migrations/).\n"
@@ -423,3 +427,105 @@ msgstr "Subir zip"
 #: model:ir.module.module,shortdesc:base.module_webdoo_upgrade
 msgid "Webdoo Upgrade"
 msgstr "Actualización de Webdoo"
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields.selection,name:webdoo_upgrade.selection__webdoo_backup_restore__mode__copy
+msgid "A test copy"
+msgstr "Una copia de prueba"
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__ask_mode
+msgid "Ask Mode"
+msgstr "Preguntar el modo"
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_backup_restore_view_form
+msgid ""
+"Before the site starts, Webdoo switches off live payments, outgoing emails, scheduled actions\n"
+"                        and connected services, and deletes their keys from the copy. The original site is not touched.\n"
+"                        To turn a copy into the real site, restore the backup again and choose “The real site”."
+msgstr ""
+"Antes de que el sitio arranque, Webdoo apaga los pagos reales, los correos "
+"salientes, las acciones programadas y los servicios conectados, y borra sus "
+"claves de la copia. El sitio original no se toca. Para convertir una copia "
+"en el sitio real, restaura otra vez la copia de seguridad y elige “El sitio "
+"real”."
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_backup_restore_view_form
+msgid ""
+"Choose one to see what happens to payments, emails and other connections."
+msgstr ""
+"Elige una opción para ver qué pasa con los pagos, los correos y las demás "
+"conexiones."
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_backup_restore_view_form
+msgid ""
+"Everything stays as in the backup: live payments, emails, scheduled actions and connected\n"
+"                        services. If the original site still runs somewhere else, turn it off first: two real sites\n"
+"                        would send emails and take payments twice."
+msgstr ""
+"Todo queda como en la copia de seguridad: pagos reales, correos, acciones "
+"programadas y servicios conectados. Si el sitio original sigue funcionando "
+"en otro lugar, apágalo primero: dos sitios reales enviarían los correos y "
+"cobrarían dos veces."
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid ""
+"Install these modules here first, or Webdoo cannot switch off their "
+"connections in the test copy: %s"
+msgstr ""
+"Instala primero estos módulos aquí; sin ellos, Webdoo no puede apagar sus "
+"conexiones en la copia de prueba: %s"
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid ""
+"Restoring the backup of %(instance)s (Webdoo %(series)s) as a test copy."
+msgstr ""
+"Restaurando la copia de seguridad de %(instance)s (Webdoo %(series)s) como copia de "
+"prueba."
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,help:webdoo_upgrade.field_webdoo_backup_restore__ask_mode
+msgid "The backup was not made by this installation"
+msgstr "Esta instalación no hizo la copia de seguridad"
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields.selection,name:webdoo_upgrade.selection__webdoo_backup_restore__mode__move
+msgid "The real site"
+msgstr "El sitio real"
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid ""
+"This backup of %(instance)s (Webdoo %(version)s) was not made by this "
+"installation, or was made before Webdoo could tell."
+msgstr ""
+"Esta instalación no hizo esta copia de seguridad de %(instance)s (Webdoo %(version)s),"
+" o se hizo antes de que Webdoo pudiera saberlo."
+
+#. module: webdoo_upgrade
+#. odoo-python
+#: code:addons/webdoo_upgrade/wizard/webdoo_backup_restore.py:0
+msgid ""
+"This version of the Webdoo Orchestrator cannot make test copies. Update it "
+"first."
+msgstr ""
+"Esta versión del orquestador de Webdoo no puede hacer copias de prueba. "
+"Actualízalo primero."
+
+#. module: webdoo_upgrade
+#: model:ir.model.fields,field_description:webdoo_upgrade.field_webdoo_backup_restore__mode
+msgid "This will be"
+msgstr "Esto será"
+
+#. module: webdoo_upgrade
+#: model_terms:ir.ui.view,arch_db:webdoo_upgrade.webdoo_backup_restore_view_form
+msgid "What will the restored site be?"
+msgstr "¿Qué será el sitio restaurado?"

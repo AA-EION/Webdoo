@@ -62,19 +62,22 @@ class SystemdDriver(Driver):
             paths.insert(0, release)
         return [str(path) for path in paths]
 
-    def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600, version=None, release=None):
+    def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600, version=None, release=None,
+                 command=None):
         if version and not upgrade:
             series = version
         release = self._release(series, upgrade) if (series or upgrade) else (self.root / 'current')
         argv = ['runuser', '-u', self.config.systemd.user, '--',
                 str(release / 'venv' / 'bin' / 'python'), str(release / 'odoo-bin'),
+                *([command] if command else []),
                 '-c', self.config.systemd.odoo_config,
                 # The configuration names ``current``, which is still the old version here.
                 '--addons-path', ','.join(self._addons(release)), *args]
         if upgrade:
             argv += ['--upgrade-path', str(release / 'openupgrade_scripts' / 'scripts'),
                      '--load', 'base,web,openupgrade_framework']
-        argv += ['--stop-after-init', '--no-http']
+        if not command:
+            argv += ['--stop-after-init', '--no-http']
         env = {
             'PATH': PATH,
             'PYTHONPATH': str(Path(self.config.pydeps_dir) / 'current'),
