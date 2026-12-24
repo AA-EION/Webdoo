@@ -13,11 +13,13 @@ class Driver:
     def start_web(self):
         raise NotImplementedError
 
-    def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600, version=None, release=None):
+    def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600, version=None, release=None,
+                 command=None):
         """Corre ``odoo-bin <args> --stop-after-init`` con el código de ``series``.
 
         ``upgrade=True`` usa el código con OpenUpgrade de esa serie;
         ``version`` (20.0.N) usa el código de esa versión.
+        ``command`` runs that ``odoo-bin`` command (``neutralize``) instead of the server.
         Devuelve la salida (texto); lanza ``RuntimeError`` si falla.
         """
         raise NotImplementedError

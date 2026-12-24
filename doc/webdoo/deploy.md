@@ -154,7 +154,7 @@ the orchestrator switches the `current` link.
 
 ## Orchestrator API
 
-`python -m webdoo_orchestrator` (`serve`, `status`, `backup`, `rollback`,
+`python -m webdoo_orchestrator` (`serve`, `status`, `backup`, `import`, `rollback`,
 `plan`, `apply`, `check`, `update`, `upgrade`, `autotune`). The HTTP API is a
 closed set of signed actions: `status`, `jobs/<id>`, `plan`, `apply`, `check`,
 `update`, `upgrade`, `backup`, `rollback`, `import` and `autotune`. In Webdoo, administrators use Settings >
@@ -201,3 +201,43 @@ Settings > Webdoo > Restore a backup takes a Webdoo backup (`.tar` with
 `manifest.json`, `db.dump` and `filestore.tar.gz`) from this or another
 instance. Backups from older series are migrated on the way in. Odoo backups
 are refused.
+
+A backup made by another installation (or made before Webdoo recorded which
+one, orchestrator 1.1.0) asks what the restored site will be. A backup of the
+same installation is restored as it is, without asking.
+
+- **The real site** (`move`): everything stays as in the backup. Turn the
+  original off first, or both would send emails and take payments.
+- **A test copy** (`copy`): the orchestrator stops the scheduled actions as
+  soon as the database is restored and runs `odoo-bin neutralize` before the
+  site starts. Payment providers, outgoing emails, scheduled actions, the AI
+  provider, the form webhook, IndexNow and the agents connected over MCP are
+  switched off, their keys are deleted from the copy, it gets its own database
+  identity and search engines are told not to index it. If any of this
+  fails, the previous site comes back. A copy can only be made when the modules
+  of the backup are available here (checked for backups of the
+  same series), because each module switches off its own connections.
+
+The answer is kept with the imported backup, so restoring it again from the
+list of backups does the same. To turn a copy into the real site, restore the
+original backup again and choose the real site.
+
+From the command line, with the file in the outbox as `<sha256>.tar`:
+
+```
+python -m webdoo_orchestrator import <sha256> --mode copy     # or move; prints the backup id
+python -m webdoo_orchestrator rollback <backup id>
+```
+
+Modules can read the answer in these system parameters, which exist only in a
+site restored from another installation:
+
+| Parameter | Value |
+| --- | --- |
+| `webdoo.import.mode` | `move` or `copy` |
+| `webdoo.import.id` | Identifier of the imported backup |
+| `webdoo.import.date` | When it was imported (UTC) |
+| `webdoo.import.instance` | Name of the instance it came from |
+
+A module that talks to an outside service must ship `data/neutralize.sql`
+(see `module-guidelines.md`).

@@ -3,10 +3,12 @@
 
     cd orchestrator && python -m unittest discover -s tests
 """
+import hashlib
 import io
 import json
 import shutil
 import sys
+import tarfile
 import tempfile
 import threading
 import unittest
@@ -59,8 +61,12 @@ class FakeDriver(Driver):
     def start_web(self):
         self._do('start')
 
-    def run_odoo(self, args, series=None, upgrade=False, timeout=None, version=None, release=None):
-        self._do('run_odoo', tuple(args), series or version, upgrade)
+    def run_odoo(self, args, series=None, upgrade=False, timeout=None, version=None, release=None,
+                 command=None):
+        if command:
+            self._do(command, tuple(args))
+        else:
+            self._do('run_odoo', tuple(args), series or version, upgrade)
         return ''
 
     def has_series(self, series, upgrade=False):
@@ -111,6 +117,18 @@ class FakeRunner:
                 return b'acme\n'
             return self.installed.encode()
         return b''
+
+
+class _Log(list):
+    """Calls of the driver and the runner in one common order."""
+
+    def __init__(self, order, kind):
+        super().__init__()
+        self.order, self.kind = order, kind
+
+    def append(self, call):
+        super().append(call)
+        self.order.append((self.kind, call))
 
 
 class OrchestratorCase(unittest.TestCase):
@@ -322,6 +340,93 @@ class TestEngine(OrchestratorCase):
         job = broken.rollback(backup['id'])
         self.assertEqual(job['state'], 'failed')
         self.assertIn('rollback', [s['name'] for s in job['steps']])
+
+    def deliver(self, **values):
+        """A backup file of another installation in the outbox. Returns its hash."""
+        filestore = io.BytesIO()
+        with tarfile.open(fileobj=filestore, mode='w:gz') as tar:
+            info = tarfile.TarInfo('filestore')
+            info.type = tarfile.DIRTYPE
+            tar.addfile(info)
+        files = {'db.dump': b'DUMP', 'filestore.tar.gz': filestore.getvalue()}
+        manifest = {'format': 'webdoo-backup', 'schemaVersion': 1, 'id': 'x', 'instance': "l'autre", 'series': '20.0',
+                    'installation': 'another', 'generations': {'modules': 'gen-0001', 'pydeps': 'gen-0001'},
+                    'files': {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}, **values}
+        files['manifest.json'] = json.dumps(manifest).encode()
+        buffer = io.BytesIO()
+        with tarfile.open(fileobj=buffer, mode='w') as tar:
+            for name, data in files.items():
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                tar.addfile(info, io.BytesIO(data))
+        sha = hashlib.sha256(buffer.getvalue()).hexdigest()
+        (self.tmp / 'outbox' / f'{sha}.tar').write_bytes(buffer.getvalue())
+        return sha
+
+    def test_importing_from_another_installation_asks_the_mode(self):
+        engine = self.engine()
+        # The same instance name on two servers is common: the name does not make it ours.
+        for values in ({}, {'instance': 'acme'}, {'installation': None}, {'import': {'mode': 'move'}}):
+            with self.assertRaisesRegex(guards.GuardError, 'another installation'):
+                engine.import_backup(self.deliver(**values))
+        with self.assertRaisesRegex(guards.GuardError, 'mode must be'):
+            engine.import_backup(self.deliver(), 'other')
+        self.assertEqual(engine.backups.list(), [])
+        self.assertFalse(list((self.tmp / 'backups').glob('*')), 'nothing left behind')
+
+        own = engine.status()['installation']
+        self.assertEqual(engine.backup()['result']['installation'], own)
+        manifest = engine.import_backup(self.deliver(installation=own))
+        self.assertNotIn('import', manifest)
+        self.assertEqual(self.engine().status()['installation'], own, 'it does not change')
+
+    def _statements(self):
+        return [argv[-1] for argv in self.runner.calls if argv[0] == 'psql']
+
+    def test_a_test_copy_is_switched_off_before_it_starts(self):
+        engine = self.engine()
+        order = []
+        self.runner.calls = _Log(order, 'sql')
+        self.driver.calls = _Log(order, 'driver')
+        backup = engine.import_backup(self.deliver(version='20.0.0'), 'copy')
+        self.assertEqual(backup['generations'], {}, 'generations are numbered in each installation')
+        job = engine.rollback(backup['id'])
+        self.assertEqual(job['state'], 'done', job['error'])
+
+        def position(kind, text):
+            found = [i for i, (k, call) in enumerate(order) if k == kind and text in str(call)]
+            self.assertTrue(found, f'{text!r} did not run')
+            return found[0]
+        steps = [position('sql', 'pg_restore'), position('sql', 'UPDATE ir_cron SET active = false'),
+                 position('driver', "'run_odoo'"), position('driver', "'neutralize'"),
+                 position('sql', 'autovacuum_job'), position('sql', 'webdoo.import.mode'), position('driver', "'start'")]
+        self.assertEqual(steps, sorted(steps))
+        answer = next(sql for sql in self._statements() if 'webdoo.import.mode' in sql)
+        self.assertIn("('webdoo.import.mode', 'copy'", answer)
+        self.assertIn("('webdoo.import.instance', 'l''autre'", answer)
+
+        # Restored again from the list of backups, it is still a copy.
+        self.driver.calls = []
+        engine.rollback(backup['id'])
+        self.assertIn(('neutralize', ('-d', 'webdoo')), self.driver.calls)
+
+    def test_a_moved_site_keeps_its_connections(self):
+        engine = self.engine()
+        backup = engine.import_backup(self.deliver(), 'move')
+        self.assertEqual(engine.rollback(backup['id'])['state'], 'done')
+        self.assertNotIn('neutralize', [c[0] for c in self.driver.calls])
+        self.assertFalse([sql for sql in self._statements() if 'ir_cron' in sql])
+        self.assertTrue([sql for sql in self._statements() if "('webdoo.import.mode', 'move'" in sql])
+
+    def test_a_copy_that_cannot_be_switched_off_does_not_start(self):
+        engine = self.engine(fail_on='neutralize')
+        backup = engine.import_backup(self.deliver(), 'copy')
+        job = engine.rollback(backup['id'])
+        self.assertEqual(job['state'], 'failed')
+        self.assertIn('rollback', [s['name'] for s in job['steps']])
+        self.assertEqual([c[0] for c in self.driver.calls].count('start'), 1, 'only the site that was there before')
+        restores = [argv for argv in self.runner.calls if argv[0] == 'pg_restore']
+        self.assertIn('before-rollback', str(restores[-1]))
 
     def test_failed_update_rolls_back(self):
         engine = self.engine(fail_on='run_odoo')
@@ -582,6 +687,9 @@ class TestDockerDriver(OrchestratorCase):
         driver = DockerDriver(self.config, api=api)
         driver.run_odoo(['-d', 'webdoo', '-u', 'x'])
         spec = api.created
+        self.assertEqual(spec['Cmd'], ['-d', 'webdoo', '-u', 'x', '--stop-after-init', '--no-http'])
+        driver.run_odoo(['-d', 'webdoo'], command='neutralize')
+        self.assertEqual(api.created['Cmd'], ['neutralize', '-d', 'webdoo'])
         self.assertEqual(spec['HostConfig']['CapDrop'], ['ALL'])
         self.assertTrue(spec['HostConfig']['ReadonlyRootfs'])
         self.assertFalse(spec['HostConfig']['Privileged'])
@@ -677,6 +785,10 @@ class TestSystemdDriver(OrchestratorCase):
         addons = argv[argv.index('--addons-path') + 1].split(',')
         self.assertEqual(addons[:2], [f'{root}/releases/20.0.2/addons', f'{root}/releases/20.0.2/odoo/addons'])
         self.assertFalse([a for a in argv if '/current/' in a and 'modules' not in a])
+        SystemdDriver(self.config, runner).run_odoo(['-d', 'webdoo'], version='20.0.2', command='neutralize')
+        argv = calls[1][0]
+        self.assertEqual(argv[argv.index(f'{root}/releases/20.0.2/odoo-bin') + 1], 'neutralize')
+        self.assertNotIn('--no-http', argv)
 
 
 if __name__ == '__main__':

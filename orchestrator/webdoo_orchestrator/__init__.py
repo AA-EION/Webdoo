@@ -14,4 +14,4 @@ Principios de seguridad:
 """
 # Versioned on its own (tags ``orchestrator-v<version>``): one orchestrator
 # serves every Webdoo series, so a release of an old series never moves it back.
-__version__ = '1.0.0'
+__version__ = '1.1.0'

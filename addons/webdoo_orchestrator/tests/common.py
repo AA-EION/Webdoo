@@ -49,8 +49,10 @@ class ManagedInstanceCase(TransactionCase):
 
             calls = []
 
-            def run_odoo(self, args, series=None, upgrade=False, timeout=None, version=None, release=None):
-                self.calls.append(('run_odoo', tuple(args), series or version, upgrade))
+            def run_odoo(self, args, series=None, upgrade=False, timeout=None, version=None, release=None,
+                         command=None):
+                self.calls.append((command, tuple(args)) if command
+                                  else ('run_odoo', tuple(args), series or version, upgrade))
                 return ''
 
             def has_version(self, version, release=None):

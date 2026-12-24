@@ -171,13 +171,15 @@ class DockerDriver(Driver):
             'NetworkingConfig': {'EndpointsConfig': {name: {} for name in networks}},
         }
 
-    def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600, version=None, release=None):
+    def run_odoo(self, args, series=None, upgrade=False, timeout=6 * 3600, version=None, release=None,
+                 command=None):
         web = self._web()
         if version and not upgrade:
             image = self.image_for(version, release)
         else:
             image = self._image(series, upgrade) if (series or upgrade) else web['Config']['Image']
-        spec = self._job_spec(web, image, [*args, '--stop-after-init', '--no-http'],
+        cmd = [command, *args] if command else [*args, '--stop-after-init', '--no-http']
+        spec = self._job_spec(web, image, cmd,
                               ['WEBDOO_OPENUPGRADE=1'] if upgrade else [])
         name = f'webdoo-{self.instance}-job-{int(time.time())}'
         created = self.api.request('POST', f'/containers/create?name={name}', spec)
