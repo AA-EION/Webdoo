@@ -39,6 +39,15 @@ class TestWebdooBackend(TransactionCase):
         self.assertNotIn('module_auth_ldap', arch)
         self.assertIn('module_web_unsplash', arch)
 
+    def test_settings_of_a_new_app(self):
+        # Upgrading a module and changing the theme also update the apps list.
+        Settings = self.env['res.config.settings']
+        Module = self.env['ir.module.module']
+        self.assertNotIn('module_website_livechat', Settings.get_view(view_type='form')['arch'])
+        Module.create({'name': 'website_livechat', 'state': 'uninstalled'})
+        Module.update_list()
+        self.assertIn('module_website_livechat', Settings.get_view(view_type='form')['arch'])
+
     def test_no_call_home(self):
         self.assertFalse(self.env.ref('mail.ir_cron_module_update_notification').active)
         with patch('requests.post') as post:

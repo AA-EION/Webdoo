@@ -38,5 +38,5 @@ class IrModuleModule(models.Model):
         # Settings views hide the checkboxes of modules that are not in the
         # list (above); a module that just appeared must show its setting.
         res = super().update_list()
-        self.env.registry.clear_cache('templates')
+        self.env.transaction.invalidate_ormcache('templates')
         return res
