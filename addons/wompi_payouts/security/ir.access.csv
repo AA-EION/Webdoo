@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+wompi_payout_prepare,Prepare payouts,wompi.payout,wompi_payouts.group_payout_prepare,crud,
+wompi_payout_line_prepare,Prepare payments,wompi.payout.line,wompi_payouts.group_payout_prepare,crud,
+wompi_payout_connection_read,Choose the account,wompi.payout.connection,wompi_payouts.group_payout_prepare,r,
+wompi_payout_connection_system,Set up payouts,wompi.payout.connection,base.group_system,crud,
+wompi_payout_source_read,Choose the account,wompi.payout.source,wompi_payouts.group_payout_prepare,r,
+wompi_payout_source_system,See the accounts,wompi.payout.source,base.group_system,r,
+wompi_payout_bank_read,Choose the bank,wompi.payout.bank,wompi_payouts.group_payout_prepare,r,
+wompi_payout_bank_system,See the banks,wompi.payout.bank,base.group_system,r,
+wompi_payout_report_read,See reports,wompi.payout.report,wompi_payouts.group_payout_prepare,crud,
+wompi_payout_report_line_read,See reports,wompi.payout.report.line,wompi_payouts.group_payout_prepare,crud,
+wompi_payout_report_rule,Own reports only,wompi.payout.report,,crud,"[('create_uid', '=', user.id)]"
+wompi_payout_report_line_rule,Own reports only,wompi.payout.report.line,,crud,"[('create_uid', '=', user.id)]"
+wompi_payout_company_rule,Payouts in own companies only,wompi.payout,,crud,"[('company_id', 'in', company_ids)]"
+wompi_payout_line_company_rule,Payments in own companies only,wompi.payout.line,,crud,"[('payout_id.company_id', 'in', company_ids)]"
+wompi_payout_connection_company_rule,Connections in own companies only,wompi.payout.connection,,crud,"[('company_id', 'in', company_ids)]"
+wompi_payout_source_company_rule,Accounts in own companies only,wompi.payout.source,,crud,"[('company_id', 'in', company_ids)]"
+wompi_payout_bank_company_rule,Banks in own companies only,wompi.payout.bank,,crud,"[('connection_id.company_id', 'in', company_ids)]"

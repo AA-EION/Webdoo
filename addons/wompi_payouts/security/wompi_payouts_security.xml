@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Nobody has them at first, administrators included: this sends money out of the company. -->
+    <record id="privilege_payouts" model="res.groups.privilege">
+        <field name="name">Wompi payouts</field>
+        <field name="description">Send money to suppliers and employees.</field>
+        <field name="category_id" ref="base.module_category_website"/>
+    </record>
+    <record id="group_payout_prepare" model="res.groups">
+        <field name="name">Prepare</field>
+        <field name="privilege_id" ref="privilege_payouts"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_payout_approve" model="res.groups">
+        <field name="name">Prepare and approve</field>
+        <field name="privilege_id" ref="privilege_payouts"/>
+        <field name="implied_ids" eval="[(4, ref('group_payout_prepare'))]"/>
+    </record>
+</odoo>

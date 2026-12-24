@@ -55,6 +55,9 @@ webdoo_usage
 webdoo_ai
 webdoo_backend
 payment_wompi
+payment_wompi_advanced
+payment_wompi_link
+wompi_payouts
 webdoo_page_versions
 webdoo_preview
 webdoo_forms

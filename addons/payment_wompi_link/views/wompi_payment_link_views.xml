@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wompi_payment_link_list" model="ir.ui.view">
+        <field name="name">wompi.payment.link.list</field>
+        <field name="model">wompi.payment.link</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="open_amount" column_invisible="1"/>
+                <field name="amount" invisible="open_amount"/>
+                <field name="paid_amount"/>
+                <field name="expires_at" optional="show"/>
+                <field name="url" widget="CopyClipboardChar" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'" decoration-muted="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="wompi_payment_link_form" model="ir.ui.view">
+        <field name="name">wompi.payment.link.form</field>
+        <field name="model">wompi.payment.link</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button string="Create Link" type="object" name="action_create_link" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button string="Close Link" type="object" name="action_close_link" invisible="state != 'open'"
+                            confirm="Nobody else will be able to pay with this link. It cannot be opened again."/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Workshop in March" readonly="state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <field name="url" widget="CopyClipboardURL" invisible="not url"/>
+                        <field name="description" readonly="state != 'draft'"/>
+                    </group>
+                    <group>
+                        <group string="Amount">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="open_amount" readonly="state != 'draft'"/>
+                            <field name="amount" invisible="open_amount" readonly="state != 'draft'"/>
+                            <field name="vat" readonly="state != 'draft'"/>
+                            <field name="consumption_tax" readonly="state != 'draft'"/>
+                            <field name="paid_amount" invisible="state == 'draft'"/>
+                        </group>
+                        <group string="Use">
+                            <field name="single_use" readonly="state != 'draft'"/>
+                            <field name="expires_at" readonly="state != 'draft'"/>
+                            <field name="redirect_url" widget="url" readonly="state != 'draft'"/>
+                            <field name="image_url" widget="url" readonly="state != 'draft'"/>
+                            <field name="sku" readonly="state != 'draft'"/>
+                            <field name="provider_id" readonly="state != 'draft'" options="{'no_create': True}"
+                                   groups="base.group_system"/>
+                        </group>
+                        <group string="Ask the customer">
+                            <field name="collect_shipping" readonly="state != 'draft'"/>
+                            <field name="collect_document" readonly="state != 'draft'"/>
+                            <field name="question_1" readonly="state != 'draft'"/>
+                            <field name="question_1_required" invisible="not question_1" readonly="state != 'draft'"/>
+                            <field name="question_2" readonly="state != 'draft'"/>
+                            <field name="question_2_required" invisible="not question_2" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook invisible="state == 'draft'">
+                        <page string="Payments" name="payments">
+                            <field name="payment_ids">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="customer_name"/>
+                                    <field name="customer_email" optional="show"/>
+                                    <field name="answers" optional="show"/>
+                                    <field name="method" optional="hide"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="amount"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'paid'"
+                                           decoration-danger="state in ('declined', 'voided')"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="date"/>
+                                            <field name="state"/>
+                                            <field name="currency_id" invisible="1"/>
+                                            <field name="amount"/>
+                                            <field name="method"/>
+                                            <field name="wompi_ref"/>
+                                            <field name="reference"/>
+                                        </group>
+                                        <group>
+                                            <field name="customer_name"/>
+                                            <field name="customer_email" widget="email"/>
+                                            <field name="customer_phone" widget="phone"/>
+                                            <field name="customer_document"/>
+                                            <field name="shipping_address"/>
+                                            <field name="answers"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wompi_payment_link_kanban" model="ir.ui.view">
+        <field name="name">wompi.payment.link.kanban</field>
+        <field name="model">wompi.payment.link</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="currency_id"/>
+                <field name="open_amount"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="amount" class="fw-bold" invisible="open_amount"/>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted">
+                            <span>Paid: <field name="paid_amount"/></span>
+                            <field name="state" widget="badge" decoration-success="state == 'open'" decoration-muted="state == 'closed'"/>
+                        </div>
+                        <field name="url" widget="CopyClipboardChar" invisible="not url"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="wompi_payment_link_search" model="ir.ui.view">
+        <field name="name">wompi.payment.link.search</field>
+        <field name="model">wompi.payment.link</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sku"/>
+                <field name="payment_ids" string="Customer"
+                       filter_domain="['|', ('payment_ids.customer_name', 'ilike', self), ('payment_ids.customer_email', 'ilike', self)]"/>
+                <filter string="Open" name="open" domain="[('state', '=', 'open')]"/>
+                <filter string="Closed" name="closed" domain="[('state', '=', 'closed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wompi_payment_link" model="ir.actions.act_window">
+        <field name="name">Payment Links</field>
+        <field name="res_model">wompi.payment.link</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a payment link</p>
+            <p>Share it in a message or an email. Your customer pays on Wompi's page, without an order.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_wompi_payment_link" name="Payment links" action="action_wompi_payment_link"
+              parent="website.menu_content" sequence="40" groups="payment_wompi_link.group_payment_links"/>
+</odoo>

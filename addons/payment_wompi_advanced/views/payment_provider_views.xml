@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">Wompi Advanced Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment_wompi.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <field name="wompi_public_key" position="after">
+                <field string="Private Key" name="wompi_private_key" widget="password" invisible="code != 'wompi'"/>
+            </field>
+            <group name="provider_credentials" position="inside">
+                <button string="Test Connection" type="object" name="action_wompi_test_connection" colspan="2"
+                        class="btn-secondary" invisible="code != 'wompi' or not wompi_public_key"/>
+            </group>
+            <group name="provider_options" position="after">
+                <group string="Wompi" name="wompi_options" invisible="code != 'wompi'">
+                    <label for="wompi_checkout_minutes" string="Payment page expires after"/>
+                    <div class="o_row">
+                        <field name="wompi_checkout_minutes" class="oe_inline"/> minutes (0: never)
+                    </div>
+                    <field name="wompi_refund_api"/>
+                    <div class="text-muted" colspan="2">
+                        Without it, only recent card payments can be returned from here. The rest is returned in
+                        Wompi's panel and recorded on the payment.
+                    </div>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>

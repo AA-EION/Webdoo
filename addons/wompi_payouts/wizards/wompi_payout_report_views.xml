@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wompi_payout_report_form" model="ir.ui.view">
+        <field name="name">wompi.payout.report.form</field>
+        <field name="model">wompi.payout.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="connection_id" invisible="1"/>
+                    <field name="report_type"/>
+                    <field name="periodicity"/>
+                </group>
+                <field name="line_ids" nolabel="1" invisible="not line_ids">
+                    <list create="0" delete="0" no_open="1">
+                        <field name="name"/>
+                        <button string="Download" type="object" name="action_download" icon="download"/>
+                    </list>
+                </field>
+                <footer>
+                    <button string="Search" type="object" name="action_search" class="btn-primary" data-hotkey="q"/>
+                    <button string="Close" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_wompi_payout_report" model="ir.actions.act_window">
+        <field name="name">Payout Reports</field>
+        <field name="res_model">wompi.payout.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

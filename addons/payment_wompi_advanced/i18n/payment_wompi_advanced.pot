@@ -1,0 +1,984 @@
+# Translation of Webdoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_wompi_advanced
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webdoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 08:45+0000\n"
+"PO-Revision-Date: 2026-12-23 08:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_wompi_advanced
+#: model:ir.module.module,description:base.module_payment_wompi_advanced
+msgid ""
+"\n"
+"Completes the Wompi payment provider for any module that uses Webdoo's payments:\n"
+"\n"
+"* Saved cards, Nequi, DaviPlata and Bancolombia accounts, and charges with them.\n"
+"* Voids and refunds, and reversals made in Wompi's panel.\n"
+"* Reserve an amount on a card and capture it later.\n"
+"* Payments started from the server with any of Wompi's methods.\n"
+"* Expiry and taxes on Wompi's payment page.\n"
+"* A search every 30 minutes for payments that never got an answer.\n"
+"\n"
+"Needs the private key of the Wompi account. Without it, payments work as before.\n"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_wait
+msgid "<span class=\"visually-hidden\">Waiting</span>"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method
+msgid "Accept both contracts to continue."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Accept both contracts to write your card in Wompi's secure window."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_wait
+msgid "Accept in Bancolombia to continue."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__amount
+msgid "Amount"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:payment.method,name:payment_wompi_advanced.payment_method_bancolombia_bnpl
+msgid "Bancolombia Buy Now, Pay Later"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:payment.method,name:payment_wompi_advanced.payment_method_bancolombia_qr
+msgid "Bancolombia QR"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.wompi_manual_refund_form
+msgid "Cancel"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_token__wompi_expiry
+msgid "Card Expiry"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Card data must go from the browser to Wompi, never through this site."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:payment.method,name:payment_wompi_advanced.payment_method_bancolombia_collect
+msgid "Cash at Bancolombia agents"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_transaction_form
+msgid "Check with Wompi"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Citizen ID (CC)"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_code
+msgid "Code"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_code
+msgid "Confirm"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_wait
+msgid "Confirming with Wompi…"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Continue"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_transaction_form
+msgid "Contracts Accepted"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:payment.method,name:payment_wompi_advanced.payment_method_daviplata
+msgid "DaviPlata"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_code
+msgid "DaviPlata sent a code to your phone."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields.selection,name:payment_wompi_advanced.selection__payment_transaction__wompi_error_code__declined
+msgid "Declined"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_token__display_name
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__display_name
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Document"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,help:payment_wompi_advanced.field_wompi_manual_refund__note
+msgid "For example, the number that Wompi gave."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Foreigner ID (CE)"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_wait
+msgid "Go to Bancolombia"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "I accept"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_token__id
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__id
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Identity card (TI)"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_installments
+msgid "Installments"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_transaction_form
+msgid "It Was Not Returned"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid ""
+"It will not be captured. The bank releases the amount by itself, in some "
+"days."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_last_check
+msgid "Last Asked to Wompi"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_transaction_form
+msgid ""
+"Look for this refund in Wompi's panel first. If it was returned, a new "
+"refund would return the money twice."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_transaction_form
+msgid ""
+"Look for this refund in Wompi's panel first. It is recorded as returned."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Missing details for the payment: %s"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Mobile number of the account"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,help:payment_wompi_advanced.field_payment_token__wompi_expiry
+msgid "Month and year, as MM/YY."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields.selection,name:payment_wompi_advanced.selection__payment_transaction__wompi_error_code__never_arrived
+msgid "Never reached Wompi"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/mcp_tools.py:0
+msgid "No Wompi payment has the reference %s."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields.selection,name:payment_wompi_advanced.selection__payment_transaction__wompi_error_code__stopped
+msgid "Not sent"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__note
+msgid "Note"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Number"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__online
+msgid "Online"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Only a confirmed payment with Wompi can have refunds."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Only a refund that is waiting can be closed."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Only cards can reserve an amount."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/mcp_tools.py:0
+msgid "Only confirmed payments can be refunded."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_wait
+msgid "Open Nequi on your phone and accept the request."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields.selection,name:payment_wompi_advanced.selection__payment_transaction__wompi_error_code__error
+msgid "Other error"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Passport (PP)"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method
+msgid "Pay and save your payment method"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method
+msgid "Pay with your card"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_wompi_manual_refund__transaction_id
+msgid "Payment"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method
+msgid "Payment Method"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_transaction_form
+msgid "Payment Page Expires"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model,name:payment_wompi_advanced.model_payment_provider
+msgid "Payment Provider"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model,name:payment_wompi_advanced.model_payment_token
+msgid "Payment Token"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model,name:payment_wompi_advanced.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_provider_form
+msgid "Payment page expires after"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_provider__wompi_checkout_minutes
+msgid "Payment page expires after (minutes)"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_provider_form
+msgid "Private Key"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:payment.method,name:payment_wompi_advanced.payment_method_puntos_colombia
+msgid "Puntos Colombia"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.wompi_manual_refund_form
+msgid "Record Only"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.actions.act_window,name:payment_wompi_advanced.action_wompi_manual_refund
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_transaction_form
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.wompi_manual_refund_form
+msgid "Refund"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model,name:payment_wompi_advanced.model_wompi_manual_refund
+msgid "Refund a payment with Wompi"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.wompi_manual_refund_form
+msgid ""
+"Refund asks Wompi to return the money. If you already returned it in Wompi's"
+" panel, only record it."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_provider__wompi_refund_api
+msgid "Refund through Wompi's API"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.module.module,summary:base.module_payment_wompi_advanced
+msgid ""
+"Refund, save payment methods, charge them, and find lost payments with Wompi"
+" (Colombia)"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields.selection,name:payment_wompi_advanced.selection__payment_transaction__wompi_error_code__refused
+msgid "Refused by Wompi"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_capture_later
+msgid "Reserve Only"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,help:payment_wompi_advanced.field_payment_transaction__wompi_capture_later
+msgid "Reserve the amount on the card now and capture it later."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields.selection,name:payment_wompi_advanced.selection__payment_transaction__wompi_error_code__refund_unavailable
+msgid "Return the money in Wompi's panel"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Returned in Wompi's panel."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:payment.method,name:payment_wompi_advanced.payment_method_su_plus
+msgid "SU+ Pay"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method
+msgid "Save your payment method"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_code
+msgid "Send another code"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method
+msgid "Something is missing or not right. Check it and try again."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Tax ID (NIT)"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,help:payment_wompi_advanced.field_payment_transaction__wompi_taxes
+msgid ""
+"Taxes included in the amount, in currency units: {'VAT': 19000, "
+"'CONSUMPTION': 0}."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_provider_form
+msgid "Test Connection"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_code
+msgid "That code is not right. Try again."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_transaction_form
+msgid "The Money Was Returned"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/mcp_tools.py:0
+msgid "The amount is more than what was reserved."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "The bank did not reserve the amount."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.constraint,message:payment_wompi_advanced.constraint_payment_provider_wompi_checkout_minutes_positive
+msgid "The minutes cannot be negative."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "The money was not returned."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/wizards/wompi_manual_refund.py:0
+msgid "The money was returned."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "The payment method was not accepted. Try again or use another one."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "The payment never reached Wompi. Nothing was charged."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "The secret that starts with %s is missing or wrong."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "The taxes are more than the amount."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "The time to pay is over. Start the payment again."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/mcp_tools.py:0
+msgid "There is no active Wompi provider."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/mcp_tools.py:0
+msgid "There is no saved method %s."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "This is a test copy: it cannot move money with Wompi."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "This is more than what is left to refund."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_wait
+msgid "This page continues by itself. Do not pay again."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "This payment has already started or cannot save the method."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "This payment has already started."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/mcp_tools.py:0
+msgid "This payment has no reserved amount."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "This payment is already charged. Refund it instead."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "This payment is not waiting for a code."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "This payment is not with Wompi."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "This payment method can no longer be used."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "This site never sees your card number."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,help:payment_wompi_advanced.field_payment_provider__wompi_checkout_minutes
+msgid "Time to start paying on Wompi's page. 0: it does not expire."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method
+msgid "Total:"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method
+msgid "Try again"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,help:payment_wompi_advanced.field_payment_provider__wompi_refund_api
+msgid ""
+"Turn it on only if Wompi confirmed that your account accepts refunds through"
+" its API. Recent card payments can be voided without it."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,help:payment_wompi_advanced.field_payment_transaction__wompi_expiration
+msgid ""
+"Until when the customer can start paying on Wompi's page. Empty: the time "
+"set in the provider."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Voided at Wompi."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_provider_form
+msgid ""
+"Without it, only recent card payments can be returned from here. The rest is returned in\n"
+"                        Wompi's panel and recorded on the payment."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_provider_form
+msgid "Wompi"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_contracts
+msgid "Wompi Contracts"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_contracts_date
+msgid "Wompi Contracts Accepted"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_token__wompi_email
+msgid "Wompi Customer Email"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_next_step
+msgid "Wompi Next Step"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_expiration
+msgid "Wompi Payment Page Expires"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_source_ref
+msgid "Wompi Payment Source"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_provider__wompi_private_key
+msgid "Wompi Private Key"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_error_code
+msgid "Wompi Problem"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_preauth_ref
+msgid "Wompi Reserve"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_taxes
+msgid "Wompi Taxes"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_transaction__wompi_token
+msgid "Wompi Token"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,field_description:payment_wompi_advanced.field_payment_token__wompi_type
+msgid "Wompi Type"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi answered. The payment is updated in a moment."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "Wompi answers"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.wompi_manual_refund_form
+msgid ""
+"Wompi cannot return this amount from here. Return it in Wompi's panel first,"
+" and then record it."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method
+msgid "Wompi could not do it now. Try again in a moment."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi could not tell. Check its keys, or try again later."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields.selection,name:payment_wompi_advanced.selection__payment_transaction__wompi_error_code__no_answer
+msgid "Wompi did not answer"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "Wompi did not answer."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi did not answer. Nothing was charged."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "Wompi did not give a valid answer (%s)."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi did not give a valid answer."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/wizards/wompi_manual_refund.py:0
+msgid "Wompi did not return the money."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "Wompi did not send its contracts."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi did not send the card. Try again."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi did not void the payment. Return the money in its panel."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi does not know the payment method %s."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi does not know the tax %s."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid ""
+"Wompi does not return this payment by itself. Do it in Wompi's panel and "
+"record it here."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi has not answered yet. It is checked automatically."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi has nothing new for this payment."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method
+msgid "Wompi is not answering now. Nothing was charged."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "Wompi is not ready"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/wizards/wompi_manual_refund.py:0
+msgid "Wompi is returning the money. The refund is updated automatically."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi needs the customer's email."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi needs your email. Add it to your account and try again."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "Wompi refused the request (%(status)s): %(reason)s"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Wompi reserved another amount."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.wompi_manual_refund_form
+msgid "Wompi will return this money to the customer. It cannot be undone."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "Wompi's terms and privacy policy"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid ""
+"Wompi's window did not open. Check your connection or your ad blocker, and "
+"reload the page."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.actions.server,name:payment_wompi_advanced.cron_wompi_check_ir_actions_server
+msgid "Wompi: Look for payments without a final answer"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_transaction_search
+msgid "Wompi: Needs Attention"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "Wompi: a key is missing in the payment provider."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.module.module,shortdesc:base.module_payment_wompi_advanced
+msgid "Wompi: refunds, saved methods and charges"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "Wompi: this mode needs a key that starts with %s."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Write a Colombian mobile number of 10 digits."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Write the code that DaviPlata sent you."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_transaction.py:0
+msgid "Write your document number, without dots or spaces."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.payment_provider_form
+msgid "minutes (0: never)"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#. odoo-python
+#: code:addons/payment_wompi_advanced/models/payment_provider.py:0
+msgid "no reason given"
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model:ir.model.fields,help:payment_wompi_advanced.field_payment_provider__wompi_private_key
+msgid ""
+"prv_test_… or prv_prod_…. Needed to check payments, save payment methods, "
+"charge them and refund."
+msgstr ""
+
+#. module: payment_wompi_advanced
+#: model_terms:ir.ui.view,arch_db:payment_wompi_advanced.save_method_form
+msgid "the use of my personal data"
+msgstr ""

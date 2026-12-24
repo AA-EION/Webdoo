@@ -214,7 +214,7 @@ Goals, in rough order of how often they decide a trade-off:
 | Path | What it is |
 | --- | --- |
 | `odoo/`, `odoo-bin` | Odoo's server (kept with its technical names) plus Webdoo helpers `odoo/tools/webdoo_*.py` and the CLI `odoo/cli/webdoo.py` |
-| `addons/` | The Odoo modules Webdoo keeps (pruned by `tools/webdoo/keep.txt`) and Webdoo's own `webdoo_*` modules and `payment_wompi` |
+| `addons/` | The Odoo modules Webdoo keeps (pruned by `tools/webdoo/keep.txt`) and Webdoo's own `webdoo_*` modules, `payment_wompi*` and `wompi_payouts` |
 | `addons/webdoo_mcp` | The MCP server, OAuth, policies, call log, and the tool registry (`tools/`) |
 | `addons/webdoo_modules`, `webdoo_upgrade`, `webdoo_orchestrator`, `webdoo_usage` | Module sources and zip install, series upgrades, the bridge to the orchestrator, usage metrics |
 | `addons/webdoo_ai`, `webdoo_backend`, `webdoo_page_versions`, `webdoo_preview`, `webdoo_forms`, `webdoo_collections`, `webdoo_health`, `webdoo_seo`, `webdoo_aeo`, `webdoo_analytics`, `webdoo_performance`, `webdoo_3d`, `webdoo_motion`, `webdoo_media` | Product features (see each manifest's description) |
@@ -223,7 +223,7 @@ Goals, in rough order of how often they decide a trade-off:
 | `install.sh`, `install.ps1`, `Dockerfile` | One-line installers and the Webdoo image |
 | `themes/` | Webdoo themes (generated) and the list of Odoo theme photos to download |
 | `tools/webdoo/` | Maintenance tooling: pruning, upstream sync, rebrand, themes and their QA (see its README) |
-| `doc/webdoo/` | Product and developer docs: `modules.md`, `module-guidelines.md`, `mcp.md`, `seo.md`, `deploy.md`, `releases.md`, `themes.md`, `motion.md`, `3d.md`, `media.md` |
+| `doc/webdoo/` | Product and developer docs: `modules.md`, `module-guidelines.md`, `mcp.md`, `seo.md`, `deploy.md`, `releases.md`, `themes.md`, `motion.md`, `3d.md`, `media.md`, `wompi.md` |
 | `skills/` | Odoo's agent skills plus `webdoo-modules`; copy into `.agents/skills/` or `.claude/skills/` to use them |
 | `.github/workflows/` | `dco.yml`, `docker.yml` (build, compose smoke test, publish to ghcr), `install.yml`, `orchestrator.yml` (unit tests), `release.yml` (cut `v20.0.N`), `orchestrator-release.yml` (tag `orchestrator-vX.Y.Z` and publish the orchestrator), `sync-upstream.yml` (Odoo fixes every two weeks), `tests.yml` (check_patches, check_compat, `webdoo check`, Odoo's test_lint, tests of Webdoo modules and of the Odoo modules Webdoo changes, install/uninstall/reinstall) |
 
